@@ -11,7 +11,7 @@ const PROJECTS = [
     id: 1, number: '01',
     title: 'Flushable Sanitary Pads',
     domain: 'Health and Wellbeing',
-    tags: ['Biodegradable', 'Biotech', "Women's Health"],
+    tags: ['SDG 3 – Good Health & Well-being', 'SDG 5 – Gender Equality', 'SDG 12 – Responsible Consumption & Production'],
     description: 'A Flushable sanitary pad developed using natural fibers and a biodegradable bio-superabsorbent system to replace plastic-based materials. It provides effective absorbency, comfort, and leakage protection while safely degrading after disposal, reducing menstrual waste pollution and supporting eco-friendly menstrual hygiene.',
     website: 'https://khyora.vercel.app/',
     accent: '#0d9488', lightBg: '#f0fdfa', Icon: Leaf,
@@ -20,7 +20,7 @@ const PROJECTS = [
     id: 2, number: '02',
     title: 'Modular Solar Drying Sheet',
     domain: 'Environment and Climate',
-    tags: ['Solar', 'Thermal', 'Post-harvest'],
+    tags: ['SDG 7 – Affordable & Clean Energy', 'SDG 2 – Zero Hunger', 'SDG 13 – Climate Action'],
     description: 'A flexible solar thermal system designed to efficiently convert sunlight into heat through advanced photothermal materials, enabling effective drying of agricultural and marine products. It reduces post-harvest losses by providing a portable, low-cost alternative to fossil fuel dryers.',
     website: 'https://react.kct.ac.in/projects/therbel',
     accent: '#ea580c', lightBg: '#fff7ed', Icon: Sun,
@@ -30,7 +30,7 @@ const PROJECTS = [
     id: 3, number: '03',
     title: 'Precision Feeding and Health Monitoring for Shrimp Farming',
     domain: 'Agriculture and Food Systems',
-    tags: ['Precision Feeding', 'IoT', 'Aquaculture'],
+    tags: ['SDG 2 – Zero Hunger', 'SDG 14 – Life Below Water', 'SDG 9 – Industry, Innovation & Infrastructure'],
     description: 'An intelligent feeding solution for shrimp farms that delivers precise and timely feed distribution by tracking real-time shrimp behaviour and health indicators, reducing feed waste and improving overall pond health and harvest productivity.',
     website: 'https://shrimpfeeder.vercel.app/',
     accent: '#0284c7', lightBg: '#f0f9ff', Icon: Waves,
@@ -39,7 +39,7 @@ const PROJECTS = [
     id: 4, number: '04',
     title: 'Immersive Medical Training Simulator for Retinoscope',
     domain: 'Education and Livelihood',
-    tags: ['Virtual Reality', 'EdTech', 'Simulation'],
+    tags: ['SDG 4 – Quality Education', 'SDG 3 – Good Health & Well-being'],
     description: 'A virtual reality training platform that simulates retinoscopy procedures, allowing medical students and ophthalmology trainees to practise refraction and eye examination skills in a realistic, risk-free environment without the need for real patients.',
     website: 'http://react.kct.ac.in/projects/vrsimulator',
     accent: '#7c3aed', lightBg: '#faf5ff', Icon: Monitor,
@@ -48,25 +48,25 @@ const PROJECTS = [
     id: 5, number: '05',
     title: 'Converting Food Waste into Biogas',
     domain: 'Agriculture and Food Systems',
-    tags: ['Biogas', 'Circular Economy', 'Waste-to-Energy'],
+    tags: ['SDG 7 – Affordable & Clean Energy', 'SDG 12 – Responsible Consumption & Production', 'SDG 13 – Climate Action'],
     description: 'An advanced two-stage bioreactor that converts food waste into high-purity methane through optimised anaerobic digestion, providing a scalable clean energy solution for households and small institutions while reducing organic waste disposal.',
-    website: 'https://react.kct.ac.in/projects/biopod',
+    website: '/projects/biopod',
     accent: '#16a34a', lightBg: '#f0fdf4', Icon: Flame,
   },
   {
     id: 6, number: '06',
     title: 'AI-Enabled Smart Patient Flow Monitoring System',
     domain: 'Health and Wellbeing',
-    tags: ['AI', 'IoT', 'Hospital Management'],
+    tags: ['SDG 3 – Good Health & Well-being', 'SDG 9 – Industry, Innovation & Infrastructure'],
     description: 'An intelligent hospital management system that uses wearable patient wristbands, real-time tracking, and AI analytics to monitor patient movement and predict bottlenecks, improving care delivery and reducing emergency wait times.',
-    website: 'https://flow-sync-lilac.vercel.app/',
+    website: '/projects/flowsync',
     accent: '#0891b2', lightBg: '#ecfeff', Icon: Brain,
   },
   {
     id: 7, number: '07',
     title: 'Plug-and-Play Smart Microclimate Control for Mushroom Cultivation',
     domain: 'Agriculture and Food Systems',
-    tags: ['IoT', 'Automation', 'Sustainable Farming'],
+    tags: ['SDG 2 – Zero Hunger', 'SDG 9 – Industry, Innovation & Infrastructure', 'SDG 8 – Decent Work & Economic Growth'],
     description: 'A portable automated climate-control system designed for mushroom growing chambers, maintaining optimal humidity, temperature, CO₂, and light levels through continuous monitoring and real-time adjustments to maximise yield and minimise crop failure.',
     website:'#',
     accent: '#d97706', lightBg: '#fffbeb', Icon: FlaskConical,
@@ -75,7 +75,7 @@ const PROJECTS = [
     id: 8, number: '08',
     title: 'Intelligent Early Warning System for Cardiac and Stroke Risks',
     domain: 'Health and Wellbeing',
-    tags: ['Cardiac Monitoring', 'AI', 'Wearable'],
+    tags: ['SDG 3 – Good Health & Well-being', 'SDG 9 – Industry, Innovation & Infrastructure'],
     description: 'A real-time health monitoring system that continuously tracks vital cardiovascular parameters such as heart rate, ECG, SpO₂, and HRV, using AI to detect early warning signs of cardiac events and stroke, enabling timely medical intervention.',
     website: '#',
     accent: '#dc2626', lightBg: '#fef2f2', Icon: Activity,
@@ -84,7 +84,7 @@ const PROJECTS = [
     id: 9, number: '09',
     title: 'Non-Destructive Sex Determination in Papaya Seeds',
     domain: 'Agriculture and Food Systems',
-    tags: ['Spectroscopy', 'ML', 'Horticulture'],
+    tags: ['SDG 2 – Zero Hunger', 'SDG 12 – Responsible Consumption & Production', 'SDG 9 – Industry, Innovation & Infrastructure'],
     description: 'A spectroscopy-based system that identifies the sex of papaya seeds without damaging them, enabling farmers to selectively cultivate only female or hermaphrodite plants, significantly improving yield efficiency and reducing crop waste.',
     website: '#',
     accent: '#65a30d', lightBg: '#f7fee7', Icon: Microscope,
@@ -398,8 +398,6 @@ function BentoCard({ project, span, index }) {
             {website !== '#' ? (
               <a
                 href={website}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="group inline-flex w-fit items-center gap-2 rounded-xl px-5 py-3 text-[13px] font-semibold text-white shadow-sm transition-all duration-200 hover:shadow-lg hover:opacity-95"
                 style={{ background: accent }}
                 onClick={(e) => e.stopPropagation()}
@@ -615,8 +613,6 @@ function MobileCard({ project, index }) {
         {website !== '#' ? (
           <a
             href={website}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
             style={{ background: accent }}
           >
@@ -720,7 +716,7 @@ function CtaSection() {
         </p>
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
-            href="/programme"
+            href="/programmes"
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-gray-800"
           >
             Explore Programmes <ArrowUpRight size={14} />

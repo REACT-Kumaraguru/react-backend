@@ -22,6 +22,7 @@ import { FellowShip } from './components/FellowShip/FellowShip';
 import FellowForm from './components/FellowShip/FellowForm';
 import FellowshipTrackPage from './pages/FellowshipTrackPage';
 import FellowshipTrackFormPage from './pages/FellowshipTrackFormPage';
+import { SocialImpactFellowshipForm } from './pages/SocialImpactFellowshipForm';
 import Error404 from './pages/Error';
 import { EntrepreneurIndex } from './pages/EntrepreneurIndex';
 import { Journey } from './pages/Journey';
@@ -54,9 +55,7 @@ import { InterestInfo } from './components/WorkCom/InterestInfo';
 import { InterestForm } from './components/WorkCom/InterestForm';
 
 // ================= Project Specific =================
-import { Khyora } from './pages/projects/Khyora';
 import { VisionX } from './pages/projects/VisionX';
-import { ShrimpFeeder } from './pages/projects/ShrimpFeeder';
 import { Therbal } from './pages/projects/Therbal';
 import { CardioGuard } from './pages/projects/CardioGuard';
 import { BioPod } from './pages/projects/BioPod';
@@ -84,14 +83,13 @@ import RiskMAdmin from './riskm/pages/RiskMAdmin';
 import RiskMViewPage from './riskm/pages/RiskMViewPage';
 import RiskMNewSubmission from './riskm/pages/RiskMNewSubmission';
 
+const KhyoraMain = React.lazy(() => import('./pages/projects/KhyoraMain'));
+const ShrimpFeederMain = React.lazy(() => import('./pages/projects/ShrimpFeederMain'));
+const FlowSyncMain = React.lazy(() => import('./pages/projects/FlowSyncMain'));
+
 // =====================================================
 // AppContent handles conditional layout rendering
 // =====================================================
-function ProgrammeSlugRedirect() {
-  const { slug } = useParams();
-  return <Navigate to={`/fellowship/${encodeURIComponent(String(slug || '').trim())}`} replace />;
-}
-
 function ProgrammesSlugRedirect() {
   const { slug } = useParams();
   return <Navigate to={`/fellowship/${encodeURIComponent(String(slug || '').trim())}`} replace />;
@@ -102,14 +100,19 @@ function FellowshipFormLegacyRedirect() {
   return <Navigate to={`/fellowship/${encodeURIComponent(String(slug || '').trim())}/forms`} replace />;
 }
 
+function StandaloneProject({ children }) {
+  return <React.Suspense fallback={null}>{children}</React.Suspense>;
+}
+
 function AppContent() {
   const location = useLocation();
-  const isKhyoraPage = location.pathname === '/khyora' || location.pathname === '/projects/khyora';
+  const isKhyoraPage = location.pathname === '/projects/khyora';
   const isVisionXPage = location.pathname === '/projects/vision-x';
-  const isShrimpFeederPage = location.pathname === '/projects/shrimp-feeder';
+  const isShrimpFeederPage = location.pathname === '/projects/shrimpfeeder';
   const isTherbalPage = location.pathname === '/projects/therbal';
   const isCardioGuardPage = location.pathname === '/projects/cardioguard';
   const isBioPodPage = location.pathname.startsWith('/projects/biopod');
+  const isFlowSyncPage = location.pathname.startsWith('/projects/flowsync');
   const isWorkplace = location.pathname.startsWith('/workplace');
 
   return (
@@ -117,7 +120,7 @@ function AppContent() {
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isKhyoraPage && !isVisionXPage && !isShrimpFeederPage && !isTherbalPage && !isCardioGuardPage && !isBioPodPage && !isWorkplace && <Navbar />}
+      {!isKhyoraPage && !isVisionXPage && !isShrimpFeederPage && !isTherbalPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isWorkplace && <Navbar />}
 
       <Routes>
 
@@ -125,10 +128,10 @@ function AppContent() {
         <Route path="/" element={<Landing />} />
         <Route path="/about" element={<About />} />
         <Route path="/people" element={<People />} />
-        <Route path="/programme" element={<Programmes />} />
+        <Route path="/programme" element={<Navigate to="/programmes" replace />} />
         <Route path="/programmes" element={<Programmes />} />
         <Route path="/programmes/:slug" element={<ProgrammesSlugRedirect />} />
-        <Route path="/programme/:slug" element={<ProgrammeSlugRedirect />} />
+        <Route path="/programme/:slug" element={<Navigate to="/programmes" replace />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/why-india?" element={<WhyIndia />} />
         <Route path="/explore-us" element={<ExploreUS />} />
@@ -149,6 +152,7 @@ function AppContent() {
         <Route path="/fellowship/venture-fellowship" element={<Navigate to="/programmes" replace />} />
         <Route path="/fellowship/:slug/forms" element={<FellowshipTrackFormPage />} />
         <Route path="/fellowship/:slug/form" element={<FellowshipFormLegacyRedirect />} />
+        <Route path="/fellowship/social-impact-fellowship/apply" element={<SocialImpactFellowshipForm />} />
         <Route path="/fellowship/:slug" element={<FellowshipTrackPage />} />
         <Route path="/fellowship" element={<FellowShip />} />
         <Route path="/apply" element={<FellowForm />} />
@@ -236,13 +240,13 @@ function AppContent() {
         <Route path="/riskm/*" element={<Navigate to="/workplace/riskm/submissions" replace />} />
 
         {/* ================= Standalone Project Route ================= */}
-        <Route path="/projects/khyora" element={<Khyora />} />
+        <Route path="/projects/khyora" element={<StandaloneProject><KhyoraMain /></StandaloneProject>} />
         <Route path="/projects/vision-x" element={<VisionX />} />
-        <Route path="/projects/shrimp-feeder" element={<ShrimpFeeder />} />
+        <Route path="/projects/shrimpfeeder" element={<StandaloneProject><ShrimpFeederMain /></StandaloneProject>} />
         <Route path="/projects/therbal" element={<Therbal />} />
         <Route path="/projects/cardioguard" element={<CardioGuard />} />
         <Route path="/projects/biopod/*" element={<BioPod />} />
-        <Route path="/khyora" element={<Navigate to="/projects/khyora" replace />} />
+        <Route path="/projects/flowsync/*" element={<StandaloneProject><FlowSyncMain /></StandaloneProject>} />
 
         {/* ================= Fallback ================= */}
         <Route path="*" element={<Error404 />} />
@@ -250,7 +254,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isKhyoraPage && !isVisionXPage && !isShrimpFeederPage && !isTherbalPage && !isCardioGuardPage && !isBioPodPage && !isWorkplace && <Footer />}
+      {!isKhyoraPage && !isVisionXPage && !isShrimpFeederPage && !isTherbalPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isWorkplace && <Footer />}
     </>
   );
 }
