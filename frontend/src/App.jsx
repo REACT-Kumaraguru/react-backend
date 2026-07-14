@@ -14,7 +14,6 @@ import { About } from './pages/About';
 import { People } from './pages/People';
 import { Programmes } from './pages/Programmes';
 import { Projects } from './pages/Projects';
-import WhyIndia from './pages/WhyIndia';
 import ExploreUS from './pages/ExploreUs';
 import ContactUs from './pages/ContactUs';
 import { Work } from './pages/Work';
@@ -26,9 +25,7 @@ import { SocialImpactFellowshipForm } from './pages/SocialImpactFellowshipForm';
 import Error404 from './pages/Error';
 import { EntrepreneurIndex } from './pages/EntrepreneurIndex';
 import { Journey } from './pages/Journey';
-import HackathonLanding from './hackathon-pages/Landing';
-import Solve4PurposeProblems from './hackathon-pages/Solve4PurposeProblems';
-import Solve4PurposeForm from './hackathon-pages/Solve4PurposeForm';
+import FellowshipApplyPage from './pages/FellowshipApplyPage';
 
 // ================= Work Role Components =================
 import { WorkForm } from './components/WorkCom/WorkForm';
@@ -55,8 +52,6 @@ import { InterestInfo } from './components/WorkCom/InterestInfo';
 import { InterestForm } from './components/WorkCom/InterestForm';
 
 // ================= Project Specific =================
-import { VisionX } from './pages/projects/VisionX';
-import { Therbal } from './pages/projects/Therbal';
 import { CardioGuard } from './pages/projects/CardioGuard';
 import { BioPod } from './pages/projects/BioPod';
 import WorkplaceLogin from './pages/WorkplaceLogin';
@@ -86,6 +81,8 @@ import RiskMNewSubmission from './riskm/pages/RiskMNewSubmission';
 const KhyoraMain = React.lazy(() => import('./pages/projects/KhyoraMain'));
 const ShrimpFeederMain = React.lazy(() => import('./pages/projects/ShrimpFeederMain'));
 const FlowSyncMain = React.lazy(() => import('./pages/projects/FlowSyncMain'));
+const VRSimulatorMain = React.lazy(() => import('./pages/projects/VRSimulatorMain'));
+const TherbelMain = React.lazy(() => import('./pages/projects/TherbelMain'));
 
 // =====================================================
 // AppContent handles conditional layout rendering
@@ -106,13 +103,13 @@ function StandaloneProject({ children }) {
 
 function AppContent() {
   const location = useLocation();
-  const isKhyoraPage = location.pathname === '/projects/khyora';
-  const isVisionXPage = location.pathname === '/projects/vision-x';
+  const isKhyoraPage = location.pathname.startsWith('/projects/khyora');
   const isShrimpFeederPage = location.pathname === '/projects/shrimpfeeder';
-  const isTherbalPage = location.pathname === '/projects/therbal';
   const isCardioGuardPage = location.pathname === '/projects/cardioguard';
   const isBioPodPage = location.pathname.startsWith('/projects/biopod');
   const isFlowSyncPage = location.pathname.startsWith('/projects/flowsync');
+  const isVRSimulatorPage = location.pathname === '/projects/vrsimulator';
+  const isTherbelPage = location.pathname === '/projects/therbel';
   const isWorkplace = location.pathname.startsWith('/workplace');
 
   return (
@@ -120,7 +117,7 @@ function AppContent() {
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isKhyoraPage && !isVisionXPage && !isShrimpFeederPage && !isTherbalPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isWorkplace && <Navbar />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isWorkplace && <Navbar />}
 
       <Routes>
 
@@ -133,7 +130,6 @@ function AppContent() {
         <Route path="/programmes/:slug" element={<ProgrammesSlugRedirect />} />
         <Route path="/programme/:slug" element={<Navigate to="/programmes" replace />} />
         <Route path="/projects" element={<Projects />} />
-        <Route path="/why-india?" element={<WhyIndia />} />
         <Route path="/explore-us" element={<ExploreUS />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="/announcements" element={<Announcement />} />
@@ -155,7 +151,8 @@ function AppContent() {
         <Route path="/fellowship/social-impact-fellowship/apply" element={<SocialImpactFellowshipForm />} />
         <Route path="/fellowship/:slug" element={<FellowshipTrackPage />} />
         <Route path="/fellowship" element={<FellowShip />} />
-        <Route path="/apply" element={<FellowForm />} />
+        <Route path="/apply" element={<FellowshipApplyPage />} />
+        <Route path="/applyform" element={<FellowForm />} />
 
         {/* ================= Work Roles ================= */}
         <Route path="/work-social-info" element={<SocialInfo />} />
@@ -189,9 +186,6 @@ function AppContent() {
 
         <Route path="/work-lead-info" element={<LeadInfo />} />
         <Route path="/work-lead-form" element={<LeadForm />} />
-        <Route path="/solve4purpose" element={<HackathonLanding />} />
-        <Route path="/solve4purpose/register" element={<Solve4PurposeForm />} />
-        <Route path="/solve4purpose/problems" element={<Solve4PurposeProblems />} />
 
         {/* ================= React Workplace (auth + admin) ================= */}
         <Route path="/workplace/login" element={<WorkplaceLogin />} />
@@ -240,13 +234,14 @@ function AppContent() {
         <Route path="/riskm/*" element={<Navigate to="/workplace/riskm/submissions" replace />} />
 
         {/* ================= Standalone Project Route ================= */}
-        <Route path="/projects/khyora" element={<StandaloneProject><KhyoraMain /></StandaloneProject>} />
-        <Route path="/projects/vision-x" element={<VisionX />} />
+        {/* splat: Khyora renders its own nested routes (/products/flushable-tissue, ...) */}
+        <Route path="/projects/khyora/*" element={<StandaloneProject><KhyoraMain /></StandaloneProject>} />
         <Route path="/projects/shrimpfeeder" element={<StandaloneProject><ShrimpFeederMain /></StandaloneProject>} />
-        <Route path="/projects/therbal" element={<Therbal />} />
         <Route path="/projects/cardioguard" element={<CardioGuard />} />
         <Route path="/projects/biopod/*" element={<BioPod />} />
         <Route path="/projects/flowsync/*" element={<StandaloneProject><FlowSyncMain /></StandaloneProject>} />
+        <Route path="/projects/vrsimulator" element={<StandaloneProject><VRSimulatorMain /></StandaloneProject>} />
+        <Route path="/projects/therbel" element={<StandaloneProject><TherbelMain /></StandaloneProject>} />
 
         {/* ================= Fallback ================= */}
         <Route path="*" element={<Error404 />} />
@@ -254,7 +249,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isKhyoraPage && !isVisionXPage && !isShrimpFeederPage && !isTherbalPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isWorkplace && <Footer />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isWorkplace && <Footer />}
     </>
   );
 }

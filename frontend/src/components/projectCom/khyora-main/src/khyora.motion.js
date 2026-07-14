@@ -1,22 +1,33 @@
 /* ===========================================================
    KHYORA — interaction + motion (ported to ES modules)
    Drives the imperative animation layer over the React-rendered DOM.
+
+   initKhyora() is safe to call once per mounted page (each route's
+   Chrome component calls it in a useEffect and runs the returned
+   destroy() function on unmount). Every subsystem below no-ops when
+   the DOM elements it targets aren't present on the current page.
    =========================================================== */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
-let started = false;
+gsap.registerPlugin(ScrollTrigger);
 
 export function initKhyora() {
-  if (started) return;          // run exactly once
-  started = true;
-
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NOMOTION = REDUCED;
   const isTouch = window.matchMedia('(max-width:860px)').matches;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  const cleanups = [];
+  const onCleanup = (fn) => cleanups.push(fn);
+  const on = (target, type, handler, opts) => {
+    target.addEventListener(type, handler, opts);
+    onCleanup(() => target.removeEventListener(type, handler, opts));
+  };
+  const killables = [];
+  const track = (anim) => { killables.push(anim); return anim; };
 
   /* ---------- WORD SPLIT for [data-split] ---------- */
   function splitWords() {
@@ -35,13 +46,16 @@ export function initKhyora() {
 
   /* ---------- INTRO ---------- */
   function intro(done) {
+    const introEl = $('#intro');
+    if (!introEl) { done(); return; }
     const word = $('#introWord');
     'Khyora'.split('').forEach((ch) => {
       const s = document.createElement('span'); s.textContent = ch; word.appendChild(s);
     });
-    if (NOMOTION) { $('#intro').style.display = 'none'; done(); return; }
-    const fin = () => { $('#intro').style.display = 'none'; done(); };
+    if (NOMOTION) { introEl.style.display = 'none'; done(); return; }
+    const fin = () => { introEl.style.display = 'none'; done(); };
     const tl = gsap.timeline({ onComplete: fin });
+    track(tl);
     tl.to('#introWord span', { y: 0, duration: .9, stagger: .06, ease: 'expo.out' }, .2)
       .to('.intro__tag span', { y: 0, duration: .7, ease: 'expo.out' }, '-=.55')
       .to('#introWord span', { y: '-115%', duration: .6, stagger: .035, ease: 'expo.in' }, '+=.55')
@@ -54,9 +68,12 @@ export function initKhyora() {
   function smoothScroll() {
     if (REDUCED) return;
     lenis = new Lenis({ lerp: .09, wheelMultiplier: 1, smoothWheel: true });
-    lenis.on('scroll', () => ScrollTrigger.update());
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    const onLenisScroll = () => ScrollTrigger.update();
+    lenis.on('scroll', onLenisScroll);
+    const raf = (t) => lenis.raf(t * 1000);
+    gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
+    onCleanup(() => { gsap.ticker.remove(raf); lenis.destroy(); lenis = null; });
     // anchor links
     $$('a[href^="#"]').forEach((a) => {
       a.addEventListener('click', (e) => {
@@ -73,20 +90,24 @@ export function initKhyora() {
   function cursor() {
     if (isTouch) return;
     const cur = $('#cursor'), lab = $('#cursorLabel');
+    if (!cur) return;
     let tx = innerWidth / 2, ty = innerHeight / 2, cx = tx, cy = ty;
-    addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+    let stopped = false, rafId = null;
+    on(window, 'mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
     function raf() {
+      if (stopped) return;
       cx += (tx - cx) * .18; cy += (ty - cy) * .18;
       cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
       const dark = $$('.problem,.impact,.footer,.marquee').some((s) => {
         const r = s.getBoundingClientRect(); return ty >= r.top && ty <= r.bottom;
       });
       cur.classList.toggle('is-light', dark);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    raf();
+    rafId = requestAnimationFrame(raf);
+    onCleanup(() => { stopped = true; if (rafId) cancelAnimationFrame(rafId); });
     const LABELS = { view: 'View', explore: 'Explore', home: 'Top', email: 'Write', call: 'Call' };
-    document.body.addEventListener('mouseover', (e) => {
+    on(document.body, 'mouseover', (e) => {
       const t = e.target.closest('[data-cursor]');
       if (t) {
         cur.classList.add('is-ring');
@@ -94,7 +115,7 @@ export function initKhyora() {
         lab.textContent = LABELS[key] || '';
       }
     });
-    document.body.addEventListener('mouseout', (e) => {
+    on(document.body, 'mouseout', (e) => {
       const t = e.target.closest('[data-cursor]');
       if (t && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('[data-cursor]'))) {
         cur.classList.remove('is-ring'); lab.textContent = '';
@@ -121,51 +142,57 @@ export function initKhyora() {
       ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: .16, rootMargin: '0px 0px -8% 0px' });
     $$('.reveal, .wreveal, .mask-line').forEach((el) => io.observe(el));
+    onCleanup(() => io.disconnect());
     // stagger feature cards
     if (!REDUCED) {
-      const fio = new IntersectionObserver((ents) => {
-        ents.forEach((en) => {
-          if (en.isIntersecting) {
-            $$('.fcard').forEach((c, i) => { c.style.transitionDelay = ((i % 4) * 0.07 + 0.02) + 's'; });
-            fio.disconnect();
-          }
-        });
-      }, { threshold: .1 });
-      const fg = $('#fgrid'); if (fg) fio.observe(fg);
+      const fg = $('#fgrid');
+      if (fg) {
+        const fio = new IntersectionObserver((ents) => {
+          ents.forEach((en) => {
+            if (en.isIntersecting) {
+              $$('.fcard').forEach((c, i) => { c.style.transitionDelay = ((i % 4) * 0.07 + 0.02) + 's'; });
+              fio.disconnect();
+            }
+          });
+        }, { threshold: .1 });
+        fio.observe(fg);
+        onCleanup(() => fio.disconnect());
+      }
     }
   }
 
   /* ---------- NAV condense ---------- */
   function nav() {
-    const n = $('#nav');
+    const n = $('#nav'); if (!n) return;
     const upd = () => { n.classList.toggle('cond', scrollY > 40); };
-    upd(); addEventListener('scroll', upd, { passive: true });
-    $('#burger').addEventListener('click', () => {
-      const t = $('#discover'); if (lenis) lenis.scrollTo(t); else t.scrollIntoView();
-    });
+    upd();
+    on(window, 'scroll', upd, { passive: true });
   }
 
   /* ---------- PARALLAX ---------- */
   function parallax() {
-    if (NOMOTION) return;
+    if (NOMOTION || isTouch) return; // scroll-linked transforms are a desktop-only
+    // enhancement; on touch/mobile they can drift stacked content into overlap.
     $$('[data-speed]').forEach((el) => {
       const sp = parseFloat(el.getAttribute('data-speed'));
-      gsap.to(el, {
+      track(gsap.to(el, {
         yPercent: sp * -9,
         ease: 'none',
         scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: true },
-      });
+      }));
     });
-    if (!isTouch) {
-      gsap.to('.hero__leaf', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    if ($('.hero__leaf')) {
+      track(gsap.to('.hero__leaf', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } }));
     }
   }
 
   /* ---------- LAYERS SCENE ---------- */
   function layersScene() {
     const top = $('#layTop'), core = $('#layCore'), back = $('#layBack');
+    if (!top || !core || !back) return;
     const title = $('#layersTitle');
     const D = Math.min(innerHeight * 0.26, 250);
+    const lineW = isTouch ? 32 : 64; // shorter leader lines on narrow screens keep labels on-screen
 
     gsap.set([top, core, back], { xPercent: -50, yPercent: -50 });
     gsap.set(core, { scale: .82 });
@@ -174,8 +201,8 @@ export function initKhyora() {
 
     if (REDUCED) {
       gsap.set(top, { y: -D }); gsap.set(back, { y: D });
-      gsap.set('.leader', { opacity: 1 }); gsap.set('.leader .line', { width: 64 });
-      title.textContent = 'Three working layers.';
+      gsap.set('.leader', { opacity: 1 }); gsap.set('.leader .line', { width: lineW });
+      if (title) title.textContent = 'Three working layers.';
       return;
     }
 
@@ -184,9 +211,11 @@ export function initKhyora() {
         trigger: '.layers', start: 'top top', end: 'bottom bottom', scrub: 1,
         onUpdate: (self) => {
           const p = self.progress;
-          title.textContent = p < .18 ? 'Engineered to come apart.'
-            : p < .62 ? 'Three working layers.'
-              : 'A single, effortless pad.';
+          if (title) {
+            title.textContent = p < .18 ? 'Engineered to come apart.'
+              : p < .62 ? 'Three working layers.'
+                : 'A single, effortless pad.';
+          }
           [0, 1, 2].forEach((i) => {
             const seg = Math.min(1, Math.max(0, (p - i * 0.14) / 0.16));
             const b = $('#pb' + i); if (b) b.style.transform = 'scaleX(' + seg + ')';
@@ -194,11 +223,12 @@ export function initKhyora() {
         },
       },
     });
+    track(tl);
     tl.to(top, { y: -D, rotateX: 54, scale: .94, duration: 1, ease: 'power1.inOut' }, 0)
       .to(core, { rotateX: 54, y: 0, duration: 1, ease: 'power1.inOut' }, 0)
       .to(back, { y: D, rotateX: 54, scale: 1.0, duration: 1, ease: 'power1.inOut' }, 0)
       .to('.leader', { opacity: 1, duration: .4, stagger: .12 }, .45)
-      .fromTo('.leader .line', { width: 0 }, { width: 64, duration: .4, stagger: .12 }, .5)
+      .fromTo('.leader .line', { width: 0 }, { width: lineW, duration: .4, stagger: .12 }, .5)
       .to([top, back], { y: 0, scale: 1, duration: 1, ease: 'power2.inOut' }, 1.5)
       .to([top, core, back], { rotateX: 0, duration: 1, ease: 'power2.inOut' }, 1.5)
       .to('.leader', { opacity: 0, duration: .4 }, 1.5)
@@ -211,7 +241,7 @@ export function initKhyora() {
     const ctx = canvas.getContext('2d');
     const wrap = canvas.parentElement;
     const img = new Image();
-    img.src = new URL('../public/assets/topsheet.png', import.meta.url).href;
+    img.src = canvas.dataset.src || '/khyora-assets/topsheet.png';
     let parts = [], W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1), ready = false;
     let progress = 0;
 
@@ -285,23 +315,24 @@ export function initKhyora() {
       ctx.globalAlpha = 1;
     }
     img.onload = () => { size(); sample(); };
-    addEventListener('resize', () => { size(); if (img.complete) sample(); render(); });
+    on(window, 'resize', () => { size(); if (img.complete) sample(); render(); });
 
     const msg = $('#dissolveMsg');
     if (NOMOTION) {
       progress = 0;
       const check = setInterval(() => { if (ready) { render(); clearInterval(check); } }, 80);
-      msg.style.opacity = '0';
+      onCleanup(() => clearInterval(check));
+      if (msg) msg.style.opacity = '0';
       return;
     }
-    ScrollTrigger.create({
+    track(ScrollTrigger.create({
       trigger: '.impact', start: 'top 75%', end: 'bottom top', scrub: 1,
       onUpdate: (self) => {
         progress = Math.min(1, self.progress * 1.35);
         render();
-        msg.style.opacity = Math.max(0, (progress - 0.55) / 0.4);
+        if (msg) msg.style.opacity = Math.max(0, (progress - 0.55) / 0.4);
       },
-    });
+    }));
   }
 
   /* ---------- FAQ ---------- */
@@ -325,7 +356,6 @@ export function initKhyora() {
 
   /* ---------- INIT ---------- */
   function init() {
-    gsap.registerPlugin(ScrollTrigger);
     splitWords();
     cursor();
     magnetic();
@@ -342,4 +372,11 @@ export function initKhyora() {
   }
 
   intro(init);
+
+  return function destroy() {
+    killables.forEach((a) => { if (a.scrollTrigger) a.scrollTrigger.kill(); a.kill(); });
+    killables.length = 0;
+    cleanups.forEach((fn) => { try { fn(); } catch { /* noop */ } });
+    cleanups.length = 0;
+  };
 }

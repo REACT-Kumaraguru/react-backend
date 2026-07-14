@@ -1,10 +1,5 @@
-import FlowSyncMainApp from "../../components/projectCom/FlowSync-main/src/App.jsx";
-import "../../components/projectCom/FlowSync-main/src/index.css";
+import FlowSync from "../../components/projectCom/flowsync/FlowSync.page.jsx";
 
 export default function FlowSyncMain() {
-  return (
-    <div className="flowsync-page">
-      <FlowSyncMainApp />
-    </div>
-  );
+  return <FlowSync />;
 }

@@ -28,9 +28,9 @@ const Ecosystem = () => {
           </h1>
 
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            REACT is a living ecosystem — not a stand-alone program. It connects
+            REACT is a living ecosystem, not a stand-alone program. It connects
             students, fellows, alumni, mentors, partners, and communities in a
-            circular flow:
+            circular flow.
           </p>
 
           <p className="text-lg text-gray-700 leading-relaxed">

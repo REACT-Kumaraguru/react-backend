@@ -44,7 +44,7 @@
 .section-kicker{font-family:var(--display);font-weight:600;font-size:.82rem;letter-spacing:.36em;text-transform:uppercase;color:#006d72}
 .leadership h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(3rem,4.8vw,5.3rem);line-height:.98;letter-spacing:-.045em;color:#07121c;margin:38px 0 60px}
 .leader-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
-.leader-card{background:#f6fbfa;border:1px solid rgba(7,18,28,.08);border-radius:20px;padding:30px;box-shadow:0 16px 55px rgba(7,18,28,.06);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.leader-card{background:#f6fbfa;border:1px solid rgba(7,18,28,.08);border-radius:20px;padding:30px;box-shadow:0 16px 55px rgba(7,18,28,.06);transition:transform .45s var(--ease),box-shadow .45s var(--ease);display:flex;flex-direction:column}
 .leader-card:hover{transform:translateY(-7px);box-shadow:0 28px 75px rgba(7,18,28,.1)}
 .leader-photo{aspect-ratio:1.12/1;overflow:hidden;border-radius:13px;background:#dfeae7}
 .leader-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform .65s var(--ease)}
@@ -55,7 +55,7 @@
 .leader-card h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.9rem,2.3vw,2.45rem);line-height:1.06;letter-spacing:-.035em;color:#07121c;margin:30px 0 14px}
 .leader-role{display:block;font-family:var(--display);font-size:.76rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:#006d72;margin-bottom:20px}
 .leader-card p{font-size:1rem;line-height:1.65;color:#667887}
-.leader-actions{display:flex;gap:9px;margin-top:24px}
+.leader-actions{display:flex;gap:9px;margin-top:auto;padding-top:24px}
 .leader-actions a{width:38px;height:38px;border-radius:11px;border:1px solid rgba(7,18,28,.12);display:grid;place-items:center;color:#21323b;transition:all .3s var(--ease)}
 .leader-actions a:hover{border-color:#006d72;color:#006d72;transform:translateY(-3px)}
 .leader-actions svg{width:17px;height:17px}
@@ -138,18 +138,16 @@
         <p>Leads the Bio Pod vision and product direction, focused on building a compact smart biogas solution that converts food waste into clean biogas and nutrient-rich organic slurry.</p>
         <div class="leader-actions">
           <a href="https://www.linkedin.com/in/mohamed-imran-a-17b170366?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3 8.5h3.8V21H3V8.5Zm6.3 0H13v1.7h.05c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.45 2.4 4.45 5.6V21H17.2v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9.3V8.5Z"/></svg></a>
-          <a href="mailto:info.projectbiopod.kct@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
 
       <article class="leader-card">
-        <div class="leader-photo"><img src="../assets/team-vinotha.jpg" alt="Vinotha S, Co-Founder of Bio Pod"></div>
-        <h3>Vinotha S</h3>
-        <span class="leader-role">Biotech engineering</span>
-        <p>Supports project development and growth with a focus on creating an efficient, user-friendly, and environmentally responsible waste-to-energy system.</p>
+        <div class="leader-photo"><img src="../assets/team-siddharth.jpg" alt="Siddharth S., Co-Founder of Bio Pod"></div>
+        <h3>Siddharth S</h3>
+        <span class="leader-role">Electronics and Communication Engineering</span>
+        <p>Designs the electronic and communication systems for Bio Pod, enabling real-time monitoring, automated control, and seamless data exchange for efficient biogas production.</p>
         <div class="leader-actions">
-          <a href="https://www.linkedin.com/in/vinotha-selvam-817233372?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3 8.5h3.8V21H3V8.5Zm6.3 0H13v1.7h.05c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.45 2.4 4.45 5.6V21H17.2v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9.3V8.5Z"/></svg></a>
-          <a href="mailto:info.projectbiopod.kct@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://www.linkedin.com/in/siddharth-saravanan-b47103382?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3 8.5h3.8V21H3V8.5Zm6.3 0H13v1.7h.05c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.45 2.4 4.45 5.6V21H17.2v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9.3V8.5Z"/></svg></a>
         </div>
       </article>
 
@@ -160,18 +158,16 @@
         <p>Shapes the innovation direction of Bio Pod by focusing on problem-solution fit, product scalability, and sustainable impact. Guides the team in transforming the concept into a market-ready solution.</p>
         <div class="leader-actions">
           <a href="https://www.linkedin.com/in/brathikan?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3 8.5h3.8V21H3V8.5Zm6.3 0H13v1.7h.05c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.45 2.4 4.45 5.6V21H17.2v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9.3V8.5Z"/></svg></a>
-          <a href="mailto:info.projectbiopod.kct@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
 
       <article class="leader-card">
-        <div class="leader-photo"><img src="../assets/Krishnan.jpeg" alt="Krisnan K, Mechanical Engineer of Bio Pod" style="object-position:center 20%"></div>
+        <div class="leader-photo"><img src="../assets/Krisnan.jpeg" alt="Krisnan K, Mechanical Engineer of Bio Pod" style="object-position:center 20%"></div>
         <h3>Krisnan K</h3>
         <span class="leader-role">Mechanical Engineer</span>
         <p>Leads engineering insights for Bio Pod, driving robust mechanical design, system efficiency, and manufacturability. Plays a key role in refining the biogas conversion process for reliable and scalable real-world application.</p>
         <div class="leader-actions">
           <a href="https://www.linkedin.com/in/krisnan?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3 8.5h3.8V21H3V8.5Zm6.3 0H13v1.7h.05c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.45 2.4 4.45 5.6V21H17.2v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9.3V8.5Z"/></svg></a>
-          <a href="mailto:info.projectbiopod.kct@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </article>
 
@@ -205,14 +201,11 @@
         <li><a href="index.html#digestion">How It Works</a></li>
         <li><a href="about.html">Applications</a></li>
         <li><a href="index.html#app">Benefits</a></li>
-        <li><a href="about.html">Case Studies</a></li>
       </ul></div>
       <div class="foot-col"><h4>Company</h4><ul>
         <li><a href="about.html">About Us</a></li>
         <li><a href="about.html#mission">Our Mission</a></li>
         <li><a href="team.html">Team</a></li>
-        <li><a href="team.html">Careers</a></li>
-        <li><a href="about.html">News &amp; Updates</a></li>
       </ul></div>
       <div class="foot-col"><h4>Legal</h4><ul>
         <li><a href="#">Privacy Policy</a></li>
@@ -221,7 +214,7 @@
         <li><a href="#">Compliance</a></li>
       </ul></div>
       <div class="foot-col foot-contact"><h4>Connect</h4>
-        <a href="mailto:react@kct.ac.in">react@kct.ac.in</a>
+        <a href="mailto:info.projectbiopod.kct@gmail.com">info.projectbiopod.kct@gmail.com</a>
         <a href="tel:+919994827481">+91 99948 27481</a>
       </div>
     </div>

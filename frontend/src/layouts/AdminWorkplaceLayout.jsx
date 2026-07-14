@@ -181,7 +181,7 @@ export default function AdminWorkplaceLayout() {
           }
         >
           <GraduationCap className="h-4 w-4 shrink-0" aria-hidden />
-          Programmes
+          Programs
         </NavLink>
 
         <div className="mt-auto pt-6 border-t border-gray-100">

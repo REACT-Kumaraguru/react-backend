@@ -1,10 +1,5 @@
-import KhyoraMainApp from "../../components/projectCom/khyora-main/src/App.jsx";
-import "../../components/projectCom/khyora-main/src/index.css";
+import Khyora from "../../components/projectCom/khyora/Khyora.page.jsx";
 
 export default function KhyoraMain() {
-  return (
-    <div className="khyora-page">
-      <KhyoraMainApp />
-    </div>
-  );
+  return <Khyora />;
 }

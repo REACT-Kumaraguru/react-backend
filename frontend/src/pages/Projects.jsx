@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, useSpring, useInView, useMotionValue } from 'framer-motion';
 import {
   ArrowUpRight, Leaf, FlaskConical, Sun, Flame, Waves,
-  Monitor, Brain, Activity, Microscope,
+  Monitor, Brain, Activity, Microscope, Droplets,
 } from 'lucide-react';
 
 // ─── Project data (UNCHANGED) ────────────────────────────────────────────────
@@ -13,39 +13,48 @@ const PROJECTS = [
     domain: 'Health and Wellbeing',
     tags: ['SDG 3 – Good Health & Well-being', 'SDG 5 – Gender Equality', 'SDG 12 – Responsible Consumption & Production'],
     description: 'A Flushable sanitary pad developed using natural fibers and a biodegradable bio-superabsorbent system to replace plastic-based materials. It provides effective absorbency, comfort, and leakage protection while safely degrading after disposal, reducing menstrual waste pollution and supporting eco-friendly menstrual hygiene.',
-    website: 'https://khyora.vercel.app/',
+    website: '/projects/khyora/products/flushable-sanitary-pad',
     accent: '#0d9488', lightBg: '#f0fdfa', Icon: Leaf,
   },
   {
     id: 2, number: '02',
+    title: 'Flushable Tissue',
+    domain: 'Health and Wellbeing',
+    tags: ['SDG 12 – Responsible Consumption & Production', 'SDG 6 – Clean Water & Sanitation', 'SDG 3 – Good Health & Well-being'],
+    description: 'Built using natural plant fibers derived from water hyacinth, our flushable tissues provide excellent softness, absorbency, strength during use, and rapid disintegration after disposal under suitable flushing conditions.',
+    website: '/projects/khyora/products/flushable-tissue',
+    accent: '#7c3aed', lightBg: '#faf5ff', Icon: Droplets,
+  },
+  {
+    id: 3, number: '03',
     title: 'Modular Solar Drying Sheet',
     domain: 'Environment and Climate',
     tags: ['SDG 7 – Affordable & Clean Energy', 'SDG 2 – Zero Hunger', 'SDG 13 – Climate Action'],
     description: 'A flexible solar thermal system designed to efficiently convert sunlight into heat through advanced photothermal materials, enabling effective drying of agricultural and marine products. It reduces post-harvest losses by providing a portable, low-cost alternative to fossil fuel dryers.',
-    website: 'https://react.kct.ac.in/projects/therbel',
+    website: '/projects/therbel',
     accent: '#ea580c', lightBg: '#fff7ed', Icon: Sun,
   },
-  
+
   {
-    id: 3, number: '03',
+    id: 4, number: '04',
     title: 'Precision Feeding and Health Monitoring for Shrimp Farming',
     domain: 'Agriculture and Food Systems',
     tags: ['SDG 2 – Zero Hunger', 'SDG 14 – Life Below Water', 'SDG 9 – Industry, Innovation & Infrastructure'],
     description: 'An intelligent feeding solution for shrimp farms that delivers precise and timely feed distribution by tracking real-time shrimp behaviour and health indicators, reducing feed waste and improving overall pond health and harvest productivity.',
-    website: 'https://shrimpfeeder.vercel.app/',
+    website: '/projects/shrimpfeeder',
     accent: '#0284c7', lightBg: '#f0f9ff', Icon: Waves,
   },
   {
-    id: 4, number: '04',
+    id: 5, number: '05',
     title: 'Immersive Medical Training Simulator for Retinoscope',
     domain: 'Education and Livelihood',
     tags: ['SDG 4 – Quality Education', 'SDG 3 – Good Health & Well-being'],
     description: 'A virtual reality training platform that simulates retinoscopy procedures, allowing medical students and ophthalmology trainees to practise refraction and eye examination skills in a realistic, risk-free environment without the need for real patients.',
-    website: 'http://react.kct.ac.in/projects/vrsimulator',
+    website: '/projects/vrsimulator',
     accent: '#7c3aed', lightBg: '#faf5ff', Icon: Monitor,
   },
   {
-    id: 5, number: '05',
+    id: 6, number: '06',
     title: 'Converting Food Waste into Biogas',
     domain: 'Agriculture and Food Systems',
     tags: ['SDG 7 – Affordable & Clean Energy', 'SDG 12 – Responsible Consumption & Production', 'SDG 13 – Climate Action'],
@@ -54,16 +63,16 @@ const PROJECTS = [
     accent: '#16a34a', lightBg: '#f0fdf4', Icon: Flame,
   },
   {
-    id: 6, number: '06',
+    id: 7, number: '07',
     title: 'AI-Enabled Smart Patient Flow Monitoring System',
     domain: 'Health and Wellbeing',
     tags: ['SDG 3 – Good Health & Well-being', 'SDG 9 – Industry, Innovation & Infrastructure'],
     description: 'An intelligent hospital management system that uses wearable patient wristbands, real-time tracking, and AI analytics to monitor patient movement and predict bottlenecks, improving care delivery and reducing emergency wait times.',
-    website: '/projects/flowsync',
+    website: 'https://flow-sync-lilac.vercel.app/',
     accent: '#0891b2', lightBg: '#ecfeff', Icon: Brain,
   },
   {
-    id: 7, number: '07',
+    id: 8, number: '08',
     title: 'Plug-and-Play Smart Microclimate Control for Mushroom Cultivation',
     domain: 'Agriculture and Food Systems',
     tags: ['SDG 2 – Zero Hunger', 'SDG 9 – Industry, Innovation & Infrastructure', 'SDG 8 – Decent Work & Economic Growth'],
@@ -72,7 +81,7 @@ const PROJECTS = [
     accent: '#d97706', lightBg: '#fffbeb', Icon: FlaskConical,
   },
   {
-    id: 8, number: '08',
+    id: 9, number: '09',
     title: 'Intelligent Early Warning System for Cardiac and Stroke Risks',
     domain: 'Health and Wellbeing',
     tags: ['SDG 3 – Good Health & Well-being', 'SDG 9 – Industry, Innovation & Infrastructure'],
@@ -81,7 +90,7 @@ const PROJECTS = [
     accent: '#dc2626', lightBg: '#fef2f2', Icon: Activity,
   },
   {
-    id: 9, number: '09',
+    id: 10, number: '10',
     title: 'Non-Destructive Sex Determination in Papaya Seeds',
     domain: 'Agriculture and Food Systems',
     tags: ['SDG 2 – Zero Hunger', 'SDG 12 – Responsible Consumption & Production', 'SDG 9 – Industry, Innovation & Infrastructure'],
@@ -92,11 +101,12 @@ const PROJECTS = [
 ];
 
 // ─── Bento layout: column spans per card ─────────────────────────────────────
-//   Row 1 → [01 ×1] [02 ×2]         = 3 cols
-//   Row 2 → [03 ×2] [04 ×1]         = 3 cols
-//   Row 3 → [05 ×1] [06 ×1] [07 ×1] = 3 cols
-//   Row 4 → [08 ×2] [09 ×1]         = 3 cols
-const CARD_SPANS = [1, 2, 2, 1, 1, 1, 1, 2, 1];
+//   Row 1 → [01 ×1] [02 ×1]         = 2 cols (1 empty)
+//   Row 2 → [03 ×2]                 = 2 cols (1 empty)
+//   Row 3 → [04 ×2] [05 ×1]         = 3 cols
+//   Row 4 → [06 ×1] [07 ×1] [08 ×1] = 3 cols
+//   Row 5 → [09 ×2] [10 ×1]         = 3 cols
+const CARD_SPANS = [1, 1, 2, 2, 1, 1, 1, 1, 2, 1];
 
 // ─── Reduced-motion accessibility hook ────────────────────────────────────────
 function usePrefersReducedMotion() {
@@ -483,7 +493,7 @@ function BentoGrid() {
             transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 text-base text-gray-500"
           >
-            Nine social innovations built on real field research
+            Ten social innovations built on real field research
           </motion.p>
 
           {/* Decorative underline */}
@@ -676,7 +686,7 @@ function MobileGrid() {
             transition={{ duration: 0.65, delay: 0.24 }}
             className="mt-2 text-sm text-gray-500"
           >
-            Nine social innovations built on real field research
+            Ten social innovations built on real field research
           </motion.p>
         </div>
 
@@ -719,7 +729,7 @@ function CtaSection() {
             href="/programmes"
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-gray-800"
           >
-            Explore Programmes <ArrowUpRight size={14} />
+            Explore Programs <ArrowUpRight size={14} />
           </a>
           <a
             href="/contact"

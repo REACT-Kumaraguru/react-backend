@@ -1,8 +1,13 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './SocialImpactFellowshipForm.css';
 import { submitSocialImpactFellowshipForm } from '../api/googleFormApi';
 
-const ADMISSIONS_URL = 'https://admissions.kumaraguru.edu.in/pg-application-from';
+const PAYMENT_URL = 'https://events.kumaraguru.in/pay/react-one-year-social-impact-fellowship';
+const PAYMENT_ORIGIN = 'https://events.kumaraguru.in';
+
+// Shown instantly inside the new payment tab so the user sees a branded
+// loading state instead of a blank white page while the application saves.
+const PAYMENT_LOADING_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preparing secure payment…</title><style>html,body{height:100%;margin:0}body{display:flex;align-items:center;justify-content:center;background:#0f2a44;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}.box{text-align:center;padding:24px}.spinner{width:46px;height:46px;margin:0 auto 22px;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}h1{font-size:18px;font-weight:700;margin:0 0 8px}p{font-size:13px;opacity:.75;margin:0}</style></head><body><div class="box"><div class="spinner"></div><h1>Preparing your secure payment…</h1><p>Please don't close this tab. You'll be redirected in a moment.</p></div></body></html>`;
 
 const SOFT_SKILLS = [
   'Leadership', 'Communication', 'Problem solving',
@@ -12,7 +17,7 @@ const SOFT_SKILLS = [
 const TOTAL = 8;
 
 const STEP_LABELS = [
-  'Personal Information', 'Educational Background', 'Professional Experience',
+  'Personal Information', 'Educational Background', 'Social Impact Experience',
   'Fellowship Motivation', 'Problem Statement', 'Leadership',
   'Skills Assessment', 'Declaration',
 ];
@@ -24,7 +29,6 @@ const SECTORS = [
   ['disability', 'Disability inclusion'], ['rural', 'Rural development'],
   ['policy', 'Public policy'], ['financial', 'Financial inclusion'],
   ['tech', 'Technology for Good'], ['mental', 'Mental health'],
-  ['other', 'Other'],
 ];
 
 const TECH_SKILLS_LIST = [
@@ -34,8 +38,14 @@ const TECH_SKILLS_LIST = [
   ['fundraising', 'Fundraising'], ['marketing', 'Marketing'], ['policy', 'Policy research'],
 ];
 
+const EXTRAS_LIST = [
+  ['clubs', 'Student clubs'], ['sports', 'Sports'],
+  ['entrepreneurship', 'Entrepreneurship'], ['volunteering', 'Volunteering'],
+  ['research', 'Research groups'], ['other', 'Other'],
+];
+
 // ─── Upload field ─────────────────────────────────────────────────────────────
-function UploadField({ accept, hint, onUpload, hasError, name }) {
+function UploadField({ accept, hint, onUpload, onFileChange, hasError, name }) {
   const [filename, setFilename] = useState(null);
   const inputRef = useRef(null);
   return (
@@ -50,10 +60,10 @@ function UploadField({ accept, hint, onUpload, hasError, name }) {
         accept={accept}
         style={{ display: 'none' }}
         onChange={e => {
-          if (e.target.files?.[0]) {
-            setFilename(e.target.files[0].name);
-            onUpload && onUpload(true);
-          }
+          const file = e.target.files?.[0] || null;
+          setFilename(file ? file.name : null);
+          onUpload && onUpload(Boolean(file));
+          onFileChange && onFileChange(file);
         }}
       />
       <span className="sif-upload-icon">⬆</span>
@@ -85,47 +95,49 @@ function WcTextarea({ rows, maxLength, wordLimit, placeholder, required }) {
   );
 }
 
-// ─── Star rating ──────────────────────────────────────────────────────────────
-function StarRating({ skill, rating, onRate, hasError }) {
-  return (
-    <div className={`sif-skill-row${hasError ? ' sif-skill-error' : ''}`}>
-      <span className="sif-skill-name">{skill}</span>
-      <div className="sif-stars">
-        {[1, 2, 3, 4, 5].map(i => (
-          <span
-            key={i}
-            className={`sif-star${i <= rating ? ' lit' : ''}`}
-            onClick={() => onRate(skill, i)}
-          >★</span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // ─── Main form component ──────────────────────────────────────────────────────
 export const SocialImpactFellowshipForm = () => {
   const [cur, setCur] = useState(0);
+  // Highest section the user is allowed to reach. Advances only when the
+  // current section validates, so sections must be completed in order.
+  const [maxUnlocked, setMaxUnlocked] = useState(0);
   const [globalError, setGlobalError] = useState('');
-  const [savedVisible, setSavedVisible] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  // Warm up the payment host (DNS + TLS handshake) ahead of time so the
+  // redirect after submit lands on an already-connected server and loads faster.
+  useEffect(() => {
+    const links = [];
+    [['preconnect', true], ['dns-prefetch', false]].forEach(([rel, cors]) => {
+      const link = document.createElement('link');
+      link.rel = rel;
+      link.href = PAYMENT_ORIGIN;
+      if (cors) link.crossOrigin = 'anonymous';
+      document.head.appendChild(link);
+      links.push(link);
+    });
+    return () => links.forEach((link) => link.remove());
+  }, []);
 
   // Conditional visibility
+  const [applicantType, setApplicantType] = useState('');
   const [showPrevWork, setShowPrevWork] = useState(false);
   const [showLedTeam, setShowLedTeam] = useState(false);
+  const [showExtraOther, setShowExtraOther] = useState(false);
 
   // Checkbox group states (controlled for validation)
   const [sectorChecked, setSectorChecked] = useState([]);
   const [sectorHint, setSectorHint] = useState('');
   const [extrasChecked, setExtrasChecked] = useState([]);
   const [techChecked, setTechChecked] = useState([]);
-
-  // Soft skill ratings
-  const [softRatings, setSoftRatings] = useState({});
+  const [softChecked, setSoftChecked] = useState([]);
 
   // Required file uploads
   const [idDocUploaded, setIdDocUploaded] = useState(false);
   const [resumeUploaded, setResumeUploaded] = useState(false);
+  const [idDocumentFile, setIdDocumentFile] = useState(null);
+  const [resumeFile, setResumeFile] = useState(null);
 
   // Upload error highlights
   const [idDocError, setIdDocError] = useState(false);
@@ -164,7 +176,7 @@ export const SocialImpactFellowshipForm = () => {
     setTechError(false);
     setSoftError(false);
 
-    // 1. Text / email / tel / number / url inputs and textareas marked data-req
+    // 1. Text / email / tel / number / url / date inputs and textareas marked data-req
     if (container) {
       let firstEmpty = null;
       container.querySelectorAll('[data-req]').forEach(el => {
@@ -196,7 +208,7 @@ export const SocialImpactFellowshipForm = () => {
     if (idx === 5 && extrasChecked.length === 0) { setExtrasError(true); valid = false; }
     if (idx === 6) {
       if (techChecked.length === 0) { setTechError(true); valid = false; }
-      if (SOFT_SKILLS.some(s => !softRatings[s])) { setSoftError(true); valid = false; }
+      if (softChecked.length === 0) { setSoftError(true); valid = false; }
     }
 
     if (!valid) {
@@ -215,12 +227,22 @@ export const SocialImpactFellowshipForm = () => {
   const nav = (dir) => {
     if (dir === 1 && !validateSection(cur)) return;
     const nxt = cur + dir;
-    if (nxt >= 0 && nxt < TOTAL) goTo(nxt);
+    if (nxt >= 0 && nxt < TOTAL) {
+      if (dir === 1) setMaxUnlocked((m) => Math.max(m, nxt));
+      goTo(nxt);
+    }
   };
 
-  const saveDraft = () => {
-    setSavedVisible(true);
-    setTimeout(() => setSavedVisible(false), 2500);
+  // Step-dot navigation — enforce sequential completion.
+  // • Any earlier or already-unlocked section: free to revisit.
+  // • The very next dot: validates the current section first, like "Next →".
+  // • Any section further ahead: blocked until the ones before it are done.
+  const handleStepClick = (idx) => {
+    if (idx === cur) return;
+    if (idx <= maxUnlocked) { goTo(idx); return; }
+    if (idx === cur + 1) { nav(1); return; }
+    setGlobalError('Please complete the sections in order — finish the current section before moving ahead.');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSectorChange = (value, checked) => {
@@ -237,15 +259,10 @@ export const SocialImpactFellowshipForm = () => {
     }
   };
 
-  const handleRate = (skill, val) => {
-    setSoftRatings(prev => ({ ...prev, [skill]: val }));
-    setSoftError(false);
-  };
-
   const getFieldLabel = (el) => {
-    const field = el.closest('.sif-field');
+    const field = el.closest('.sif-field, .sif-edu-body');
     const section = el.closest('[data-section-label]')?.dataset.sectionLabel;
-    const label = field?.querySelector('.sif-label')?.textContent;
+    const label = field?.querySelector('.sif-label, .sif-edu-step-title')?.textContent;
     const cardTitle = field?.closest('.sif-card')?.querySelector('.sif-card-title')?.textContent;
     const name = (label || cardTitle || el.name || 'Field')
       .replace(/\*/g, '')
@@ -262,7 +279,8 @@ export const SocialImpactFellowshipForm = () => {
     const files = {};
 
     root?.querySelectorAll('input, textarea').forEach((el) => {
-      const key = el.name || el.dataset.field || getFieldLabel(el);
+      if (el.name === 'decl') return;
+      const key = el.dataset.field || (el.type === 'file' ? el.name : getFieldLabel(el)) || el.name;
       if (!key) return;
 
       if (el.type === 'radio') {
@@ -291,10 +309,15 @@ export const SocialImpactFellowshipForm = () => {
       radioGroups,
       checkboxGroups,
       fileNames: files,
+      applicantType,
       sectorInterests: sectorChecked,
       extracurricularActivities: extrasChecked,
       technicalSkills: techChecked,
-      softSkillRatings: softRatings,
+      softSkillRatings: softChecked,
+      uploads: {
+        identityDocument: idDocumentFile,
+        resume: resumeFile,
+      },
       declarations: decls,
       signature: {
         name: sigName,
@@ -312,20 +335,30 @@ export const SocialImpactFellowshipForm = () => {
       return;
     }
 
-    const admissionsTab = window.open('', '_blank');
+    // Open the payment tab synchronously (so it is not blocked as a popup) and
+    // immediately paint a loading screen so the user isn't left staring at a
+    // blank tab while the application is being saved.
+    const paymentTab = window.open('', '_blank');
+    if (paymentTab) {
+      paymentTab.document.write(PAYMENT_LOADING_HTML);
+      paymentTab.document.close();
+    }
+
     setSubmitting(true);
     setGlobalError('');
 
     try {
       const result = await submitSocialImpactFellowshipForm(collectApplication());
       if (!result.success) throw new Error(result.error || 'Unable to submit application.');
-      if (admissionsTab) {
-        admissionsTab.location.href = ADMISSIONS_URL;
+      if (paymentTab) {
+        paymentTab.location.href = PAYMENT_URL;
       } else {
-        window.open(ADMISSIONS_URL, '_blank', 'noopener,noreferrer');
+        window.open(PAYMENT_URL, '_blank', 'noopener,noreferrer');
       }
+      setSubmitted(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (error) {
-      admissionsTab?.close();
+      paymentTab?.close();
       setGlobalError(error.message || 'Unable to submit application. Please try again.');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } finally {
@@ -333,10 +366,19 @@ export const SocialImpactFellowshipForm = () => {
     }
   };
 
-  // ── Input helper — clears border on change ────────────────────────────────
+  // ── Input helpers — clear border on change ────────────────────────────────
   const reqInput = (props) => (
     <input
       className="sif-input"
+      data-req="true"
+      onChange={e => { if (e.target.value.trim()) e.target.style.borderColor = ''; }}
+      {...props}
+    />
+  );
+
+  const reqTextarea = (props) => (
+    <textarea
+      className="sif-textarea"
       data-req="true"
       onChange={e => { if (e.target.value.trim()) e.target.style.borderColor = ''; }}
       {...props}
@@ -349,7 +391,7 @@ export const SocialImpactFellowshipForm = () => {
 
         {/* Header */}
         <div className="sif-app-header">
-          <div className="sif-app-title">Social Impact Fellowship</div>
+          <div className="sif-app-title">Diploma in Social Impact</div>
           <div className="sif-app-sub">Complete all sections to submit your application</div>
         </div>
 
@@ -358,9 +400,10 @@ export const SocialImpactFellowshipForm = () => {
           {Array.from({ length: TOTAL }, (_, i) => (
             <React.Fragment key={i}>
               <div
-                className={`sif-step-dot${cur === i ? ' active' : i < cur ? ' done' : ''}`}
-                onClick={() => goTo(i)}
-                title={STEP_LABELS[i]}
+                className={`sif-step-dot${cur === i ? ' active' : i < cur ? ' done' : ''}${i > maxUnlocked ? ' locked' : ''}`}
+                onClick={() => handleStepClick(i)}
+                title={i > maxUnlocked ? 'Complete the previous sections first' : STEP_LABELS[i]}
+                style={i > maxUnlocked ? { cursor: 'not-allowed', opacity: 0.45 } : { cursor: 'pointer' }}
               >{i + 1}</div>
               {i < TOTAL - 1 && <div className="sif-step-line" />}
             </React.Fragment>
@@ -370,6 +413,20 @@ export const SocialImpactFellowshipForm = () => {
         {/* Error banner */}
         {globalError && (
           <div className="sif-error-banner">⚠ {globalError}</div>
+        )}
+
+        {/* Success banner — shown after a successful submission */}
+        {submitted && (
+          <div className="sif-success-banner">
+            <span className="sif-success-check">✓</span>
+            <div>
+              <div className="sif-success-title">Application submitted successfully!</div>
+              <div className="sif-success-text">
+                Your secure payment page has opened in a new tab. If it didn't open,{' '}
+                <a href={PAYMENT_URL} target="_blank" rel="noopener noreferrer">click here to complete your payment</a>.
+              </div>
+            </div>
+          </div>
         )}
 
         {/* ── SECTION 1 ─────────────────────────────────────────────────────── */}
@@ -402,12 +459,17 @@ export const SocialImpactFellowshipForm = () => {
               <div className="sif-row2">
                 <div className="sif-field">
                   <label className="sif-label">Date of birth <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'text', placeholder: 'DD/MM/YYYY' })}
+                  {reqInput({ type: 'date' })}
                 </div>
                 <div className="sif-field">
                   <label className="sif-label">Nationality <span className="sif-req">*</span></label>
                   {reqInput({ type: 'text', placeholder: 'e.g. Indian' })}
                 </div>
+              </div>
+
+              <div className="sif-field">
+                <label className="sif-label">Address <span className="sif-req">*</span></label>
+                {reqTextarea({ rows: 2, placeholder: 'House/flat no., street, locality' })}
               </div>
 
               <div className="sif-row3">
@@ -428,7 +490,7 @@ export const SocialImpactFellowshipForm = () => {
               <div className="sif-row2">
                 <div className="sif-field">
                   <label className="sif-label">Email address <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'email', placeholder: 'example@gmail.com' })}
+                  {reqInput({ type: 'email', placeholder: 'you@example.com' })}
                 </div>
                 <div className="sif-field">
                   <label className="sif-label">Mobile number (with country code) <span className="sif-req">*</span></label>
@@ -460,9 +522,11 @@ export const SocialImpactFellowshipForm = () => {
               <div className="sif-field">
                 <label className="sif-label">Upload identity document (PDF/JPG) <span className="sif-req">*</span></label>
                 <UploadField
+                  name="Personal Information - Upload identity document (PDF/JPG)"
                   accept=".pdf,.jpg,.jpeg"
                   hint="Click to upload — PDF or JPG"
                   onUpload={setIdDocUploaded}
+                  onFileChange={setIdDocumentFile}
                   hasError={idDocError}
                 />
                 {idDocError && <div className="sif-field-error">Please upload your identity document.</div>}
@@ -472,125 +536,137 @@ export const SocialImpactFellowshipForm = () => {
 
         {/* ── SECTION 2 ─────────────────────────────────────────────────────── */}
         <div ref={cur === 1 ? sectionRef : null} data-section-label="Educational Background" style={{ display: cur === 1 ? undefined : 'none' }}>
-            <div className="sif-section-title">Section 2: Educational background</div>
+            <div className="sif-section-title">Section 2: Educational &amp; professional background</div>
             <div className="sif-section-count">Step 2 of 8</div>
 
-            <div className="sif-card">
-              <div className="sif-card-title">Highest qualification</div>
-              <div className="sif-field">
-                <label className="sif-label">Degree type <span className="sif-req">*</span></label>
-                <div className="sif-radio-group" data-req-radio="degree_type">
-                  <label className="sif-radio-opt"><input type="radio" name="degree_type" value="bachelors" /> Bachelor's</label>
-                  <label className="sif-radio-opt"><input type="radio" name="degree_type" value="masters" /> Master's</label>
-                  <label className="sif-radio-opt"><input type="radio" name="degree_type" value="doctorate" /> Doctorate</label>
-                  <label className="sif-radio-opt"><input type="radio" name="degree_type" value="other" /> Other</label>
-                </div>
-              </div>
-            </div>
+            <div className="sif-edu-flow">
 
-            <div className="sif-card">
-              <div className="sif-card-title">Academic information</div>
-              <div className="sif-row2">
-                <div className="sif-field">
-                  <label className="sif-label">Degree name <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'text', placeholder: 'e.g. B.Tech, MBA' })}
-                </div>
-                <div className="sif-field">
-                  <label className="sif-label">Major/Specialization <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'text', placeholder: 'e.g. Computer Science' })}
-                </div>
-              </div>
-              <div className="sif-field">
-                <label className="sif-label">Institution/University name <span className="sif-req">*</span></label>
-                {reqInput({ type: 'text', placeholder: 'University name' })}
-              </div>
-              <div className="sif-row2">
-                <div className="sif-field">
-                  <label className="sif-label">Country <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'text', placeholder: 'Country' })}
-                </div>
-                <div className="sif-field">
-                  <label className="sif-label">Year of graduation <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'number', placeholder: 'e.g. 2023', min: '1990', max: '2030' })}
+              <div className="sif-edu-step">
+                <div className="sif-edu-marker">1</div>
+                <div className="sif-edu-line" />
+                <div className="sif-edu-body">
+                  <div className="sif-edu-step-title">Applicant category <span className="sif-req">*</span></div>
+                  <div className="sif-edu-step-sub">This fellowship is open to postgraduates and working professionals. Please select the category that applies to you.</div>
+                  <div className="sif-radio-group horiz" data-req-radio="applicant_type">
+                    <label className="sif-radio-opt">
+                      <input type="radio" name="applicant_type" value="postgraduate" onChange={() => setApplicantType('postgraduate')} /> Postgraduate
+                    </label>
+                    <label className="sif-radio-opt">
+                      <input type="radio" name="applicant_type" value="professional" onChange={() => setApplicantType('professional')} /> Working professional
+                    </label>
+                  </div>
                 </div>
               </div>
-              <div className="sif-field">
-                <label className="sif-label">Current status <span className="sif-req">*</span></label>
-                <div className="sif-radio-group" data-req-radio="edu_status">
-                  <label className="sif-radio-opt"><input type="radio" name="edu_status" value="graduated" /> Graduated</label>
-                  <label className="sif-radio-opt"><input type="radio" name="edu_status" value="final_year" /> Final year student</label>
-                  <label className="sif-radio-opt"><input type="radio" name="edu_status" value="awaiting" /> Awaiting results</label>
-                </div>
-              </div>
-            </div>
 
-            <div className="sif-card">
-              <div className="sif-card-title">Academic performance</div>
-              <div className="sif-row3">
-                <div className="sif-field">
-                  <label className="sif-label">CGPA/GPA <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'number', placeholder: 'e.g. 8.5', step: '0.01' })}
-                </div>
-                <div className="sif-field">
-                  <label className="sif-label">Maximum scale <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'number', placeholder: 'e.g. 10' })}
-                </div>
-                <div className="sif-field">
-                  <label className="sif-label">Percentage equivalent <span className="sif-req">*</span></label>
-                  {reqInput({ type: 'number', placeholder: 'e.g. 85', step: '0.01' })}
+              <div className="sif-edu-step">
+                <div className="sif-edu-marker">2</div>
+                <div className="sif-edu-line" />
+                <div className="sif-edu-body">
+                  <div className="sif-edu-step-title">Postgraduate academic information</div>
+                  <div className="sif-edu-step-sub">Details of your highest postgraduate qualification.</div>
+                  <div className="sif-row2">
+                    <div className="sif-field">
+                      <label className="sif-label">Degree name <span className="sif-req">*</span></label>
+                      {reqInput({ type: 'text', placeholder: 'e.g. MBA, M.Tech, MA' })}
+                    </div>
+                    <div className="sif-field">
+                      <label className="sif-label">Major/Specialization <span className="sif-req">*</span></label>
+                      {reqInput({ type: 'text', placeholder: 'e.g. Public Policy' })}
+                    </div>
+                  </div>
+                  <div className="sif-field">
+                    <label className="sif-label">Institution/University name <span className="sif-req">*</span></label>
+                    {reqInput({ type: 'text', placeholder: 'University name' })}
+                  </div>
+                  <div className="sif-row2">
+                    <div className="sif-field">
+                      <label className="sif-label">Country <span className="sif-req">*</span></label>
+                      {reqInput({ type: 'text', placeholder: 'Country' })}
+                    </div>
+                    <div className="sif-field">
+                      <label className="sif-label">Year of graduation <span className="sif-req">*</span></label>
+                      {reqInput({ type: 'number', placeholder: 'e.g. 2023', min: '1990', max: '2030' })}
+                    </div>
+                  </div>
+                  <div className="sif-row3" style={{ marginTop: '1rem' }}>
+                    <div className="sif-field">
+                      <label className="sif-label">CGPA/GPA <span className="sif-req">*</span></label>
+                      {reqInput({ type: 'number', placeholder: 'e.g. 8.5', step: '0.01' })}
+                    </div>
+                    <div className="sif-field">
+                      <label className="sif-label">Maximum scale (4/5/10/etc.) <span className="sif-req">*</span></label>
+                      {reqInput({ type: 'number', placeholder: 'e.g. 10' })}
+                    </div>
+                    <div className="sif-field">
+                      <label className="sif-label">Percentage equivalent <span className="sif-req">*</span></label>
+                      {reqInput({ type: 'number', placeholder: 'e.g. 85', step: '0.01' })}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="sif-card">
-              <div className="sif-card-title">Additional qualifications</div>
-              <div className="sif-field">
-                <label className="sif-label">Certifications</label>
-                <textarea className="sif-textarea" rows="2" placeholder="List any relevant certifications" />
+              <div className="sif-edu-step">
+                <div className="sif-edu-marker">3</div>
+                {applicantType === 'professional' && <div className="sif-edu-line" />}
+                <div className="sif-edu-body">
+                  <div className="sif-edu-step-title">Upload resume <span className="sif-req">*</span></div>
+                  <div className="sif-edu-step-sub">Resume/CV in PDF format.</div>
+                  <div className="sif-field">
+                    <UploadField
+                      name="Educational Background - Upload resume"
+                      accept=".pdf"
+                      hint="Click to upload your resume — PDF only"
+                      onUpload={setResumeUploaded}
+                      onFileChange={setResumeFile}
+                      hasError={resumeError}
+                    />
+                    {resumeError && <div className="sif-field-error">Please upload your resume/CV.</div>}
+                  </div>
+                </div>
               </div>
-              <div className="sif-field">
-                <label className="sif-label">Research publications</label>
-                <textarea className="sif-textarea" rows="2" placeholder="List any research publications" />
-              </div>
-              <div className="sif-field">
-                <label className="sif-label">Patents</label>
-                <textarea className="sif-textarea" rows="2" placeholder="List any patents" />
-              </div>
-              <div className="sif-field">
-                <label className="sif-label">Awards and scholarships</label>
-                <textarea className="sif-textarea" rows="2" placeholder="List any awards and scholarships" />
-              </div>
-            </div>
 
-            <div className="sif-card">
-              <div className="sif-card-title">Upload documents</div>
-              <div className="sif-field">
-                <label className="sif-label">Resume/CV (PDF) <span className="sif-req">*</span></label>
-                <UploadField
-                  accept=".pdf"
-                  hint="Click to upload your resume — PDF only"
-                  onUpload={setResumeUploaded}
-                  hasError={resumeError}
-                />
-                {resumeError && <div className="sif-field-error">Please upload your resume/CV.</div>}
-              </div>
-              <div className="sif-field">
-                <label className="sif-label">Academic transcripts</label>
-                <UploadField accept=".pdf,.jpg,.jpeg" hint="Click to upload transcripts — PDF or JPG" />
-              </div>
-              <div className="sif-field">
-                <label className="sif-label">Degree certificate (if graduated)</label>
-                <UploadField accept=".pdf,.jpg,.jpeg" hint="Click to upload degree certificate — PDF or JPG" />
-              </div>
+              {applicantType === 'professional' && (
+                <div className="sif-edu-step">
+                  <div className="sif-edu-marker">4</div>
+                  <div className="sif-edu-body">
+                    <div className="sif-edu-step-title">Professional details <span className="sif-pro-tag">Professionals only</span></div>
+                    <div className="sif-edu-step-sub">Tell us about your current or most recent role.</div>
+                    <div className="sif-row2">
+                      <div className="sif-field">
+                        <label className="sif-label">Organization/Workplace name <span className="sif-req">*</span></label>
+                        {reqInput({ type: 'text', placeholder: 'Company or organization name' })}
+                      </div>
+                      <div className="sif-field">
+                        <label className="sif-label">Designation/Role <span className="sif-req">*</span></label>
+                        {reqInput({ type: 'text', placeholder: 'e.g. Program Manager' })}
+                      </div>
+                    </div>
+                    <div className="sif-row2">
+                      <div className="sif-field">
+                        <label className="sif-label">Industry/Sector <span className="sif-req">*</span></label>
+                        {reqInput({ type: 'text', placeholder: 'e.g. EdTech, Healthcare' })}
+                      </div>
+                      <div className="sif-field">
+                        <label className="sif-label">Years of experience <span className="sif-req">*</span></label>
+                        {reqInput({ type: 'number', placeholder: 'e.g. 3', min: '0' })}
+                      </div>
+                    </div>
+                    <div className="sif-field">
+                      <label className="sif-label">Key responsibilities <span className="sif-req">*</span></label>
+                      {reqTextarea({ rows: 3, placeholder: 'Briefly describe your current role and responsibilities' })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
             </div>
           </div>
 
         {/* ── SECTION 3 ─────────────────────────────────────────────────────── */}
-        <div ref={cur === 2 ? sectionRef : null} data-section-label="Professional Experience" style={{ display: cur === 2 ? undefined : 'none' }}>
-            <div className="sif-section-title">Section 3: Professional experience</div>
+        <div ref={cur === 2 ? sectionRef : null} data-section-label="Social Impact Experience" style={{ display: cur === 2 ? undefined : 'none' }}>
+            <div className="sif-section-title">Section 3: Social impact experience</div>
             <div className="sif-section-count">Step 3 of 8</div>
             <div className="sif-card">
-              <div className="sif-card-title">Social impact experience</div>
               <div className="sif-field">
                 <label className="sif-label">
                   Describe any experience working in NGOs, community projects, volunteering,
@@ -608,7 +684,7 @@ export const SocialImpactFellowshipForm = () => {
 
             <div className="sif-card">
               <div className="sif-field">
-                <label className="sif-label">Why are you applying for the Social Impact Fellowship? <span className="sif-req">*</span></label>
+                <label className="sif-label">Why are you applying for the Diploma in Social Impact? <span className="sif-req">*</span></label>
                 <WcTextarea required rows={12} maxLength={4500} wordLimit={500} placeholder="Tell us your motivation in up to 500 words..." />
               </div>
             </div>
@@ -704,13 +780,7 @@ export const SocialImpactFellowshipForm = () => {
               {showPrevWork && (
                 <div className="sif-field">
                   <label className="sif-label">Describe your work and outcomes <span className="sif-req">*</span></label>
-                  <textarea
-                    className="sif-textarea"
-                    rows="5"
-                    data-req="true"
-                    placeholder="Describe your previous work on this problem and the outcomes achieved..."
-                    onChange={e => { if (e.target.value.trim()) e.target.style.borderColor = ''; }}
-                  />
+                  {reqTextarea({ rows: 5, placeholder: 'Describe your previous work on this problem and the outcomes achieved...' })}
                 </div>
               )}
             </div>
@@ -771,11 +841,7 @@ export const SocialImpactFellowshipForm = () => {
               <div className="sif-card-title">Extracurricular activities <span className="sif-req">*</span></div>
               <div className="sif-field">
                 <div className={`sif-check-group${extrasError ? ' sif-group-error' : ''}`}>
-                  {[
-                    ['clubs', 'Student clubs'], ['sports', 'Sports'],
-                    ['entrepreneurship', 'Entrepreneurship'], ['volunteering', 'Volunteering'],
-                    ['research', 'Research groups'], ['other', 'Other'],
-                  ].map(([val, label]) => (
+                  {EXTRAS_LIST.map(([val, label]) => (
                     <label key={val} className="sif-check-opt">
                       <input
                         type="checkbox"
@@ -788,12 +854,23 @@ export const SocialImpactFellowshipForm = () => {
                             : extrasChecked.filter(v => v !== val);
                           setExtrasChecked(next);
                           if (next.length > 0) setExtrasError(false);
+                          if (val === 'other') setShowExtraOther(e.target.checked);
                         }}
                       /> {label}
                     </label>
                   ))}
                 </div>
                 {extrasError && <div className="sif-field-error">Please select at least one extracurricular activity.</div>}
+                {showExtraOther && (
+                  <div className="sif-field" style={{ marginTop: '8px' }}>
+                    {reqInput({
+                      type: 'text',
+                      placeholder: 'Please specify',
+                      name: 'extra_other_detail',
+                      'data-field': 'Leadership - Extracurricular activities - Other detail',
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -830,17 +907,32 @@ export const SocialImpactFellowshipForm = () => {
             </div>
 
             <div className="sif-card">
-              <div className="sif-card-title">Soft skills — rate yourself (1 = low, 5 = high) <span className="sif-req">*</span></div>
-              {SOFT_SKILLS.map(skill => (
-                <StarRating
-                  key={skill}
-                  skill={skill}
-                  rating={softRatings[skill] || 0}
-                  onRate={handleRate}
-                  hasError={softError && !softRatings[skill]}
-                />
-              ))}
-              {softError && <div className="sif-field-error" style={{ marginTop: '8px' }}>Please rate all soft skills.</div>}
+              <div className="sif-card-title">Soft skills (select all that apply) <span className="sif-req">*</span></div>
+              <div className="sif-field">
+                <div className={`sif-check-grid${softError ? ' sif-group-error' : ''}`}>
+                  {SOFT_SKILLS.map(skill => {
+                    const val = skill.toLowerCase().replace(/\s+/g, '_');
+                    return (
+                      <label key={val} className="sif-check-opt">
+                        <input
+                          type="checkbox"
+                          name="soft_skill"
+                          value={val}
+                          checked={softChecked.includes(val)}
+                          onChange={e => {
+                            const next = e.target.checked
+                              ? [...softChecked, val]
+                              : softChecked.filter(v => v !== val);
+                            setSoftChecked(next);
+                            if (next.length > 0) setSoftError(false);
+                          }}
+                        /> {skill}
+                      </label>
+                    );
+                  })}
+                </div>
+                {softError && <div className="sif-field-error">Please select at least one soft skill.</div>}
+              </div>
             </div>
           </div>
 
@@ -848,14 +940,6 @@ export const SocialImpactFellowshipForm = () => {
         <div ref={cur === 7 ? sectionRef : null} data-section-label="Declaration" style={{ display: cur === 7 ? undefined : 'none' }}>
             <div className="sif-section-title">Section 8: Declaration</div>
             <div className="sif-section-count">Step 8 of 8</div>
-
-            <div className="sif-card">
-              <div className="sif-card-title">Fellowship fee</div>
-              <div className="sif-fee-info">
-                <div className="sif-fee-info-title">Programme fee: ₹1,00,000</div>
-                <div className="sif-fee-info-sub">One lakh rupees for the full 1-year fellowship</div>
-              </div>
-            </div>
 
             <div className="sif-card">
               <div className="sif-check-group">
@@ -897,8 +981,7 @@ export const SocialImpactFellowshipForm = () => {
                   <label className="sif-label">Date <span className="sif-req">*</span></label>
                   <input
                     className="sif-input"
-                    type="text"
-                    placeholder="DD/MM/YYYY"
+                    type="date"
                     data-req="true"
                     value={sigDate}
                     onChange={e => { setSigDate(e.target.value); if (e.target.value.trim()) e.target.style.borderColor = ''; }}
@@ -918,8 +1001,15 @@ export const SocialImpactFellowshipForm = () => {
               </div>
             </div>
 
+            <div className="sif-card" style={{ background: '#fafafb' }}>
+              <div className="sif-card-title">Application fee</div>
+              <div style={{ fontSize: '13px', color: '#5f5e5a', lineHeight: '1.65' }}>
+                Once your declaration is confirmed below, you'll be redirected to our secure payment page to pay the application fee and complete your submission.
+              </div>
+            </div>
+
             <div className="sif-submit-note">
-              Please review all sections before submitting. Once submitted, your application cannot be edited.
+              Please review all sections before proceeding. Once payment is completed, your application cannot be edited.
             </div>
           </div>
 
@@ -929,10 +1019,8 @@ export const SocialImpactFellowshipForm = () => {
             {cur > 0 && (
               <button className="sif-btn sif-btn-ghost" onClick={() => nav(-1)}>← Back</button>
             )}
-            <div className={`sif-saved-badge${savedVisible ? ' show' : ''}`}>✓ Draft saved</div>
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button className="sif-btn" onClick={saveDraft}>💾 Save draft</button>
             {cur < TOTAL - 1 && (
               <button className="sif-btn sif-btn-primary" onClick={() => nav(1)}>Next →</button>
             )}
@@ -940,9 +1028,9 @@ export const SocialImpactFellowshipForm = () => {
               <button
                 className="sif-btn sif-btn-success"
                 onClick={handleSubmit}
-                disabled={submitting}
+                disabled={submitting || submitted}
               >
-                {submitting ? 'Submitting...' : '✓ Submit application'}
+                {submitted ? '✓ Submitted' : submitting ? 'Submitting...' : '💳 Proceed to Payment'}
               </button>
             )}
           </div>

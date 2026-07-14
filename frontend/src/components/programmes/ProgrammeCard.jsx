@@ -71,7 +71,7 @@ export default function ProgrammeCard({ programme, variant = 'default', onSelect
     const href = explicitLink || slugPath;
     const formHint =
       !explicitLink && slugPath
-        ? `${cta} — open programme page and application form`
+        ? `${cta} — open program page and application form`
         : `${cta} — open link`;
     if (!href) return null;
 

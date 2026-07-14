@@ -19,13 +19,13 @@ export default function ProgrammeDetail() {
         const data = await fetchProgrammeBySlug(slug);
         if (cancelled) return;
         if (!data) {
-          setError('This programme was not found.');
+          setError('This program was not found.');
           setProgramme(null);
         } else {
           setProgramme(data);
         }
       } catch (e) {
-        if (!cancelled) setError(e.message || 'Could not load programme');
+        if (!cancelled) setError(e.message || 'Could not load program');
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -40,7 +40,7 @@ export default function ProgrammeDetail() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <nav className="mb-8 text-sm">
           <Link to="/programmes" className="font-medium text-orange-600 hover:underline">
-            ← Programmes
+            ← Programs
           </Link>
         </nav>
 

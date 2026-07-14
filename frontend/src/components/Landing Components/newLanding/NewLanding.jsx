@@ -83,7 +83,7 @@ export default function NewLanding() {
     {
       slug: "social-innovation-fellowship",
       audience: "For Postgraduates · KCLAS, Coimbatore",
-      title: "The Social Innovation Fellowship",
+      title: "The Diploma in Social Innovation",
       intro:
         "The only MSW that ends with a venture. Two years. One community. Something permanent left behind.",
       meta: [

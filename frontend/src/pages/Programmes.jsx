@@ -35,20 +35,20 @@ const programmes = [
   {
     id: 'social-innovation-fellowship',
     number: '01',
-    title: 'Social Innovation Fellowship',
+    title: 'Diploma in Social Innovation',
     duration: '2 Years',
     credential: 'Diploma in Social Innovation + Partner Degree',
     openTo: 'UG and PG students at Kumaraguru Institutions',
-    applicationWindow: 'February to July · Once a year',
+    applicationWindow: 'February to August · Once a year',
     summary:
-      'The flagship programme. Two years embedded inside a degree at Kumaraguru Institutions — engineering, management, or social work. The degree gives you disciplinary depth. REACT gives you the architecture to act on it. Both are built simultaneously. You graduate with a credential and a venture, not one or the other.',
+      'The flagship program. Two years embedded inside a degree at Kumaraguru Institutions, spanning engineering, management, or social work. The degree gives you disciplinary depth. REACT gives you the architecture to act on it. Both are built simultaneously. You graduate with a credential and a venture, not one or the other.',
     accent: '#E76758',
     gradientFrom: '#E76758',
     gradientTo: '#0F2A44',
     details: [
       {
         heading: 'Who this is for',
-        body: 'UG students from second year onward and PG students at KCT, KCTBS, and KCLAS — any branch, any discipline. Students already enrolled at Kumaraguru apply directly. Applicants from outside institutions are admitted to the degree programme as part of the same process.',
+        body: 'UG students from second year onward and PG students at KCT, KCTBS, and KCLAS from any branch or discipline. Students already enrolled at Kumaraguru apply directly. Applicants from outside institutions are admitted to the degree program as part of the same process.',
       },
       {
         heading: 'Available degree tracks',
@@ -73,28 +73,28 @@ const programmes = [
         ],
       },
     ],
-    applyLabel: 'Apply for the Social Innovation Fellowship',
-    learnLabel: 'Learn more about this programme',
-    learnHref: '/fellowship/social-innovation-fellowship',
-    applyHref: '/apply',
+    applyLabel: 'Apply for the Diploma in Social Innovation',
+    learnLabel: 'Learn more about this program',
+    learnHref: 'https://reactfellowship.kumaraguru.in/',
+    applyHref: 'https://reactfellowship.kumaraguru.in/apply',
   },
   {
     id: 'social-impact-fellowship',
     number: '02',
-    title: 'Social Impact Fellowship',
+    title: 'Diploma in Social Impact',
     duration: '1 Year',
     credential: 'Diploma in Social Innovation',
-    openTo: 'Any graduate, anywhere in the world',
-    applicationWindow: 'February to July · Once a year',
+    openTo: 'Postgraduates and working professionals, anywhere in the world',
+    applicationWindow: 'February to August · Once a year',
     summary:
-      'The gap year with a permanent outcome. One year, full-time, intensive. The complete REACT methodology from field immersion to venture registration — for graduates who want to go deep on a real problem before their next chapter. Open to any graduate from any institution anywhere in the world. No host degree required.',
+      'The gap year with a permanent outcome. One year, full-time, intensive. The complete REACT methodology from field immersion to venture registration — for post graduates who want to go deep on a real problem before their next chapter. Open to any post graduate or working professional from any institution anywhere in the world. No host degree required.',
     accent: '#0F2A44',
     gradientFrom: '#0F2A44',
     gradientTo: '#1e4a6e',
     details: [
       {
         heading: 'Who this is for',
-        body: 'Any graduate from any discipline, any institution, anywhere in the world. Designed for graduates between a first degree and doctoral research, between education and building something, or at the point of deciding which direction their work takes.',
+        body: 'Any postgraduate or working professional from any discipline, any institution, anywhere in the world. Designed for those between an advanced degree and doctoral research, between their current role and building something of their own, or at the point of deciding which direction their work takes.',
       },
       { heading: 'Credits', body: '40 credits · Full-time · Immersive' },
       {
@@ -110,10 +110,10 @@ const programmes = [
         ],
       },
     ],
-    applyLabel: 'Apply for the Social Impact Fellowship',
-    learnLabel: 'Learn more about this programme',
+    applyLabel: 'Apply for the Diploma in Social Impact',
+    learnLabel: 'Learn more about this program',
     learnHref: '/fellowship/social-impact-fellowship',
-    applyHref: '/apply',
+    applyHref: '/fellowship/social-impact-fellowship/apply',
   },
   {
     id: 'social-innovation-certification',
@@ -124,7 +124,7 @@ const programmes = [
     openTo: 'Any current student at any institution',
     applicationWindow: 'May to July · December to January · Twice a year',
     summary:
-      'The foundational skill every programme here is built on — understanding a problem so completely that the solution becomes inevitable. One semester. Four gap types. One validated problem statement you carry back to wherever you came from.',
+      'The foundational skill every program here is built on is understanding a problem so completely that the solution becomes inevitable. One semester, four gap types, and one validated problem statement you carry back to wherever you came from.',
     accent: '#C06840',
     gradientFrom: '#C06840',
     gradientTo: '#E76758',
@@ -152,9 +152,9 @@ const programmes = [
       },
     ],
     applyLabel: 'Apply for the Social Innovation Certification',
-    learnLabel: 'Learn more about this programme',
+    learnLabel: 'Learn more about this program',
     learnHref: '/fellowship/social-innovation-certification',
-    applyHref: '/apply',
+    applyHref: '/applyform',
   },
   {
     id: 'field-internship',
@@ -165,14 +165,14 @@ const programmes = [
     openTo: 'Students and early-career professionals',
     applicationWindow: 'Rolling intake · Write to us',
     summary:
-      'Immersive, short-term placement inside live programme work. Every intern contributes to active fellow projects and field partner activities. This is not observation. Every position has real stakes and a real deliverable.',
+      'Immersive, short-term placement inside live program work. Every intern contributes to active fellow projects and field partner activities. This is not observation. Every position has real stakes and a real deliverable.',
     accent: '#374151',
     gradientFrom: '#374151',
     gradientTo: '#101827',
     details: [
       {
         heading: 'Who this is for',
-        body: 'Any student or early-career professional. Positions are confirmed individually, case by case, based on active programme needs.',
+        body: 'Any student or early-career professional. Positions are confirmed individually, case by case, based on active program needs.',
       },
       {
         heading: 'What you work on',
@@ -180,7 +180,7 @@ const programmes = [
           'Community gap analysis — working directly with communities to map unmet needs',
           'Solution gap research — analysing why existing interventions have failed at scale',
           'Market gap mapping — identifying unserved populations and viable economic models',
-          'Programme operations — understanding how a social innovation centre functions in the Indian development context',
+          'Program operations — understanding how a social innovation centre functions in the Indian development context',
         ],
       },
       {
@@ -196,7 +196,7 @@ const programmes = [
 ];
 
 const fellowBenefits = [
-  'REACT Fellow certificate — permanent, not a graduation award',
+  'REACT Fellow certificate, which is permanent and not a graduation award',
   'Permanent entry into the REACT Fellow network',
   'Mentor access and incubation pipeline priority for two years beyond graduation',
   'Priority consideration for grant introductions and investor connections',
@@ -281,7 +281,9 @@ function SectionWatermark({ text, light = false }) {
 // ─────────────────────────────────────────────────────────────
 function ProgrammeModal({ programme, onClose }) {
   const applyHref = programme.applyHref || '/apply';
-  const applyExternal = applyHref.startsWith('mailto:');
+  const applyIsMail = applyHref.startsWith('mailto:');
+  const applyExternal = applyIsMail || applyHref.startsWith('http');
+  const learnExternal = programme.learnHref?.startsWith('http');
   const shouldReduce = useReducedMotion();
 
   useEffect(() => {
@@ -341,7 +343,7 @@ function ProgrammeModal({ programme, onClose }) {
             <X className="h-4 w-4" />
           </button>
           <span className="block text-[10px] font-bold uppercase tracking-[0.3em] text-white/50 mb-2">
-            Programme {programme.number}
+            Program {programme.number}
           </span>
           <span
             className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full mb-3"
@@ -373,7 +375,7 @@ function ProgrammeModal({ programme, onClose }) {
 
           <div className="relative flex-1 overflow-y-auto min-h-0 px-7 pt-8 pb-4 scroll-modern-light">
             <span className="text-white/50 text-[11px] font-bold uppercase tracking-[0.3em]">
-              Programme {programme.number}
+              Program {programme.number}
             </span>
             <h2 className="mt-3 text-3xl font-bold leading-snug">{programme.title}</h2>
             <p className="mt-4 text-white/80 text-[15px] leading-relaxed">{programme.summary}</p>
@@ -396,10 +398,14 @@ function ProgrammeModal({ programme, onClose }) {
             {applyExternal ? (
               <a
                 href={applyHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white border-2 border-white/30 hover:bg-white/15 transition-colors"
+                target={applyIsMail ? undefined : '_blank'}
+                rel={applyIsMail ? undefined : 'noopener noreferrer'}
+                className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold bg-white transition-colors hover:bg-white/90"
+                style={{ color: programme.accent }}
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
+                {applyIsMail && <Mail className="h-4 w-4" aria-hidden="true" />}
                 {programme.applyLabel}
+                {!applyIsMail && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
               </a>
             ) : (
               <Link
@@ -412,21 +418,34 @@ function ProgrammeModal({ programme, onClose }) {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             )}
-            <Link
-              to={programme.learnHref}
-              onClick={onClose}
-              className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white border border-white/25 hover:bg-white/10 transition-colors"
-            >
-              {programme.learnLabel}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            {learnExternal ? (
+              <a
+                href={programme.learnHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white border border-white/25 hover:bg-white/10 transition-colors"
+              >
+                {programme.learnLabel}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <Link
+                to={programme.learnHref}
+                onClick={onClose}
+                className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white border border-white/25 hover:bg-white/10 transition-colors"
+              >
+                {programme.learnLabel}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
 
         {/* ── RIGHT PANEL / MOBILE SCROLLABLE BODY ── */}
         <div className="flex-1 flex flex-col overflow-hidden bg-white min-h-0">
           <div className="hidden lg:flex shrink-0 items-center justify-between px-8 pt-6 pb-4 border-b border-slate-100">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-slate-400">Programme details</span>
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-slate-400">Program details</span>
             <button
               onClick={onClose}
               className="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition-colors"
@@ -507,11 +526,14 @@ function ProgrammeModal({ programme, onClose }) {
             {applyExternal ? (
               <a
                 href={applyHref}
+                target={applyIsMail ? undefined : '_blank'}
+                rel={applyIsMail ? undefined : 'noopener noreferrer'}
                 className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold text-white transition-opacity active:opacity-80"
                 style={{ background: programme.accent }}
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
+                {applyIsMail && <Mail className="h-4 w-4" aria-hidden="true" />}
                 {programme.applyLabel}
+                {!applyIsMail && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
               </a>
             ) : (
               <Link
@@ -524,14 +546,27 @@ function ProgrammeModal({ programme, onClose }) {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             )}
-            <Link
-              to={programme.learnHref}
-              onClick={onClose}
-              className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold text-slate-900 border border-slate-200 transition-colors active:bg-slate-50"
-            >
-              {programme.learnLabel}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            {learnExternal ? (
+              <a
+                href={programme.learnHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold text-slate-900 border border-slate-200 transition-colors active:bg-slate-50"
+              >
+                {programme.learnLabel}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <Link
+                to={programme.learnHref}
+                onClick={onClose}
+                className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold text-slate-900 border border-slate-200 transition-colors active:bg-slate-50"
+              >
+                {programme.learnLabel}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
       </motion.div>
@@ -911,11 +946,11 @@ function SelectionSection() {
             Selection Process
           </p>
           <h2 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-            Three stages. Zero compromise.
+            Three stages, zero compromise.
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
-            The centre selects on quality of thinking and depth of commitment — problem curiosity,
-            cross-context adaptability, collaborative drive. All three visible before any
+            The centre selects on quality of thinking and depth of commitment, including problem curiosity,
+            cross-context adaptability, and collaborative drive, all visible before any
             examination result.
           </p>
         </FadeUp>
@@ -1189,7 +1224,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
                 className="relative z-10 shrink-0 px-5 xl:px-7 py-4 border-t border-slate-100 flex items-center gap-2 text-[15px] font-semibold group-hover:gap-3 transition-all"
                 style={{ color: p.accent }}
               >
-                <span>View Programme</span>
+                <span>View Program</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </div>
               {i >= 2 && (
@@ -1211,17 +1246,17 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
         style={{ width: '44%', willChange: 'transform', zIndex: 20 }}
       >
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E76758]">
-          The Programmes
+          The Programs
         </p>
         <h2
           ref={headingRef}
           className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 xl:text-5xl"
         >
-          Four programmes. Every one built on REACT.
+          Four programs. Every one built on REACT.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          From a two-year fellowship with a degree to a semester-long certification — every
-          programme runs on the same methodology, demands the same rigour, and produces people
+          From a two-year fellowship with a degree to a semester-long certification, every
+          program runs on the same methodology, demands the same rigour, and produces people
           who have worked on real problems with something real to show for it.
         </p>
       </div>
@@ -1231,14 +1266,14 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
       <div className="lg:hidden">
         <div className="px-5 py-10 border-b border-slate-200">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E76758]">
-            The Programmes
+            The Programs
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
-            Four programmes. Every one built on REACT.
+            Four programs. Every one built on REACT.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
             From a two-year fellowship with a degree to a semester-long certification — every
-            programme runs on the same methodology, demands the same rigour, and produces people
+            program runs on the same methodology, demands the same rigour, and produces people
             who have worked on real problems with something real to show for it.
           </p>
         </div>
@@ -1279,7 +1314,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white transition-opacity active:opacity-80"
                   style={{ background: p.accent }}
                 >
-                  View Programme
+                  View Program
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
@@ -1313,7 +1348,7 @@ export const Programmes = () => {
 
       {/* ── HERO (unchanged) ── */}
       <section className="relative overflow-hidden bg-white px-6 pb-24 pt-24 sm:pb-28 sm:pt-36">
-        <SectionWatermark text="PROGRAMMES" />
+        <SectionWatermark text="PROGRAMS" />
 
         <motion.div
           className="pointer-events-none absolute -top-24 -right-24 h-[36rem] w-[36rem] rounded-full"
@@ -1415,9 +1450,9 @@ export const Programmes = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.78, delay: 0.66, ease: [0.22, 1, 0.36, 1] }}
           >
-            The REACT methodology is the same across every programme — the field immersion, the
-            frameworks, the real-world output. What changes is your entry point, your duration, and
-            the credential you carry out. The standard never moves. Choose the one that fits where
+            The REACT methodology is the same across every program, including the field immersion, the
+            frameworks, and the real-world output. What changes is your entry point, your duration, and
+            the credential you carry out. The standard never moves, so choose the one that fits where
             you stand today.
           </motion.p>
 
@@ -1432,7 +1467,7 @@ export const Programmes = () => {
               onClick={scrollToCards}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F2A44] px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#153a5d]"
             >
-              Find Your Programme
+              Find Your Program
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
             <Link
@@ -1484,31 +1519,31 @@ export const Programmes = () => {
                   The rarest thing this centre produces.
                 </h2>
                 <p className="mt-5 text-xl leading-relaxed text-white/78">
-                  And the only thing it cannot give — only recognise.
+                  And the only thing it cannot give, only recognise.
                 </p>
               </div>
               <div className="space-y-5 text-[15px] leading-relaxed text-white/74 sm:text-base">
                 <p>
-                  Every fellow who completes a programme receives a Diploma in Social Innovation and
+                  Every fellow who completes a program receives a Diploma in Social Innovation and
                   their credential. That is what completion earns and every completing fellow
                   deserves it fully.
                 </p>
                 <p>The REACT Fellow designation is different in kind.</p>
                 <p>
-                  Two years of the REACT methodology — living inside a real problem, building under
-                  field conditions, producing verified evidence that something changed for real people
-                  — does not leave a person unchanged. The centre&apos;s belief is that anyone who
-                  genuinely goes through it will not stop when the programme ends. They will still be
+                  Two years of the REACT methodology, living inside a real problem, building under
+                  field conditions, and producing verified evidence that something changed for real people,
+                  does not leave a person unchanged. The centre&apos;s belief is that anyone who
+                  genuinely goes through it will not stop when the program ends. They will still be
                   working on social problems through innovative means. Still striving. Still finding
                   ways to create change that lasts.
                 </p>
                 <p>The REACT Fellow designation is awarded to the people who prove that belief correct.</p>
                 <p>
-                  The first proof is registering a venture during the final semester — a startup or
-                  NGO directly connected to their REACT project, built for the community they spent
-                  two years understanding. That act shows the work was real enough to formalise. What
-                  the designation truly recognises is what comes after. Whether the person continues.
-                  Whether they thrive in it.
+                  The first proof is registering a venture during the final semester, a startup or
+                  NGO directly connected to their REACT project and built for the community they spent
+                  two years understanding. That act shows the work was real enough to formalise, but what
+                  the designation truly recognises is what comes after: whether the person continues,
+                  and whether they thrive in it.
                 </p>
               </div>
             </div>
@@ -1556,8 +1591,8 @@ export const Programmes = () => {
               Cohort 2 is forming now.
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/72">
-              Applications are open. Each programme has a fixed number of seats and a fixed window.
-              If you know which programme is yours, apply. If you are still deciding, each programme
+              Applications are open. Each program has a fixed number of seats and a fixed window.
+              If you know which program is yours, apply. If you are still deciding, each program
               page has everything you need to choose.
             </p>
 

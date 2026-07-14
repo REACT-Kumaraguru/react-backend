@@ -5,7 +5,6 @@ import { motion, AnimatePresence, useInView } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { Renderer, Geometry, Program, Mesh } from 'ogl';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,21 +17,21 @@ const frameworks = [
     id: 'dif',
     name: 'Domain Intelligence Framework',
     description:
-      'Nine structured lenses applied to every problem before anything is built. They surface what most practitioners miss — who benefits from the problem remaining unsolved, why previous solutions failed at scale, where the genuine leverage point lies, and what kind of intervention can realistically change things. A fellow who has worked through all nine lenses can diagnose a problem. The specific lenses are proprietary to the centre and are not disclosed externally.',
+      'Nine structured lenses applied to every problem before anything is built. They surface what most practitioners miss, including who benefits from the problem remaining unsolved, why previous solutions failed at scale, where the genuine leverage point lies, and what kind of intervention can realistically change things. A fellow who has worked through all nine lenses can diagnose a problem. The specific lenses are proprietary to the centre and are not disclosed externally.',
     active: 'Phase 0 and Phase 1',
   },
   {
     id: 'mmd',
     name: 'MMD Build Classification',
     description:
-      'Every solution built at the centre is classified as Material, Method, or Design — mapped directly to the Indian Patents Act. Material is a substance, compound, or formulation that is physically distinct and novel. Method is a process, protocol, or sequence that produces a repeatable outcome. Design is a device, system, software, or architecture that integrates components into a functioning whole. This classification is determined before building begins and anchors the entire IP strategy.',
+      'Every solution built at the centre is classified as Material, Method, or Design, mapped directly to the Indian Patents Act. Material is a substance, compound, or formulation that is physically distinct and novel. Method is a process, protocol, or sequence that produces a repeatable outcome. Design is a device, system, software, or architecture that integrates components into a functioning whole. This classification is determined before building begins and anchors the entire IP strategy.',
     active: 'Phase 2 onward',
   },
   {
     id: 'calibrate',
     name: 'CALIBRATE Community Assessment',
     description:
-      'Eighteen structured questions assessed before any fellow enters a community with a proposed solution — readiness, trust, infrastructure, governance, and the existing intervention landscape. A solution does not arrive until the community is ready to receive it and the fellow has earned the social permission to work there.',
+      'Eighteen structured questions are assessed before any fellow enters a community with a proposed solution, covering readiness, trust, infrastructure, governance, and the existing intervention landscape. A solution does not arrive until the community is ready to receive it and the fellow has earned the social permission to work there.',
     active: 'Phase 1 and Phase 3',
   },
 ];
@@ -53,10 +52,10 @@ const phases = [
     designation: 'Civic Fellow',
     subtitle: 'Community Immersion',
     paragraphs: [
-      'Before any building. Before any research. Before any framework. Every fellow begins in the field — living inside the communities they will eventually build for. They eat there. They listen there. They sit with people who have carried the weight of a problem for years, sometimes for generations.',
-      'The Civic Fellow phase is for unlearning. Most fellows arrive with assumptions about how communities work and what they need. Fourteen days of structured immersion across five reality tracks in the Coimbatore region dismantles those assumptions at the root. This is proximity — physical, daily, unavoidable — to realities that most fellows have spent their entire lives insulated from.',
-      'The five reality tracks: smallholder agriculture, water and sanitation infrastructure, government school systems, primary health access, informal labour.',
-      'Fellows are observers with a discipline and a mission — to find the unsaid story. The story that does not appear in any survey because it requires trust to surface. The story a farmer will tell on Day 4, not Day 1.',
+      'Before any building. Before any research. Before any framework. Every fellow begins in the field, living inside the communities they will eventually build for. They eat there. They listen there. They sit with people who have carried the weight of a problem for years, sometimes for generations.',
+      'The Civic Fellow phase is for unlearning. Most fellows arrive with assumptions about how communities work and what they need. Fourteen days of structured immersion across five reality tracks in the Coimbatore region dismantles those assumptions at the root. This is proximity that is physical, daily, and unavoidable, to realities that most fellows have spent their entire lives insulated from.',
+      'The five reality tracks are smallholder agriculture, water and sanitation infrastructure, government school systems, primary health access, and informal labour.',
+      'Fellows are observers with a discipline and a mission: to find the unsaid story. The story that does not appear in any survey because it requires trust to surface. The story a farmer will tell on Day 4, not Day 1.',
     ],
     coursesLabel: 'Course in this phase',
     courses: [
@@ -81,7 +80,7 @@ const phases = [
     subtitle: 'Problem Validation',
     paragraphs: [
       'The problem chosen at the end of Phase 0 is now tested against reality. Fellows validate it against national data, map it against every existing solution, and conduct a minimum of fifteen structured interviews with people who live the problem directly.',
-      'The Domain Intelligence Framework is applied in full — all nine lenses completed for the chosen problem. By the end, a fellow can diagnose their problem with systemic depth. CALIBRATE is used for the first time here, assessing the community before any proposed intervention is taken to them.',
+      'The Domain Intelligence Framework is applied in full, with all nine lenses completed for the chosen problem. By the end, a fellow can diagnose their problem with systemic depth. CALIBRATE is used for the first time here, assessing the community before any proposed intervention is taken to them.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
@@ -119,8 +118,8 @@ const phases = [
     designation: 'Engineer',
     subtitle: 'Proof of Concept',
     paragraphs: [
-      'Building begins. Fellows use institutional labs, workshops, and fabrication facilities to construct the first working demonstration that their solution is physically or digitally possible. The MMD Build Classification is applied — the nature of what is being built is determined before the first component is sourced. IP strategy is developed in parallel and filings are prepared.',
-      'Every decision made in this phase is grounded in what the field has already taught. The community is not a testing venue — it is a co-author of what gets built.',
+      'Building begins. Fellows use institutional labs, workshops, and fabrication facilities to construct the first working demonstration that their solution is physically or digitally possible. The MMD Build Classification is applied, so the nature of what is being built is determined before the first component is sourced. IP strategy is developed in parallel and filings are prepared.',
+      'Every decision made in this phase is grounded in what the field has already taught. The community is not a testing venue; it is a co-author of what gets built.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
@@ -158,7 +157,7 @@ const phases = [
     designation: 'Builder',
     subtitle: 'Minimum Viable Product',
     paragraphs: [
-      'The proof of concept becomes a product. Fellows develop a minimum viable product or functional prototype and test it with real users in real conditions. CALIBRATE is applied again before the MVP is taken to the community — readiness, trust, and permission are reassessed for the intervention stage.',
+      'The proof of concept becomes a product. Fellows develop a minimum viable product or functional prototype and test it with real users in real conditions. CALIBRATE is applied again before the MVP is taken to the community, with readiness, trust, and permission reassessed for the intervention stage.',
       'Iteration continues until evidence exists that the solution works and under exactly what conditions it works. The field, not the lab, is the client throughout. User testing. Affinity mapping. Iteration records. Unit cost modelling. This phase is where the fellow crosses from proving something is possible to proving something is usable.',
     ],
     coursesLabel: 'Courses in this phase',
@@ -176,12 +175,12 @@ const phases = [
       {
         name: 'Expertise Development 4',
         description:
-          'Domain specialisation applied to the MVP context — what does best practice look like for products or services in this domain at scale.',
+          'Domain specialisation applied to the MVP context, examining what best practice looks like for products or services in this domain at scale.',
       },
       {
         name: 'Expertise Development 5',
         description:
-          "Venture landscape in the fellow's domain — key players, remaining gaps, how the fellow's venture is positioned within the ecosystem.",
+          "Venture landscape in the fellow's domain, covering key players, remaining gaps, and how the fellow's venture is positioned within the ecosystem.",
       },
     ],
     gateLabel: 'Gate outputs',
@@ -198,8 +197,8 @@ const phases = [
     designation: 'Venture Founder',
     subtitle: 'Venture Registration',
     paragraphs: [
-      'The fellow becomes a founder. A business model is built. A ten-slide investor pitch deck is prepared and presented at a public Demo Day — before investors, industry, faculty, NGO partners, and community members.',
-      'The venture is registered during the final semester. A company, an LLP, or an NGO — directly connected to the REACT project, built for the community the fellow spent two years understanding. Registration is the gate. The impact report is verified by that community.',
+      'The fellow becomes a founder. A business model is built. A ten-slide investor pitch deck is prepared and presented at a public Demo Day, before investors, industry, faculty, NGO partners, and community members.',
+      'The venture is registered during the final semester as a company, an LLP, or an NGO, directly connected to the REACT project and built for the community the fellow spent two years understanding. Registration is the gate. The impact report is verified by that community.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
@@ -222,7 +221,7 @@ const phases = [
     gateLabel: 'Gate outputs',
     gates: [
       'Investor pitch deck — ten slides, presented at public Demo Day, written feedback from cohort and external reviewer',
-      'Registered venture — company or NGO, documents submitted to REACT programme office during the final semester',
+      'Registered venture — company or NGO, documents submitted to REACT program office during the final semester',
       'Social Impact Report — 2,000 to 3,000 words, NGO-verified evidence of measurable change',
     ],
   },
@@ -241,7 +240,7 @@ const ventureTypes = [
     definition:
       'A community-facing organisation that addresses a problem through coordinated action, services, or advocacy. Social impact is the primary metric. Earned revenue sustains the mission.',
     registeredAs: 'NGO · Section 8 Company · Self-Help Group · Cooperative',
-    examples: ['Community health programme', 'Farmer cooperative', 'Livelihood collective'],
+    examples: ['Community health program', 'Farmer cooperative', 'Livelihood collective'],
   },
   {
     name: 'Civic Venture',
@@ -263,7 +262,7 @@ const gateColumns = [
   },
   {
     title: 'What happens when resubmission is required',
-    body: 'A structured seven-day revision window with written feedback on exactly what is missing. A resubmission reviewed by the same panel. If further work is required, a direct conversation with the Programme Director. A fellow is never removed without that conversation.',
+    body: 'A structured seven-day revision window with written feedback on exactly what is missing. A resubmission reviewed by the same panel. If further work is required, a direct conversation with the Program Director. A fellow is never removed without that conversation.',
   },
 ];
 
@@ -276,7 +275,7 @@ const weeklyAnchors = [
   {
     name: 'Documentation Log',
     description:
-      'A brief structured weekly submission — what was accomplished, what was learned, what is blocked, what the next week requires. Filed on the programme platform. Builds the documentation discipline that every researcher and founder needs before they need it.',
+      'A brief structured weekly submission — what was accomplished, what was learned, what is blocked, what the next week requires. Filed on the program platform. Builds the documentation discipline that every researcher and founder needs before they need it.',
   },
   {
     name: 'Cohort Share',
@@ -356,157 +355,6 @@ function scrollTo(id) {
     const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top, behavior: 'smooth' });
   }
-}
-
-/* ─────────────────────────────────────────────
-   WEBGL WAVE BACKGROUND (OGL)
-───────────────────────────────────────────── */
-function WaveBackground() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const renderer = new Renderer({ canvas, alpha: true, antialias: false });
-    const gl = renderer.gl;
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.enable(gl.BLEND);
-
-    function resize() {
-      const w = canvas.parentElement?.clientWidth || window.innerWidth;
-      const h = canvas.parentElement?.clientHeight || window.innerHeight;
-      renderer.setSize(w, h);
-      if (program) {
-        program.uniforms.uResolution.value = [w, h];
-      }
-    }
-
-    const geometry = new Geometry(gl, {
-      position: { size: 2, data: new Float32Array([-1, -1, 3, -1, -1, 3]) },
-    });
-
-    const program = new Program(gl, {
-      vertex: /* glsl */`
-        attribute vec2 position;
-        void main() {
-          gl_Position = vec4(position, 0.0, 1.0);
-        }
-      `,
-      fragment: /* glsl */`
-        precision highp float;
-        uniform float uTime;
-        uniform vec3 uColor;
-        uniform float uAmplitude;
-        uniform vec2 uResolution;
-        uniform vec2 uMouse;
-        uniform float uDistance;
-
-        vec2 hash2(vec2 p) {
-          p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
-          return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
-        }
-        float noise(vec2 p) {
-          vec2 i = floor(p);
-          vec2 f = fract(p);
-          vec2 u = f * f * (3.0 - 2.0 * f);
-          return mix(
-            mix(dot(hash2(i + vec2(0,0)), f - vec2(0,0)),
-                dot(hash2(i + vec2(1,0)), f - vec2(1,0)), u.x),
-            mix(dot(hash2(i + vec2(0,1)), f - vec2(0,1)),
-                dot(hash2(i + vec2(1,1)), f - vec2(1,1)), u.x), u.y
-          );
-        }
-
-        void main() {
-          vec2 uv = gl_FragCoord.xy / uResolution;
-          float aspectX = uResolution.x / uResolution.y;
-          float uvx = uv.x * aspectX;
-
-          float amp = uAmplitude * (1.0 + (uMouse.y - 0.5) * 0.2);
-          float alpha = 0.0;
-
-          for (int i = 0; i < 40; i++) {
-            float fi = float(i) / 40.0;
-            float n1 = noise(vec2(uvx * 2.5 + uTime * 0.0003, fi * 10.0 + uTime * 0.001));
-            float n2 = noise(vec2(uvx * 3.5 - uTime * 0.0002, fi * 7.0 + uTime * 0.0013));
-            float lineY = fi + uDistance + (n1 * 0.5 + n2 * 0.3) * amp * 0.085;
-
-            float pixH = 7.0 / uResolution.y;
-            float blurH = 10.0 / uResolution.y;
-            float dist = abs(uv.y - lineY);
-            float line = smoothstep(pixH + blurH, pixH, dist);
-            alpha = max(alpha, line * 0.55);
-          }
-
-          gl_FragColor = vec4(uColor, alpha);
-        }
-      `,
-      uniforms: {
-        uTime:       { value: 0 },
-        uColor:      { value: [0.72, 0.72, 0.78] },
-        uAmplitude:  { value: 2.1 },
-        uResolution: { value: [1, 1] },
-        uMouse:      { value: [0.5, 0.5] },
-        uDistance:   { value: 0 },
-      },
-      transparent: true,
-    });
-
-    const mesh = new Mesh(gl, { geometry, program });
-
-    resize();
-    window.addEventListener('resize', resize);
-
-    const mouse = { tx: 0.5, ty: 0.5, cx: 0.5, cy: 0.5 };
-
-    function onMouseMove(e) {
-      const rect = canvas.getBoundingClientRect();
-      mouse.tx = (e.clientX - rect.left) / rect.width;
-      mouse.ty = (e.clientY - rect.top) / rect.height;
-    }
-    function onMouseLeave() { mouse.tx = 0.5; mouse.ty = 0.5; }
-
-    canvas.parentElement?.addEventListener('mousemove', onMouseMove);
-    canvas.parentElement?.addEventListener('mouseleave', onMouseLeave);
-
-    let rafId;
-    function animate(t) {
-      rafId = requestAnimationFrame(animate);
-      mouse.cx += (mouse.tx - mouse.cx) * 0.05;
-      mouse.cy += (mouse.ty - mouse.cy) * 0.05;
-      program.uniforms.uTime.value = t;
-      program.uniforms.uMouse.value = [mouse.cx, mouse.cy];
-      renderer.render({ scene: mesh });
-    }
-    rafId = requestAnimationFrame(animate);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
-      canvas.parentElement?.removeEventListener('mousemove', onMouseMove);
-      canvas.parentElement?.removeEventListener('mouseleave', onMouseLeave);
-      try { gl.getExtension('WEBGL_lose_context')?.loseContext(); } catch (_) {}
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden
-      style={{
-        position: 'absolute',
-        inset: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        opacity: 0.7,
-      }}
-    />
-  );
 }
 
 /* ─────────────────────────────────────────────
@@ -601,6 +449,7 @@ function FlyInOut({ children, delay = 0, className = '', as: Tag = 'div', direct
 ───────────────────────────────────────────── */
 function SectionHeading({ eyebrow, eyebrowColor = '#E05C3A', title, subtitle, dark = false, children }) {
   const ref = useRef(null);
+  const headingRef = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
 
   const headingSpring = {
@@ -624,8 +473,10 @@ function SectionHeading({ eyebrow, eyebrowColor = '#E05C3A', title, subtitle, da
         </motion.p>
       )}
       <motion.h2
+        ref={headingRef}
         initial={{ opacity: 0, y: 140 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
+        onAnimationComplete={() => { if (headingRef.current) headingRef.current.style.willChange = 'auto'; }}
         transition={{ ...headingSpring, delay: 0.1 }}
         className={`text-3xl md:text-4xl font-bold mb-4 leading-tight ${dark ? 'text-white' : 'text-[#1a2c4e]'}`}
         style={{ willChange: 'transform, opacity' }}
@@ -777,7 +628,7 @@ function CTAButton({ to, variant = 'primary', children }) {
       }}
       whileTap={{ scale: 0.985 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-      style={{ display: 'inline-block', willChange: 'transform' }}
+      style={{ display: 'inline-block' }}
     >
       <Link to={to} className={`${base} ${styles}`}>
         {children}
@@ -794,178 +645,26 @@ function CTAButton({ to, variant = 'primary', children }) {
 }
 
 /* ─────────────────────────────────────────────
-   PHASE CARD — split left/right, stacked via GSAP
-   ScrollTrigger pin (each card pins at the top of
-   the viewport while the next one scrolls up and
-   covers it — the "stacked cards" scroll effect).
+   PHASE CARD — every card sits in the normal
+   document flow (no pin, no scrub, no hijacked
+   wheel events), so all of its content is always
+   fully visible with zero inner scrolling. A
+   large ghost numeral marks its place in the
+   sequence and the whole card lifts on hover.
 ───────────────────────────────────────────── */
-function PhaseBlock({ phase, index, total, pinnedOffset = 80 }) {
-  const cardRef = useRef(null);
-  const contentRef = useRef(null);
-  const [hovered, setHovered] = useState(false);
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 1023px)').matches
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 1023px)');
-    const handler = (e) => setIsMobile(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-
-  useEffect(() => {
-    const el = cardRef.current;
-    const content = contentRef.current;
-    if (!el) return;
-    // Card is visible immediately — no fade-in wait. Only the hand-off to the next
-    // card (it sliding up to cover this one) gets a quick, short fade so the swap
-    // doesn't feel like an abrupt cut, without ever leaving the card blank.
-    const mm = gsap.matchMedia();
-    let pinTrigger;
-    mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px)', () => {
-      if (index < total - 1) {
-        pinTrigger = ScrollTrigger.create({
-          trigger: el,
-          start: `top ${pinnedOffset}px`,
-          end: 'bottom top',
-          pin: true,
-          pinSpacing: false,
-          invalidateOnRefresh: true,
-          onLeave: () => {
-            gsap.to(content, { opacity: 0, scale: 0.97, duration: 0.2, ease: 'power1.in',
-              onComplete: () => gsap.set(el, { visibility: 'hidden' }),
-            });
-          },
-          onEnterBack: () => {
-            gsap.set(el, { visibility: 'visible' });
-            gsap.to(content, { opacity: 1, scale: 1, duration: 0.2, ease: 'power1.out' });
-          },
-        });
-      }
-    });
-    return () => {
-      pinTrigger?.kill();
-      mm.revert();
-    };
-  }, [index, total, pinnedOffset]);
-
+function PhaseCardInner({ phase }) {
   return (
-    <div
-      ref={cardRef}
-      id={phase.id}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="phase-stack-card scroll-mt-24 bg-white rounded-2xl p-5 md:p-7 border border-black/5 relative"
-      style={{
-        zIndex: index + 1,
-        height: isMobile ? 'auto' : (index === total - 1 ? 'auto' : `calc(100vh - ${pinnedOffset}px)`),
-        overflow: isMobile ? 'visible' : 'hidden',
-        transition: 'box-shadow 0.3s ease',
-        boxShadow: hovered
-          ? '0 28px 60px rgba(0,0,0,0.13), 0 4px 8px rgba(0,0,0,0.07)'
-          : '0 2px 12px rgba(0,0,0,0.05)',
-      }}
+    <motion.div
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className="phase-card relative overflow-hidden rounded-[28px] bg-white p-6 md:p-9"
     >
-      <div ref={contentRef} className={`grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 ${isMobile ? '' : 'h-full'}`}>
-        {/* Left — phase identity + description */}
-        <div className="phase-col-scroll overflow-y-auto pr-1" style={{ scrollbarWidth: 'thin' }}>
-          <div className="flex items-start justify-between gap-4 mb-5">
-            <div>
-              <div
-                className="text-xs font-bold text-[#E05C3A] mb-1.5"
-                style={{ fontFamily: 'Arial, sans-serif', letterSpacing: '0.15em' }}
-              >
-                {phase.tag}
-              </div>
-              <h3 className="text-xl md:text-2xl font-bold text-[#1a2c4e] leading-tight">
-                {phase.designation}
-              </h3>
-              <p className="text-[#1a2c4e]/55 text-sm mt-1 font-medium">{phase.subtitle}</p>
-            </div>
-            <div
-              className="flex-shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-white text-base"
-              style={{ background: 'linear-gradient(135deg, #1a2c4e 0%, #2d4a7a 100%)' }}
-            >
-              {phase.number}
-            </div>
-          </div>
+      {/* Ghost numeral — a quiet marker of sequence */}
+      <span className="phase-card-ghost" aria-hidden="true">{phase.number}</span>
 
-          <div className="space-y-3">
-            {phase.paragraphs.map((para, pi2) => (
-              <p key={pi2} className="text-[#1a2c4e]/70 leading-relaxed text-[0.85rem]">
-                {para}
-              </p>
-            ))}
-          </div>
-        </div>
-
-        {/* Right — courses + gate outputs */}
-        <div className="phase-col-scroll overflow-y-auto pr-1" style={{ scrollbarWidth: 'thin' }}>
-          <div className="mb-5">
-            <div
-              className="text-xs font-bold uppercase tracking-widest text-[#1a2c4e]/40 mb-3"
-              style={{ fontFamily: 'Arial, sans-serif' }}
-            >
-              {phase.coursesLabel}
-            </div>
-            <div className="space-y-2.5">
-              {phase.courses.map((course, ci) => (
-                <div
-                  key={ci}
-                  className="flex gap-3 p-3 rounded-xl bg-[#f8f6f3] border border-black/5 transition-all duration-300 hover:shadow-sm hover:-translate-y-0.5"
-                  style={{ willChange: 'transform' }}
-                >
-                  <div
-                    className="flex-shrink-0 w-5 h-5 rounded-full mt-0.5 flex items-center justify-center"
-                    style={{ background: '#E05C3A' }}
-                  >
-                    <span className="text-white text-[9px] font-bold">{ci + 1}</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-[#1a2c4e] text-sm mb-0.5">{course.name}</p>
-                    <p className="text-[#1a2c4e]/60 text-xs leading-relaxed">{course.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div
-            className="rounded-xl p-4 border-l-4"
-            style={{ background: 'rgba(26,44,78,0.03)', borderColor: '#E05C3A' }}
-          >
-            <div
-              className="text-xs font-bold uppercase tracking-widest text-[#E05C3A] mb-3"
-              style={{ fontFamily: 'Arial, sans-serif' }}
-            >
-              {phase.gateLabel}
-            </div>
-            <ul className="space-y-2">
-              {phase.gates.map((gate, gi) => (
-                <li key={gi} className="flex gap-2.5 text-[0.83rem] text-[#1a2c4e]/75 leading-relaxed">
-                  <span className="flex-shrink-0 text-[#E05C3A] font-bold mt-0.5">→</span>
-                  {gate}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   PHASE CARD INNER — layout only, no pinning
-───────────────────────────────────────────── */
-function PhaseCardInner({ phase, style = {} }) {
-  return (
-    <div
-      className="bg-white rounded-2xl p-5 md:p-7 border border-black/5"
-      style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.05)', ...style }}
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+      <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
         {/* Left — phase identity + description */}
         <div>
           <div className="flex items-start justify-between gap-4 mb-5">
@@ -1010,7 +709,7 @@ function PhaseCardInner({ phase, style = {} }) {
               {phase.courses.map((course, ci) => (
                 <div
                   key={ci}
-                  className="flex gap-3 p-3 rounded-xl bg-[#f8f6f3] border border-black/5"
+                  className="flex gap-3 p-3 rounded-xl bg-[#f8f6f3] border border-black/5 transition-all duration-300 hover:shadow-sm hover:-translate-y-0.5"
                 >
                   <div
                     className="flex-shrink-0 w-5 h-5 rounded-full mt-0.5 flex items-center justify-center"
@@ -1048,207 +747,42 @@ function PhaseCardInner({ phase, style = {} }) {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 /* ─────────────────────────────────────────────
-   FIVE PHASES SECTION
-   Heading sticks below the navbar. Each phase
-   card scrolls its own content via outer page
-   scroll before the next card appears.
+   FIVE PHASES SECTION — a plain vertical timeline.
+   Every card is placed one after another in normal
+   document flow; the page's own scroll carries the
+   user past them (no pin, no scrub, no synthetic
+   scroll height, no wheel hijacking). A slim
+   connecting line + numbered dot on desktop ties
+   the sequence together visually.
 ───────────────────────────────────────────── */
-function FivePhasesSection({ phases }) {
-  /* ── Mobile: plain stacked layout, no JS needed ── */
-  const MobileLayout = (
-    <section id="section-03" className="lg:hidden bg-[#f8f6f3] py-24 px-6 md:px-12">
+const FivePhasesSection = React.memo(function FivePhasesSection({ phases }) {
+  return (
+    <section id="section-03" className="bg-[#f8f6f3] py-24 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="The Five Phases in Full"
           title="Every phase. Every course. Every gate."
         />
-        <div className="space-y-6 mt-6">
-          {phases.map((phase) => (
-            <div key={phase.id} id={phase.id} className="scroll-mt-24">
-              <PhaseCardInner phase={phase} />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-
-  /* ── Desktop: sticky heading + GSAP-driven card scroll ── */
-  const sectionRef   = useRef(null);
-  const cardRefs     = useRef([]);
-  const activeIdxRef = useRef(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const NAV_H = 80;
-
-  useEffect(() => {
-    const cleanups = [];
-    cardRefs.current.forEach((el) => {
-      if (!el) return;
-      const handler = (e) => e.preventDefault();
-      el.addEventListener('wheel', handler, { passive: false });
-      cleanups.push(() => el.removeEventListener('wheel', handler));
-    });
-    return () => cleanups.forEach((fn) => fn());
-  }, []);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    let st;
-    const mm = gsap.matchMedia();
-    mm.add(
-      '(prefers-reduced-motion: no-preference) and (min-width: 1024px)',
-      () => {
-        const SCROLL_PORTION = 0.72;
-        st = ScrollTrigger.create({
-          trigger: section,
-          start: `top ${NAV_H}px`,
-          end: 'bottom bottom',
-          scrub: 1,
-          onUpdate(self) {
-            const raw  = self.progress * phases.length;
-            const idx  = Math.min(Math.floor(raw), phases.length - 1);
-            const frac = raw - idx;
-            const scrollFrac = Math.min(frac / SCROLL_PORTION, 1);
-
-            if (activeIdxRef.current !== idx) {
-              const movingForward = idx > activeIdxRef.current;
-              activeIdxRef.current = idx;
-              setActiveIndex(idx);
-              if (movingForward) {
-                const newCardEl = cardRefs.current[idx];
-                if (newCardEl) newCardEl.scrollTop = 0;
-                return;
-              }
-            }
-
-            const cardEl = cardRefs.current[idx];
-            if (cardEl) {
-              const maxScroll = cardEl.scrollHeight - cardEl.clientHeight;
-              if (maxScroll > 0) cardEl.scrollTop = scrollFrac * maxScroll;
-              else cardEl.scrollTop = 0;
-            }
-          },
-        });
-        return () => st?.kill();
-      }
-    );
-
-    return () => mm.revert();
-  }, [phases.length]);
-
-  const DesktopLayout = (
-    <section
-      ref={sectionRef}
-      className="hidden lg:block bg-[#f8f6f3]"
-      style={{ height: `${Math.round(phases.length * 140 + 100)}vh`, position: 'relative' }}
-    >
-      <div
-        className="px-6 md:px-12 lg:px-20"
-        style={{
-          position: 'sticky',
-          top: `${NAV_H}px`,
-          height: `calc(100vh - ${NAV_H}px)`,
-          display: 'flex',
-          flexDirection: 'column',
-          zIndex: 20,
-          background: '#f8f6f3',
-        }}
-      >
-        <div className="max-w-7xl w-full mx-auto flex flex-col flex-1 min-h-0">
-          <div style={{ flexShrink: 0, paddingTop: '24px', paddingBottom: '12px' }}>
-            <p
-              className="text-xs uppercase font-semibold mb-2 tracking-widest"
-              style={{ fontFamily: 'Arial, sans-serif', letterSpacing: '0.15em', color: '#E05C3A' }}
-            >
-              The Five Phases in Full
-            </p>
-            <h2 className="text-2xl font-bold text-[#1a2c4e] leading-tight">
-              Every phase. Every course. Every gate.
-            </h2>
-          </div>
-
-          <div style={{ flex: 1, position: 'relative', minHeight: 0 }}>
-            {phases.map((phase, i) => (
-              <motion.div
-                key={phase.id}
-                style={{ position: 'absolute', inset: 0 }}
-                animate={{
-                  opacity: i === activeIndex ? 1 : 0,
-                  scale:   i === activeIndex ? 1 : 0.96,
-                  y:       i === activeIndex ? 0 : (i < activeIndex ? -32 : 32),
-                  filter:  i === activeIndex ? 'blur(0px)' : 'blur(3px)',
-                  pointerEvents: i === activeIndex ? 'auto' : 'none',
-                }}
-                transition={{
-                  type: 'spring',
-                  stiffness: 70,
-                  damping: 18,
-                  mass: 0.9,
-                  opacity: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-                  filter:  { duration: 0.45, ease: 'easeOut' },
-                }}
-              >
-                <div
-                  ref={(el) => { cardRefs.current[i] = el; }}
-                  style={{
-                    height: '100%',
-                    overflowY: 'scroll',
-                    scrollbarWidth: 'thin',
-                    scrollbarColor: 'rgba(26,44,78,0.18) transparent',
-                  }}
-                >
-                  <PhaseCardInner
-                    phase={phase}
-                    style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06)' }}
-                  />
-                </div>
-              </motion.div>
+        <div className="phase-timeline relative mt-10 md:mt-14">
+          <div className="phase-timeline-line" aria-hidden="true" />
+          <div className="space-y-8 md:space-y-10">
+            {phases.map((phase) => (
+              <div key={phase.id} id={phase.id} className="phase-timeline-item relative scroll-mt-24">
+                <span className="phase-timeline-dot" aria-hidden="true" />
+                <PhaseCardInner phase={phase} />
+              </div>
             ))}
           </div>
-
-          <div
-            style={{ flexShrink: 0, paddingTop: '12px', paddingBottom: '16px' }}
-            className="flex items-center gap-4"
-          >
-            <div className="flex gap-1.5">
-              {phases.map((_, i) => (
-                <motion.div
-                  key={i}
-                  animate={{
-                    width: i === activeIndex ? '28px' : '8px',
-                    background: i <= activeIndex ? '#E05C3A' : 'rgba(26,44,78,0.18)',
-                  }}
-                  transition={{ duration: 0.3 }}
-                  style={{ height: '4px', borderRadius: '2px' }}
-                />
-              ))}
-            </div>
-            <span
-              className="text-xs font-bold text-[#1a2c4e]/40 uppercase tracking-widest"
-              style={{ fontFamily: 'Arial, sans-serif' }}
-            >
-              Phase {phases[activeIndex].number} · {phases[activeIndex].designation}
-            </span>
-          </div>
         </div>
       </div>
     </section>
   );
-
-  return (
-    <>
-      {MobileLayout}
-      {DesktopLayout}
-    </>
-  );
-}
+});
 
 /* ─────────────────────────────────────────────
    VENTURE CARD (hover: white → navy, text adapts)
@@ -1270,7 +804,6 @@ function VentureCard({ vt, delay = 0, noFade = false }) {
             ? '0 24px 56px rgba(26,44,78,0.28), 0 4px 12px rgba(0,0,0,0.10)'
             : '0 2px 8px rgba(0,0,0,0.04)',
           transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease',
-          willChange: 'transform',
           backfaceVisibility: 'hidden',
           WebkitBackfaceVisibility: 'hidden',
         }}
@@ -1346,7 +879,7 @@ const FAN_INIT = [
   { rotate:  13, x: -30, y: 18, scale: 0.87, opacity: 0 },
 ];
 
-function VentureCardsGrid({ ventureTypes }) {
+const VentureCardsGrid = React.memo(function VentureCardsGrid({ ventureTypes }) {
   const ref    = useRef(null);
   const inView = useInView(ref, { once: false, amount: 0.25 });
 
@@ -1376,7 +909,7 @@ function VentureCardsGrid({ ventureTypes }) {
       ))}
     </div>
   );
-}
+});
 
 /* ─────────────────────────────────────────────
    COHORT CARDS GRID — split-apart entry animation
@@ -1387,7 +920,7 @@ const SPLIT_INIT = [
   { x: '-52%', scale: 0.92, opacity: 0 },
 ];
 
-function CohortCardsGrid({ cohortTypes }) {
+const CohortCardsGrid = React.memo(function CohortCardsGrid({ cohortTypes }) {
   const ref    = useRef(null);
   const inView = useInView(ref, { once: false, amount: 0.25 });
 
@@ -1414,7 +947,6 @@ function CohortCardsGrid({ cohortTypes }) {
             className="rounded-2xl p-10 border border-black/5 h-full cursor-default"
             style={{
               background: i === 0 ? '#fff' : '#1a2c4e',
-              willChange: 'transform',
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
             }}
@@ -1428,7 +960,6 @@ function CohortCardsGrid({ cohortTypes }) {
                 letterSpacing: '0.1em',
                 background: i === 0 ? 'rgba(224,92,58,0.1)' : 'rgba(224,92,58,0.2)',
                 color: '#E05C3A',
-                willChange: 'transform',
               }}
             >
               {ct.label}
@@ -1441,7 +972,7 @@ function CohortCardsGrid({ cohortTypes }) {
       ))}
     </div>
   );
-}
+});
 
 /* ─────────────────────────────────────────────
    CONTACT LINKS (same behaviour as Programmes page)
@@ -1512,34 +1043,34 @@ function ContactLink({ item }) {
 /* ─────────────────────────────────────────────
    WEEKLY RHYTHM CARDS  (stack → expand animation)
 ───────────────────────────────────────────── */
-function WeeklyRhythmCards({ anchors }) {
+const WEEKLY_RHYTHM_CONTAINER_VARIANTS = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.18 } },
+};
+
+const WEEKLY_RHYTHM_CARD_VARIANTS = {
+  hidden: (i) => ({
+    x: i === 0 ? 0 : `${-i * 100}%`,
+    scale: 1 - i * 0.05,
+    opacity: 1 - i * 0.2,
+  }),
+  visible: {
+    x: '0%',
+    scale: 1,
+    opacity: 1,
+    transition: { type: 'spring', stiffness: 60, damping: 20 },
+  },
+};
+
+const WeeklyRhythmCards = React.memo(function WeeklyRhythmCards({ anchors }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: false, amount: 0.25 });
-
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.18 } },
-  };
-
-  const cardVariants = {
-    hidden: (i) => ({
-      x: i === 0 ? 0 : `${-i * 100}%`,
-      scale: 1 - i * 0.05,
-      opacity: 1 - i * 0.2,
-    }),
-    visible: {
-      x: '0%',
-      scale: 1,
-      opacity: 1,
-      transition: { type: 'spring', stiffness: 60, damping: 20 },
-    },
-  };
 
   return (
     <motion.div
       ref={ref}
       className="grid grid-cols-1 md:grid-cols-3 gap-6"
-      variants={containerVariants}
+      variants={WEEKLY_RHYTHM_CONTAINER_VARIANTS}
       initial="hidden"
       animate={inView ? 'visible' : 'hidden'}
     >
@@ -1547,7 +1078,7 @@ function WeeklyRhythmCards({ anchors }) {
         <motion.div
           key={i}
           custom={i}
-          variants={cardVariants}
+          variants={WEEKLY_RHYTHM_CARD_VARIANTS}
           whileHover={{
             y: -4,
             scale: 1.018,
@@ -1558,7 +1089,6 @@ function WeeklyRhythmCards({ anchors }) {
           className="rounded-2xl p-8 border border-white/8 group h-full"
           style={{
             background: 'rgba(255,255,255,0.03)',
-            willChange: 'transform',
             backdropFilter: 'blur(6px)',
             WebkitBackdropFilter: 'blur(6px)',
           }}
@@ -1572,12 +1102,26 @@ function WeeklyRhythmCards({ anchors }) {
       ))}
     </motion.div>
   );
-}
+});
+
+/* In the stacked (out-of-view) state each card is translated toward the
+   centre column (index 2).  The x offset as a % of the card's own width
+   is derived from: step = colWidth + gap ≈ colWidth * 1.07  →  107 % per step.
+   Hoisted to module scope so it's a stable array shared across renders
+   instead of a new array literal being allocated on every render. */
+const PHASE_ARC_STACKED = [
+  { x: '214%',  scale: 0.88, opacity: 0.50, zIndex: 1 },
+  { x: '107%',  scale: 0.93, opacity: 0.72, zIndex: 2 },
+  { x: '0%',    scale: 1.00, opacity: 1.00, zIndex: 5 },
+  { x: '-107%', scale: 0.93, opacity: 0.72, zIndex: 2 },
+  { x: '-214%', scale: 0.88, opacity: 0.50, zIndex: 1 },
+];
+const PHASE_ARC_ELEVATIONS = ['lg:mt-6', 'lg:mt-3', 'lg:mt-0', 'lg:mt-3', 'lg:mt-6'];
 
 /* ─────────────────────────────────────────────
    PHASE ARC CARDS — stacked → expanded on scroll
 ───────────────────────────────────────────── */
-function PhaseArcCards({ cards, activePhaseCard, setActivePhaseCard }) {
+const PhaseArcCards = React.memo(function PhaseArcCards({ cards, activePhaseCard, setActivePhaseCard }) {
   const gridRef = useRef(null);
   const inView  = useInView(gridRef, { once: false, amount: 0.35 });
 
@@ -1590,19 +1134,6 @@ function PhaseArcCards({ cards, activePhaseCard, setActivePhaseCard }) {
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
   }, []);
-
-  // In the stacked (out-of-view) state each card is translated toward the
-  // centre column (index 2).  The x offset as a % of the card's own width
-  // is derived from: step = colWidth + gap ≈ colWidth * 1.07  →  107 % per step.
-  const STACKED = [
-    { x: '214%',  scale: 0.88, opacity: 0.50, zIndex: 1 },
-    { x: '107%',  scale: 0.93, opacity: 0.72, zIndex: 2 },
-    { x: '0%',    scale: 1.00, opacity: 1.00, zIndex: 5 },
-    { x: '-107%', scale: 0.93, opacity: 0.72, zIndex: 2 },
-    { x: '-214%', scale: 0.88, opacity: 0.50, zIndex: 1 },
-  ];
-
-  const arcElevations = ['lg:mt-6', 'lg:mt-3', 'lg:mt-0', 'lg:mt-3', 'lg:mt-6'];
 
   return (
     <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -1622,14 +1153,14 @@ function PhaseArcCards({ cards, activePhaseCard, setActivePhaseCard }) {
             /* Desktop: start stacked, animate to grid on enter, stack back on leave */
             initial={
               isLg
-                ? { x: STACKED[i].x, scale: STACKED[i].scale, opacity: STACKED[i].opacity, zIndex: STACKED[i].zIndex }
+                ? { x: PHASE_ARC_STACKED[i].x, scale: PHASE_ARC_STACKED[i].scale, opacity: PHASE_ARC_STACKED[i].opacity, zIndex: PHASE_ARC_STACKED[i].zIndex }
                 : { opacity: 0, y: 24 }
             }
             animate={
               isLg
                 ? inView
                   ? { x: '0%', scale: 1, opacity: 1, zIndex: 1 }
-                  : { x: STACKED[i].x, scale: STACKED[i].scale, opacity: STACKED[i].opacity, zIndex: STACKED[i].zIndex }
+                  : { x: PHASE_ARC_STACKED[i].x, scale: PHASE_ARC_STACKED[i].scale, opacity: PHASE_ARC_STACKED[i].opacity, zIndex: PHASE_ARC_STACKED[i].zIndex }
                 : { opacity: 1, y: 0 }
             }
             transition={
@@ -1649,7 +1180,7 @@ function PhaseArcCards({ cards, activePhaseCard, setActivePhaseCard }) {
             whileTap={{ scale: 0.97 }}
             className={`
               group text-left rounded-2xl p-6 border transition-colors duration-300 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E05C3A]/50
-              ${arcElevations[i]}
+              ${PHASE_ARC_ELEVATIONS[i]}
               ${isActive
                 ? 'bg-[#1a2c4e] border-[#1a2c4e] shadow-xl text-white'
                 : 'bg-[#f8f6f3] border-black/5 hover:bg-[#1a2c4e] hover:border-[#1a2c4e] hover:text-white'
@@ -1689,7 +1220,7 @@ function PhaseArcCards({ cards, activePhaseCard, setActivePhaseCard }) {
       })}
     </div>
   );
-}
+});
 
 /* ─────────────────────────────────────────────
    FRAMEWORK CARDS GRID
@@ -1712,7 +1243,7 @@ const FW_STACKED = [
   { x: '-107%', scale: 0.90, opacity: 0.55, zIndex: 1 },
 ];
 
-function FrameworkCardsGrid({ frameworks }) {
+const FrameworkCardsGrid = React.memo(function FrameworkCardsGrid({ frameworks }) {
   const gridRef = useRef(null);
   const inView  = useInView(gridRef, { once: false, amount: 0.3 });
 
@@ -1770,7 +1301,6 @@ function FrameworkCardsGrid({ frameworks }) {
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
               className="bg-white rounded-2xl p-8 border border-black/5 shadow-sm flex flex-col cursor-pointer h-full"
               style={{
-                willChange: 'transform',
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
                 transformStyle: 'preserve-3d',
@@ -1800,7 +1330,7 @@ function FrameworkCardsGrid({ frameworks }) {
       })}
     </div>
   );
-}
+});
 
 /* ─────────────────────────────────────────────
    GATE COLUMNS GRID — directional clip-path reveal
@@ -1813,7 +1343,7 @@ const GATE_CLIP_FROM = [
   'inset(0 0 0 100%)',  // panel 2: sweeps right → left
 ];
 
-function GateColumnsGrid({ gateColumns }) {
+const GateColumnsGrid = React.memo(function GateColumnsGrid({ gateColumns }) {
   const ref    = useRef(null);
   const inView = useInView(ref, { once: false, amount: 0.15 });
 
@@ -1840,7 +1370,6 @@ function GateColumnsGrid({ gateColumns }) {
             whileHover={{ scale: 1.018 }}
             transition={{ type: 'spring', stiffness: 260, damping: 20 }}
             className="bg-[#1e3460] p-8 md:p-10 h-full cursor-default"
-            style={{ willChange: 'transform' }}
           >
             <div
               className="w-8 h-8 rounded-lg flex items-center justify-center mb-6"
@@ -1855,7 +1384,7 @@ function GateColumnsGrid({ gateColumns }) {
       ))}
     </div>
   );
-}
+});
 
 /* ─────────────────────────────────────────────
    JOURNEY PAGE
@@ -1865,6 +1394,10 @@ export function Journey() {
 
   const heroRef     = useRef(null);
   const heroTextRef = useRef(null);
+  const heroH1Ref    = useRef(null);
+  const heroSubRef   = useRef(null);
+  const heroCtaRef   = useRef(null);
+  const closingHeadingRef = useRef(null);
 
   /* ── Lenis smooth scrolling ── */
   useEffect(() => {
@@ -1912,7 +1445,13 @@ export function Journey() {
         trigger: heroRef.current,
         start: 'top top',
         end: 'bottom top',
-        onToggle: (self) => { inHero = self.isActive; },
+        // The parallax tween only ever runs while the hero is on screen, so
+        // only keep this element's compositor layer promoted for that window
+        // instead of for the rest of the page's life.
+        onToggle: (self) => {
+          inHero = self.isActive;
+          textEl.style.willChange = inHero ? 'transform' : 'auto';
+        },
       });
 
       function onMouseMove(e) {
@@ -1984,8 +1523,10 @@ export function Journey() {
 
           {/* Headline with rotating text */}
           <motion.h1
+            ref={heroH1Ref}
             initial={{ opacity: 0, y: 26, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            onAnimationComplete={() => { if (heroH1Ref.current) heroH1Ref.current.style.willChange = 'auto'; }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#1a2c4e] leading-[1.05] mb-10"
             style={{ letterSpacing: '-0.02em', willChange: 'transform, opacity, filter' }}
@@ -2002,15 +1543,17 @@ export function Journey() {
 
           {/* Sub-heading lines */}
           <motion.div
+            ref={heroSubRef}
             initial={{ opacity: 0, y: 26, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            onAnimationComplete={() => { if (heroSubRef.current) heroSubRef.current.style.willChange = 'auto'; }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.26 }}
             className="mb-12 space-y-3 max-w-2xl"
             style={{ willChange: 'transform, opacity, filter' }}
           >
             {[
               'Five phases. Three proprietary frameworks. Domain expertise built course by course.',
-              'A gate at the end of every phase — real assessment, real standards, real consequences.',
+              'A gate at the end of every phase, bringing real assessment, real standards, and real consequences.',
               'Two years that produce a researcher, a builder, a founder, and a venture that continues after graduation.',
             ].map((line, i) => (
               <p
@@ -2025,8 +1568,10 @@ export function Journey() {
 
           {/* CTAs */}
           <motion.div
+            ref={heroCtaRef}
             initial={{ opacity: 0, y: 26, filter: 'blur(10px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            onAnimationComplete={() => { if (heroCtaRef.current) heroCtaRef.current.style.willChange = 'auto'; }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.34 }}
             className="flex flex-wrap gap-4"
             style={{ willChange: 'transform, opacity, filter' }}
@@ -2035,7 +1580,7 @@ export function Journey() {
               Apply Now
             </CTAButton>
             <CTAButton to="/programmes" variant="secondary">
-              See the Programmes
+              See the Programs
             </CTAButton>
           </motion.div>
         </div>
@@ -2065,7 +1610,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="Three Frameworks"
           title={<>Three frameworks.<br />The methodology made operational.</>}
-          subtitle="The REACT methodology is built on three proprietary frameworks that run through the programme from the first day of field immersion to the final venture registration. Every fellow uses all three. They are what separates a REACT-trained problem solver from everyone else."
+          subtitle="The REACT methodology is built on three proprietary frameworks that run through the program from the first day of field immersion to the final venture registration. Every fellow uses all three. They are what separates a REACT-trained problem solver from everyone else."
         />
 
         <FrameworkCardsGrid frameworks={frameworks} />
@@ -2113,7 +1658,7 @@ export function Journey() {
             style={{ background: 'rgba(224,92,58,0.04)' }}
           >
             <p className="text-sm text-[#1a2c4e]/60 mb-2 font-medium">Credential line</p>
-            <p className="text-[#1a2c4e] text-base md:text-lg leading-relaxed max-w-4xl">
+            <p className="text-[#1a2c4e] text-base md:text-lg leading-relaxed text-justify [text-align-last:center]">
               A fellow's complete credential reads:{' '}
               <strong>Domain · Build Classification · Venture Type.</strong>{' '}
               For example:{' '}
@@ -2133,7 +1678,7 @@ export function Journey() {
           eyebrowColor="#E05C3A"
           dark
           title="Gates are real. Advancement is earned."
-          subtitle="Every phase ends with a gate. A panel review of demonstrated work against a published standard — the fellow's assigned mentor and at least one external reviewer with no stake in being lenient."
+          subtitle="Every phase ends with a gate, a panel review of demonstrated work against a published standard, conducted by the fellow's assigned mentor and at least one external reviewer with no stake in being lenient."
         />
 
         <GateColumnsGrid gateColumns={gateColumns} />
@@ -2149,7 +1694,7 @@ export function Journey() {
             eyebrowColor="#E05C3A"
             dark
             title="Three anchors. Every week. Every phase."
-            subtitle="Phases change. Problems evolve. Three structures run through every week of the programme without exception. They are the connective tissue of the programme — keeping momentum, accountability, and communication consistent across two years."
+            subtitle="Phases change. Problems evolve. Three structures run through every week of the program without exception. They are the connective tissue of the program, maintaining momentum, accountability, and communication consistent across two years."
           />
 
           <WeeklyRhythmCards anchors={weeklyAnchors} />
@@ -2163,7 +1708,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="The REACT Portfolio"
           title={<>The portfolio grows with the fellow.<br className="hidden md:block" /> It does not stop at graduation.</>}
-          subtitle="Every fellow builds a REACT Portfolio across the full programme — a structured, verified, living record of what the fellow produced, what the field taught them, and what they went on to do. Presented as a bound physical document at graduation and as a verified digital record with a permanent URL."
+          subtitle="Every fellow builds a REACT Portfolio across the full program, a structured, verified, living record of what the fellow produced, what the field taught them, and what they went on to do. Presented as a bound physical document at graduation and as a verified digital record with a permanent URL."
         />
 
         <div className="space-y-px">
@@ -2173,14 +1718,13 @@ export function Journey() {
                 whileHover={{ x: 6, backgroundColor: '#f8f6f3' }}
                 transition={{ duration: 0.25 }}
                 className="group flex gap-6 md:gap-10 items-start p-6 md:p-8 rounded-xl border border-transparent hover:border-black/6 transition-colors duration-300 cursor-default"
-                style={{ willChange: 'transform' }}
               >
                 <div className="flex-shrink-0 flex flex-col items-center">
                   <motion.div
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                     className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white"
-                    style={{ background: 'linear-gradient(135deg, #1a2c4e 0%, #2d4a7a 100%)', willChange: 'transform' }}
+                    style={{ background: 'linear-gradient(135deg, #1a2c4e 0%, #2d4a7a 100%)' }}
                   >
                     {layer.number}
                   </motion.div>
@@ -2203,7 +1747,7 @@ export function Journey() {
         <FadeUp>
           <div className="mt-10 rounded-2xl p-6 border border-[#1a2c4e]/10 bg-[#f8f6f3]">
             <p className="text-[#1a2c4e] text-base leading-relaxed font-medium">
-              When a fellow publishes a paper, wins a competition, or registers a venture after leaving the programme, it is added to the record. The Portfolio grows with the person.
+              When a fellow publishes a paper, wins a competition, or registers a venture after leaving the program, it is added to the record. The Portfolio grows with the person.
             </p>
           </div>
         </FadeUp>
@@ -2215,8 +1759,8 @@ export function Journey() {
       <Section id="section-08" className="bg-[#f8f6f3]">
         <SectionHeading
           eyebrow="The Cohort"
-          title="The cohort is the programme's most powerful resource."
-          subtitle="Every cohort is assembled with deliberate diversity — across disciplines, domains, and backgrounds — so that the fellow working on agricultural market access and the fellow working on primary health diagnostics are learning from each other across two years."
+          title="The cohort is the program's most powerful resource."
+          subtitle="Every cohort is assembled with deliberate diversity across disciplines, domains, and backgrounds, so that the fellow working on agricultural market access and the fellow working on primary health diagnostics are learning from each other across two years."
         />
 
         <CohortCardsGrid cohortTypes={cohortTypes} />
@@ -2260,8 +1804,10 @@ export function Journey() {
               Ready to start?
             </motion.p>
             <motion.h2
+              ref={closingHeadingRef}
               initial={{ opacity: 0, y: 140 }}
               whileInView={{ opacity: 1, y: 0 }}
+              onAnimationComplete={() => { if (closingHeadingRef.current) closingHeadingRef.current.style.willChange = 'auto'; }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ type: 'spring', damping: 60, stiffness: 350, mass: 1, delay: 0.1 }}
               className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight"
@@ -2290,7 +1836,6 @@ export function Journey() {
                 whileHover={{ y: -2, scale: 1.035 }}
                 whileTap={{ scale: 0.985 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                style={{ willChange: 'transform' }}
               >
                 <Link
                   to="/apply"
@@ -2305,14 +1850,13 @@ export function Journey() {
                 whileHover={{ y: -2, scale: 1.025 }}
                 whileTap={{ scale: 0.985 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                style={{ willChange: 'transform' }}
               >
                 <Link
                   to="/programmes"
                   id="cta-programme-bottom"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/20 text-white font-semibold text-sm transition-all duration-300 hover:bg-white/10"
                 >
-                  See the Programmes <ArrowRight size={15} />
+                  See the Programs <ArrowRight size={15} />
                 </Link>
               </motion.div>
             </motion.div>

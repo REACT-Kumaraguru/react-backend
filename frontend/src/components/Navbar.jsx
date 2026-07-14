@@ -116,7 +116,7 @@ export const Navbar = () => {
           ))}
 
           <a
-            href="http://localhost:5173/apply"
+            href="/apply"
             onClick={() => setIsOpen(false)}
             className="rounded-full bg-black text-white px-5 py-2 mt-1"
           >

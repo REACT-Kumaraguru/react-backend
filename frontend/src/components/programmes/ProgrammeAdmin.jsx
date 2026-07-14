@@ -91,10 +91,10 @@ export default function ProgrammeAdmin() {
     try {
       if (editingId) {
         await updateProgramme(editingId, payload);
-        toast('Programme updated');
+        toast('Program updated');
       } else {
         await createProgramme(payload);
-        toast('Programme created');
+        toast('Program created');
       }
       setModalOpen(false);
       await load();
@@ -126,7 +126,7 @@ export default function ProgrammeAdmin() {
     if (!deleteTarget) return;
     try {
       await deleteProgramme(deleteTarget.id);
-      toast('Programme deleted');
+      toast('Program deleted');
       setDeleteTarget(null);
       await load();
     } catch (err) {
@@ -138,7 +138,7 @@ export default function ProgrammeAdmin() {
     <div className="py-8 px-4 md:pl-8 md:pr-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
-          <h1 className="font-serif text-3xl font-bold text-[#2D334A]">Manage Programmes</h1>
+          <h1 className="font-serif text-3xl font-bold text-[#2D334A]">Manage Programs</h1>
           <button
             type="button"
             onClick={openCreate}
@@ -237,7 +237,7 @@ export default function ProgrammeAdmin() {
           />
           <div className="relative z-10 flex max-h-[min(92vh,900px)] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             <div className="shrink-0 border-b border-slate-100 px-5 py-4 sm:px-6">
-              <h2 className="text-lg font-semibold text-slate-900">{editingId ? 'Edit programme' : 'Create programme'}</h2>
+              <h2 className="text-lg font-semibold text-slate-900">{editingId ? 'Edit program' : 'Create program'}</h2>
               <p className="mt-1 text-xs text-slate-500">Updates on the left appear in the card preview on the right as you type.</p>
             </div>
             <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
@@ -247,7 +247,7 @@ export default function ProgrammeAdmin() {
               <aside className="flex shrink-0 flex-col border-t border-slate-100 bg-slate-50/90 lg:max-w-[48%] lg:border-l lg:border-t-0">
                 <div className="border-b border-slate-100/80 px-4 py-3 sm:px-5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Live preview</p>
-                  <p className="mt-0.5 text-xs text-slate-500">How this programme will look on /programmes</p>
+                  <p className="mt-0.5 text-xs text-slate-500">How this program will look on /programmes</p>
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
                   <ProgrammeCard programme={programmeFormToPayload(form)} preview />
@@ -278,7 +278,7 @@ export default function ProgrammeAdmin() {
 
       <ConfirmModal
         open={!!deleteTarget}
-        title="Delete programme?"
+        title="Delete program?"
         message={deleteTarget ? `“${deleteTarget.title}” will be removed permanently.` : ''}
         confirmLabel="Delete"
         danger

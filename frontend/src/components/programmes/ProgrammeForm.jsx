@@ -455,7 +455,7 @@ export default function ProgrammeForm({ value, onChange, idPrefix = 'pf' }) {
             placeholder="e.g. Learn more"
           />
           <p className="mt-1 text-xs text-slate-500">
-            Shown on the card footer. By default this button opens your programme page where the application form lives.
+            Shown on the card footer. By default this button opens your program page where the application form lives.
           </p>
         </div>
         <div>

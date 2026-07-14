@@ -2,20 +2,15 @@ import React from 'react'
 import Ecosystem from '../components/PeopleCom/Ecosystem'
 import ImageCard from '../components/PeopleCom/ImageCard'
 import LogoLoop from '../components/PeopleCom/LogoLoop'
-
+import Abishake from '../assets/people/Abishake.jpg'
 import brathikan from '../assets/people/brathikan.jpg'
 import padhmanand from '../assets/people/padhmanand.jpg'
 import krisnan from '../assets/people/krisnan.jpeg'
 import sivakumar from '../assets/people/sivakumar.jpg'
-import preethi from '../assets/people/preethi.png'
-import Kavin from '../assets/people/kavin.jpeg'
-import suganthi from '../assets/people/suganthi.jpg'
-import aswin from '../assets/people/aswin bharath.jpg'
-import chitra from '../assets/people/chitra.jpg'
-import aravind from '../assets/people/Aravind.jpg'
 import kiranlal from '../assets/people/kiranlal.jpg'
 import saravanan from '../assets/people/saravanan.jpg'
 import sasikala from '../assets/people/Sasikala.jpeg'
+import avanthikaa from '../assets/people/Avanthikaa.png'
 
 const peopleData = [
   {
@@ -30,32 +25,31 @@ const peopleData = [
     role: "Associate Lead - Research & Innovation",
     link: "https://www.linkedin.com/in/krisnan/",
   },
-   {
-    image: Kavin,
-    name: "Kavin Gokul",
-    role: "Program Lead",
-    link: "https://www.linkedin.com/in/kavin-gokul-51735859/",
-  },
-    {
-    image: sivakumar,
-    name: "Sivakumar S",
-    role: "Alumni Coordinator",
-    link: "https://www.linkedin.com/in/dr-sivakumar-sadasivam-10834578/",
-  },
-  
-  {
-    image: padhmanand,
-    name: "Padhmanand",
-    role: "Lead - Academic Integration",
-    link: "https://www.linkedin.com/in/padhmanand-sudhakar-1789a12a5/",
-  }, 
-  
+   
   {
     image: sasikala,
     name: "Sasikala S",
     role: "Strategic Lead – Grants Operations",
     link: "https://www.linkedin.com/in/sasikala-s-aa644a76/",
   }, 
+
+  {
+    image: avanthikaa,
+    name: "Avanthikaa K A",
+    role: "Executive - Social Work",
+    link: "https://www.linkedin.com/in/avanthikaa-angusamy-b8a9aa190/",
+  },
+
+  {
+    image: Abishake,
+    name: "Abishake P",
+    role: "Program Executive",
+    link: "https://www.linkedin.com/in/abishake-p-2012612a8/",
+  },
+
+
+
+
 
 ];
 
@@ -75,36 +69,20 @@ const mentorsData = [
     role: "Startup Advisor",
     link: "#",
   },
-     {
-    image: preethi,
-    name: "Preethi Meena",
-    role: "NGO Coordinator",
-    link: "#",
-  },
   {
-    image: suganthi,
-    name: "Suganthi S T",
-    role: "EEE - Electrical",
-    link: "#",
+    image: sivakumar,
+    name: "Sivakumar S",
+    role: "Alumni Coordinator",
+    link: "https://www.linkedin.com/in/dr-sivakumar-sadasivam-10834578/",
   },
+  
   {
-    image: aswin,
-    name: "Aswin Bharath",
-    role: "Civil - Structural",
-    link: "#",
-  },
-  {
-    image: chitra,
-    name: "Chitra S",
-    role: "Civil - Environmental",
-    link: "#",
-  },
-    {
-    image: aravind,
-    name: "Aravind S L ",
-    role: "Mechanical",
-    link: "#",
-  },
+    image: padhmanand,
+    name: "Padhmanand",
+    role: "Lead - Academic Integration",
+    link: "https://www.linkedin.com/in/padhmanand-sudhakar-1789a12a5/",
+  }, 
+  
  
 
 ];

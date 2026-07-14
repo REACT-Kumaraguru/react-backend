@@ -123,8 +123,17 @@ export const WaveBackground = ({ color = [0.72, 0.72, 0.78], opacity = 1 }) => {
     canvas.parentElement.addEventListener('mousemove', onMove);
     canvas.parentElement.addEventListener('mouseleave', onLeave);
 
+    // Only draw while the canvas is actually on screen — this shader runs a
+    // 40-iteration loop per pixel every frame, and the footer sits at the
+    // very bottom of long pages, so without this it renders continuously
+    // for the entire scroll session while never being seen.
+    let isVisible = true;
     let start = null;
     const tick = (ts) => {
+      if (!isVisible) {
+        rafRef.current = null;
+        return;
+      }
       if (!start) start = ts;
       const t = (ts - start) * 0.001;
 
@@ -138,10 +147,20 @@ export const WaveBackground = ({ color = [0.72, 0.72, 0.78], opacity = 1 }) => {
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       rafRef.current = requestAnimationFrame(tick);
     };
+
+    const io = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible && rafRef.current === null) {
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    });
+    io.observe(canvas);
+
     rafRef.current = requestAnimationFrame(tick);
 
     return () => {
       cancelAnimationFrame(rafRef.current);
+      io.disconnect();
       ro.disconnect();
       canvas.parentElement?.removeEventListener('mousemove', onMove);
       canvas.parentElement?.removeEventListener('mouseleave', onLeave);

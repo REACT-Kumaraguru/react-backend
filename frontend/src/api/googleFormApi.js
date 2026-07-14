@@ -1,10 +1,11 @@
-const WEBAPP_URL =
-  "https://script.google.com/macros/s/AKfycbx9wQXkZ1ahXWlIjoub-XJdmjzt892rRCO81kKU6lYB1nkjhCCuuPoLiuIqLuhqow3HOQ/exec";
+  const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxqV2VJ5540Mc7WxXnc2dhgzkdcA7vVtBymrNUabZL5qh7FY_giqe3Emm6mXQFpKc59gg/exec";
 
 // Deploy google-scripts/social-impact-fellowship.gs as a standalone Web App
 // (script.google.com → New project → paste code → Deploy → Web App → Execute as Me, Anyone)
 // then paste the /exec URL below.
-const SIF_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbydUbsNuOwVTxBAK84LVljXVpLR5ZElf094XyE4p71CD-gsrIwD3U_0sJOtjznvI8Lrug/exec";
+const SIF_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby_nj9J4WsqzPPoAfxDmxPKnv8ylrr44lYdV7uVqXu1WfLJYKh4PNSYxMH5rD44i1O6yA/exec";
+const MAX_SIF_UPLOAD_SIZE_MB = 10;
+const MAX_SIF_UPLOAD_SIZE_BYTES = MAX_SIF_UPLOAD_SIZE_MB * 1024 * 1024;
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -16,6 +17,20 @@ function fileToBase64(file) {
     };
     reader.onerror = error => reject(error);
   });
+}
+
+async function fileToUploadPayload(file) {
+  if (!file) return null;
+  if (file.size > MAX_SIF_UPLOAD_SIZE_BYTES) {
+    throw new Error(`${file.name} is too large. Please upload files smaller than ${MAX_SIF_UPLOAD_SIZE_MB} MB.`);
+  }
+  const data = await fileToBase64(file);
+  return {
+    name: file.name,
+    mimeType: file.type || "application/octet-stream",
+    size: file.size,
+    data
+  };
 }
 
 export async function submitInternshipForm(formData) {
@@ -90,10 +105,23 @@ export async function submitSocialImpactFellowshipForm(application) {
     return { success: false, error: "Social Impact Fellowship Web App URL is not configured. Please deploy the script and update SIF_WEBAPP_URL in googleFormApi.js." };
   }
   try {
+    const { uploads = {}, ...applicationData } = application;
+    const documents = {};
+    const identityDocument = await fileToUploadPayload(uploads.identityDocument);
+    const resume = await fileToUploadPayload(uploads.resume);
+
+    if (identityDocument) {
+      documents["Personal Information - Upload identity document (PDF/JPG)"] = identityDocument;
+    }
+    if (resume) {
+      documents["Educational Background - Upload resume"] = resume;
+    }
+
     const payload = {
       formType: "Social Impact Fellowship",
       submittedAt: new Date().toISOString(),
-      ...application
+      ...applicationData,
+      documents
     };
 
     await fetch(SIF_WEBAPP_URL, {

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, Scale, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Compass, Scale, ShieldCheck, Search, Waypoints, Users } from 'lucide-react';
 import { motion, useInView } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -57,14 +57,17 @@ const qualities = [
   {
     title: 'Problem curiosity',
     body: 'Sitting with complexity long enough to understand it rather than describe it.',
+    Icon: Search,
   },
   {
     title: 'Cross-context adaptability',
     body: 'Moving through unfamiliar communities, disciplines, and conditions without losing orientation.',
+    Icon: Waypoints,
   },
   {
     title: 'Collaborative drive',
     body: 'A demonstrated track record of building toward a shared goal with other people.',
+    Icon: Users,
   },
 ];
 
@@ -90,7 +93,7 @@ const CtaRow = ({ dark = false }) => (
       }`}
       style={{ willChange: 'transform' }}
     >
-      See the Programmes
+      See the Programs
       <ArrowRight className="about-arrow-icon h-5 w-5" aria-hidden="true" />
     </Link>
     <Link
@@ -269,7 +272,7 @@ const CARD_FROM = [
 /* ── Who Belongs Here — fly-in / fly-out on every scroll pass ── */
 const QualityCard = ({ quality, index, sectionRef }) => {
   const cardRef  = useRef(null);
-  const numRef   = useRef(null);
+  const iconRef  = useRef(null);
   const titleRef = useRef(null);
   const bodyRef  = useRef(null);
 
@@ -304,11 +307,11 @@ const QualityCard = ({ quality, index, sectionRef }) => {
           duration: 0.9, delay, ease: 'power3.out', scrollTrigger: st }
       );
 
-      /* Number: drops in from above and shrinks, low opacity target */
-      gsap.fromTo(numRef.current,
-        { opacity: 0, scale: 2.2, y: -30 },
-        { opacity: 0.07, scale: 1, y: 0,
-          duration: 0.75, delay: delay + 0.22, ease: 'power2.out', scrollTrigger: st }
+      /* Icon: drops in from above and settles */
+      gsap.fromTo(iconRef.current,
+        { opacity: 0, scale: 0.5, y: -20 },
+        { opacity: 1, scale: 1, y: 0,
+          duration: 0.6, delay: delay + 0.22, ease: 'power2.out', scrollTrigger: st }
       );
 
       /* Title: clips up from its own bottom edge */
@@ -332,15 +335,26 @@ const QualityCard = ({ quality, index, sectionRef }) => {
   return (
     <article
       ref={cardRef}
-      className={`about-who-card about-who-card--${index + 1} relative h-full overflow-hidden rounded-2xl p-7 shadow-sm`}
+      className={`about-who-card about-who-card--${index + 1} relative isolate h-full overflow-hidden p-8`}
     >
-      <span ref={numRef} className="about-who-num" aria-hidden="true">
-        {String(index + 1).padStart(2, '0')}
-      </span>
-      <h3 ref={titleRef} className="relative mt-2 text-xl font-semibold text-[#0F2A44]">
+      {/* Oversized ghost mark — a quiet echo of the quality itself, not a number */}
+      <quality.Icon
+        className="about-who-ghost pointer-events-none absolute -bottom-8 -right-8 h-36 w-36"
+        strokeWidth={1}
+        aria-hidden="true"
+      />
+
+      <div ref={iconRef} className="about-who-icon-wrap relative flex h-12 w-12 items-center justify-center">
+        <span className="about-who-ring" aria-hidden="true" />
+        <span className="about-who-icon relative z-10 flex items-center justify-center">
+          <quality.Icon className="h-5 w-5" aria-hidden="true" />
+        </span>
+      </div>
+
+      <h3 ref={titleRef} className="relative z-10 mt-7 text-xl font-semibold text-[#0F2A44]">
         {quality.title}
       </h3>
-      <p ref={bodyRef} className="relative mt-3 text-base leading-relaxed text-slate-600">
+      <p ref={bodyRef} className="relative z-10 mt-3 text-base leading-relaxed text-slate-600">
         {quality.body}
       </p>
     </article>
@@ -450,12 +464,13 @@ export const About = () => {
               <SectionLabel>Centre for REACT</SectionLabel>
             </div>
 
-            <h1 className="about-hero-el mt-6 max-w-5xl text-5xl font-semibold leading-[1.02] tracking-tight text-[#0F2A44] sm:text-6xl lg:text-7xl">
+            <h1 className="about-hero-el mt-6 max-w-5xl text-[clamp(1.75rem,7vw,3rem)] font-semibold leading-[1.08] tracking-tight text-[#0F2A44] sm:text-6xl sm:leading-[1.02] lg:text-7xl">
               <span className="block">India has the problems.</span>
               <span className="block text-[#E76758]">
                 We build the{' '}
-                <RotatingText />
-                .
+                <span className="inline-flex items-baseline whitespace-nowrap">
+                  <RotatingText />.
+                </span>
               </span>
             </h1>
 
@@ -597,7 +612,7 @@ export const About = () => {
             </FadeUp>
             <FadeUp delay={0.16}>
               <p className="about-institution-p">
-                The programmes run at this centre are academically accredited through partner Master&apos;s degrees across
+                The programs run at this centre are academically accredited through partner Master&apos;s degrees across
                 three academic units within Kumaraguru Institutions.
               </p>
             </FadeUp>
@@ -659,7 +674,7 @@ export const About = () => {
             <p className="mt-6 max-w-4xl text-lg leading-relaxed text-white/76">
               The methodology, the frameworks, the field immersion, the cohort, the gate system, the partner network. All
               of it is designed for one result: ventures that outlast the people who built them. Organisations that
-              continue serving communities after graduation. Change that does not collapse when the programme ends.
+              continue serving communities after graduation. Change that does not collapse when the program ends.
             </p>
           </FadeUp>
           <FadeUp delay={0.18}>

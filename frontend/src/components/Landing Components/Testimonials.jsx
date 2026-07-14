@@ -4,7 +4,6 @@ import { motion, useMotionValue, animate, useAnimationControls } from "framer-mo
 import { Linkedin } from "lucide-react";
 
 // Image Imports
-import Aparna from "../../assets/people/Aparna.jpg";
 import Jana from "../../assets/people/Jana.jpg";
 import Nandeesh from "../../assets/people/Nandeesh.jpg";
 import Sangeetha from "../../assets/people/Sangeetha.jpg";
@@ -33,15 +32,8 @@ const testimonials = [
     linkedin: "https://www.linkedin.com/in/dr-sangeetha-n-ab397258/",
   },
   {
-    name: "Aparna",
-    title: "Student",
-    quote: "I had never walked through a village and asked, 'How can I help?' REACT made me do that—and it changed how I see engineering forever.",
-    img: Aparna,
-    linkedin: "https://www.linkedin.com/in/aparnarm2904/",
-  },
-  {
     name: "Nandeeswaran",
-    title: "Student",
+    title: "Staff",
     quote: "We built a working prototype with farmers. Not for them, but with them. That experience taught me more than any textbook ever could.",
     img: Nandeesh,
     linkedin: "https://www.linkedin.com/in/nandeeswaran-k/",

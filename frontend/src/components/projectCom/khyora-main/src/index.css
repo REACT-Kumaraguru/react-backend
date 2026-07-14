@@ -1,7 +1,15 @@
-/* Khyora's required webfonts. Standalone builds load these via a <link>
-   in index.html's <head>, which never runs when this file is imported
-   directly into the parent app — without this import, --serif/--sans
-   silently fall back to Georgia/system-ui, changing glyph metrics and
-   therefore line-wrapping and layout throughout the page. */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* Bespoke Khyora design system. Every rule in it is scoped under `.khyora-page`
+   so the same file can be dropped into the react-backend host app without
+   leaking (see the scoping contract at the top of khyora.css). */
 @import "./styles/khyora.css";
+
+/* Standalone-build globals only — this file is NOT loaded by the embedded
+   build, which inherits the host app's reset and page background. The
+   `.khyora-page` wrapper paints the real background over all of this. */
+html,
+body {
+  margin: 0;
+  background: #F7F3EC;
+}

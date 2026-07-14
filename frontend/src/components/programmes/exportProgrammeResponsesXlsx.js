@@ -44,7 +44,7 @@ export function exportProgrammeResponsesToExcel(programme, submissions) {
   const wb = XLSX.utils.book_new();
 
   const detailsRows = [
-    ['Programme title', programme?.title || ''],
+    ['Program title', programme?.title || ''],
     ['URL slug', programme?.slug || ''],
     ['Category', programme?.category || ''],
     ['Accent color', programme?.accentColor || programme?.theme || ''],

@@ -42,7 +42,7 @@ export default function FellowshipTrackFormPage() {
         if (!cancelled) setProgramme(data ?? null);
       } catch (e) {
         if (!cancelled) {
-          setLoadError(e.message || 'Could not load programme');
+          setLoadError(e.message || 'Could not load program');
           setProgramme(null);
         }
       }
@@ -96,7 +96,7 @@ export default function FellowshipTrackFormPage() {
           </div>
           <p className="mt-8 text-center">
             <Link to={trackPath} className="text-sm font-semibold text-slate-600 hover:text-[#FF6B5C]">
-              ← Back to programme
+              ← Back to program
             </Link>
           </p>
         </div>
@@ -109,7 +109,7 @@ export default function FellowshipTrackFormPage() {
       <main className="min-h-screen overflow-x-hidden bg-[#F4F6F8] px-6 pb-16 pt-28 text-[#0F172A]">
         <div className="mx-auto max-w-lg text-center">
           <h1 className="font-serif text-2xl font-semibold text-slate-900">{programme.title}</h1>
-          <p className="mt-4 text-slate-600">Applications are not open yet for this programme.</p>
+          <p className="mt-4 text-slate-600">Applications are not open yet for this program.</p>
           <Link
             to={trackPath}
             className="mt-6 inline-block font-semibold text-[#FF6B5C] hover:underline"
@@ -131,7 +131,7 @@ export default function FellowshipTrackFormPage() {
             <p className="mt-4 text-base leading-relaxed text-slate-600">
               Application for this track. Add <span className="font-mono text-sm text-slate-700">externalFormUrl</span>{' '}
               in <span className="font-mono text-sm text-slate-700">fellowshipTracks.js</span> to redirect here, or publish
-              a programme with the same slug in admin to use the built-in form.
+              a program with the same slug in admin to use the built-in form.
             </p>
           </div>
         </section>
@@ -169,7 +169,7 @@ export default function FellowshipTrackFormPage() {
           {loadError || 'No application form is published for this URL yet.'}
         </p>
         <Link to="/programmes" className="mt-6 inline-block font-semibold text-[#FF6B5C] hover:underline">
-          ← Browse programmes
+          ← Browse programs
         </Link>
       </div>
     </main>

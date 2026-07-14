@@ -28,7 +28,7 @@ export default function FellowshipTrackPage() {
         if (!cancelled) setApiProgramme(data ?? null);
       } catch (e) {
         if (!cancelled) {
-          setApiError(e.message || 'Could not load programme');
+          setApiError(e.message || 'Could not load program');
           setApiProgramme(null);
         }
       }
@@ -63,12 +63,12 @@ export default function FellowshipTrackPage() {
       return (
         <main className="min-h-screen bg-[#F4F6F8] px-6 pb-16 pt-28 text-slate-900">
           <div className="mx-auto max-w-lg text-center">
-            <h1 className="font-serif text-2xl font-semibold">Programme not found</h1>
+            <h1 className="font-serif text-2xl font-semibold">Program not found</h1>
             <p className="mt-3 text-slate-600">
-              {apiError || 'There is no published programme at this address.'}
+              {apiError || 'There is no published program at this address.'}
             </p>
             <Link to="/programmes" className="mt-6 inline-block font-semibold text-[#FF6B5C] hover:underline">
-              ← Browse programmes
+              ← Browse programs
             </Link>
           </div>
         </main>
@@ -93,7 +93,7 @@ export default function FellowshipTrackPage() {
             aria-hidden
           />
           <div className="relative mx-auto max-w-4xl px-6 pb-14 pt-28 sm:pt-32 md:pt-36">
-            <p className="text-[11px] tracking-[0.22em] text-white/60">REACT Programme</p>
+            <p className="text-[11px] tracking-[0.22em] text-white/60">REACT Program</p>
             <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-5xl md:text-6xl">
               {apiProgramme.title}
             </h1>
@@ -112,14 +112,14 @@ export default function FellowshipTrackPage() {
               to="/programmes"
               className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
             >
-              ← Back to all programmes
+              ← Back to all programs
             </Link>
           </div>
 
           <ProgrammeCard programme={apiProgramme} selected variant="detail" />
 
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
-            <p className="font-semibold text-slate-900">Apply to this programme</p>
+            <p className="font-semibold text-slate-900">Apply to this program</p>
             <p className="mt-2 text-sm text-slate-600">Applications are on the dedicated form page for this track.</p>
             <Link
               to={formsPath}
@@ -184,7 +184,7 @@ export default function FellowshipTrackPage() {
             The journey
           </h2>
           <p className="mt-2 text-sm text-slate-500">
-            Milestone timeline — dates are placeholders until the team updates them.
+            Milestone timeline. Dates are placeholders until the team updates them.
           </p>
           <ol className="relative mt-8 space-y-0 border-l border-slate-200 pl-8">
             {track.milestones.map((m, i) => (

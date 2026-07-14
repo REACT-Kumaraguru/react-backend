@@ -1,10 +1,5 @@
-import ShrimpFeederMainApp from "../../components/projectCom/shrimpfeeder-main/src/App.jsx";
-import "../../components/projectCom/shrimpfeeder-main/src/index.css";
+import ShrimpFeeder from "../../components/projectCom/shrimpfeeder/ShrimpFeeder.page.jsx";
 
 export default function ShrimpFeederMain() {
-  return (
-    <div className="shrimpfeeder-page">
-      <ShrimpFeederMainApp />
-    </div>
-  );
+  return <ShrimpFeeder />;
 }

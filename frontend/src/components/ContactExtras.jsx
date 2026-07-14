@@ -2,11 +2,10 @@ import React from "react";
 import { MapPin, PhoneCall } from "lucide-react";
 
 const keyContacts = [
-  { role: "Academic Coordinator", phone: "+91 95910 22163" },
-  { role: "Program Lead", phone: "+91 9594260209" },
-  { role: "Admin Lead", phone: "+91 90801 97843" },
-  { role: "Relationship Coordinator", phone: "+91 90804 99916" },
-  { role: "Alumni Coordinator", phone: "+91 94442 83430" },
+  { role: "Academic Coordinator", name: "Avanthikaa K A", phone: "+91 91235 60342" },
+  { role: "Program Lead", name: "Narmatha K", phone: "+91 94865 00307" },
+  { role: "Admin Lead", name: "Brathikan V M", phone: "+91 90801 97843" },
+  { role: "Alumni Coordinator", name: "Krisnan K", phone: "+91 93856 95977" },
 ];
 
 const ContactExtras = () => {
@@ -53,7 +52,8 @@ const ContactExtras = () => {
                   className="flex items-center justify-between p-4 rounded-xl bg-gray-50 hover:bg-gray-100 transition"
                 >
                   <div>
-                    <p className="text-gray-900 font-medium">{contact.role}</p>
+                    <p className=" font-bold uppercase tracking-wide text-gray-1000">{contact.name}</p>
+                    <p className="text-gray-500 font-semibold">{contact.role}</p>
                     <p className="text-sm text-gray-500">Available during office hours</p>
                   </div>
 

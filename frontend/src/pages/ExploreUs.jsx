@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import ExploreHero from "../components/ExploreCom/ExploreHero";
 import ExploreTabs from "../components/ExploreCom/ExploreTabs";
@@ -102,7 +102,6 @@ const events = [
 /* ------------------ EVENTS SECTION ------------------ */
 const EventsSection = () => {
   const [tab, setTab] = useState("Upcoming");
-  const navigate = useNavigate();
 
   const filteredEvents =
     tab === "Upcoming"
@@ -175,16 +174,6 @@ const EventsSection = () => {
             <p className="text-slate-700 text-sm leading-relaxed mb-6">
               {event.desc}
             </p>
-
-            {/* Action */}
-            {event.title.toLowerCase().includes("hackathon") && (
-              <button
-                onClick={() => navigate("/solve4purpose/problems")}
-                className="bg-black text-white px-5 py-2 rounded-md text-sm hover:bg-slate-800 transition mt-2"
-              >
-                View Problem Statements →
-              </button>
-            )}
           </div>
         ))}
       </div>
