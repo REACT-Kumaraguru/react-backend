@@ -1,6 +1,13 @@
-@layer  base  {
-.flowsync-page {
-    --blue: #0A6CFF;
+/* ============================================================
+   FlowSync — embedded styles (auto-scoped under .flowsync-page)
+   Generated from D:/FlowSync/src/index.css. Every selector is
+   prefixed with .flowsync-page; :root tokens live on the wrapper;
+   keyframes are renamed flw-* to avoid collisions; @tailwind /
+   @layer wrappers are removed (host provides Tailwind).
+   font-size:16px pins rem sizing (host sets html{font-size:118%}).
+   ============================================================ */
+.flowsync-page { font-size: 16px; }
+.flowsync-page { --blue: #0A6CFF;
     --blue-deep: #0A4FCC;
     --cyan: #22D3EE;
     --ink: #0B1220;
@@ -30,39 +37,20 @@
     --ease-soft: cubic-bezier(.4,0,.2,1);
     --maxw: 1280px;
     --gut: clamp(20px,5vw,80px);
-    --nav-h: 76px;
-
-    /*
-     * CRITICAL FIX: The global index.css sets html { font-size: 118% },
-     * which inflates all rem/clamp values inside this page in production.
-     * Resetting font-size to 16px here ensures the project renders exactly
-     * as designed (matching localhost).
-     */
-    font-size: 16px;
-  }
+    --nav-h: 76px; }
 .flowsync-page * { box-sizing: border-box; }
 .flowsync-page { scroll-behavior: auto; }
-.flowsync-page {
-    margin: 0;
+.flowsync-page { margin: 0;
     font-family: var(--body);
     background: var(--bg);
     color: var(--ink);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+    overflow-x: hidden; }
 .flowsync-page img { display: block; max-width: 100%; }
 .flowsync-page a { color: inherit; text-decoration: none; }
-/*
- * Tailwind v4 preflight strips h1–h4 sizing globally.
- * Re-declare them scoped inside .flowsync-page so the project
- * heading hierarchy works correctly in production.
- */
 .flowsync-page h1, .flowsync-page h2, .flowsync-page h3, .flowsync-page h4 { font-family: var(--display); font-weight: 600; line-height: 1.05; letter-spacing: -.025em; color: var(--ink); }
-}
-
-@layer  components  {
 .flowsync-page .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gut); }
 .flowsync-page .display { font-size: clamp(2.8rem,7vw,6rem); font-family: var(--display); font-weight: 600; letter-spacing: -.04em; line-height: .95; }
 .flowsync-page .h-xl { font-size: clamp(2.1rem,4.6vw,3.7rem); letter-spacing: -.03em; }
@@ -120,19 +108,41 @@
 .flowsync-page [data-stagger].in > * { opacity: 1; transform: none; }
 .flowsync-page .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(10,108,255,.08); border: 1px solid rgba(10,108,255,.18); color: var(--blue-deep); font-family: var(--mono); font-size: .74rem; }
 .flowsync-page .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--success); position: relative; flex: none; }
-.flowsync-page .dot-live::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--success); animation:flw-pulse 2s var(--ease-soft) infinite; }
+.flowsync-page .dot-live::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--success); animation: flw-pulse 2s var(--ease-soft) infinite; }
 @keyframes flw-pulse { from { transform: scale(.6); opacity: .9; } to { transform: scale(2); opacity: 0; } }
 .flowsync-page .hero { position: relative; overflow: hidden; padding-top: calc(var(--nav-h) + clamp(30px,6vw,70px)); padding-bottom: clamp(40px,7vw,90px); }
 .flowsync-page .hero-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .flowsync-page .mesh-blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
-.flowsync-page .mesh-blob.m1 { width: 48vw; height: 48vw; left: -12vw; top: -16vw; background: radial-gradient(circle at 40% 40%,rgba(10,108,255,.5),transparent 68%); animation:flw-md1 19s var(--ease-soft) infinite alternate; }
-.flowsync-page .mesh-blob.m2 { width: 40vw; height: 40vw; right: -12vw; top: 0; background: radial-gradient(circle,rgba(34,211,238,.42),transparent 70%); animation:flw-md2 23s var(--ease-soft) infinite alternate; }
-.flowsync-page .mesh-blob.m3 { width: 32vw; height: 32vw; left: 34vw; bottom: -18vw; background: radial-gradient(circle,rgba(59,141,255,.32),transparent 70%); animation:flw-md3 21s var(--ease-soft) infinite alternate; }
+.flowsync-page .mesh-blob.m1 { width: 48vw; height: 48vw; left: -12vw; top: -16vw; background: radial-gradient(circle at 40% 40%,rgba(10,108,255,.5),transparent 68%); animation: flw-md1 19s var(--ease-soft) infinite alternate; }
+.flowsync-page .mesh-blob.m2 { width: 40vw; height: 40vw; right: -12vw; top: 0; background: radial-gradient(circle,rgba(34,211,238,.42),transparent 70%); animation: flw-md2 23s var(--ease-soft) infinite alternate; }
+.flowsync-page .mesh-blob.m3 { width: 32vw; height: 32vw; left: 34vw; bottom: -18vw; background: radial-gradient(circle,rgba(59,141,255,.32),transparent 70%); animation: flw-md3 21s var(--ease-soft) infinite alternate; }
 @keyframes flw-md1 { to { transform: translate(7vw,5vw) scale(1.12); } }
 @keyframes flw-md2 { to { transform: translate(-6vw,5vw) scale(1.1); } }
 @keyframes flw-md3 { to { transform: translate(5vw,-5vw) scale(1.15); } }
 .flowsync-page .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.04fr .96fr; gap: clamp(24px,4vw,56px); align-items: center; }
-.flowsync-page .hero-copy .eyebrow { margin-bottom: 22px; }
+@keyframes flw-heroEntranceCinematic {
+    0% { opacity: 0; transform: translateY(50px) scale(0.95); filter: blur(8px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+.flowsync-page .hero-copy > * { opacity: 0;
+    animation: flw-heroEntranceCinematic 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity, filter; }
+.flowsync-page .hero-copy > *:nth-child(1) { animation-delay: 0s; }
+.flowsync-page /* Eyebrow */
+  .hero-copy > *:nth-child(2) { animation-delay: 0.1s; animation-duration: 1.4s; }
+.flowsync-page /* Title */
+  .hero-copy > *:nth-child(3) { animation-delay: 0.25s; }
+.flowsync-page /* Sub-heading */
+  .hero-copy > *:nth-child(4) { animation-delay: 0.35s; }
+.flowsync-page /* Lead */
+  .hero-copy > *:nth-child(5) { animation-delay: 0.45s; }
+.flowsync-page /* Sec-line */
+  .hero-copy > *:nth-child(6) { animation-delay: 0.55s; }
+.flowsync-page /* Actions */
+  .hero-copy > *:nth-child(7) { animation-delay: 0.65s; }
+.flowsync-page /* Trust */
+
+  .hero-copy .eyebrow { margin-bottom: 22px; }
 .flowsync-page .hero-copy .display { margin-bottom: 10px; }
 .flowsync-page .hero-sub { font-family: var(--display); font-weight: 500; font-size: clamp(1.2rem,2.4vw,1.9rem); color: var(--ink-2); margin-bottom: 22px; line-height: 1.1; }
 .flowsync-page .hero-copy .lead { max-width: 48ch; }
@@ -143,7 +153,7 @@
 .flowsync-page .stage { position: relative; min-height: clamp(420px,46vw,560px); }
 .flowsync-page .orb-wrap { position: absolute; inset: 0; display: grid; place-items: center; }
 .flowsync-page #orb { width: min(100%,520px); height: min(100%,520px); max-height: 520px; }
-.flowsync-page .orb-ring { position: absolute; width: min(86%,440px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(10,108,255,.16); left: 50%; top: 50%; transform: translate(-50%,-50%); animation:flw-spin 40s linear infinite; }
+.flowsync-page .orb-ring { position: absolute; width: min(86%,440px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(10,108,255,.16); left: 50%; top: 50%; transform: translate(-50%,-50%); animation: flw-spin 40s linear infinite; }
 .flowsync-page .orb-ring.r2 { width: min(64%,330px); border-color: rgba(34,211,238,.18); animation-duration: 30s; animation-direction: reverse; }
 @keyframes flw-spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
 .flowsync-page .float { position: absolute; z-index: 3; }
@@ -157,7 +167,7 @@
 .flowsync-page .dash-card .stat .l { font-family: var(--mono); font-size: .6rem; color: var(--slate); margin-top: 3px; }
 .flowsync-page .wear-card { width: min(248px,56%); left: -5%; bottom: 4%; border-radius: 18px; overflow: hidden; box-shadow: var(--sh-lg); border: 1px solid var(--glass-line); }
 .flowsync-page .wear-card .cap { position: absolute; left: 12px; bottom: 10px; font-family: var(--mono); font-size: .62rem; color: #cfe0ff; background: rgba(11,18,32,.5); padding: 4px 9px; border-radius: 7px; backdrop-filter: blur(4px); }
-.flowsync-page .chip-live { left: 6%; top: 10%; padding: 8px 13px; border-radius: 999px; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; }
+.flowsync-page .chip-live { left: -6%; top: 10%; padding: 8px 13px; border-radius: 999px; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; }
 .flowsync-page .cmp { position: relative; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-lg); aspect-ratio: 16/10; background: #fff; border: 1px solid var(--line-2); user-select: none; }
 .flowsync-page .cmp-panel { position: absolute; inset: 0; padding: 26px; display: flex; flex-direction: column; gap: 14px; }
 .flowsync-page .cmp-bottom { background: linear-gradient(160deg,#fff,#eef4fb); }
@@ -191,7 +201,7 @@
 .flowsync-page .bcard.wide { grid-column: span 2; }
 .flowsync-page .glowedge { position: absolute; inset: 0; border-radius: var(--r-lg); pointer-events: none; }
 .flowsync-page .mini-live { display: flex; align-items: flex-end; gap: 4px; height: 40px; margin-top: 18px; }
-.flowsync-page .mini-live i { flex: 1; background: linear-gradient(var(--blue),var(--cyan)); border-radius: 3px; opacity: .85; animation:flw-eq 1.4s var(--ease-soft) infinite alternate; }
+.flowsync-page .mini-live i { flex: 1; background: linear-gradient(var(--blue),var(--cyan)); border-radius: 3px; opacity: .85; animation: flw-eq 1.4s var(--ease-soft) infinite alternate; }
 .flowsync-page .mini-live i:nth-child(2) { animation-delay: .15s; }
 .flowsync-page .mini-live i:nth-child(3) { animation-delay: .3s; }
 .flowsync-page .mini-live i:nth-child(4) { animation-delay: .45s; }
@@ -268,57 +278,55 @@
 .flowsync-page .foot-col a { font-size: .93rem; color: #9FB0C7; transition: color .25s var(--ease), padding-left .25s var(--ease); }
 .flowsync-page .foot-col a:hover { color: var(--cyan); padding-left: 5px; }
 .flowsync-page .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding-block: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: .84rem; color: #5F728E; }
-}
-@layer  utilities  {
-@media  (max-width: 1000px)  {
+@media (max-width: 1000px) {
 .flowsync-page .footer-top { grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
 .flowsync-page .foot-brand-col { grid-column: 1 / -1; }
 }
-@media  (max-width: 900px)  {
+@media (max-width: 900px) {
 .flowsync-page .bento { grid-template-columns: 1fr 1fr; }
 .flowsync-page .bcard.wide { grid-column: span 2; }
 }
-@media  (max-width: 860px)  {
+@media (max-width: 860px) {
 .flowsync-page .nav-links, .flowsync-page .nav-cta { display: none; }
 .flowsync-page .burger { display: block; }
 .flowsync-page .grid-2, .flowsync-page .hero-grid { grid-template-columns: 1fr; }
 .flowsync-page .stage { min-height: 440px; margin-top: 10px; }
 }
-@media  (max-width: 760px)  {
+@media (max-width: 760px) {
 .flowsync-page .board { min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 54px 16px 16px; }
 .flowsync-page .dcard { position: relative !important; inset: auto !important; width: 100% !important; cursor: default; }
 .flowsync-page .team-grid { grid-template-columns: 1fr 1fr; }
 }
-@media  (max-width: 560px)  {
+@media (max-width: 560px) {
 .flowsync-page { font-size: 16px; }
 .flowsync-page .bento { grid-template-columns: 1fr; }
 .flowsync-page .bcard.wide { grid-column: span 1; }
 .flowsync-page .footer-top { grid-template-columns: 1fr 1fr; }
 }
-@media  (prefers-reduced-motion: reduce)  {
+@media (prefers-reduced-motion: reduce) {
 .flowsync-page { scroll-behavior: auto; }
-.flowsync-page *, .flowsync-page *::before, .flowsync-page *::after { animation:none !important; transition: none !important; }
+.flowsync-page *, .flowsync-page *::before, .flowsync-page *::after { animation: none !important; transition: none !important; }
 .flowsync-page [data-reveal], .flowsync-page [data-stagger] > * { opacity: 1 !important; transform: none !important; }
 }
-}
-/* ============================================================
+.flowsync-page /* ============================================================
    SUBPAGE STYLES (How It Works / Benefits / Applications)
    ============================================================ */
+
 /* ----- shared subhero ----- */
-.flowsync-page .subhero { position: relative; overflow: hidden; padding-top: calc(var(--nav-h) + clamp(46px,8vw,100px)); padding-bottom: clamp(20px,4vw,40px); }
+.subhero { position: relative; overflow: hidden; padding-top: calc(var(--nav-h) + clamp(46px,8vw,100px)); padding-bottom: clamp(20px,4vw,40px); }
 .flowsync-page .subhero-bg { position: absolute; inset: 0; z-index: 0; }
 .flowsync-page .subhero-bg .b { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; }
-.flowsync-page .subhero-bg .b1 { width: 42vw; height: 42vw; right: -12vw; top: -16vw; background: radial-gradient(circle,rgba(10,108,255,.45),transparent 70%); animation:flw-subheroDrift 20s var(--ease-soft) infinite alternate; }
-.flowsync-page .subhero-bg .b2 { width: 32vw; height: 32vw; left: -10vw; bottom: -18vw; background: radial-gradient(circle,rgba(34,211,238,.32),transparent 70%); animation:flw-subheroDrift 24s var(--ease-soft) .6s infinite alternate; }
+.flowsync-page .subhero-bg .b1 { width: 42vw; height: 42vw; right: -12vw; top: -16vw; background: radial-gradient(circle,rgba(10,108,255,.45),transparent 70%); animation: flw-subheroDrift 20s var(--ease-soft) infinite alternate; }
+.flowsync-page .subhero-bg .b2 { width: 32vw; height: 32vw; left: -10vw; bottom: -18vw; background: radial-gradient(circle,rgba(34,211,238,.32),transparent 70%); animation: flw-subheroDrift 24s var(--ease-soft) .6s infinite alternate; }
 @keyframes flw-subheroDrift { to { transform: translate(4vw,4vw) scale(1.12); } }
-@media  (prefers-reduced-motion: reduce)  {
-.flowsync-page .subhero-bg .b { animation:none; }
+@media (prefers-reduced-motion: reduce) {
+.flowsync-page .subhero-bg .b { animation: none; }
 }
 .flowsync-page .subhero-inner { position: relative; z-index: 2; max-width: 62ch; }
 .flowsync-page .subhero .display { font-size: clamp(2.4rem,5.6vw,4.4rem); margin: 18px 0 20px; }
 .flowsync-page .cta-band { text-align: center; }
-/* ===== PINNED TIMELINE (How It Works) ===== */
-.flowsync-page .pin { position: relative; }
+.flowsync-page /* ===== PINNED TIMELINE (How It Works) ===== */
+.pin { position: relative; }
 .flowsync-page .pin-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
 .flowsync-page .pin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,72px); align-items: center; width: 100%; }
 .flowsync-page .pin-left .step-tag { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; color: var(--blue); margin: 22px 0 14px; }
@@ -342,7 +350,7 @@
 .flowsync-page .fnode.on .ring { background: var(--grad); color: #fff; border-color: transparent; box-shadow: var(--glow); transform: scale(1.06); }
 .flowsync-page .fnode.on .lab b { color: var(--blue); }
 .flowsync-page .fnode .lab .fdesc { display: none; }
-@media  (max-width: 860px)  {
+@media (max-width: 860px) {
 .flowsync-page .pin { height: auto !important; }
 .flowsync-page .pin-sticky { position: static; height: auto; padding-block: 40px; }
 .flowsync-page .pin-grid { grid-template-columns: 1fr; gap: 30px; }
@@ -353,8 +361,8 @@
 .flowsync-page .fnode .lab b { color: var(--ink) !important; }
 .flowsync-page .fnode .lab .fdesc { display: block; color: var(--slate); font-family: var(--body); font-size: .92rem; margin-top: 4px; max-width: 42ch; }
 }
-/* ===== TECHNOLOGY ===== */
-.flowsync-page .tech-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: clamp(34px,5vw,52px); }
+.flowsync-page /* ===== TECHNOLOGY ===== */
+.tech-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: clamp(34px,5vw,52px); }
 .flowsync-page .tech-card { padding: 28px; position: relative; overflow: hidden; }
 .flowsync-page .tech-card .ic { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; background: rgba(10,108,255,.08); color: var(--blue); margin-bottom: 18px; transition: all .4s var(--ease); }
 .flowsync-page .tech-card:hover .ic { background: var(--grad); color: #fff; box-shadow: var(--glow); }
@@ -362,14 +370,14 @@
 .flowsync-page .tech-card h3 { font-size: 1.18rem; margin-bottom: 7px; }
 .flowsync-page .tech-card p { color: var(--slate); font-size: .95rem; line-height: 1.5; }
 .flowsync-page .tech-card .no { position: absolute; top: 20px; right: 22px; font-family: var(--mono); font-size: .74rem; color: var(--slate-2); }
-@media  (max-width: 860px)  {
+@media (max-width: 860px) {
 .flowsync-page .tech-grid { grid-template-columns: 1fr 1fr; }
 }
-@media  (max-width: 560px)  {
+@media (max-width: 560px) {
 .flowsync-page .tech-grid { grid-template-columns: 1fr; }
 }
-/* ===== ARCHITECTURE SHOWCASE ===== */
-.flowsync-page .arch { background: var(--ink); color: #C7D6EC; position: relative; overflow: hidden; }
+.flowsync-page /* ===== ARCHITECTURE SHOWCASE ===== */
+.arch { background: var(--ink); color: #C7D6EC; position: relative; overflow: hidden; }
 .flowsync-page .arch .eyebrow { color: var(--cyan); }
 .flowsync-page .arch .eyebrow::before { background: var(--cyan); box-shadow: 0 0 0 4px rgba(34,211,238,.18); }
 .flowsync-page .arch h2 { color: #fff; }
@@ -385,14 +393,14 @@
 .flowsync-page .arch-two .acc { padding: 14px 18px; background: #0a1020; }
 .flowsync-page .arch-two .acc b { font-family: var(--display); color: #fff; font-size: .98rem; display: block; }
 .flowsync-page .arch-two .acc span { font-family: var(--mono); font-size: .66rem; color: #7F92AC; }
-@media  (max-width: 760px)  {
+@media (max-width: 760px) {
 .flowsync-page .arch-two { grid-template-columns: 1fr; }
 }
-/* ===== BENEFITS ===== */
-.flowsync-page .stat-strip { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-top: 46px; position: relative; z-index: 2; }
+.flowsync-page /* ===== BENEFITS ===== */
+.stat-strip { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-top: 46px; position: relative; z-index: 2; }
 .flowsync-page .stat-strip .s .k { font-family: var(--display); font-weight: 600; font-size: clamp(2rem,3.4vw,2.8rem); letter-spacing: -.03em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; line-height: 1; }
 .flowsync-page .stat-strip .s p { font-family: var(--mono); font-size: .72rem; color: var(--slate); letter-spacing: .03em; margin-top: 8px; }
-@media  (max-width: 680px)  {
+@media (max-width: 680px) {
 .flowsync-page .stat-strip { grid-template-columns: 1fr 1fr; gap: 26px; }
 }
 .flowsync-page .brow { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px,5vw,70px); align-items: center; padding-block: clamp(46px,6vw,80px); }
@@ -426,12 +434,12 @@
 .flowsync-page .clk i { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--blue); position: absolute; bottom: 14px; }
 .flowsync-page .down-bars { display: flex; gap: 7px; align-items: flex-end; height: 80px; flex: 1; }
 .flowsync-page .down-bars b { flex: 1; background: linear-gradient(var(--cyan),var(--blue)); border-radius: 5px 5px 0 0; height: var(--h); opacity: .85; }
-@media  (max-width: 860px)  {
+@media (max-width: 860px) {
 .flowsync-page .brow { grid-template-columns: 1fr; gap: 28px; }
 .flowsync-page .brow:nth-child(even) .btext { order: 0; }
 }
-/* ===== APPLICATIONS ===== */
-.flowsync-page .feature-img { margin-top: clamp(30px,4vw,46px); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--sh-lg); border: 1px solid var(--line-2); background: #fff; position: relative; }
+.flowsync-page /* ===== APPLICATIONS ===== */
+.feature-img { margin-top: clamp(30px,4vw,46px); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--sh-lg); border: 1px solid var(--line-2); background: #fff; position: relative; }
 .flowsync-page .feature-img img { width: 100%; display: block; }
 .flowsync-page .app-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 18px; margin-top: clamp(32px,4vw,52px); }
 .flowsync-page .app-tile { grid-column: span 2; position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; color: #fff; isolation: isolate; box-shadow: var(--sh); transition: transform .45s var(--ease),box-shadow .45s var(--ease); }
@@ -449,22 +457,15 @@
 .flowsync-page .app-tile .arrow { position: absolute; bottom: 26px; right: 26px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); display: grid; place-items: center; opacity: 0; transform: translateX(-6px); transition: all .45s var(--ease); }
 .flowsync-page .app-tile:hover .arrow { opacity: 1; transform: none; }
 .flowsync-page .app-tile .arrow svg { width: 16px; height: 16px; }
-@media  (hover: none)  {
+@media (hover: none) {
 .flowsync-page .app-tile .desc { max-height: 120px; opacity: 1; margin-top: 10px; transform: none; }
 .flowsync-page .app-tile .arrow { opacity: 1; transform: none; }
 }
-@media  (max-width: 900px)  {
+@media (max-width: 900px) {
 .flowsync-page .app-grid { grid-template-columns: repeat(2,1fr); }
 .flowsync-page .app-tile, .flowsync-page .app-tile.lg { grid-column: span 1; }
 }
-@media  (max-width: 520px)  {
+@media (max-width: 520px) {
 .flowsync-page .app-grid { grid-template-columns: 1fr; }
 .flowsync-page .app-tile, .flowsync-page .app-tile.lg { grid-column: span 1; min-height: 240px; }
-}
-/* Scoped-safe override: this page uses the Tailwind `font-mono` utility
-   (which other, unrelated pages in the app also use with the site default
-   monospace stack) so we override it only inside .flowsync-page instead of
-   touching the shared --font-mono theme token globally. */
-.flowsync-page .font-mono {
-  font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }

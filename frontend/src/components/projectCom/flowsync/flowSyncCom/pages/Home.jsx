@@ -112,7 +112,7 @@ function ComparisonTiles({ good = false }) {
 
 function CompareSection() {
   return (
-    <section className="section-pad">
+    <section id="what-is-flowsync" className="section-pad">
       <div className="wrap">
         <div className="grid-2">
           <div data-reveal="left">
@@ -285,8 +285,8 @@ function Spotlight() {
           <p>FlowSync represents a step toward smarter healthcare operations by combining connected technologies, operational intelligence, and data-driven insights into a unified platform.</p>
           <p>Through continuous innovation and intelligent healthcare solutions, FlowSync aims to support more efficient workflows, enhanced operational visibility, and improved healthcare experiences.</p>
           <div className="spot-actions">
-            <a href="mailto:react@kct.ac.in" className="btn btn-primary btn-lg">Request a Demo <ArrowIcon /></a>
-            <a href="mailto:react@kct.ac.in" className="btn btn-ghost btn-lg">Contact Us</a>
+            <a href="mailto:flowsync1984@gmail.com" className="btn btn-primary btn-lg">Request a Demo <ArrowIcon /></a>
+            <a href="mailto:flowsync1984@gmail.com" className="btn btn-ghost btn-lg">Contact Us</a>
           </div>
         </div>
       </div>

@@ -552,8 +552,8 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   const isActive = (href) => {
-    const path = href.split('#')[0] || '/';
-    if (path === '/') return pathname === '/' && !href.includes('#');
+    const path = href.split('#')[0] || '/projects/flowsync/';
+    if (path === '/projects/flowsync/') return pathname === '/projects/flowsync/' && !href.includes('#');
     return pathname === path;
   };
   return (
@@ -587,10 +587,9 @@ export function Nav() {
 
 export function Footer() {
   const columns = [
-    ['Platform', [['What is FlowSync', '/#features'], ['How It Works', '/projects/flowsync/how-it-works'], ['Features', '/projects/flowsync/#features'], ['Technology', '/how-it-works#technology']]],
-    ['Solutions', [['Hospitals', '/applications'], ['OPD', '/applications'], ['Diagnostics', '/applications'], ['Emergency', '/applications'], ['Networks', '/applications']]],
-    ['Company', [['About', '/'], ['Careers', '#'], ['News', '#'], ['Contact', '/#demo']]],
-    ['Legal', [['Privacy', '#'], ['Terms', '#'], ['Security', '#'], ['Compliance', '#']]],
+    ['Platform', [['What is FlowSync', '/projects/flowsync/#what-is-flowsync'], ['How It Works', '/projects/flowsync/how-it-works'], ['Features', '/projects/flowsync/#features'], ['Technology', '/projects/flowsync/how-it-works#how']]],
+    ['Company', [['About', null], ['Careers', null], ['News', null], ['Contact', null]]],
+    ['Legal', [['Privacy', null], ['Terms', null], ['Security', null], ['Compliance', null]]],
   ];
   return (
     <footer className="footer">
@@ -600,6 +599,7 @@ export function Footer() {
           <div className="foot-brand-col">
             <div className="foot-brand"><Logo small />FlowSync</div>
             <p className="foot-desc">Smarter healthcare operations through connected intelligence.</p>
+            <p className="foot-desc">+91 94443 45673<br/>flowsync1984@gmail.com</p>
           </div>
           {columns.map(([title, links]) => (
             <div className="foot-col" key={title}>
@@ -607,7 +607,9 @@ export function Footer() {
               <ul>
                 {links.map(([label, href]) => (
                   <li key={label}>
-                    {href === '#'
+                    {href === null
+                      ? <span>{label}</span>
+                      : href === '#'
                       ? <a href="#">{label}</a>
                       : <Link to={href}>{label}</Link>}
                   </li>
@@ -618,7 +620,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>Copyright 2026 FlowSync. All rights reserved.</span>
-          <span>react@kct.ac.in</span>
+          <span>flowsync1984@gmail.com</span>
         </div>
       </div>
     </footer>
