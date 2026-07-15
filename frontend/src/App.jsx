@@ -83,6 +83,7 @@ const ShrimpFeederMain = React.lazy(() => import('./pages/projects/ShrimpFeederM
 const FlowSyncMain = React.lazy(() => import('./pages/projects/FlowSyncMain'));
 const VRSimulatorMain = React.lazy(() => import('./pages/projects/VRSimulatorMain'));
 const TherbelMain = React.lazy(() => import('./pages/projects/TherbelMain'));
+const RetinoVRMain = React.lazy(() => import('./pages/projects/RetinoVRMain'));
 
 // =====================================================
 // AppContent handles conditional layout rendering
@@ -110,6 +111,7 @@ function AppContent() {
   const isFlowSyncPage = location.pathname.startsWith('/projects/flowsync');
   const isVRSimulatorPage = location.pathname === '/projects/vrsimulator';
   const isTherbelPage = location.pathname === '/projects/therbel';
+  const isRetinoVRPage = location.pathname.toLowerCase().startsWith('/projects/retinovr');
   const isWorkplace = location.pathname.startsWith('/workplace');
 
   return (
@@ -117,7 +119,7 @@ function AppContent() {
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isWorkplace && <Navbar />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && <Navbar />}
 
       <Routes>
 
@@ -242,6 +244,7 @@ function AppContent() {
         <Route path="/projects/flowsync/*" element={<StandaloneProject><FlowSyncMain /></StandaloneProject>} />
         <Route path="/projects/vrsimulator" element={<StandaloneProject><VRSimulatorMain /></StandaloneProject>} />
         <Route path="/projects/therbel" element={<StandaloneProject><TherbelMain /></StandaloneProject>} />
+        <Route path="/projects/RetinoVR" element={<StandaloneProject><RetinoVRMain /></StandaloneProject>} />
 
         {/* ================= Fallback ================= */}
         <Route path="*" element={<Error404 />} />
@@ -249,7 +252,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isWorkplace && <Footer />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && <Footer />}
     </>
   );
 }

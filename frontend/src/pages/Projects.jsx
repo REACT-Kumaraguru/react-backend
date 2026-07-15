@@ -98,6 +98,15 @@ const PROJECTS = [
     website: '#',
     accent: '#65a30d', lightBg: '#f7fee7', Icon: Microscope,
   },
+  {
+    id: 11, number: '11',
+    title: 'VR Retinoscopy Training Simulator',
+    domain: 'Education and Livelihood',
+    tags: ['SDG 4 – Quality Education', 'SDG 3 – Good Health & Well-being'],
+    description: 'An immersive VR platform that lets ophthalmology residents practise retinoscopy on unlimited, realistic cases — building diagnostic confidence in a risk-free environment and helping reduce preventable blindness.',
+    website: '/projects/RetinoVR',
+    accent: '#0891b2', lightBg: '#ecfeff', Icon: Monitor,
+  },
 ];
 
 // ─── Bento layout: column spans per card ─────────────────────────────────────
@@ -106,7 +115,7 @@ const PROJECTS = [
 //   Row 3 → [04 ×2] [05 ×1]         = 3 cols
 //   Row 4 → [06 ×1] [07 ×1] [08 ×1] = 3 cols
 //   Row 5 → [09 ×2] [10 ×1]         = 3 cols
-const CARD_SPANS = [1, 1, 2, 2, 1, 1, 1, 1, 2, 1];
+const CARD_SPANS = [1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 2];
 
 // ─── Reduced-motion accessibility hook ────────────────────────────────────────
 function usePrefersReducedMotion() {
