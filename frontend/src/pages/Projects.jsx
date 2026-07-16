@@ -50,7 +50,7 @@ const PROJECTS = [
     domain: 'Education and Livelihood',
     tags: ['SDG 4 – Quality Education', 'SDG 3 – Good Health & Well-being'],
     description: 'A virtual reality training platform that simulates retinoscopy procedures, allowing medical students and ophthalmology trainees to practise refraction and eye examination skills in a realistic, risk-free environment without the need for real patients.',
-    website: '/projects/vrsimulator',
+    website: '/projects/retinovr',
     accent: '#7c3aed', lightBg: '#faf5ff', Icon: Monitor,
   },
   {

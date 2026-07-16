@@ -126,7 +126,7 @@ function Nav() {
           <div className="size-8 rounded-md bg-gradient-to-br from-[var(--cyan-glow)] to-[var(--vr-blue)] flex items-center justify-center">
             <Eye className="size-4 text-[#02060A]" />
           </div>
-          <span className="font-display text-xl tracking-tight">Visio<span className="text-[var(--cyan-glow)]">VR</span></span>
+          <span className="font-display text-xl tracking-tight">Retino<span className="text-[var(--cyan-glow)]">VR</span></span>
         </a>
         <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-9 text-sm text-white/70">
           {links.map((l) => (
@@ -843,7 +843,7 @@ function Contact() {
             <div className="size-6 rounded-md bg-gradient-to-br from-[var(--cyan-glow)] to-[var(--vr-blue)] flex items-center justify-center">
               <Eye className="size-3 text-[#02060A]" />
             </div>
-            <span>© {new Date().getFullYear()} VisioVR. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} RetinoVR. All rights reserved.</span>
           </div>
           <div className="flex items-center gap-6">
             <a href="#" className="hover:text-white transition-colors">Privacy</a>
