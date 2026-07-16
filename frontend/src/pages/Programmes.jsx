@@ -81,9 +81,9 @@ const programmes = [
   {
     id: 'social-impact-fellowship',
     number: '02',
-    title: 'Diploma in Social Impact',
+    title: 'Diploma in Social Entrepreneurship',
     duration: '1 Year',
-    credential: 'Diploma in Social Innovation',
+    credential: 'Diploma in Social Entrepreneurship',
     openTo: 'Postgraduates and working professionals, anywhere in the world',
     applicationWindow: 'February to August · Once a year',
     summary:
@@ -110,7 +110,7 @@ const programmes = [
         ],
       },
     ],
-    applyLabel: 'Apply for the Diploma in Social Impact',
+    applyLabel: 'Apply for the Diploma in Social Entrepreneurship',
     learnLabel: 'Learn more about this program',
     learnHref: '/fellowship/social-impact-fellowship',
     applyHref: '/fellowship/social-impact-fellowship/apply',

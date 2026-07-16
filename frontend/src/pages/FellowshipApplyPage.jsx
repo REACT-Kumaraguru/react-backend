@@ -34,10 +34,10 @@ const fellowships = [
     id: 'social-impact',
     number: '02',
     tag: '1 YEAR · IMMERSIVE',
-    title: 'Diploma in Social Impact',
+    title: 'Diploma in Social Entrepreneurship',
     summary:
       'The gap year with a permanent outcome. One year, full-time, intensive. The complete REACT methodology from field immersion to venture registration — for post graduates who want to go deep on a real problem before their next chapter. Open to any post graduate or working professional from any institution anywhere in the world. No host degree required.',
-    credential: 'Diploma in Social Innovation',
+    credential: 'Diploma in Social Entrepreneurship',
     openTo: 'Postgraduates and working professionals, anywhere in the world',
     applicationWindow: 'February to August · Once a year',
     // Premium ocean-sapphire: deep navy → electric cyan
@@ -46,7 +46,7 @@ const fellowships = [
     accentGradient: 'linear-gradient(135deg, #0A1A5C 0%, #0A4FCC 40%, #0EA5C8 80%, #22D3EE 100%)',
     accentTopBar: 'linear-gradient(90deg, #0A1A5C, #0A4FCC, #0EA5C8, #22D3EE, transparent)',
     accentHolo: 'rgba(34,211,238,0.55)',
-    applyLabel: 'Apply for the Diploma in Social Impact',
+    applyLabel: 'Apply for the Diploma in Social Entrepreneurship',
     applyHref: '/fellowship/social-impact-fellowship/apply',
     applyExternal: false,
     learnLabel: 'Learn more about this program',

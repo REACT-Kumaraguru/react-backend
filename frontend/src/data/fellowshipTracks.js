@@ -82,7 +82,7 @@ export const FELLOWSHIP_TRACKS = [
   },
   {
     slug: 'social-impact-fellowship',
-    title: 'The Diploma in Social Impact',
+    title: 'The Diploma in Social Entrepreneurship',
     heroFor: 'Any postgraduate or working professional from any discipline or institution, anywhere in the world, who is ready to go deep on a real problem.',
     accent: '#0F2A44',
     outputs: [

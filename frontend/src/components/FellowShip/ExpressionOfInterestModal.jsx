@@ -3,7 +3,7 @@ import { X, Check } from 'lucide-react';
 
 const PROGRAM_OPTIONS = [
   'Diploma in Social Innovation',
-  'Diploma in Social Impact',
+  'Diploma in Social Entrepreneurship',
   'Social Innovation Certification',
   'Field Internship',
 ];

@@ -253,7 +253,7 @@ const programmes = [
     conicColors: '#f59e0b 0%, #f97316 22%, #fbbf24 50%, #ef4444 75%, #f59e0b 100%',
   },
   {
-    title: 'Diploma in Social Impact',
+    title: 'Diploma in Social Entrepreneurship',
     duration: 'One year',
     credential: 'Full REACT methodology. The same Diploma.',
     eligibility: 'Postgraduates and working professionals, anywhere in the world.',

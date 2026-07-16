@@ -391,7 +391,7 @@ export const SocialImpactFellowshipForm = () => {
 
         {/* Header */}
         <div className="sif-app-header">
-          <div className="sif-app-title">Diploma in Social Impact</div>
+          <div className="sif-app-title">Diploma in Social Entrepreneurship</div>
           <div className="sif-app-sub">Complete all sections to submit your application</div>
         </div>
 
@@ -684,7 +684,7 @@ export const SocialImpactFellowshipForm = () => {
 
             <div className="sif-card">
               <div className="sif-field">
-                <label className="sif-label">Why are you applying for the Diploma in Social Impact? <span className="sif-req">*</span></label>
+                <label className="sif-label">Why are you applying for the Diploma in Social Entrepreneurship? <span className="sif-req">*</span></label>
                 <WcTextarea required rows={12} maxLength={4500} wordLimit={500} placeholder="Tell us your motivation in up to 500 words..." />
               </div>
             </div>
