@@ -68,7 +68,7 @@ const PROJECTS = [
     domain: 'Health and Wellbeing',
     tags: ['SDG 3 – Good Health & Well-being', 'SDG 9 – Industry, Innovation & Infrastructure'],
     description: 'An intelligent hospital management system that uses wearable patient wristbands, real-time tracking, and AI analytics to monitor patient movement and predict bottlenecks, improving care delivery and reducing emergency wait times.',
-    website: 'https://flow-sync-lilac.vercel.app/',
+    website: '/projects/flowsync',
     accent: '#0891b2', lightBg: '#ecfeff', Icon: Brain,
   },
   {
