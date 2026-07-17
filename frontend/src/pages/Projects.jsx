@@ -98,15 +98,6 @@ const PROJECTS = [
     website: '#',
     accent: '#65a30d', lightBg: '#f7fee7', Icon: Microscope,
   },
-  {
-    id: 11, number: '11',
-    title: 'VR Retinoscopy Training Simulator',
-    domain: 'Education and Livelihood',
-    tags: ['SDG 4 – Quality Education', 'SDG 3 – Good Health & Well-being'],
-    description: 'An immersive VR platform that lets ophthalmology residents practise retinoscopy on unlimited, realistic cases — building diagnostic confidence in a risk-free environment and helping reduce preventable blindness.',
-    website: '/projects/RetinoVR',
-    accent: '#0891b2', lightBg: '#ecfeff', Icon: Monitor,
-  },
 ];
 
 // ─── Bento layout: column spans per card ─────────────────────────────────────
