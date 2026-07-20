@@ -3,7 +3,7 @@ import React from "react";
 const items = [
   "WWOOF India",
   "Keystone Foundation",
-  "Elumin Foundation",
+  "Ezhumin Foundation",
   "Senjolai Trust",
   "Heartfulness Institute",
 ];

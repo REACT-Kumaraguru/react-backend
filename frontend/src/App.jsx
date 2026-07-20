@@ -25,6 +25,7 @@ import { SocialImpactFellowshipForm } from './pages/SocialImpactFellowshipForm';
 import Error404 from './pages/Error';
 import { EntrepreneurIndex } from './pages/EntrepreneurIndex';
 import { Journey } from './pages/Journey';
+import { SocialInnovationJourney } from './pages/SocialInnovationJourney';
 import FellowshipApplyPage from './pages/FellowshipApplyPage';
 
 // ================= Work Role Components =================
@@ -137,7 +138,9 @@ function AppContent() {
         <Route path="/announcements" element={<Announcement />} />
         <Route path="/work" element={<Work />} />
         <Route path="/entrepreneur-index" element={<EntrepreneurIndex />} />
-        <Route path="/journey" element={<Journey />} />
+        <Route path="/programmes/social-entrepreneurship-journey" element={<Journey />} />
+        <Route path="/programmes/social-innovation-journey" element={<SocialInnovationJourney />} />
+        <Route path="/journey" element={<Navigate to="/programmes/social-entrepreneurship-journey" replace />} />
         <Route path="/enterpernur-index" element={<Navigate to="/entrepreneur-index" replace />} />
 
         <Route path="/admin/programmes" element={<Navigate to="/workplace/admin/programmes" replace />} />

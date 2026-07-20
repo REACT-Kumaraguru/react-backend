@@ -13,7 +13,7 @@ const fellowships = [
     tag: '2 YEARS · DEGREE-EMBEDDED',
     title: 'Diploma in Social Innovation',
     summary:
-      'The flagship program. Two years embedded inside a degree at Kumaraguru Institutions, spanning engineering, management, or social work. The degree gives you disciplinary depth. REACT gives you the architecture to act on it. Both are built simultaneously. You graduate with a credential and a venture, not one or the other.',
+      'The flagship program. A two-year integrated experience where academic learning and social innovation work happen simultaneously. The degree provides disciplinary depth. REACT provides the architecture to turn knowledge into action. The outcome is a recognised credential and a venture built together, not one or the other.',
     credential: 'Diploma in Social Innovation + Partner Degree',
     openTo: 'UG and PG students at Kumaraguru Institutions',
     applicationWindow: 'February to August · Once a year',
@@ -36,7 +36,7 @@ const fellowships = [
     tag: '1 YEAR · IMMERSIVE',
     title: 'Diploma in Social Entrepreneurship',
     summary:
-      'The gap year with a permanent outcome. One year, full-time, intensive. The complete REACT methodology from field immersion to venture registration — for post graduates who want to go deep on a real problem before their next chapter. Open to any post graduate or working professional from any institution anywhere in the world. No host degree required.',
+      'The gap year with a permanent outcome. A one-year, intensive, full-time program that follows the complete REACT methodology from field immersion to venture creation. It offers the opportunity to go deep on a real problem, build a solution with lasting impact, and begin the next chapter with meaningful experience.',
     credential: 'Diploma in Social Entrepreneurship',
     openTo: 'Postgraduates and working professionals, anywhere in the world',
     applicationWindow: 'February to August · Once a year',

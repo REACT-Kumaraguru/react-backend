@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, Scale, ShieldCheck, Search, Waypoints, Users } from 'lucide-react';
+import { ArrowRight, Compass, Scale, ShieldCheck, Quote } from 'lucide-react';
 import { motion, useInView } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,8 +8,8 @@ import Lenis from 'lenis';
 
 import { FadeUp } from '../components/AboutCom/FadeUp';
 import { RotatingText } from '../components/AboutCom/RotatingText';
-import { StatusBadge } from '../components/AboutCom/StatusBadge';
 import '../components/AboutCom/about.css';
+import brathikanImg from '../assets/people/brathikan-vm.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,59 +17,41 @@ gsap.registerPlugin(ScrollTrigger);
 const methodologyItems = [
   {
     label: 'Real World',
-    body: 'The field is the classroom. Fellows learn inside the problem, not at a distance from it. The first thing every fellow does is leave the campus.',
+    body: 'The field is the classroom. The process begins by understanding problems from within the communities where they exist, engaging directly with real-world challenges and the people who experience them.',
   },
   {
     label: 'Engineering',
-    body: 'In the fullest sense: the disciplined application of knowledge to build something that functions. A social worker who founds an NGO that survives is an engineer of institutions. A manager who designs a model that sustains a community cooperative is an engineer of systems. The methodology belongs to every discipline.',
+    body: 'In the fullest sense, engineering is the disciplined application of knowledge to build something that functions. A social worker who builds an NGO that endures is engineering institutions. A manager who creates a model that sustains a community cooperative is engineering systems. At REACT, this way of thinking belongs to every discipline.',
   },
   {
     label: 'Application',
-    body: 'Knowledge that cannot act on a real problem is unfinished. Every framework, every session, every mentor conversation at this centre exists in service of something that gets built and tested in the field.',
+    body: 'Knowledge that cannot act on a real problem remains incomplete. Every framework, learning experience, mentorship interaction, and research effort at REACT exists in service of creating solutions that are built, tested, and refined in the field.',
   },
   {
     label: 'Collaborative',
-    body: 'The communities who carry the problem are co-authors of the solution. The cohort builds together. The methodology is designed for this from the ground up.',
+    body: 'The communities who experience challenges are co-creators in shaping solutions. REACT brings together diverse disciplines, expertise, and perspectives to build solutions through collective intelligence and shared ownership.',
   },
   {
     label: 'Transformation',
-    body: 'The measure is whether something genuinely changed for the people the work was built for. Everything else is process.',
+    body: 'The measure of REACT’s work is whether it creates meaningful change for the people and communities it serves. Everything else is a process towards that outcome.',
   },
 ];
 
 const frameworks = [
   {
     title: 'Domain Intelligence Framework',
-    body: 'Nine structured lenses applied to every problem before anything is built. They surface what most practitioners miss: who benefits from the problem remaining unsolved, why previous solutions failed at scale, exactly where intervention can change things. Fellows who complete all nine lenses can diagnose a problem. The specific lenses are proprietary to the centre and are not disclosed externally.',
-  },
-  {
-    title: 'MMD Build Classification',
-    body: 'Every solution built at the centre is classified as Material, Method, or Design. This classification is mapped directly to the Indian Patents Act. Fellows understand the intellectual property dimensions of their work from the first day of building.',
+    body: 'Nine structured lenses applied to every problem before anything is built. They surface what most practitioners miss: who benefits from the problem remaining unsolved, why previous solutions failed at scale, exactly where intervention can change things. It enables rigorous problem diagnosis before action begins. The specific lenses are proprietary to the centre and are not disclosed externally.',
   },
   {
     title: 'CALIBRATE Community Assessment',
-    body: 'Eighteen structured questions assessed before any fellow enters a community with a proposed solution: readiness, trust, infrastructure, governance, existing interventions. A solution does not arrive until the community is ready to receive it and the fellow has earned the permission to work there.',
+    body: 'Before any intervention begins, every community is assessed through eighteen structured questions covering readiness, trust, infrastructure, governance, and existing interventions. A solution is arrived only when the community is prepared to receive them and the conditions for meaningful collaboration have been established.',
+  },
+  {
+    title: 'MMD Build Classification',
+    body: 'Every solution built at the centre is classified as Material, Method, or Design. This classification is mapped directly to the Indian Patents Act, ensuring that intellectual property considerations are embedded from the earliest stages of development.',
   },
 ];
 
-
-const qualities = [
-  {
-    title: 'Problem curiosity',
-    body: 'Sitting with complexity long enough to understand it rather than describe it.',
-    Icon: Search,
-  },
-  {
-    title: 'Cross-context adaptability',
-    body: 'Moving through unfamiliar communities, disciplines, and conditions without losing orientation.',
-    Icon: Waypoints,
-  },
-  {
-    title: 'Collaborative drive',
-    body: 'A demonstrated track record of building toward a shared goal with other people.',
-    Icon: Users,
-  },
-];
 
 /* ── Sub-components ── */
 const SectionLabel = ({ children, tone = 'light' }) => (
@@ -93,20 +75,10 @@ const CtaRow = ({ dark = false }) => (
       }`}
       style={{ willChange: 'transform' }}
     >
-      See the Programs
+      Join REACT
       <ArrowRight className="about-arrow-icon h-5 w-5" aria-hidden="true" />
     </Link>
-    <Link
-      to="/apply"
-      className={`inline-flex items-center justify-center rounded-full px-7 py-3 text-base font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.025] ${
-        dark
-          ? 'border border-white/25 text-white hover:bg-white/10'
-          : 'border border-slate-300 bg-white text-slate-950 hover:bg-slate-50'
-      }`}
-      style={{ willChange: 'transform' }}
-    >
-      Apply Now
-    </Link>
+    
   </div>
 );
 
@@ -163,6 +135,7 @@ const MethodologyStack = () => {
   return (
     <section
       ref={sectionRef}
+      id="methodology"
       className="relative bg-white px-6 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[2fr_3fr] lg:gap-16 lg:items-start">
@@ -262,112 +235,12 @@ const FrameworkCard = ({ framework, index }) => {
   );
 };
 
-/* Each card flies in from a unique direction */
-const CARD_FROM = [
-  { x: -220, y: 40,  rotation: -14, scale: 0.78 }, // ← slides from left + slightly below, tilts upright
-  { x: 0,    y: -70, rotation:  -5, scale: 0.52 }, // ↓ drops from above + zooms up — distinct from the two slides
-  { x: 220,  y: 40,  rotation:  14, scale: 0.78 }, // → slides from right + slightly below, tilts upright
-];
-
-/* ── Who Belongs Here — fly-in / fly-out on every scroll pass ── */
-const QualityCard = ({ quality, index, sectionRef }) => {
-  const cardRef  = useRef(null);
-  const iconRef  = useRef(null);
-  const titleRef = useRef(null);
-  const bodyRef  = useRef(null);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const card = cardRef.current;
-    if (prefersReduced || !card) return;
-
-    const delay = index * 0.15;
-    const from  = CARD_FROM[index];
-
-    /*
-      Trigger off the individual card so the animation starts exactly
-      when each card enters the viewport — not off the section top which
-      is ~300px above the cards (causing the animation to finish before
-      cards are even visible).
-    */
-    const triggerEl = card;
-    const st = {
-      trigger: triggerEl,
-      start: 'top 92%',
-      end: 'bottom 8%',
-      toggleActions: 'play reverse play reverse',
-    };
-
-    const ctx = gsap.context(() => {
-      /* Card: flies in from its unique direction with blur + tilt */
-      gsap.fromTo(card,
-        { opacity: 0, x: from.x, y: from.y, rotation: from.rotation,
-          scale: from.scale, filter: 'blur(14px)' },
-        { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, filter: 'blur(0px)',
-          duration: 0.9, delay, ease: 'power3.out', scrollTrigger: st }
-      );
-
-      /* Icon: drops in from above and settles */
-      gsap.fromTo(iconRef.current,
-        { opacity: 0, scale: 0.5, y: -20 },
-        { opacity: 1, scale: 1, y: 0,
-          duration: 0.6, delay: delay + 0.22, ease: 'power2.out', scrollTrigger: st }
-      );
-
-      /* Title: clips up from its own bottom edge */
-      gsap.fromTo(titleRef.current,
-        { opacity: 0, y: 36, clipPath: 'inset(0 0 100% 0)' },
-        { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)',
-          duration: 0.65, delay: delay + 0.34, ease: 'power3.out', scrollTrigger: st }
-      );
-
-      /* Body: rises in last */
-      gsap.fromTo(bodyRef.current,
-        { opacity: 0, y: 22 },
-        { opacity: 1, y: 0,
-          duration: 0.6, delay: delay + 0.48, ease: 'power2.out', scrollTrigger: st }
-      );
-    });
-
-    return () => ctx.revert();
-  }, [index]);
-
-  return (
-    <article
-      ref={cardRef}
-      className={`about-who-card about-who-card--${index + 1} relative isolate h-full overflow-hidden p-8`}
-    >
-      {/* Oversized ghost mark — a quiet echo of the quality itself, not a number */}
-      <quality.Icon
-        className="about-who-ghost pointer-events-none absolute -bottom-8 -right-8 h-36 w-36"
-        strokeWidth={1}
-        aria-hidden="true"
-      />
-
-      <div ref={iconRef} className="about-who-icon-wrap relative flex h-12 w-12 items-center justify-center">
-        <span className="about-who-ring" aria-hidden="true" />
-        <span className="about-who-icon relative z-10 flex items-center justify-center">
-          <quality.Icon className="h-5 w-5" aria-hidden="true" />
-        </span>
-      </div>
-
-      <h3 ref={titleRef} className="relative z-10 mt-7 text-xl font-semibold text-[#0F2A44]">
-        {quality.title}
-      </h3>
-      <p ref={bodyRef} className="relative z-10 mt-3 text-base leading-relaxed text-slate-600">
-        {quality.body}
-      </p>
-    </article>
-  );
-};
-
 /* ══════════════════════════════════════════════════
    Main export
    ══════════════════════════════════════════════════ */
 export const About = () => {
   const heroRef       = useRef(null);
   const heroTextRef   = useRef(null);
-  const whoSectionRef = useRef(null);
 
   /* ── Lenis smooth scroll ── */
   useEffect(() => {
@@ -453,14 +326,36 @@ export const About = () => {
     <main className="about-page min-h-screen bg-[#F5F7FA] text-slate-950">
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="about-hero-section bg-white px-6 pb-20 pt-32 sm:pb-24 sm:pt-40">
-        <div className="mx-auto max-w-6xl">
+      <section ref={heroRef} className="about-hero-section relative overflow-hidden bg-white px-6 pb-20 pt-32 sm:pb-24 sm:pt-40">
+        {/* Decorative background — soft brand-colour glow, sits behind the text */}
+        <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+          <motion.div
+            className="absolute -top-24 -right-24 h-96 w-96 rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(231,103,88,0.16) 0%, transparent 70%)' }}
+            animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0.9, 0.6] }}
+            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <motion.div
+            className="absolute bottom-0 left-1/4 h-72 w-72 rounded-full"
+            style={{ background: 'radial-gradient(circle, rgba(15,42,68,0.08) 0%, transparent 70%)' }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
+            transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+          />
+          <div
+            className="absolute inset-0 opacity-[0.035]"
+            style={{
+              backgroundImage:
+                'linear-gradient(#0F2A44 1px, transparent 1px), linear-gradient(90deg, #0F2A44 1px, transparent 1px)',
+              backgroundSize: '56px 56px',
+              maskImage: 'radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 100%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 100%)',
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-6xl">
           <div ref={heroTextRef} style={{ willChange: 'transform' }}>
             <div className="about-hero-el">
-              <StatusBadge />
-            </div>
-
-            <div className="about-hero-el mt-4">
               <SectionLabel>Centre for REACT</SectionLabel>
             </div>
 
@@ -475,13 +370,83 @@ export const About = () => {
             </h1>
 
             <p className="about-hero-el mt-8 max-w-3xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-              REACT is a methodology. This centre is where it runs. This page is why.
+              REACT is the Centre where people, purpose, and innovation come together to create lasting impact.
             </p>
 
             <div className="about-hero-el">
               <CtaRow />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── MESSAGE FROM THE FOUNDER ── */}
+      <section
+        className="relative overflow-hidden px-6 pb-10 pt-10 sm:pb-16 sm:pt-20"
+        style={{ background: 'linear-gradient(135deg, #0F2A44 0%, #163a5c 55%, #1c4a73 100%)' }}
+      >
+        <Quote
+          className="pointer-events-none absolute -top-4 left-4 h-28 w-28 text-white/10 sm:left-8 sm:h-40 sm:w-40"
+          strokeWidth={0}
+          fill="currentColor"
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-stretch">
+          <div>
+            <FadeUp>
+              <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
+                The Founder&apos;s Vision
+              </h2>
+            </FadeUp>
+
+            <FadeUp delay={0.14}>
+              <div className="mt-10 space-y-2.5 text-justify text-sm leading-snug text-white/75 sm:text-[18px]">
+                <p className="relative transition-all duration-300 hover:translate-x-1 hover:text-white">
+                  <span className="absolute -left-3 top-0 -translate-y-1/4 font-serif text-4xl font-bold text-[#E76758] sm:-left-8 sm:text-5xl">&ldquo;</span>
+                  REACT stands for social innovation, practised through entrepreneurship, genuine competence, and
+                  the discipline of making good work visible to those who need to find it.
+                </p>
+                <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
+                  We began with a simple observation. What a community shows you carries meaning, and that meaning
+                  deepens with time spent in the field. We ask our fellows to earn that understanding fully before
+                  they build.
+                </p>
+                <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
+                  This conviction runs through three arms. REACT Academics gives it a credentialed home, guiding
+                  fellows from field understanding to research, invention, and venture. REACT Circle gives it an
+                  open home, welcoming anyone who brings real rigour to a real problem. REACT Fellowship extends
+                  it further, recognising social innovation already proving itself across India and the world.
+                </p>
+                <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
+                  Three arms, one conviction: the finest solutions come from people who understood a problem
+                  completely before they shaped an answer.
+                </p>
+                <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
+                  I studied mechanical engineering at KCT, and later, as a Chevening Scholar, systems thinking at
+                  Edinburgh. REACT is where both have found their purpose.
+                </p>
+                <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
+                  If you already carry this understanding, I would like to meet you.
+                  <span className="ml-1 align-[-0.15em] font-serif text-4xl font-bold text-[#E76758] sm:text-5xl">&rdquo;</span>
+                </p>
+              </div>
+            </FadeUp>
+          </div>
+
+          <FadeUp delay={0.2}>
+            <div className="group relative mx-auto mt-6 w-full max-w-md lg:mx-0 lg:ml-auto lg:mt-25">
+              <img
+                src={brathikanImg}
+                alt="Brathikan V M"
+                className="w-full scale-150 translate-y-[43px] transition-transform duration-300 ease-out group-hover:scale-[1.6]"
+              />
+              <div className="absolute -bottom-10 left-1/2 z-10 w-max -translate-x-1/2 text-center">
+                <p className="text-lg font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Brathikan V M</p>
+                <p className="text-sm font-medium text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Co-founder, REACT</p>
+              </div>
+            </div>
+          </FadeUp>
         </div>
       </section>
 
@@ -497,32 +462,24 @@ export const About = () => {
               className="mt-5 text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl"
               delay={0.05}
             >
-              Social problems are unmet markets.
+              Social problems are untapped opportunities. 
             </SpringHeading>
           </div>
           <div className="space-y-6 text-lg leading-relaxed text-slate-700">
-            <FadeUp delay={0}>
-              <p className="about-belief-p">A real need without a solution at scale is a market failure. Market failures can be corrected.</p>
-            </FadeUp>
+            
             <FadeUp delay={0.08}>
               <p className="about-belief-p">
-                The farmer losing produce to postharvest spoilage will pay for something that works. The patient
-                travelling hours for a diagnosis will pay when the answer is accurate and close. The family whose child
-                cannot read will invest in learning that actually functions.
+                Social problems are not just challenges to be addressed, they are opportunities for meaningful innovation. A real need that remains unsolved at scale represents a gap waiting for a sustainable solution.
               </p>
             </FadeUp>
             <FadeUp delay={0.16}>
               <p className="about-belief-p">
-                The belief behind REACT is simple and demanding: a significant number of India&apos;s most urgent problems
-                can be solved in ways that sustain themselves through the value they create. Solutions built on grants
-                collapse when the grant ends. The community is left worse off than before: they experienced something
-                better and had it taken away.
+                Farmers need better ways to reduce post-harvest losses. Patients need healthcare that is accessible and reliable. Families seek education that creates lasting outcomes. When solutions deliver real value, people adopt them, communities benefit, and impact can grow beyond external support.
               </p>
             </FadeUp>
             <FadeUp delay={0.24}>
               <p className="about-belief-p">
-                REACT builds the other kind. The kind that grows because it earns, earns because it works, and works
-                because it was built by someone who spent time living inside the problem before touching a solution.
+                At REACT, we believe that many of India's most pressing challenges can be solved through innovations that are both socially impactful and economically sustainable. Rather than depending solely on grants, we focus on solutions that create value, sustain themselves, and continue to serve communities long after they are introduced.
               </p>
             </FadeUp>
             <FadeUp delay={0.32}>
@@ -631,57 +588,6 @@ export const About = () => {
         </div>
       </section>
 
-      {/* ── WHO BELONGS HERE ── */}
-      <section className="bg-white px-6 py-16 sm:py-20" ref={(el) => { whoSectionRef.current = el; }}>
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-3xl">
-            <FadeUp>
-              <SectionLabel>Who Belongs Here</SectionLabel>
-            </FadeUp>
-            <SpringHeading
-              as="h2"
-              className="mt-5 text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl"
-              delay={0.05}
-            >
-              Three qualities. Every fellow,{' '}
-              <span className="whitespace-nowrap">every time.</span>
-            </SpringHeading>
-            <FadeUp delay={0.1}>
-              <p className="mt-5 text-lg leading-relaxed text-slate-700">
-                Fellows come from every discipline. What matters is how they engage with a problem they have never
-                encountered before.
-              </p>
-            </FadeUp>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 items-stretch gap-5 md:grid-cols-3">
-            {qualities.map((quality, i) => (
-              <QualityCard key={quality.title} quality={quality} index={i} sectionRef={whoSectionRef} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── DARK CTA ── */}
-      <section className="about-dark-section bg-black px-6 py-18 text-white sm:py-24">
-        <div className="relative z-10 mx-auto max-w-6xl">
-          <FadeUp>
-            <h2 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight sm:text-5xl">
-              One outcome. Everything serves it.
-            </h2>
-          </FadeUp>
-          <FadeUp delay={0.1}>
-            <p className="mt-6 max-w-4xl text-lg leading-relaxed text-white/76">
-              The methodology, the frameworks, the field immersion, the cohort, the gate system, the partner network. All
-              of it is designed for one result: ventures that outlast the people who built them. Organisations that
-              continue serving communities after graduation. Change that does not collapse when the program ends.
-            </p>
-          </FadeUp>
-          <FadeUp delay={0.18}>
-            <CtaRow dark />
-          </FadeUp>
-        </div>
-      </section>
     </main>
   );
 };

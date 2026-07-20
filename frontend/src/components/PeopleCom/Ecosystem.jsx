@@ -5,7 +5,7 @@ import ShinyText from "../FooterCom/ShinyText";
 
 const Ecosystem = () => {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center bg-white overflow-hidden">
+    <section className="relative w-full min-h-screen flex items-center justify-center bg-white overflow-hidden pt-28 sm:pt-0">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
         {/* 📝 Text Content (Left Column) */}
@@ -28,15 +28,10 @@ const Ecosystem = () => {
           </h1>
 
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            REACT is a living ecosystem, not a stand-alone program. It connects
-            students, fellows, alumni, mentors, partners, and communities in a
-            circular flow.
+            The strength of REACT lies in the people who shape it. From governance and strategic guidance to program delivery and daily operations, every team plays a vital role in advancing the centre's mission.
           </p>
 
-          <p className="text-lg text-gray-700 leading-relaxed">
-            Every cycle, new learners build on problems uncovered by earlier
-            cohorts, creating an ever-growing network of experience and impact.
-          </p>
+          
         </motion.div>
 
         {/* 🖼 Rotating Image with Center Text */}

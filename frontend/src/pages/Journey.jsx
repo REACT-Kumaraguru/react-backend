@@ -12,6 +12,120 @@ gsap.registerPlugin(ScrollTrigger);
    DATA  (unchanged)
 ───────────────────────────────────────────── */
 
+// ── SVG DOMAIN ICONS ─────────────────────────────────────────────────────────
+function AgricultureIcon({ className = 'w-8 h-8' }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className}>
+      <path d="M20 35V18" stroke="#92400E" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M20 18C20 10 12 6 6 8" stroke="#92400E" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M20 18C20 10 28 6 34 8" stroke="#92400E" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M20 24C17 23 14 21 12 17" stroke="#92400E" strokeWidth="2" strokeLinecap="round" />
+      <path d="M20 24C23 23 26 21 28 17" stroke="#92400E" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function HealthIcon({ className = 'w-8 h-8' }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className}>
+      <path d="M20 32C20 32 6 24 6 14C6 10 9 7 13 7C16 7 18.5 8.5 20 11C21.5 8.5 24 7 27 7C31 7 34 10 34 14C34 24 20 32 20 32Z" stroke="#9F1239" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M14 20H18L20 15L22 25L24 20H26" stroke="#9F1239" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function EnvironmentIcon({ className = 'w-8 h-8' }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className}>
+      <path d="M20 34V20" stroke="#065F46" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M20 20C20 12 10 6 6 6C6 6 8 16 20 20" stroke="#065F46" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M20 20C20 12 30 6 34 6C34 6 32 16 20 20" stroke="#065F46" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M10 32C13 29 16 28 20 30C24 32 27 31 30 28" stroke="#065F46" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function CultureIcon({ className = 'w-8 h-8' }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className}>
+      <circle cx="20" cy="20" r="13" stroke="#5B21B6" strokeWidth="2.5" />
+      <path d="M10 20H30" stroke="#5B21B6" strokeWidth="2" strokeLinecap="round" />
+      <path d="M20 7C20 7 14 13 14 20C14 27 20 33 20 33" stroke="#5B21B6" strokeWidth="2" strokeLinecap="round" />
+      <path d="M20 7C20 7 26 13 26 20C26 27 20 33 20 33" stroke="#5B21B6" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function CommunityIcon({ className = 'w-8 h-8' }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className}>
+      <path d="M8 20L20 8L32 20V34H24V26H16V34H8V20Z" stroke="#0C4A6E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="20" cy="17" r="2.5" stroke="#0C4A6E" strokeWidth="2" />
+    </svg>
+  );
+}
+
+function EducationIcon({ className = 'w-8 h-8' }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className}>
+      <path d="M6 15L20 8L34 15L20 22L6 15Z" stroke="#713F12" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M34 15V25" stroke="#713F12" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M12 19V28C12 28 15 32 20 32C25 32 28 28 28 28V19" stroke="#713F12" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+const domains = [
+  {
+    title: 'Agriculture and Food Systems',
+    desc: 'Smallholder farming, supply chains, food security, postharvest loss, agricultural markets.',
+    Icon: AgricultureIcon,
+    accent: '#B76E3B',
+    tagBg: '#FBF3EC',
+    tagBorder: 'rgba(183,110,59,0.35)',
+  },
+  {
+    title: 'Health and Wellbeing',
+    desc: 'Primary care access, diagnostics, maternal health, mental health, community health systems.',
+    Icon: HealthIcon,
+    accent: '#B33F62',
+    tagBg: '#FBF0F3',
+    tagBorder: 'rgba(179,63,98,0.35)',
+  },
+  {
+    title: 'Environment and Climate',
+    desc: 'Water, waste, energy, climate adaptation, ecological restoration, urban sustainability.',
+    Icon: EnvironmentIcon,
+    accent: '#2F6F5E',
+    tagBg: '#EEF6F3',
+    tagBorder: 'rgba(47,111,94,0.35)',
+  },
+  {
+    title: 'Culture and Creative Economy',
+    desc: 'Indigenous knowledge, craft, performing arts, creative livelihoods, cultural heritage.',
+    Icon: CultureIcon,
+    accent: '#6B4E9C',
+    tagBg: '#F4F0FA',
+    tagBorder: 'rgba(107,78,156,0.35)',
+  },
+  {
+    title: 'Sustainable Communities',
+    desc: 'Housing, infrastructure, governance, mobility, civic systems, community resilience.',
+    Icon: CommunityIcon,
+    accent: '#35618C',
+    tagBg: '#EEF3F8',
+    tagBorder: 'rgba(53,97,140,0.35)',
+  },
+  {
+    title: 'Education and Livelihood',
+    desc: 'Learning access, vocational pathways, skills systems, income security, economic mobility.',
+    Icon: EducationIcon,
+    accent: '#8C7A2E',
+    tagBg: '#F8F5E9',
+    tagBorder: 'rgba(140,122,46,0.35)',
+  },
+];
+
 const frameworks = [
   {
     id: 'dif',
@@ -38,10 +152,10 @@ const frameworks = [
 
 const phaseCards = [
   { number: 0, id: 'phase-0', designation: 'Civic Fellow', duration: '14 Days', focus: 'Community Immersion' },
-  { number: 1, id: 'phase-1', designation: 'Researcher', duration: 'Months 1 to 6', focus: 'Problem Validation' },
-  { number: 2, id: 'phase-2', designation: 'Engineer', duration: 'Months 7 to 12', focus: 'Proof of Concept' },
-  { number: 3, id: 'phase-3', designation: 'Builder', duration: 'Months 13 to 18', focus: 'Minimum Viable Product' },
-  { number: 4, id: 'phase-4', designation: 'Venture Founder', duration: 'Months 19 to 24', focus: 'Venture Registration' },
+  { number: 1, id: 'phase-1', designation: 'Researcher', duration: 'Months 1 to 3', focus: 'Problem Validation' },
+  { number: 2, id: 'phase-2', designation: 'Engineer', duration: 'Months 4 to 6', focus: 'Proof of Concept' },
+  { number: 3, id: 'phase-3', designation: 'Builder', duration: 'Months 7 to 9', focus: 'Minimum Viable Product' },
+  { number: 4, id: 'phase-4', designation: 'Venture Founder', duration: 'Months 10 to 12', focus: 'Venture Registration' },
 ];
 
 const phases = [
@@ -52,177 +166,174 @@ const phases = [
     designation: 'Civic Fellow',
     subtitle: 'Community Immersion',
     paragraphs: [
-      'Before any building. Before any research. Before any framework. Every fellow begins in the field, living inside the communities they will eventually build for. They eat there. They listen there. They sit with people who have carried the weight of a problem for years, sometimes for generations.',
-      'The Civic Fellow phase is for unlearning. Most fellows arrive with assumptions about how communities work and what they need. Fourteen days of structured immersion across five reality tracks in the Coimbatore region dismantles those assumptions at the root. This is proximity that is physical, daily, and unavoidable, to realities that most fellows have spent their entire lives insulated from.',
+      'Every REACT journey begins in the field. Before research, frameworks, or solution development, fellows spend fourteen days immersed in the communities they will eventually build with and for.',
+      'Through structured engagement across five reality tracks in the Coimbatore region, they observe, listen, and develop a first-hand understanding of the people, systems, and challenges that shape everyday life.',
       'The five reality tracks are smallholder agriculture, water and sanitation infrastructure, government school systems, primary health access, and informal labour.',
-      'Fellows are observers with a discipline and a mission: to find the unsaid story. The story that does not appear in any survey because it requires trust to surface. The story a farmer will tell on Day 4, not Day 1.',
+      'The purpose of this phase is to replace assumptions with lived understanding. By engaging directly with communities, fellows identify meaningful problems and build the foundation for every stage that follows.',
     ],
     coursesLabel: 'Course in this phase',
     courses: [
       {
         name: 'Civic Fellow Immersion',
         description:
-          'Structured field observation across all five reality tracks using the Domain Intelligence Framework as the diagnostic lens. Fellows produce Domain Intelligence Cards for each domain encountered.',
+          'Structured field observation across all five reality tracks using the Domain Intelligence Framework, culminating in Domain Intelligence Cards for each domain.',
       },
     ],
-    gateLabel: 'Gate outputs — all three required to advance',
+    gateLabel: 'Gate outputs - all three required to advance',
     gates: [
-      'Field paper — publication-ready standard, data-supported, containing a genuine insight that could only have been written from inside the immersion',
-      'Short documentary — watchable by a general audience, clear editorial point of view, all subjects consented',
-      'Validated problem shortlist — at least three field-observed problems, each defensible, each carrying a viable venture lens',
+      'Field Paper - A publication-ready, evidence-based paper grounded in field immersion and supported by original insights.',
+      'Short Documentary - A compelling documentary with a clear narrative, created with informed consent from all participants. ',
+      'Validated Problem Shortlist - A set of at least three field-validated problems, each with the potential to become a viable venture.',
     ],
   },
   {
     id: 'phase-1',
     number: 1,
-    tag: 'PHASE 1  ·  MONTHS 1 TO 6',
+    tag: 'PHASE 1  ·  MONTHS 1 TO 3',
     designation: 'Researcher',
     subtitle: 'Problem Validation',
     paragraphs: [
-      'The problem chosen at the end of Phase 0 is now tested against reality. Fellows validate it against national data, map it against every existing solution, and conduct a minimum of fifteen structured interviews with people who live the problem directly.',
-      'The Domain Intelligence Framework is applied in full, with all nine lenses completed for the chosen problem. By the end, a fellow can diagnose their problem with systemic depth. CALIBRATE is used for the first time here, assessing the community before any proposed intervention is taken to them.',
+      'The problem identified during Community Immersion is rigorously tested and validated. Fellows examine national data, study existing solutions, and engage directly with the people experiencing the challenge. Using the complete Domain Intelligence Framework and the first application of CALIBRATE, they develop a systemic understanding of the problem before designing any intervention.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
       {
         name: 'Social Problem Intelligence',
         description:
-          'Problem definition against national data, root cause analysis, stakeholder mapping, research paper to publication standard.',
+          'Research-driven problem definition, root cause analysis, stakeholder mapping, and publication-standard research writing.',
       },
       {
         name: 'Applied Engineering Fundamentals',
         description:
-          'Hands-on engineering sprints that give every fellow a working understanding of physical and digital build processes, regardless of academic background.',
+          'Hands-on engineering experiences that build practical problem-solving capabilities across physical and digital systems, regardless of academic discipline.',
       },
       {
         name: 'Technology Gap Analysis',
         description:
-          'Full landscape review of existing solutions, TRL scoring, precise identification of the gap by type — material, method, or access.',
+          'A comprehensive review of existing solutions to identify technological gaps across materials, methods, or access.',
       },
       {
-        name: 'Expertise Development 1',
+        name: 'Expertise Development I',
         description:
-          "Domain-specific deep knowledge in the fellow's chosen impact area, building the specialisation that makes their problem diagnosis sharper than a generalist's.",
+          "Domain-specific learning that strengthens knowledge within the fellow's chosen impact area and supports deeper problem understanding.",
       },
     ],
     gateLabel: 'Gate outputs',
     gates: [
-      'Research Report — 8 to 12 pages, mentor panel reviewed, publication-ready standard',
-      'Technology Gap Analysis — confidential, entered into REACT internal repository',
+      'Research Report - An 8 to 12 pages mentor-reviewed report developed to publication standards.',
+      'Technology Gap Analysis - A comprehensive analysis documenting the existing solution landscape and identified innovation opportunities.',
     ],
   },
   {
     id: 'phase-2',
     number: 2,
-    tag: 'PHASE 2  ·  MONTHS 7 TO 12',
+    tag: 'PHASE 2  ·  MONTHS 4 TO 6',
     designation: 'Engineer',
     subtitle: 'Proof of Concept',
     paragraphs: [
-      'Building begins. Fellows use institutional labs, workshops, and fabrication facilities to construct the first working demonstration that their solution is physically or digitally possible. The MMD Build Classification is applied, so the nature of what is being built is determined before the first component is sourced. IP strategy is developed in parallel and filings are prepared.',
-      'Every decision made in this phase is grounded in what the field has already taught. The community is not a testing venue; it is a co-author of what gets built.',
+      'Ideas begin to take shape as working solutions. Fellows use institutional laboratories, workshops, and fabrication facilities to develop and refine their first proof of concept. Every build is informed by field insights, with communities remaining active contributors throughout the development process. Alongside technical development, intellectual property strategies are developed and filings are prepared.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
       {
         name: 'Proof of Concept Development',
         description:
-          'PoC scoping, build-test-iterate discipline, fabrication using institutional infrastructure, technical file documentation to IP-compatible standard.',
+          'Develop, test, and refine a proof of concept through iterative build–test cycles, supported by institutional infrastructure and documented to IP-compatible standards.',
       },
       {
         name: 'Intellectual Property Strategy',
         description:
-          'Patent landscape search, MMD classification in IP context, trade secret decision, provisional filing preparation mapped to the Indian Patents Act.',
+          'Develop an intellectual property strategy through patent landscape analysis, IP classification, trade secret evaluation, and preparation for provisional patent filing under the Indian Patents Act.',
       },
       {
-        name: 'Expertise Development 2',
+        name: 'Expertise Development II',
         description:
-          "Advancing domain specialisation — deepening the fellow's knowledge of existing interventions, field partners, and technical approaches specific to their impact area.",
+          'Deepen domain expertise by building a comprehensive understanding of existing interventions, field partners, and technical approaches within the chosen impact area.',
       },
       {
-        name: 'Expertise Development 3',
+        name: 'Expertise Development III',
         description:
-          "Applied domain knowledge in the context of the fellow's specific problem and build — mentored by domain practitioners with field experience.",
+          "Apply domain expertise to the fellow's specific problem and solution, guided by practitioners with relevant field and technical experience.",
       },
     ],
     gateLabel: 'Gate outputs',
     gates: [
-      'Working proof of concept with documented test results across a minimum of two complete build-test-iterate cycles',
-      'IP filing or formally documented trade secret strategy',
+      'Working Proof of Concept - A functional proof of concept supported by documented results from at least two complete build–test–iterate cycles.',
+      'Intellectual Property Outcome - A provisional patent filing or a formally documented trade secret strategy.',
     ],
   },
   {
     id: 'phase-3',
     number: 3,
-    tag: 'PHASE 3  ·  MONTHS 13 TO 18',
+    tag: 'PHASE 3  ·  MONTHS 7 TO 9',
     designation: 'Builder',
     subtitle: 'Minimum Viable Product',
     paragraphs: [
-      'The proof of concept becomes a product. Fellows develop a minimum viable product or functional prototype and test it with real users in real conditions. CALIBRATE is applied again before the MVP is taken to the community, with readiness, trust, and permission reassessed for the intervention stage.',
-      'Iteration continues until evidence exists that the solution works and under exactly what conditions it works. The field, not the lab, is the client throughout. User testing. Affinity mapping. Iteration records. Unit cost modelling. This phase is where the fellow crosses from proving something is possible to proving something is usable.',
+      'The proof of concept evolves into a minimum viable product. Fellows develop, test, and refine their solution with real users in real-world conditions, using continuous feedback to improve its usability, effectiveness, and readiness for implementation. CALIBRATE is applied again to assess community readiness before every field intervention, ensuring the solution is tested with purpose and responsibility.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
       {
         name: 'Product Development and Scale',
         description:
-          'MVP specification, user testing protocols, affinity mapping, design for manufacturing, unit economics across three production scenarios.',
+          'Develop and refine a minimum viable product through user testing, affinity mapping, design for manufacturing, and unit economics across multiple production scenarios.',
       },
       {
         name: 'Grant Writing and Advocacy',
         description:
-          'Grant application to a live scheme, Theory of Change with measurable indicators, impact writing to investor and funder standard.',
+          'Prepare competitive grant applications, develop a measurable Theory of Change, and communicate impact to the standards expected by investors and funding agencies.',
       },
       {
-        name: 'Expertise Development 4',
+        name: 'Expertise Development IV',
         description:
-          'Domain specialisation applied to the MVP context, examining what best practice looks like for products or services in this domain at scale.',
+          'Advance domain expertise by examining best practices, scalable models, and existing solutions relevant to the product or service being developed.',
       },
       {
-        name: 'Expertise Development 5',
+        name: 'Expertise Development V',
         description:
-          "Venture landscape in the fellow's domain, covering key players, remaining gaps, and how the fellow's venture is positioned within the ecosystem.",
+          'Understand the venture landscape by analysing key players, identifying remaining gaps, and positioning the venture within the broader ecosystem.',
       },
     ],
     gateLabel: 'Gate outputs',
     gates: [
-      'User-tested MVP or prototype — minimum five users, documented observation logs, V1 to V2 comparison',
-      'Unit cost model — three scenarios at 10, 100, and 1,000 units',
-      'Grant application formally submitted to at least one live scheme, receipt required',
+      'User-Tested MVP - A validated MVP or prototype tested with a minimum of five users, supported by documented observations and a comparison between Version 1 and Version 2.',
+      'Unit Cost Model - A production cost model across three scenarios: 10, 100, and 1,000 units.',
+      'Grant Application - A completed application submitted to at least one live funding scheme, with submission documentation.',
     ],
   },
   {
     id: 'phase-4',
     number: 4,
-    tag: 'PHASE 4  ·  MONTHS 19 TO 24',
+    tag: 'PHASE 4  ·  MONTHS 10 TO 12',
     designation: 'Venture Founder',
     subtitle: 'Venture Registration',
     paragraphs: [
-      'The fellow becomes a founder. A business model is built. A ten-slide investor pitch deck is prepared and presented at a public Demo Day, before investors, industry, faculty, NGO partners, and community members.',
-      'The venture is registered during the final semester as a company, an LLP, or an NGO, directly connected to the REACT project and built for the community the fellow spent two years understanding. Registration is the gate. The impact report is verified by that community.',
+      'The solution becomes a venture. Fellows develop the business model, prepare an investor-ready pitch, and present their work at Demo Day before investors, industry leaders, faculty, partners, and community representatives.',
+      'The venture is formally registered during the final semester as a company, LLP, or NGO, built around the REACT project and the community it was created to serve. Registration marks the transition from a project to a venture, while the Social Impact Report verifies the change created for the community.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
       {
         name: 'Venture Architecture',
         description:
-          'Entity structure and registration, business model canvas, revenue model with unit economics, equity structure, GTM plan for first 100 users, DPIIT startup recognition.',
+          'Develop the venture through entity registration, business model design, revenue planning, equity structuring, go-to-market strategy, and DPIIT Startup Recognition.',
       },
       {
         name: 'Financial Modelling and Economics',
         description:
-          'Three-year financial model, cap table mechanics, funding round modelling, unit economics across scenarios.',
+          'Build a three-year financial model covering funding scenarios, cap table mechanics, and unit economics to support long-term sustainability.',
       },
       {
         name: 'Communication and Brand Strategy',
         description:
-          'Ten-slide pitch deck, brand brief, origin story with community as hero, Demo Day preparation and rehearsal, SDG alignment documentation.',
+          "Develop the venture's identity through a professional pitch deck, brand strategy, origin story, Demo Day preparation, and SDG alignment documentation.",
       },
     ],
     gateLabel: 'Gate outputs',
     gates: [
-      'Investor pitch deck — ten slides, presented at public Demo Day, written feedback from cohort and external reviewer',
-      'Registered venture — company or NGO, documents submitted to REACT program office during the final semester',
-      'Social Impact Report — 2,000 to 3,000 words, NGO-verified evidence of measurable change',
+      'Investor Pitch Deck - A ten-slide pitch presented at the public Demo Day and reviewed by the cohort and external experts.',
+      'Registered Venture - A company, LLP, or NGO formally registered and submitted to the REACT Programme Office during the final semester.',
+      'Social Impact Report - A 2,000-3,000-word report with verified evidence of measurable impact, validated by the partner community or organisation.',
     ],
   },
 ];
@@ -232,7 +343,7 @@ const ventureTypes = [
     name: 'Commercial Venture',
     definition:
       'A market-facing entity that solves a problem through a product or service and is financially self-sustaining. It grows because it earns. It earns because it works.',
-    registeredAs: 'Startup — private limited, LLP, or sole proprietorship',
+    registeredAs: 'Startup - private limited, LLP, or sole proprietorship',
     examples: ['AgriTech product', 'Health diagnostic device', 'Artisan marketplace platform'],
   },
   {
@@ -275,7 +386,7 @@ const weeklyAnchors = [
   {
     name: 'Documentation Log',
     description:
-      'A brief structured weekly submission — what was accomplished, what was learned, what is blocked, what the next week requires. Filed on the program platform. Builds the documentation discipline that every researcher and founder needs before they need it.',
+      'A brief structured weekly submission - what was accomplished, what was learned, what is blocked, what the next week requires. Filed on the program platform. Builds the documentation discipline that every researcher and founder needs before they need it.',
   },
   {
     name: 'Cohort Share',
@@ -323,7 +434,7 @@ const portfolioLayers = [
   {
     number: 8,
     name: 'The Fellow Statement',
-    content: 'A 500-word personal reflection written at graduation — what the fellow believed at entry, what the field changed, what comes next. Sealed at graduation and never edited.',
+    content: 'A 500-word personal reflection written at graduation - what the fellow believed at entry, what the field changed, what comes next. Sealed at graduation and never edited.',
   },
 ];
 
@@ -558,7 +669,7 @@ function StatusBadge({ children }) {
           className="journey-pulse-dot relative inline-block w-1.5 h-1.5 rounded-full bg-[#E05C3A]"
         />
       </span>
-      <span className="text-[10px] uppercase font-semibold text-[#E05C3A]">
+      <span className="text-xs uppercase font-semibold text-[#E05C3A]">
         {children}
       </span>
     </div>
@@ -1243,6 +1354,33 @@ const FW_STACKED = [
   { x: '-107%', scale: 0.90, opacity: 0.55, zIndex: 1 },
 ];
 
+/* ─────────────────────────────────────────────
+   DOMAIN CARD — six impact domains, "Where Fellows Work"
+───────────────────────────────────────────── */
+function DomainCard({ d, i }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: i * 0.09, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -8, scale: 1.03 }}
+      className="bg-white rounded-2xl p-8 border border-black/5 shadow-sm flex flex-col h-full"
+      style={{ boxShadow: '0 2px 12px rgba(0,0,0,0.05)' }}
+    >
+      <div
+        className="w-10 h-10 rounded-xl flex items-center justify-center mb-6"
+        style={{ background: d.tagBg }}
+      >
+        <d.Icon className="w-5 h-5" />
+      </div>
+
+      <h3 className="text-lg font-bold text-[#1a2c4e] mb-3 leading-snug">{d.title}</h3>
+      <p className="text-[#1a2c4e]/65 text-sm leading-relaxed flex-1">{d.desc}</p>
+    </motion.div>
+  );
+}
+
 const FrameworkCardsGrid = React.memo(function FrameworkCardsGrid({ frameworks }) {
   const gridRef = useRef(null);
   const inView  = useInView(gridRef, { once: false, amount: 0.3 });
@@ -1518,7 +1656,7 @@ export function Journey() {
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           >
-            <StatusBadge>Centre for REACT  ·  Journey</StatusBadge>
+            <StatusBadge>Diploma in Social Entrepreneurship</StatusBadge>
           </motion.div>
 
           {/* Headline with rotating text */}
@@ -1531,7 +1669,7 @@ export function Journey() {
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#1a2c4e] leading-[1.05] mb-10"
             style={{ letterSpacing: '-0.02em', willChange: 'transform, opacity, filter' }}
           >
-            Two years.<br />
+            A year.<br />
             <span className="text-[#E05C3A]">The structure that turns</span>
             <br className="hidden md:block" />
             <span>a student into a </span>
@@ -1554,7 +1692,7 @@ export function Journey() {
             {[
               'Five phases. Three proprietary frameworks. Domain expertise built course by course.',
               'A gate at the end of every phase, bringing real assessment, real standards, and real consequences.',
-              'Two years that produce a researcher, a builder, a founder, and a venture that continues after graduation.',
+              'A year that produces a researcher, a builder, a founder, and a venture that continues after graduation.',
             ].map((line, i) => (
               <p
                 key={i}
@@ -1604,6 +1742,23 @@ export function Journey() {
       </div>
 
       {/* ═══════════════════════════════════
+          SECTION 00B  ·  SIX IMPACT DOMAINS
+      ═══════════════════════════════════ */}
+      <Section id="section-00b" className="bg-gray-50">
+        <SectionHeading
+          eyebrow="Where Fellows Work"
+          title="Six domains. Real communities. Real-world challenges."
+          subtitle="Every fellow chooses one domain at entry and works within it for the full duration of their program. The domain shapes everything, including the problem they work on, the field partner they are placed with, the mentor network they access, and the venture they build."
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {domains.map((d, i) => (
+            <DomainCard key={d.title} d={d} i={i} />
+          ))}
+        </div>
+      </Section>
+
+      {/* ═══════════════════════════════════
           SECTION 01  ·  THREE FRAMEWORKS
       ═══════════════════════════════════ */}
       <Section id="section-01" className="bg-[#f8f6f3]">
@@ -1623,7 +1778,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="The Identity Arc"
           title="Five phases. Five identities. One arc."
-          subtitle="Across two years, fellows do more than complete tasks. They earn designations that mark a real shift in capability. Each phase has its own focus, its own courses, its own outputs, and its own gate. The arc moves from unlearning to founding."
+          subtitle="Across a year, fellows do more than complete tasks. They earn designations that mark a real shift in capability. Each phase has its own focus, its own courses, its own outputs, and its own gate. The arc moves from unlearning to founding."
         />
 
         {/* Phase cards arc — stacked → expanded scroll animation */}
@@ -1694,7 +1849,7 @@ export function Journey() {
             eyebrowColor="#E05C3A"
             dark
             title="Three anchors. Every week. Every phase."
-            subtitle="Phases change. Problems evolve. Three structures run through every week of the program without exception. They are the connective tissue of the program, maintaining momentum, accountability, and communication consistent across two years."
+            subtitle="Phases change. Problems evolve. Three structures run through every week of the program without exception. They are the connective tissue of the program, maintaining momentum, accountability, and communication consistent across a year."
           />
 
           <WeeklyRhythmCards anchors={weeklyAnchors} />
@@ -1760,7 +1915,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="The Cohort"
           title="The cohort is the program's most powerful resource."
-          subtitle="Every cohort is assembled with deliberate diversity across disciplines, domains, and backgrounds, so that the fellow working on agricultural market access and the fellow working on primary health diagnostics are learning from each other across two years."
+          subtitle="Every cohort is assembled with deliberate diversity across disciplines, domains, and backgrounds, so that the fellow working on agricultural market access and the fellow working on primary health diagnostics are learning from each other across a year."
         />
 
         <CohortCardsGrid cohortTypes={cohortTypes} />
@@ -1801,7 +1956,7 @@ export function Journey() {
               style={{ fontFamily: 'Arial, sans-serif', letterSpacing: '0.15em', color: '#E05C3A' }}
               className="text-xs uppercase font-semibold mb-4 tracking-widest"
             >
-              Ready to start?
+              Begin your journey
             </motion.p>
             <motion.h2
               ref={closingHeadingRef}
@@ -1822,7 +1977,7 @@ export function Journey() {
               transition={{ type: 'spring', damping: 60, stiffness: 350, mass: 1, delay: 0.18 }}
               className="text-white/60 text-base md:text-lg leading-relaxed mb-10 max-w-xl mx-auto"
             >
-              The application window for Cohort 2 is open. Three stages. The first is a 500-word personal statement and a domain choice.
+              Every meaningful innovation begins with someone willing to understand a real problem. The next step begins with a single decision.
             </motion.p>
 
             <motion.div
@@ -1856,7 +2011,7 @@ export function Journey() {
                   id="cta-programme-bottom"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/20 text-white font-semibold text-sm transition-all duration-300 hover:bg-white/10"
                 >
-                  See the Programs <ArrowRight size={15} />
+                  Explore Programs <ArrowRight size={15} />
                 </Link>
               </motion.div>
             </motion.div>

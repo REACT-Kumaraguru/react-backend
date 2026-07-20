@@ -1,7 +1,16 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useAnimation } from 'framer-motion';
-import { ArrowRight, Globe, Mail, ExternalLink, Copy, Check, BadgeCheck, Linkedin, Cog, Lightbulb, Users, TrendingUp } from 'lucide-react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useTransform,
+  useSpring,
+  useAnimation,
+  useMotionValue,
+  useMotionTemplate,
+} from 'framer-motion';
+import { ArrowRight, Globe, BadgeCheck, Linkedin, Cog, Lightbulb, Users, TrendingUp } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -11,10 +20,19 @@ gsap.registerPlugin(ScrollTrigger);
 import Video from '../../assets/videos/video-hero.mp4';
 
 // People (Testimonials)
-import Jana from '../../assets/people/Jana.jpg';
+import Jana from '../../assets/people/Janarthanan.jpg';
 import Nandeesh from '../../assets/people/Nandeesh.jpg';
-import Sangeetha from '../../assets/people/Sangeetha.jpg';
+import Sangeetha from '../../assets/people/sangeetha.jpeg';
 import Sivakeerthana from '../../assets/people/Sivakeerthana.jpg';
+
+// Partner / Collaborator logos
+import EzhuminLogo from '../../assets/logos/partners/ezhumin-foundation.png';
+import SenjolaiTrustLogo from '../../assets/logos/partners/senjolai-trust.png';
+import WwoofLogo from '../../assets/logos/partners/wwoof-india.png';
+import DakshinaChitraLogo from '../../assets/logos/partners/dakshina-chitra.jpg';
+import RebootWellnessLogo from '../../assets/logos/partners/reboot-wellness.png';
+import KeystoneLogo from '../../assets/logos/partners/keystone-foundation.jpeg';
+import ProtoVillageLogo from '../../assets/logos/partners/protovillage.jpeg';
 
 // ── CONFIG ───────────────────────────────────────────────────────────────────
 const CENTRE_NAME = 'Centre for REACT';
@@ -84,65 +102,17 @@ function EducationIcon({ className = 'w-8 h-8' }) {
 
 // ── DATA ─────────────────────────────────────────────────────────────────────
 
-const domains = [
-  {
-    title: 'Agriculture and Food Systems',
-    desc: 'Smallholder farming, supply chains, food security, postharvest loss, agricultural markets.',
-    Icon: AgricultureIcon,
-    accent: '#B76E3B',
-    tagBg: '#FBF3EC',
-    tagBorder: 'rgba(183,110,59,0.35)',
-  },
-  {
-    title: 'Health and Wellbeing',
-    desc: 'Primary care access, diagnostics, maternal health, mental health, community health systems.',
-    Icon: HealthIcon,
-    accent: '#B33F62',
-    tagBg: '#FBF0F3',
-    tagBorder: 'rgba(179,63,98,0.35)',
-  },
-  {
-    title: 'Environment and Climate',
-    desc: 'Water, waste, energy, climate adaptation, ecological restoration, urban sustainability.',
-    Icon: EnvironmentIcon,
-    accent: '#2F6F5E',
-    tagBg: '#EEF6F3',
-    tagBorder: 'rgba(47,111,94,0.35)',
-  },
-  {
-    title: 'Culture and Creative Economy',
-    desc: 'Indigenous knowledge, craft, performing arts, creative livelihoods, cultural heritage.',
-    Icon: CultureIcon,
-    accent: '#6B4E9C',
-    tagBg: '#F4F0FA',
-    tagBorder: 'rgba(107,78,156,0.35)',
-  },
-  {
-    title: 'Sustainable Communities',
-    desc: 'Housing, infrastructure, governance, mobility, civic systems, community resilience.',
-    Icon: CommunityIcon,
-    accent: '#35618C',
-    tagBg: '#EEF3F8',
-    tagBorder: 'rgba(53,97,140,0.35)',
-  },
-  {
-    title: 'Education and Livelihood',
-    desc: 'Learning access, vocational pathways, skills systems, income security, economic mobility.',
-    Icon: EducationIcon,
-    accent: '#8C7A2E',
-    tagBg: '#F8F5E9',
-    tagBorder: 'rgba(140,122,46,0.35)',
-  },
+const collaborators = [
+  { name: 'Ezhumin Foundation', logo: EzhuminLogo },
+  { name: 'Senjolai Trust', logo: SenjolaiTrustLogo },
+  { name: 'WWOOF India', logo: WwoofLogo },
 ];
 
-const outputs = [
-  'A published or submitted research paper',
-  'A filed patent or documented IP record',
-  'A working proof of concept, tested and documented in the field',
-  'A minimum viable product or prototype tested with real users in real conditions',
-  'A submitted grant proposal',
-  'An investor pitch deck presented at a public Demo Day before investors, industry, and community members',
-  'A registered or actively developing social venture with a verified community impact report',
+const orgPartners = [
+  { name: 'DakshinaChitra Foundation', logo: DakshinaChitraLogo },
+  { name: 'Reboot Wellness', logo: RebootWellnessLogo },
+  { name: 'Keystone Foundation', logo: KeystoneLogo },
+  { name: 'ProtoVillage', logo: ProtoVillageLogo },
 ];
 
 const testimonials = [
@@ -182,7 +152,7 @@ const featuredProjects = [
     domain: 'Health and Wellbeing',
     stripGradient: 'linear-gradient(180deg, #fb7185, #be123c)',
     domainColor: 'bg-rose-100 text-rose-800',
-    desc: 'A biodegradable, flushable sanitary napkin co-developed with rural women to address menstrual hygiene and waste disposal challenges.',
+    desc: 'A biodegradable, flushable sanitary napkin co-developed with rural women to improve menstrual hygiene while addressing challenges in safe and sustainable waste disposal.',
     link: '/projects',
     accentColor: '#9F1239',
     stack: ['Biodegradable Materials', 'Field Co-design', 'Waste Systems'],
@@ -193,7 +163,7 @@ const featuredProjects = [
     name: 'Modular Solar Drying sheet',
     domain: 'Environment and Climate',
     domainColor: 'bg-emerald-100 text-emerald-800',
-    desc: 'A flexible solar thermal system that converts sunlight into heat through advanced photothermal materials, enabling portable, low-cost drying of agricultural and marine products.',
+    desc: 'A modular solar drying technology designed to harness solar energy for efficient drying and preservation, supporting sustainable post-harvest processing in resource-constrained communities.',
     link: '/projects/therbel',
     accentColor: '#065F46',
     stack: ['Photothermal Materials', 'Passive Heat', 'Portable Deployment'],
@@ -205,7 +175,7 @@ const featuredProjects = [
     name: 'Mushroom Farming',
     domain: 'Agriculture and Food Systems',
     domainColor: 'bg-amber-100 text-amber-800',
-    desc: 'A low-cost mushroom cultivation system designed with smallholder farmers to diversify income and improve nutrition.',
+    desc: 'A low-cost mushroom cultivation system designed with smallholder farmers to improve productivity, diversify livelihoods, and enhance nutritional outcomes.',
     link: '/projects',
     accentColor: '#92400E',
     stack: ['Low-cost Cultivation', 'Farmer Training', 'Bio Inputs'],
@@ -217,7 +187,7 @@ const featuredProjects = [
     name: 'Shrimp Farming',
     domain: 'Agriculture and Food Systems',
     domainColor: 'bg-orange-100 text-orange-800',
-    desc: 'An automated shrimp feeding system built with coastal farming communities to reduce waste and increase yield.',
+    desc: 'An automated shrimp feeding system developed with coastal farming communities to reduce feed wastage, improve farming efficiency, and increase yield.',
     link: '/projects/shrimpfeeder',
     accentColor: '#9A3412',
     stack: ['Embedded Systems', 'Automation', 'Sensor Hardware'],
@@ -229,7 +199,7 @@ const featuredProjects = [
     name: 'VR Simulator',
     domain: 'Education and Livelihood',
     domainColor: 'bg-violet-100 text-violet-800',
-    desc: 'A virtual reality simulator for vocational skill training, co-designed with industry partners and students.',
+    desc: 'A virtual reality training simulator co-designed with students and industry partners to enhance vocational skill development through immersive learning experiences.',
     stack: ['VR Training', 'Ophthalmology', 'Performance Analytics'],
     link: '/projects/vrsimulator',
     accentColor: '#5B21B6',
@@ -243,8 +213,8 @@ const programmes = [
   {
     title: 'Diploma in Social Innovation',
     duration: 'Two years',
-    credential: "Diploma in Social Innovation + Partner Master's degree from Kumaraguru Institutions.",
-    eligibility: 'For postgraduate students.',
+    credential: "Diploma in Social Innovation + Partner Master's degree from KI",
+    eligibility: 'For UG and PG students from Kumaraguru Institutions',
     tag: 'Flagship',
     link: '/fellowship/social-innovation-fellowship',
     externalLink: 'https://reactfellowship.kumaraguru.in/',
@@ -255,8 +225,8 @@ const programmes = [
   {
     title: 'Diploma in Social Entrepreneurship',
     duration: 'One year',
-    credential: 'Full REACT methodology. The same Diploma.',
-    eligibility: 'Postgraduates and working professionals, anywhere in the world.',
+    credential: 'Diploma in Social Entrepreneurship',
+    eligibility: 'Postgraduates and working professionals, anywhere in the world',
     tag: null,
     link: '/fellowship/social-impact-fellowship',
     accentColor: '#38BDF8',
@@ -266,8 +236,8 @@ const programmes = [
   {
     title: 'Social Innovation Certification',
     duration: 'One semester',
-    credential: 'Foundational skill — understanding a problem deeply enough that it is worth solving.',
-    eligibility: 'Open to any current student at any institution.',
+    credential: 'Certification in Social Innovation',
+    eligibility: 'Any current student at any institution.',
     tag: null,
     link: '/fellowship/social-innovation-certification',
     accentColor: '#A78BFA',
@@ -277,8 +247,8 @@ const programmes = [
   {
     title: 'Field Internship',
     duration: 'Variable duration',
-    credential: 'Immersive engagement with live program work alongside active fellows and field partners.',
-    eligibility: 'For students and early-career professionals. Rolling intake.',
+    credential: 'Internship Certificate ',
+    eligibility: 'For students and early-career professionals.',
     tag: 'Rolling',
     link: '/fellowship/field-internship',
     accentColor: '#34D399',
@@ -287,64 +257,7 @@ const programmes = [
   },
 ];
 
-const cohortLinks = [
-  {
-    label: 'reactfellowship.kumaraguru.in',
-    href: 'https://reactfellowship.kumaraguru.in',
-    Icon: Globe,
-    action: 'link',
-  },
-  {
-    label: 'info.react@kumaraguru.in',
-    href: 'mailto:info.react@kumaraguru.in',
-    Icon: Mail,
-    action: 'copy',
-    copyText: 'info.react@kumaraguru.in',
-  },
-];
-
 // ── SHARED HELPERS ────────────────────────────────────────────────────────────
-
-function CohortLinkBtn({ item }) {
-  const [copied, setCopied] = useState(false);
-
-  async function handleCopy(e) {
-    e.preventDefault();
-    try {
-      await navigator.clipboard.writeText(item.copyText);
-    } catch {
-      const el = document.createElement('textarea');
-      el.value = item.copyText;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand('copy');
-      document.body.removeChild(el);
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2800);
-  }
-
-  const base =
-    'inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-white/20 hover:scale-105 active:scale-95 backdrop-blur-sm cursor-pointer';
-
-  if (item.action === 'link') {
-    return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer" className={base}>
-        <item.Icon className="h-4 w-4 opacity-75" />
-        <span>{item.label}</span>
-        <ExternalLink className="h-3 w-3 opacity-45" />
-      </a>
-    );
-  }
-
-  return (
-    <button onClick={handleCopy} className={base}>
-      {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <item.Icon className="h-4 w-4 opacity-75" />}
-      <span>{copied ? 'Copied to clipboard!' : item.label}</span>
-      {!copied && <Copy className="h-3 w-3 opacity-45" />}
-    </button>
-  );
-}
 
 // 3D tilt card hook
 function use3DTilt() {
@@ -418,7 +331,7 @@ function HeroSection() {
     <section
       ref={heroRef}
       id="home-hero"
-      className="relative w-full min-h-screen overflow-hidden flex items-start sm:items-center justify-center pt-28 pb-16 sm:pt-0 sm:pb-0"
+      className="relative w-full min-h-screen overflow-hidden flex items-center justify-center pt-24 sm:pt-15 pb-16"
       style={{ scrollSnapAlign: 'start' }}
     >
       {/* ── Background — completely untouched ── */}
@@ -451,7 +364,7 @@ function HeroSection() {
           initial={{ opacity: 0, y: 20, filter: 'blur(10px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           transition={{ duration: 0.75, delay: 0.1, ease: E }}
-          className="text-xs sm:text-sm tracking-[0.28em] uppercase font-bold mb-6"
+          className="text-xs sm:text-sm tracking-[0.28em] uppercase font-bold mt-6 mb-6"
           style={{ color: '#D97706' }}
         >
           {CENTRE_NAME} · Kumaraguru Institutions, Coimbatore
@@ -540,9 +453,7 @@ function HeroSection() {
           transition={{ duration: 0.9, delay: 1.3, ease: E }}
           className="max-w-3xl text-base sm:text-lg text-white/70 leading-relaxed mb-12"
         >
-          REACT - Real World Engineering And Application through Collaborative Transformation - is a methodology
-          for learning by doing, building by living, and creating change by working with the people who carry the problem.
-          This is the centre where that happens.
+          REACT - Real World Engineering And Application through Collaborative Transformation - is a centre where learning happens through doing, innovation happens through collaboration, and lasting change begins by working alongside the people who live the problem.
         </motion.p>
 
         {/* CTA buttons */}
@@ -552,16 +463,6 @@ function HeroSection() {
           transition={{ duration: 0.9, delay: 1.5, ease: E }}
           className="flex flex-col sm:flex-row gap-4 items-center"
         >
-          <Link to="/apply">
-            <button
-              className="px-9 py-4 font-black text-sm uppercase tracking-widest rounded-full transition-all duration-300 hover:bg-white hover:text-black hover:-translate-y-1"
-              style={{ background: '#D97706', color: '#000', boxShadow: '0 8px 28px rgba(217,119,6,0.35)' }}
-              onMouseOver={(e) => { e.currentTarget.style.boxShadow = '0 8px 28px rgba(255,255,255,0.2)'; }}
-              onMouseOut={(e) => { e.currentTarget.style.boxShadow = '0 8px 28px rgba(217,119,6,0.35)'; }}
-            >
-              Apply Now
-            </button>
-          </Link>
           <Link to="/about">
             <button className="px-9 py-4 border-2 border-white/50 text-white font-bold text-sm uppercase tracking-widest rounded-full hover:border-amber-500 hover:text-amber-500 transition-all duration-300 hover:-translate-y-1">
               What is REACT?
@@ -579,31 +480,31 @@ const reactPrinciples = [
   {
     letter: 'R',
     word: 'eal world',
-    desc: 'because the field is the classroom.',
+    desc: 'Because the most meaningful innovations begin with understanding challenges where they exist in communities, industries, and everyday life.',
     Icon: Globe,
   },
   {
     letter: 'E',
     word: 'ngineering',
-    desc: 'the disciplined application of knowledge to build something that functions.',
+    desc: 'Because solving complex problems requires the disciplined integration of science, technology, design, and systems thinking.',
     Icon: Cog,
   },
   {
     letter: 'A',
     word: 'pplication',
-    desc: 'because knowledge that can be used on a real problem is complete.',
+    desc: 'Because knowledge creates value only when it is translated into solutions that improve lives.',
     Icon: Lightbulb,
   },
   {
     letter: 'C',
     word: 'ollaborative',
-    desc: 'because every meaningful social problem has been solved by people working together.',
+    desc: 'Because lasting change is built through partnerships among communities, researchers, industry, government, and innovators.',
     Icon: Users,
   },
   {
     letter: 'T',
     word: 'ransformation',
-    desc: 'because the measure of the work is whether something genuinely changed for the people it was built for.',
+    desc: 'Because our purpose is not simply to generate ideas, but to create measurable, lasting impact.',
     Icon: TrendingUp,
   },
 ];
@@ -783,27 +684,12 @@ function WhatReactIsSection() {
           className="relative mt-6 overflow-hidden rounded-[22px] border border-gray-200/80 p-8 sm:p-10"
           style={{ backgroundColor: '#F8F9FB', boxShadow: M_SHADOW_REST }}
         >
-          <div className="mb-6 flex items-center gap-3">
-            <span className="h-px w-6" style={{ backgroundColor: M_ORANGE }} />
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em]" style={{ color: M_ORANGE }}>
-              What the fellow does
-            </p>
-          </div>
 
-          <p
-            className="mb-5 border-l-2 pl-5 text-lg font-medium leading-relaxed sm:text-xl"
-            style={{ letterSpacing: '-0.01em', color: M_INK, borderColor: 'rgba(242,140,0,0.4)' }}
-          >
-            Fellows get close to social problems, close enough to live inside them. They work alongside communities,
-            and they build with people, not for them. They stay until something real exists:
-            a tested solution, a filed patent, a registered venture, or a community that is measurably better off.
-          </p>
           <p className="mb-8 text-[15px] leading-relaxed text-gray-500 sm:text-base">
-            The centre exists to make that possible. It provides the structure, the methodology, the field access,
-            the mentors, and the institutional backing. The fellow does the work.
+            REACT is a centre for real-world innovation that turns social challenges into opportunities for lasting change. By combining field-based learning, interdisciplinary collaboration, research, engineering, and venture creation, the centre builds solutions that are not only technically sound but socially relevant, economically sustainable, and capable of creating measurable impact.
           </p>
 
-          <Link to="/about">
+          <Link to="/about#methodology">
             <motion.span
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
@@ -825,268 +711,122 @@ function WhatReactIsSection() {
   );
 }
 
-/* ── S03: Six Impact Domains ── */
-function DomainCard({ d, i }) {
+/* ── S06: For Partners ── */
+function LogoTile({ name, logo }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: i * 0.09, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -6 }}
-      className="domain-card group relative rounded-2xl bg-white pl-8 pr-6 py-7 overflow-hidden"
-      style={{ '--domain-accent': d.accent }}
+      whileHover={{ scale: 1.08 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="flex w-24 sm:w-28 shrink-0 flex-col items-center justify-center gap-2 px-2.5 py-2.5 text-center cursor-default"
     >
-      {/* Colour spine — this domain's identity, always visible */}
-      <span className="domain-card-spine absolute inset-y-0 left-0 w-[4px]" aria-hidden="true" />
-
-      {/* Folded page corner — peels further on hover */}
-      <span className="domain-card-fold absolute right-0 bottom-0" aria-hidden="true" />
-
-      {/* Ribbon-tag icon holder */}
-      <div
-        className="domain-card-tag relative flex h-16 w-14 items-center justify-center mb-6"
-        style={{ background: d.tagBg, borderColor: d.tagBorder }}
-      >
-        <d.Icon className="w-7 h-7" />
+      <div className="flex h-16 sm:h-20 items-center justify-center w-full">
+        {logo ? (
+          <img src={logo} alt={name} className="max-h-full max-w-[78%] object-contain" />
+        ) : (
+          <span className="text-xs font-semibold text-gray-500 leading-snug line-clamp-3">{name}</span>
+        )}
       </div>
-
-      <h3 className="font-bold text-gray-900 text-base mb-2" style={{ letterSpacing: '-0.01em' }}>
-        {d.title}
-      </h3>
-      <p className="text-sm text-gray-600 leading-relaxed">{d.desc}</p>
+      {logo && (
+        <span className="text-xs font-semibold text-gray-600 leading-snug line-clamp-2">{name}</span>
+      )}
     </motion.div>
   );
 }
 
-function DomainsSection() {
-  return (
-    <section
-      id="domains"
-      className="bg-gray-50 py-20 px-6 min-h-screen flex items-center"
-      style={{ scrollSnapAlign: 'start' }}
-    >
-      <div className="max-w-6xl mx-auto w-full">
-        <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-4">
-          Where Fellows Work
-        </p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-black text-gray-950 mb-3"
-          style={{ letterSpacing: '-0.02em' }}
-        >
-          Six domains. Real communities. Real-world challenges.
-        </motion.h2>
-        <p className="text-gray-600 text-base max-w-2xl mb-12 leading-relaxed">
-          Every fellow chooses one domain at entry and works within it for the full duration of their program.
-          The domain shapes everything, including the problem they work on, the field partner they are placed with, the mentor network
-          they access, and the venture they build.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {domains.map((d, i) => (
-            <DomainCard key={d.title} d={d} i={i} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ── S04: What Fellows Produce ── */
-function OutputsSection() {
-  return (
-    <section
-      id="outputs"
-      className="bg-white py-20 px-6 min-h-screen flex items-center"
-      style={{ scrollSnapAlign: 'start' }}
-    >
-      <div className="max-w-4xl mx-auto w-full">
-        <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-4">
-          Real Outputs
-        </p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-black text-gray-950 mb-3 leading-tight"
-          style={{ letterSpacing: '-0.02em' }}
-        >
-          A degree is the minimum.<br />Here is what else fellows leave with.
-        </motion.h2>
-        <p className="text-gray-600 text-base mb-10 leading-relaxed max-w-2xl">
-          Every fellow who completes the program produces all of the following. These are not optional enrichment activities.
-          They are the gates through which the program advances.
-        </p>
-
-        <ul className="space-y-3">
-          {outputs.map((item, i) => (
-            <motion.li
-              key={i}
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, margin: '-90px 0px 0px 0px' }}
-              transition={{ duration: 0.45, delay: i * 0.07, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ x: 6 }}
-              className="flex items-start gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100 hover:border-amber-300 hover:bg-amber-50/40 transition-colors duration-200 group cursor-default"
-            >
-              <motion.span
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: false, margin: '-90px 0px 0px 0px' }}
-                transition={{ duration: 0.4, delay: i * 0.07 + 0.15, type: 'spring', stiffness: 200 }}
-                className="flex-shrink-0 w-8 h-8 rounded-full bg-amber-100 text-amber-700 text-xs font-black flex items-center justify-center mt-0.5 group-hover:bg-amber-500 group-hover:text-white transition-colors duration-200"
-              >
-                {i + 1}
-              </motion.span>
-              <span className="text-gray-800 text-sm sm:text-base leading-relaxed font-medium">{item}</span>
-            </motion.li>
-          ))}
-        </ul>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-8 p-5 bg-gray-900 rounded-2xl text-white"
-        >
-          <p className="text-sm leading-relaxed text-gray-300">
-            Each cohort targets <span className="text-white font-bold">thirty fellows</span> and{' '}
-            <span className="text-white font-bold">twelve registered ventures</span>. Those ventures exist after graduation.
-            They continue serving the communities they were built for.
-          </p>
-        </motion.div>
-
-        <Link
-          to="/programmes"
-          className="inline-flex items-center gap-2 mt-6 text-sm font-bold text-gray-900 hover:text-amber-600 transition-colors group"
-        >
-          See how the program works
-          <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-/* ── S05: The REACT Fellow ── */
-function ReactFellowSection() {
-  return (
-    <section
-      id="react-fellow"
-      className="bg-gray-950 py-24 px-6 relative overflow-hidden min-h-screen flex items-center"
-      style={{ scrollSnapAlign: 'start' }}
-    >
-      <div className="pointer-events-none absolute -top-40 -left-40 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl" />
-
-      <div className="relative max-w-4xl mx-auto text-center w-full">
-        <p className="text-xs tracking-[0.22em] uppercase text-amber-400 font-bold mb-6">
-          The Highest Recognition
-        </p>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }} 
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-10 leading-tight"
-          style={{ letterSpacing: '-0.02em' }}
-        >
-          Beyond completion lies the distinction <br className="hidden md:block" />of becoming a REACT Fellow.
-        </motion.h2>
-
-        <div className="text-left space-y-5 text-gray-300 text-base leading-relaxed mb-14 max-w-3xl mx-auto">
-          <p>
-            Every fellow who completes the program receives a{' '}
-            <span className="text-white font-bold">Diploma in Social Innovation</span> and a{' '}
-            <span className="text-white font-bold">Partner Master's degree from Kumaraguru Institutions</span>.
-            That is what completion earns.
-          </p>
-          <p>
-            The REACT Fellow designation is different. It is awarded only to those who register a startup or NGO
-            during the program, an organisation directly connected to their project and built for the community they spent
-            two years understanding. It cannot be applied for, and it cannot be negotiated. It is triggered by one act:
-            registering an entity that proves the work was real.
-          </p>
-          <p>
-            REACT Fellows enter a permanent network that includes mentor access, an incubation pipeline, grant introductions,
-            and investor connections and it continues for two years beyond graduation.
-          </p>
-        </div>
-
-        {/* Pull quote — no decorative character */}
-        <motion.blockquote
-          initial={{ opacity: 0, scale: 0.97 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="border-l-4 border-amber-500 pl-8 text-left max-w-2xl mx-auto"
-        >
-          <p className="text-xl md:text-2xl lg:text-3xl font-black text-white italic leading-relaxed"
-            style={{ letterSpacing: '-0.01em' }}>
-            "The degree recognizes your journey. The venture defines your designation."
-          </p>
-        </motion.blockquote>
-      </div>
-    </section>
-  );
-}
-
-/* ── S06: For Partners ── */
 function PartnersSection() {
   return (
     <section
       id="for-partners"
-      className="bg-white py-24 px-6 min-h-screen flex items-center"
+      className="bg-white pt-28 pb-10 px-6 min-h-screen flex items-start"
       style={{ scrollSnapAlign: 'start' }}
     >
       <div className="max-w-5xl mx-auto w-full">
-        <div className="grid md:grid-cols-2 gap-16 items-start">
+        <div className="grid md:grid-cols-2 gap-8 items-start">
           <div>
-            <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-4">
-              For Organisations and Communities
-            </p>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-3xl md:text-4xl font-black text-gray-950 mb-6 leading-tight"
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-3"
+            >
+              For Organisations and Communities
+            </motion.p>
+            <motion.h2
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="text-2xl md:text-3xl font-black text-gray-950 mb-4 leading-tight"
               style={{ letterSpacing: '-0.02em' }}
             >
               The centre works with partners who have real problems worth solving.
             </motion.h2>
-            <Link to="/contact">
-              <button className="inline-flex items-center gap-2 mt-2 px-7 py-3.5 bg-gray-950 text-white font-bold text-sm rounded-full hover:bg-amber-500 hover:text-black transition-all duration-300 group">
-                Partner with us
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Link>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Link to="/contact">
+                <motion.button
+                  whileHover={{ y: -2, boxShadow: '0 12px 24px rgba(0,0,0,0.16)' }}
+                  whileTap={{ y: 0 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="inline-flex items-center gap-2 mt-2 px-7 py-3.5 bg-gray-950 text-white font-bold text-sm rounded-full hover:bg-amber-500 hover:text-black transition-colors duration-300 group"
+                >
+                  Partner with us
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                </motion.button>
+              </Link>
+            </motion.div>
           </div>
 
-          <div className="space-y-5 text-gray-700 text-base leading-relaxed">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-3 text-gray-700 text-sm leading-relaxed"
+          >
             <p>
-              Field partners are not a backdrop for student projects. They are co-authors of the work. Every problem
-              a fellow works on is validated with and by the organisation or community that carries it. Every solution
-              is tested in their conditions. Every impact report is verified by them.
+              REACT works with organisations that understand social problems through lived experience and sustained engagement. Communities and field partners are not beneficiaries or project sites, they are equal collaborators in defining problems, validating ideas, testing solutions, and evaluating impact. This collaborative approach ensures that every initiative developed through the centre remains grounded in real-world needs and conditions.
             </p>
             <p>
-              If your organisation works on the ground in any of the six domains and has a problem that has resisted
-              easy answers, a community that deserves a better solution, or knowledge that the next generation of social
-              innovators needs, there is a place for you here.
+              The centre partners with NGOs, civil society organisations, community groups, development practitioners, research institutions, and institutional funders working across its focus domains. Beyond its Programs, REACT serves as a platform for collaboration, bringing together diverse stakeholders to advance social innovation through shared knowledge, research, and action.
             </p>
-            <p>
-              The centre partners with NGOs, civil society organisations, community groups, development practitioners,
-              and institutional funders. Beyond the fellowship programs, the centre convenes events and collaborations
-              that connect social innovation practice across sectors.
-            </p>
-          </div>
+          </motion.div>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-6 pt-5 border-t border-gray-100 grid md:grid-cols-2 gap-8"
+        >
+          <div>
+            <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-3">
+              Collaborators
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {collaborators.map((item) => (
+                <LogoTile key={item.name} name={item.name} logo={item.logo} />
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-3">
+              Partners
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {orgPartners.map((item) => (
+                <LogoTile key={item.name} name={item.name} logo={item.logo} />
+              ))}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -1106,17 +846,17 @@ const PROJECT_DOMAIN_ICON = {
 // True cylinder: 5 cards evenly spaced (360 / count) around a ring, all the same
 // size. No card is stacked behind another — they're spread around the full circle.
 function useCarouselGeometry() {
-  const [geometry, setGeometry] = useState({ radius: 340, width: 260, height: 370, perspective: 1800, stagePad: 40 });
+  const [geometry, setGeometry] = useState({ radius: 340, width: 260, height: 300, perspective: 1800, stagePad: 40 });
 
   useEffect(() => {
     function recompute() {
       const w = window.innerWidth;
       if (w < 640) {
-        setGeometry({ radius: 165, width: 175, height: 280, perspective: 1050, stagePad: 20 });
+        setGeometry({ radius: 165, width: 175, height: 230, perspective: 1050, stagePad: 20 });
       } else if (w < 1024) {
-        setGeometry({ radius: 230, width: 190, height: 310, perspective: 1300, stagePad: 40 });
+        setGeometry({ radius: 230, width: 190, height: 255, perspective: 1300, stagePad: 40 });
       } else {
-        setGeometry({ radius: 340, width: 260, height: 370, perspective: 1800, stagePad: 40 });
+        setGeometry({ radius: 340, width: 260, height: 300, perspective: 1800, stagePad: 40 });
       }
     }
     recompute();
@@ -1283,14 +1023,22 @@ function ProjectsSection() {
         <h2 className="text-2xl font-black text-gray-950 mb-2" style={{ letterSpacing: '-0.02em' }}>
           These are projects that became something more.
         </h2>
-        <p className="text-gray-600 text-sm leading-relaxed">
-          Every project here was built by fellows working on a real problem, in a real community, through the REACT
-          methodology. Each went through field validation, a proof of concept, and user testing before it became what you see.
+        <p className="text-gray-600 text-sm leading-relaxed mb-5">
+          These projects reflect how REACT transforms real-world challenges into practical, scalable solutions. Developed through interdisciplinary collaboration and the REACT methodology, each innovation is grounded in field research, validated with users, and refined for real-world application.
         </p>
+        <Link to="/projects">
+          <span
+            className="group/cta inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-bold"
+            style={{ color: 'black', boxShadow: '0 6px 18px rgba(0,0,0,0.06)' }}
+          >
+            View Projects
+            <ArrowRight size={16} style={{ color: 'black' }} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
+          </span>
+        </Link>
       </div>
 
       <div
-        className="sticky top-0 min-h-screen flex flex-col justify-center px-6 py-8"
+        className="sticky top-0 min-h-screen flex flex-col justify-center px-6 pb-8 pt-16 sm:pt-20"
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
         onTouchStart={handleTouchStart}
@@ -1300,7 +1048,7 @@ function ProjectsSection() {
 
           {/* Desktop only: text inside the sticky container */}
           <div className="hidden sm:block">
-            <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-4">
+            <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-3">
               Built Inside the Centre
             </p>
             <motion.h2
@@ -1308,19 +1056,30 @@ function ProjectsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-3xl md:text-4xl font-black text-gray-950 mb-3"
+              className="text-3xl md:text-4xl font-black text-gray-950 mb-2"
               style={{ letterSpacing: '-0.02em' }}
             >
               These are projects that became something more.
             </motion.h2>
-            <p className="text-gray-600 text-base mb-6 max-w-2xl leading-relaxed">
-              Every project here was built by fellows working on a real problem, in a real community, through the REACT
-              methodology. Each went through field validation, a proof of concept, and user testing before it became what you see.
+            <p className="text-gray-600 text-base mb-3 max-w-2xl leading-relaxed">
+              These projects reflect how REACT transforms real-world challenges into practical, scalable solutions. Developed through interdisciplinary collaboration and the REACT methodology, each innovation is grounded in field research, validated with users, and refined for real-world application.
             </p>
+            <Link to="/projects">
+              <motion.span
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 24 }}
+                className="group/cta inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-bold mb-2"
+                style={{ color: 'black', boxShadow: '0 6px 18px rgba(0,0,0,0.06)' }}
+              >
+                View Projects
+                <ArrowRight size={16} style={{ color: 'black' }} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
+              </motion.span>
+            </Link>
           </div>
 
           {/* Carousel — both mobile and desktop */}
-          <div className="relative mx-auto" style={{ perspective, height: height + stagePad, width: '100%' }}>
+          <div className="relative mx-auto -mt-4 sm:-mt-6" style={{ perspective, height: height + stagePad, width: '100%' }}>
             <motion.div className="absolute inset-0" style={{ rotateY: rotation, transformStyle: 'preserve-3d' }}>
               {featuredProjects.map((p, i) => (
                 <ProjectCarousel3DCard
@@ -1646,67 +1405,365 @@ function ScrollDrivenTestimonials({ testimonials }) {
   );
 }
 
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
+
 function RecognitionSection() {
+  const [reducedMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  const cardRef = useRef(null);
+
+  // Cursor position drives both the spotlight and the tilt. Springs keep the
+  // card from snapping to the pointer.
+  const pointerX = useMotionValue(0.5);
+  const pointerY = useMotionValue(0.5);
+
+  const spotlightX = useSpring(pointerX, { stiffness: 220, damping: 30 });
+  const spotlightY = useSpring(pointerY, { stiffness: 220, damping: 30 });
+
+  const rotateX = useSpring(useTransform(pointerY, [0, 1], [4.5, -4.5]), { stiffness: 180, damping: 22 });
+  const rotateY = useSpring(useTransform(pointerX, [0, 1], [-4.5, 4.5]), { stiffness: 180, damping: 22 });
+
+  const spotlight = useMotionTemplate`radial-gradient(circle 420px at ${useTransform(
+    spotlightX,
+    (v) => `${v * 100}%`
+  )} ${useTransform(spotlightY, (v) => `${v * 100}%`)}, rgba(245,158,11,0.16), transparent 70%)`;
+
+  const handlePointerMove = useCallback(
+    (event) => {
+      if (reducedMotion || !cardRef.current) return;
+      const rect = cardRef.current.getBoundingClientRect();
+      pointerX.set((event.clientX - rect.left) / rect.width);
+      pointerY.set((event.clientY - rect.top) / rect.height);
+    },
+    [reducedMotion, pointerX, pointerY]
+  );
+
+  const handlePointerLeave = useCallback(() => {
+    pointerX.set(0.5);
+    pointerY.set(0.5);
+  }, [pointerX, pointerY]);
+
+  const content = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.09, delayChildren: 0.22 } },
+  };
+  const item = {
+    hidden: { opacity: 0, y: 14 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT_EXPO } },
+  };
+
   return (
-    <section className="bg-white py-8 px-6 flex justify-center items-center">
-      <motion.div
-        initial={{ opacity: 0, y: 36, scale: 0.96 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative rounded-2xl overflow-hidden"
-        style={{ maxWidth: 900, width: '100%' }}
-      >
-        {/* Rotating conic gradient border */}
-        <div
-          className="prog-border-anim"
-          style={{
-            position: 'absolute', width: '200%', height: '200%',
-            top: '-50%', left: '-50%',
-            background: 'conic-gradient(from 0deg at 50% 50%, #38bdf8 0%, #0ea5e9 15%, #22d3ee 32%, #10b981 52%, #6366f1 72%, #38bdf8 100%)',
-            filter: 'blur(2px) brightness(1.35)',
-            zIndex: 0,
-          }}
-        />
-        {/* Inner mask */}
-        <div style={{ position: 'absolute', inset: '5px', borderRadius: '11px', background: '#00111f', zIndex: 1 }} />
-        {/* Content — stacked on mobile, single row on sm+ */}
-        <div className="relative flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 px-5 sm:px-8 py-5" style={{ zIndex: 2 }}>
-          {/* Icon + label — shown as a row on mobile, icon-only on desktop */}
-          <div className="flex items-center gap-3 sm:block">
-            <div style={{ fontSize: '1.8rem', lineHeight: 1, flexShrink: 0 }}>🌐</div>
-            <span className="sm:hidden text-xs tracking-[0.18em] uppercase font-bold" style={{ color: '#38bdf8' }}>
-              Global Recognition
-            </span>
-          </div>
-          {/* Main text — full width on mobile */}
-          <div className="flex-1 min-w-0">
-            <p className="text-white font-medium leading-relaxed text-sm sm:leading-snug" style={{ fontSize: 'clamp(0.85rem, 1.2vw, 0.98rem)' }}>
-              <span className="hidden sm:inline text-xs tracking-[0.18em] uppercase font-bold mr-3" style={{ color: '#38bdf8' }}>Global Recognition</span>
-              The centre's work is{' '}
-              <span className="font-black" style={{ color: '#7dd3fc' }}>featured in</span>{' '}
-              the YOUNGO Youth Project Compilation on Food, Agriculture and Climate Action (Vol. 1, 2025),
-              published by the official Youth Constituency of the United Nations Framework Convention on Climate Change.
-            </p>
-          </div>
-          {/* Badges */}
-          <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
-            {['YOUNGO', 'UNFCCC', '2025'].map((label, i) => (
-              <span
-                key={label}
-                className="text-xs font-semibold px-3 py-1 rounded-full"
+    <section
+      id="recognition"
+      className="bg-gray-50 min-h-screen flex items-center py-20 px-6"
+      style={{ scrollSnapAlign: 'start' }}
+    >
+      <div className="w-full max-w-4xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-12"
+        >
+          <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-4">
+            Recognition
+          </p>
+          <h2 className="text-3xl md:text-4xl font-black text-gray-950 mb-4" style={{ letterSpacing: '-0.02em' }}>
+            Verified beyond the centre.
+          </h2>
+          <p className="text-gray-600 text-base max-w-xl mx-auto leading-relaxed">
+            The centre's work doesn't stay within its own walls. It is cited, compiled, and featured by
+            external bodies working on the same problems.
+          </p>
+        </motion.div>
+
+        {/* Perspective wrapper — keeps the tilt from distorting the shadow */}
+        <div style={{ perspective: 1200 }}>
+          <motion.div
+            ref={cardRef}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+            onClick={() =>
+              window.open(
+                'https://unfccc.int/sites/default/files/resource/YOUNGO-20251205_Youth-project-compilation-on%20food%2Cagriculture-and-climate-action.pdf',
+                '_blank',
+                'noopener,noreferrer'
+              )
+            }
+            role="link"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                window.open(
+                  'https://unfccc.int/sites/default/files/resource/YOUNGO-20251205_Youth-project-compilation-on%20food%2Cagriculture-and-climate-action.pdf',
+                  '_blank',
+                  'noopener,noreferrer'
+                );
+              }
+            }}
+            initial={
+              reducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: 56, scale: 0.94, filter: 'blur(10px)' }
+            }
+            whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            viewport={{ once: true, amount: 0.35 }}
+            whileHover={reducedMotion ? undefined : { y: -8 }}
+            transition={{ duration: 0.9, ease: EASE_OUT_EXPO }}
+            className="group relative rounded-3xl cursor-pointer"
+            style={{
+              rotateX: reducedMotion ? 0 : rotateX,
+              rotateY: reducedMotion ? 0 : rotateY,
+              transformStyle: 'preserve-3d',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.45)',
+            }}
+          >
+            {/* Rotating conic sheen, masked to a hairline ring = animated border */}
+            <div className="pointer-events-none absolute -inset-px rounded-3xl overflow-hidden" aria-hidden="true">
+              <div
+                className="recognition-shimmer absolute left-1/2 top-1/2 h-[220%] w-[220%] -translate-x-1/2 -translate-y-1/2 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
                 style={{
-                  background: i === 0 ? 'rgba(56,189,248,0.14)' : i === 1 ? 'rgba(16,185,129,0.14)' : 'rgba(255,255,255,0.07)',
-                  color: i === 0 ? '#7dd3fc' : i === 1 ? '#6ee7b7' : '#94a3b8',
-                  border: `1px solid ${i === 0 ? 'rgba(56,189,248,0.3)' : i === 1 ? 'rgba(16,185,129,0.3)' : 'rgba(255,255,255,0.14)'}`,
+                  background:
+                    'conic-gradient(from 0deg, transparent 0deg, rgba(251,191,36,0.9) 40deg, rgba(245,158,11,0.5) 80deg, transparent 130deg, transparent 360deg)',
                 }}
+              />
+            </div>
+
+            {/* Card body sits above the sheen, leaving only the 1px rim exposed */}
+            <div
+              className="relative rounded-3xl overflow-hidden border transition-colors duration-500 group-hover:border-amber-300/45"
+              style={{
+                background: 'linear-gradient(135deg, #0c0c0f 0%, #1a1a20 55%, #24242c 100%)',
+                borderColor: 'rgba(251,191,36,0.28)',
+              }}
+            >
+              {/* Aurora wash — slow, always-on ambient movement */}
+              <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <div
+                  className="recognition-aurora absolute -top-1/2 -left-1/4 h-[160%] w-[90%] rounded-full blur-3xl"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(245,158,11,0.28), rgba(245,158,11,0.05) 55%, transparent 72%)',
+                  }}
+                />
+                <div
+                  className="recognition-aurora absolute -bottom-1/2 -right-1/4 h-[160%] w-[90%] rounded-full blur-3xl"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(251,146,60,0.20), rgba(251,146,60,0.04) 55%, transparent 72%)',
+                    animationDelay: '-7s',
+                    animationDirection: 'reverse',
+                  }}
+                />
+              </div>
+
+              {/* Dot-grid world map texture — masked window stays fixed, dots drift on hover */}
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-3/4 hidden sm:block overflow-hidden"
+                style={{
+                  WebkitMaskImage: 'radial-gradient(ellipse 85% 90% at 78% 50%, black 25%, transparent 72%)',
+                  maskImage: 'radial-gradient(ellipse 85% 90% at 78% 50%, black 25%, transparent 72%)',
+                }}
+                aria-hidden="true"
               >
-                {label}
-              </span>
-            ))}
-          </div>
+                <div
+                  className="recognition-dots absolute -inset-3"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(252,211,77,0.30) 1px, transparent 1.5px)',
+                    backgroundSize: '16px 16px',
+                  }}
+                />
+              </div>
+
+              {/* Cursor spotlight */}
+              {!reducedMotion && (
+                <motion.div
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{ background: spotlight }}
+                  aria-hidden="true"
+                />
+              )}
+
+              {/* Shine sweep — one diagonal pass per hover */}
+              <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+                <div
+                  className="recognition-sweep absolute inset-y-0 -left-1/4 w-1/3"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, transparent, rgba(253,230,138,0.14), rgba(255,255,255,0.07), transparent)',
+                  }}
+                />
+              </div>
+
+              {/* Top hairline highlight */}
+              <div
+                className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                style={{
+                  background:
+                    'linear-gradient(90deg, transparent, rgba(252,211,77,0.5), transparent)',
+                }}
+                aria-hidden="true"
+              />
+
+              {/* Content */}
+              <motion.div
+                variants={content}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.4 }}
+                className="relative flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8 px-6 sm:px-10 py-8 sm:py-10"
+                style={{ translateZ: reducedMotion ? 0 : 40, transformStyle: 'preserve-3d' }}
+              >
+                {/* Icon with orbit + glow ring */}
+                <motion.div variants={item} className="relative flex-shrink-0">
+                  {/* Orbiting particle track */}
+                  <div className="recognition-orbit pointer-events-none absolute -inset-2" aria-hidden="true">
+                    <span
+                      className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full"
+                      style={{ background: '#fcd34d', boxShadow: '0 0 10px rgba(252,211,77,0.9)' }}
+                    />
+                  </div>
+
+                  <motion.div
+                    initial="rest"
+                    whileHover="hover"
+                    animate="rest"
+                    variants={{
+                      rest: { background: 'rgba(245,158,11,0.10)', borderColor: 'rgba(251,191,36,0.42)', scale: 1 },
+                      hover: { background: 'rgba(245,158,11,0.20)', borderColor: 'rgba(252,211,77,0.7)', scale: 1.08 },
+                    }}
+                    transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
+                    className="relative flex h-16 w-16 items-center justify-center rounded-full cursor-default"
+                    style={{ borderWidth: 1, borderStyle: 'solid' }}
+                  >
+                    {/* Breathing glow */}
+                    <motion.span
+                      className="pointer-events-none absolute inset-0 rounded-full"
+                      animate={
+                        reducedMotion
+                          ? { boxShadow: '0 0 26px rgba(245,158,11,0.40)' }
+                          : {
+                              boxShadow: [
+                                '0 0 22px rgba(245,158,11,0.32)',
+                                '0 0 40px rgba(245,158,11,0.58)',
+                                '0 0 22px rgba(245,158,11,0.32)',
+                              ],
+                            }
+                      }
+                      transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+                      aria-hidden="true"
+                    />
+                    {/* Expanding ping ring on hover */}
+                    <motion.span
+                      className="pointer-events-none absolute inset-0 rounded-full border"
+                      style={{ borderColor: 'rgba(252,211,77,0.6)' }}
+                      variants={{
+                        rest: { scale: 1, opacity: 0 },
+                        hover: { scale: 1.45, opacity: [0, 0.7, 0] },
+                      }}
+                      transition={{ duration: 0.9, ease: 'easeOut' }}
+                      aria-hidden="true"
+                    />
+                    <motion.div
+                      variants={{ rest: { rotate: 0 }, hover: { rotate: 18 } }}
+                      transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+                    >
+                      <Globe className="h-7 w-7" style={{ color: '#fcd34d' }} />
+                    </motion.div>
+                  </motion.div>
+                </motion.div>
+
+                {/* Label + text */}
+                <div className="flex-1 min-w-0">
+                  <motion.div variants={item}>
+                    <motion.span
+                      initial={{ background: 'rgba(245,158,11,0.16)', borderColor: 'rgba(251,191,36,0.35)' }}
+                      whileHover={{
+                        background: 'rgba(245,158,11,0.28)',
+                        borderColor: 'rgba(252,211,77,0.65)',
+                        y: -2,
+                      }}
+                      transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                      className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] px-3 py-1.5 rounded-full mb-4 cursor-default"
+                      style={{ color: '#fde68a', borderWidth: 1, borderStyle: 'solid' }}
+                    >
+                      {/* Live status dot */}
+                      <motion.span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ background: '#fbbf24' }}
+                        animate={reducedMotion ? {} : { opacity: [1, 0.35, 1], scale: [1, 0.82, 1] }}
+                        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+                        aria-hidden="true"
+                      />
+                      Global Recognition
+                    </motion.span>
+                  </motion.div>
+
+                  <motion.p variants={item} className="text-zinc-300 leading-relaxed text-sm sm:text-base">
+                    The centre's work is featured in
+                    the YOUNGO Youth Project Compilation on Food, Agriculture and Climate Action (Vol. 1, 2025),
+                    published by the official Youth Constituency of the United Nations Framework Convention on Climate Change.
+                  </motion.p>
+                </div>
+
+                {/* Divider — draws itself in */}
+                <motion.div
+                  variants={{
+                    hidden: { scaleY: 0, opacity: 0 },
+                    visible: { scaleY: 1, opacity: 1, transition: { duration: 0.7, ease: EASE_OUT_EXPO } },
+                  }}
+                  className="hidden sm:block w-px self-stretch origin-center"
+                  style={{
+                    background:
+                      'linear-gradient(180deg, transparent, rgba(251,191,36,0.40), transparent)',
+                  }}
+                  aria-hidden="true"
+                />
+
+                {/* Badges */}
+                <div className="flex items-center gap-2.5 flex-shrink-0 flex-wrap">
+                  {['YOUNGO', 'UNFCCC', '2025'].map((label) => (
+                    <motion.span
+                      key={label}
+                      variants={{
+                        hidden: { opacity: 0, y: 10, scale: 0.9 },
+                        visible: {
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                          transition: { type: 'spring', stiffness: 380, damping: 24 },
+                        },
+                      }}
+                      whileHover={{
+                        background: 'rgba(245,158,11,0.24)',
+                        borderColor: 'rgba(252,211,77,0.6)',
+                        scale: 1.06,
+                        y: -2,
+                        boxShadow: '0 6px 18px rgba(245,158,11,0.28)',
+                      }}
+                      transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                      className="inline-flex items-center text-xs font-semibold px-3.5 py-1.5 rounded-full cursor-default"
+                      style={{
+                        color: '#fde68a',
+                        background: 'rgba(245,158,11,0.12)',
+                        borderColor: 'rgba(251,191,36,0.30)',
+                        borderWidth: 1,
+                        borderStyle: 'solid',
+                      }}
+                    >
+                      {label}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -1718,7 +1775,7 @@ function TestimonialsSection() {
 
   return (
     <section id="testimonials" className="bg-white" style={{ scrollSnapAlign: 'start' }}>
-      <div className="max-w-6xl mx-auto px-6 pt-14 pb-10">
+      <div className="max-w-6xl mx-auto px-6 pt-24 sm:pt-28 pb-10">
         <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-4">
           From the People Inside It
         </p>
@@ -1835,12 +1892,18 @@ function ProgrammeCard({ prog, i }) {
           )}
 
           <div>
-            <p className="text-white/50 text-xs font-bold uppercase tracking-wider mb-2">{prog.duration}</p>
-            <h3 className="text-white font-black text-lg leading-snug mb-3" style={{ letterSpacing: '-0.01em' }}>
-              {prog.title}
-            </h3>
-            <p className="text-gray-300 text-sm leading-relaxed mb-2">{prog.credential}</p>
-            <p className="text-gray-500 text-xs leading-relaxed">{prog.eligibility}</p>
+            <p className="text-white/50 text-xs font-bold uppercase tracking-wider mb-1.5">{prog.duration}</p>
+            <div className="flex items-center min-h-[2.75rem] mb-1.5">
+              <h3 className="text-white font-black text-lg leading-snug line-clamp-2" style={{ letterSpacing: '-0.01em' }}>
+                {prog.title}
+              </h3>
+            </div>
+            <div className="flex items-center min-h-[3rem] mb-1">
+              <p className="text-gray-300 text-sm leading-relaxed line-clamp-3">{prog.credential}</p>
+            </div>
+            <div className="flex items-center min-h-[2rem]">
+              <p className="text-gray-300 text-xs leading-relaxed line-clamp-2">{prog.eligibility}</p>
+            </div>
           </div>
         </div>
 
@@ -1913,8 +1976,7 @@ function ProgrammesSection() {
           Four ways to work through REACT.
         </motion.h2>
         <p className="text-gray-400 text-base mb-12 max-w-2xl leading-relaxed">
-          Every program at this centre is built on the REACT methodology, applying the same field immersion, the same proprietary
-          frameworks, and the same standard of real-world output. What changes is duration, credential, and where you are in your journey.
+          Every Program at this centre is built on the REACT methodology, applying the same field immersion, the same proprietary frameworks, and the same standard of real-world output. What changes is duration, credential, and where you are in your journey.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -1922,55 +1984,56 @@ function ProgrammesSection() {
             <ProgrammeCard key={prog.title} prog={prog} i={i} />
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
 
-/* ── S11: Closing CTA ── */
-function ClosingCTASection() {
-  return (
-    <section
-      id="closing-cta"
-      className="bg-gray-950 border-t border-white/5 py-24 px-6 min-h-screen flex items-center"
-      style={{ scrollSnapAlign: 'start' }}
-    >
-      <div className="max-w-3xl mx-auto text-center w-full">
+        {/* ── Become Part of REACT — closing card within the same section ── */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          initial={{ opacity: 0, y: 28, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative rounded-2xl overflow-hidden mt-16"
         >
-          <h2
-            className="text-3xl md:text-4xl font-black text-white mb-5 leading-tight"
-            style={{ letterSpacing: '-0.02em' }}
-          >
-            Cohort 2 admissions are open<br className="hidden sm:block" /> for the 2026 batch.
-          </h2>
-          <p className="text-gray-400 text-base mb-10 leading-relaxed max-w-xl mx-auto">
-            Each program has a fixed number of seats. If you are a prospective fellow, now is the time.
-            If you are an organisation looking to partner, we want to hear from you.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Link to="/apply">
-              <button className="px-9 py-4 bg-white text-black font-black text-sm uppercase tracking-widest rounded-full hover:bg-amber-400 hover:text-black transition-all duration-300 shadow-xl hover:shadow-amber-400/30 hover:-translate-y-1">
-                Apply Now
-              </button>
-            </Link>
-            <Link to="/contact">
-              <button className="px-9 py-4 border-2 border-white/30 text-white font-bold text-sm uppercase tracking-widest rounded-full hover:border-white hover:bg-white/10 transition-all duration-300 hover:-translate-y-1">
-                Talk to Us
-              </button>
-            </Link>
-          </div>
-
-          {/* CohortLink-style contact buttons */}
-          <div className="flex flex-wrap gap-3 justify-center">
-            {cohortLinks.map((item) => (
-              <CohortLinkBtn key={item.label} item={item} />
-            ))}
+          {/* Rotating conic gradient border — muted, low-brightness */}
+          <div
+            className="prog-border-anim"
+            style={{
+              position: 'absolute', width: '200%', height: '200%',
+              top: '-50%', left: '-50%',
+              background: 'conic-gradient(from 0deg at 50% 50%, #78350f 0%, #57534e 15%, #92400e 32%, #44403c 52%, #7c5522 72%, #78350f 100%)',
+              filter: 'blur(2px) brightness(0.85)',
+              zIndex: 0,
+            }}
+          />
+          {/* Inner mask */}
+          <div style={{ position: 'absolute', inset: '5px', borderRadius: '11px', background: '#12100c', zIndex: 1 }} />
+          {/* Content — stacked on mobile, single row on sm+ */}
+          <div className="relative flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 px-5 sm:px-8 py-5" style={{ zIndex: 2 }}>
+            {/* Icon + label — shown as a row on mobile, icon-only on desktop */}
+            <div className="flex items-center gap-3 sm:block">
+              <div style={{ fontSize: '1.8rem', lineHeight: 1, flexShrink: 0 }}>🧭</div>
+              <span className="sm:hidden text-xs tracking-[0.18em] uppercase font-bold" style={{ color: '#c9a26a' }}>
+                Your Next Step
+              </span>
+            </div>
+            {/* Main text — full width on mobile */}
+            <div className="flex-1 min-w-0">
+              <p className="text-gray-300 font-medium leading-relaxed text-sm sm:leading-snug" style={{ fontSize: 'clamp(0.85rem, 1.2vw, 0.98rem)' }}>
+                <span className="hidden sm:inline text-xs tracking-[0.18em] uppercase font-bold mr-5" style={{ color: '#c9a26a' }}>Become Part of REACT</span>
+                Every journey begins with the right starting point. Explore the four programmes and discover the pathway that best aligns with your interests, goals, and stage of experience.
+              </p>
+            </div>
+            {/* CTA */}
+            <div className="flex items-center gap-2 flex-shrink-0 flex-wrap">
+              <Link to="/programmes">
+                <button
+                  className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full text-black transition-colors hover:brightness-110"
+                  style={{ background: '#E07B00' }}
+                >
+                  Explore Programs
+                  <ArrowRight size={13} />
+                </button>
+              </Link>
+            </div>
           </div>
         </motion.div>
       </div>
@@ -1996,15 +2059,11 @@ export default function HomeLanding() {
     <main>
       <HeroSection />
       <WhatReactIsSection />
-      <DomainsSection />
-      <OutputsSection />
-      <ReactFellowSection />
-      <PartnersSection />
       <ProjectsSection />
-      <TestimonialsSection />
       <RecognitionSection />
+      <PartnersSection />
       <ProgrammesSection />
-      <ClosingCTASection />
+      <TestimonialsSection />
     </main>
   );
 }

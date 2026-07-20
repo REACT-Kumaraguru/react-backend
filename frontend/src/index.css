@@ -67,6 +67,76 @@ body,
   animation: rotateAnim 3s linear infinite;
 }
 
+/* ── Home page: Recognition card ──
+   The card layers four independent effects: a drifting dot-grid, a slow
+   aurora wash, a rotating conic border shimmer, and a one-shot shine sweep
+   on hover. Each is a separate layer so they compose without fighting for
+   the same transform. */
+.recognition-dots {
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .recognition-dots {
+  transform: translate(8px, -6px);
+}
+
+@keyframes recognition-aurora {
+  0%   { transform: translate3d(-6%, -4%, 0) scale(1.05); opacity: 0.75; }
+  50%  { transform: translate3d(6%, 4%, 0) scale(1.18);   opacity: 1; }
+  100% { transform: translate3d(-6%, -4%, 0) scale(1.05); opacity: 0.75; }
+}
+
+.recognition-aurora {
+  animation: recognition-aurora 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Rotating conic sheen behind the card, revealed as a 1px ring by an inset
+   mask on the layer above it. */
+@keyframes recognition-shimmer {
+  to { transform: rotate(360deg); }
+}
+
+.recognition-shimmer {
+  animation: recognition-shimmer 8s linear infinite;
+  will-change: transform;
+}
+
+/* Diagonal light beam that crosses the card once per hover. */
+.recognition-sweep {
+  transform: translateX(-130%) skewX(-18deg);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+.group:hover .recognition-sweep {
+  transform: translateX(130%) skewX(-18deg);
+  opacity: 1;
+}
+
+@keyframes recognition-orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.recognition-orbit {
+  animation: recognition-orbit 9s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recognition-aurora,
+  .recognition-shimmer,
+  .recognition-orbit {
+    animation: none;
+  }
+  .recognition-dots,
+  .recognition-sweep {
+    transition: none;
+  }
+  .group:hover .recognition-sweep {
+    opacity: 0;
+  }
+}
+
 /* ── Home page: Six Domains — folded index-card style ──
    Each card reads like a tabbed field-dossier card: a colour spine
    for at-a-glance identity, a ribbon-shaped icon tag, and a folded

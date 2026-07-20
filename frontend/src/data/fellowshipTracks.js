@@ -27,7 +27,7 @@ export const FELLOWSHIP_TRACKS = [
       { title: 'Demo Day', date: 'End of Year 2' },
     ],
     eligibility:
-      'UG students from second year onward and PG students at KCT, KCTBS, and KCLAS, from any branch or discipline. Students already enrolled at Kumaraguru apply directly. Applicants from outside institutions are admitted to the degree program as part of the same process.',
+      'UG students from second year onward and PG students at KCT, KCTBS, and KCLAS, from any branch or discipline. Current Kumaraguru students can apply directly, while others join REACT through admission to an eligible Kumaraguru degree programme.',
     admission:
       'Two years, full-time, embedded inside a partner degree, including BE / BTech / ME / MTech at KCT, MBA in Entrepreneurship at KCTBS, or MSW in Community Development / MA / BSc / BA at KCLAS. 40 credits across 4 semesters. Cohort of 30 fellows per batch. Applications open February to August, once a year. Reach out and we will walk you through the process.',
     externalFormUrl: '',

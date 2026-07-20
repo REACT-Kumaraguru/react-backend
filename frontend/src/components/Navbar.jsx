@@ -19,7 +19,6 @@ export const Navbar = () => {
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
     { name: "Program", path: "/programmes" },
-    { name: "Journey", path: "/journey" },
     { name: "Projects", path: "/projects" }, // Hidden until reworks are complete
     { name: "People", path: "/people" },
     //{ name: "Why India?", path: "/why-india?" },

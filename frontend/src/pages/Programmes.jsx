@@ -24,6 +24,8 @@ import {
   Award,
   Users,
   Calendar,
+  Search,
+  Waypoints,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -41,14 +43,14 @@ const programmes = [
     openTo: 'UG and PG students at Kumaraguru Institutions',
     applicationWindow: 'February to August · Once a year',
     summary:
-      'The flagship program. Two years embedded inside a degree at Kumaraguru Institutions, spanning engineering, management, or social work. The degree gives you disciplinary depth. REACT gives you the architecture to act on it. Both are built simultaneously. You graduate with a credential and a venture, not one or the other.',
+      'The flagship program. A two-year integrated experience where academic learning and social innovation work happen simultaneously. The degree provides disciplinary depth. REACT provides the architecture to turn knowledge into action. The outcome is a recognised credential and a venture built together, not one or the other.',
     accent: '#E76758',
     gradientFrom: '#E76758',
     gradientTo: '#0F2A44',
     details: [
       {
         heading: 'Who this is for',
-        body: 'UG students from second year onward and PG students at KCT, KCTBS, and KCLAS from any branch or discipline. Students already enrolled at Kumaraguru apply directly. Applicants from outside institutions are admitted to the degree program as part of the same process.',
+        body: 'UG students from second year onward and PG students at KCT, KCTBS, and KCLAS from any branch or discipline. Current Kumaraguru students can apply directly, while others join REACT through admission to an eligible Kumaraguru degree programme.',
       },
       {
         heading: 'Available degree tracks',
@@ -75,7 +77,7 @@ const programmes = [
     ],
     applyLabel: 'Apply for the Diploma in Social Innovation',
     learnLabel: 'Learn more about this program',
-    learnHref: 'https://reactfellowship.kumaraguru.in/',
+    learnHref: '/programmes/social-innovation-journey',
     applyHref: 'https://reactfellowship.kumaraguru.in/apply',
   },
   {
@@ -87,7 +89,7 @@ const programmes = [
     openTo: 'Postgraduates and working professionals, anywhere in the world',
     applicationWindow: 'February to August · Once a year',
     summary:
-      'The gap year with a permanent outcome. One year, full-time, intensive. The complete REACT methodology from field immersion to venture registration — for post graduates who want to go deep on a real problem before their next chapter. Open to any post graduate or working professional from any institution anywhere in the world. No host degree required.',
+      'The gap year with a permanent outcome. A one-year, intensive, full-time program that follows the complete REACT methodology from field immersion to venture creation. It offers the opportunity to go deep on a real problem, build a solution with lasting impact, and begin the next chapter with meaningful experience.',
     accent: '#0F2A44',
     gradientFrom: '#0F2A44',
     gradientTo: '#1e4a6e',
@@ -112,7 +114,7 @@ const programmes = [
     ],
     applyLabel: 'Apply for the Diploma in Social Entrepreneurship',
     learnLabel: 'Learn more about this program',
-    learnHref: '/fellowship/social-impact-fellowship',
+    learnHref: '/programmes/social-entrepreneurship-journey',
     applyHref: '/fellowship/social-impact-fellowship/apply',
   },
   {
@@ -124,7 +126,7 @@ const programmes = [
     openTo: 'Any current student at any institution',
     applicationWindow: 'May to July · December to January · Twice a year',
     summary:
-      'The foundational skill every program here is built on is understanding a problem so completely that the solution becomes inevitable. One semester, four gap types, and one validated problem statement you carry back to wherever you came from.',
+      'A one-semester program dedicated to developing the foundation of social innovation: understanding a problem deeply before designing its solution. It culminates in a validated problem statement, ready for the next stage of innovation.',
     accent: '#C06840',
     gradientFrom: '#C06840',
     gradientTo: '#E76758',
@@ -161,11 +163,11 @@ const programmes = [
     number: '04',
     title: 'Field Internship',
     duration: 'Variable duration',
-    credential: 'No formal credential',
+    credential: 'Internship Certificate ',
     openTo: 'Students and early-career professionals',
     applicationWindow: 'Rolling intake · Write to us',
     summary:
-      'Immersive, short-term placement inside live program work. Every intern contributes to active fellow projects and field partner activities. This is not observation. Every position has real stakes and a real deliverable.',
+      'An immersive, short-term placement within live REACT program work. Integrated into active fellow projects and field partner collaborations, the experience is built around meaningful responsibilities and tangible deliverables.',
     accent: '#374151',
     gradientFrom: '#374151',
     gradientTo: '#101827',
@@ -195,12 +197,22 @@ const programmes = [
   },
 ];
 
-const fellowBenefits = [
-  'REACT Fellow certificate, which is permanent and not a graduation award',
-  'Permanent entry into the REACT Fellow network',
-  'Mentor access and incubation pipeline priority for two years beyond graduation',
-  'Priority consideration for grant introductions and investor connections',
-  'A permanent record in the REACT Fellow archive, distinguished from all other alumni',
+const qualities = [
+  {
+    title: 'Problem curiosity',
+    body: 'Sitting with complexity long enough to understand it rather than describe it.',
+    Icon: Search,
+  },
+  {
+    title: 'Cross-context adaptability',
+    body: 'Moving through unfamiliar communities, disciplines, and conditions without losing orientation.',
+    Icon: Waypoints,
+  },
+  {
+    title: 'Collaborative drive',
+    body: 'A demonstrated track record of building toward a shared goal with other people.',
+    Icon: Users,
+  },
 ];
 
 const selectionStages = [
@@ -827,6 +839,58 @@ function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, 
 }
 
 // ─────────────────────────────────────────────────────────────
+// WHO BELONGS HERE — "Three qualities. Every fellow, every time."
+// ─────────────────────────────────────────────────────────────
+function QualityCard({ quality }) {
+  const { Icon } = quality;
+  return (
+    <motion.div
+      whileHover={{ y: -4, scale: 1.012 }}
+      transition={{ type: 'spring', stiffness: 200, damping: 22 }}
+      className="rounded-2xl p-8 border border-slate-200/70 bg-white h-full cursor-default"
+    >
+      <div
+        className="flex h-12 w-12 items-center justify-center rounded-xl mb-6"
+        style={{ background: 'rgba(231,103,88,0.1)' }}
+      >
+        <Icon className="h-5 w-5" style={{ color: '#E76758' }} aria-hidden="true" />
+      </div>
+      <h3 className="text-xl font-bold text-slate-950 mb-3">{quality.title}</h3>
+      <p className="text-base leading-relaxed text-slate-600">{quality.body}</p>
+    </motion.div>
+  );
+}
+
+function WhoBelongsHereSection() {
+  return (
+    <section className="relative overflow-hidden bg-white px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
+      <div className="mx-auto max-w-6xl">
+        <FadeUp>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E76758] mb-3">
+            Who Belongs Here
+          </p>
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            Three qualities. Every fellow, every time.
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
+            Fellows come from every discipline. What matters is how they engage with a problem they have
+            never encountered before.
+          </p>
+        </FadeUp>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {qualities.map((quality, i) => (
+            <FadeUp key={quality.title} delay={i * 0.08}>
+              <QualityCard quality={quality} />
+            </FadeUp>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────
 // SELECTION SECTION — "Process Energy Transfer"
 //
 // A continuous pulse is born in Stage 01, travels to Stage 02,
@@ -925,7 +989,7 @@ function SelectionSection() {
   }, [shouldReduce]);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden bg-white px-6 py-16 sm:py-24">
+    <section ref={sectionRef} className="relative overflow-hidden bg-white px-6 pt-6 pb-16 sm:pt-8 sm:pb-24">
 
       {/* Watermark — the skewX + blur wave is driven by the energy timeline */}
       <div
@@ -1255,9 +1319,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
           Four programs. Every one built on REACT.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          From a two-year fellowship with a degree to a semester-long certification, every
-          program runs on the same methodology, demands the same rigour, and produces people
-          who have worked on real problems with something real to show for it.
+          Whether beginning the journey or building on existing experience, each program offers a practical pathway to learn, contribute, and grow.
         </p>
       </div>
 
@@ -1272,9 +1334,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
             Four programs. Every one built on REACT.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            From a two-year fellowship with a degree to a semester-long certification — every
-            program runs on the same methodology, demands the same rigour, and produces people
-            who have worked on real problems with something real to show for it.
+            Whether beginning the journey or building on existing experience, each program offers a practical pathway to learn, contribute, and grow.
           </p>
         </div>
 
@@ -1347,7 +1407,7 @@ export const Programmes = () => {
     <main className="min-h-screen overflow-x-hidden bg-[#F5F7FA] text-slate-900">
 
       {/* ── HERO (unchanged) ── */}
-      <section className="relative overflow-hidden bg-white px-6 pb-24 pt-24 sm:pb-28 sm:pt-36">
+      <section className="relative overflow-hidden bg-white px-6 pb-24 pt-20 sm:pb-28 sm:pt-20">
         <SectionWatermark text="PROGRAMS" />
 
         <motion.div
@@ -1450,9 +1510,9 @@ export const Programmes = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.78, delay: 0.66, ease: [0.22, 1, 0.36, 1] }}
           >
-            The REACT methodology is the same across every program, including the field immersion, the
-            frameworks, and the real-world output. What changes is your entry point, your duration, and
-            the credential you carry out. The standard never moves, so choose the one that fits where
+            The REACT methodology is the same across every program, from field immersion and structured
+            frameworks to real-world outcomes. What changes is the entry point, the duration, and the
+            credential fellow carry out. The standard never changes, so choose the one that fits where
             you stand today.
           </motion.p>
 
@@ -1496,79 +1556,8 @@ export const Programmes = () => {
         )}
       </AnimatePresence>
 
-      {/* ── REACT FELLOW (unchanged) ── */}
-      <section className="relative overflow-hidden bg-[#0F2A44] px-6 py-20 text-white sm:py-24">
-        <SectionWatermark text="FELLOW" light />
-
-        <motion.div
-          className="pointer-events-none absolute -top-32 -right-32 h-[28rem] w-[28rem] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(231,103,88,0.12) 0%, transparent 70%)' }}
-          animate={shouldReduce ? {} : { scale: [1, 1.1, 1], opacity: [0.6, 1, 0.6] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          aria-hidden="true"
-        />
-
-        <div className="mx-auto max-w-6xl relative z-10">
-          <FadeUp>
-            <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#FFB4AA]">
-                  The REACT Fellow
-                </p>
-                <h2 className="mt-5 text-4xl font-semibold leading-tight sm:text-5xl">
-                  The rarest thing this centre produces.
-                </h2>
-                <p className="mt-5 text-xl leading-relaxed text-white/78">
-                  And the only thing it cannot give, only recognise.
-                </p>
-              </div>
-              <div className="space-y-5 text-[15px] leading-relaxed text-white/74 sm:text-base">
-                <p>
-                  Every fellow who completes a program receives a Diploma in Social Innovation and
-                  their credential. That is what completion earns and every completing fellow
-                  deserves it fully.
-                </p>
-                <p>The REACT Fellow designation is different in kind.</p>
-                <p>
-                  Two years of the REACT methodology, living inside a real problem, building under
-                  field conditions, and producing verified evidence that something changed for real people,
-                  does not leave a person unchanged. The centre&apos;s belief is that anyone who
-                  genuinely goes through it will not stop when the program ends. They will still be
-                  working on social problems through innovative means. Still striving. Still finding
-                  ways to create change that lasts.
-                </p>
-                <p>The REACT Fellow designation is awarded to the people who prove that belief correct.</p>
-                <p>
-                  The first proof is registering a venture during the final semester, a startup or
-                  NGO directly connected to their REACT project and built for the community they spent
-                  two years understanding. That act shows the work was real enough to formalise, but what
-                  the designation truly recognises is what comes after: whether the person continues,
-                  and whether they thrive in it.
-                </p>
-              </div>
-            </div>
-          </FadeUp>
-
-          <FadeUp delay={0.1}>
-            <div className="mt-12 grid gap-8 border-t border-white/15 pt-10 lg:grid-cols-[0.9fr_1.1fr]">
-              <div>
-                <h3 className="text-xl font-semibold text-white">What REACT Fellows receive</h3>
-                <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-white/76">
-                  {fellowBenefits.map((benefit) => (
-                    <li key={benefit} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFB4AA]" aria-hidden="true" />
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <blockquote className="border-l-4 border-[#E76758] pl-6 text-3xl font-semibold leading-tight text-white sm:text-4xl">
-                &ldquo;The designation is earned in the field. The venture opens the door. What comes after walks through it.&rdquo;
-              </blockquote>
-            </div>
-          </FadeUp>
-        </div>
-      </section>
+      {/* ── WHO BELONGS HERE ── */}
+      <WhoBelongsHereSection />
 
       {/* ── THREE STAGES ── */}
       <SelectionSection />
