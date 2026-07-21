@@ -108,7 +108,7 @@ const sectionsData = {
       { image: sangeetha, name: "Sangeetha N", role: "Mentor - Mechanical Design", link: "https://www.linkedin.com/in/dr-sangeetha-n-ab397258/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BVmFza2kkRk6hKZN6%2FVn7UA%3D%3D" },
       { image: nethaji, name: "Nethaji Subash M", role: "Mentor - Sustainability", link: "https://www.linkedin.com/in/nethaji-subash-292368152/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BT%2FB6M8zFTpKv7vGC0PLwUA%3D%3D" },
       { image: binesh, name: "Binesh C J", role: "Mentor - Community Engagement", link: "https://www.linkedin.com/in/binesh-c-j-347b71ba/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BFLoUY%2FzCQHOeSOS4LSpLTQ%3D%3D" },
-      { image: kumaresan, name: "Kumaresan K", role: "Mentor - Bioinnovation", link: "https://www.linkedin.com/in/dr-kumaresan-k-66a16356/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BRLO6RRWNR5WZO%2FxaEzSKBg%3D%3D" },
+      { image: kumaresan, name: "Kumaresan K", role: "Mentor - Biotechnology", link: "https://www.linkedin.com/in/dr-kumaresan-k-66a16356/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BRLO6RRWNR5WZO%2FxaEzSKBg%3D%3D" },
       { image: sukanya, name: "Sukanya Devi R", role: "Advisor - Sustainable Materials" },
       { image: ravichandiran, name: "Ravichandiran M", role: "Mentor - Electronics & Embedded Systems", link: "https://www.linkedin.com/in/ravi-c-muthukumarasamy-02224827a/" },
       { image: preethi, name: "Preethi Meena B", role: "Mentor - Field Partnerships & Community Programs", link: "https://www.linkedin.com/in/dr-b-preethi-meena-17058a15a/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B%2BtbiqeyOR3WQryIrhaynzA%3D%3D" },
@@ -119,7 +119,7 @@ const sectionsData = {
       { image: srinidhi, name: "Srinidhi C", role: "Mentor - Socioeconomic Impact" },
       { image: dayalarajan, name: "Dayalarajan", role: "Advisor - Academics & Advanced Learning", link: "https://www.linkedin.com/in/dr-dayala-rajan/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BvOMm8LAlTlykJWfxkDs3SQ%3D%3D" },
       { image: balun, name: "Balu N", role: "Advisor - External Relations", link: "https://www.linkedin.com/in/dr-nanjan-balu-3772b51b/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BdfTMNsqBSdaXvoE8wl0nZg%3D%3D" },
-      { image: shivani, name: "Shivani", role: "Coordinator - Biotech Research", link: "https://www.linkedin.com/in/shivani-sivakumar-aa0740217/" },
+      { image: shivani, name: "Shivani", role: "Australian Coordinator - Biotechnology", link: "https://www.linkedin.com/in/shivani-sivakumar-aa0740217/" },
       { image: shakeel, name: "Shakeel Akthar S", role: "Advisor - Startup", link: "https://www.linkedin.com/in/shakeel-akthar-s/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BG2TenYOjT5aib%2FNYAAVzbA%3D%3D" }
     ]
   },
