@@ -443,7 +443,7 @@ export const About = () => {
               />
               <div className="absolute -bottom-10 left-1/2 z-10 w-max -translate-x-1/2 text-center">
                 <p className="text-lg font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Brathikan V M</p>
-                <p className="text-sm font-medium text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Co-founder, REACT</p>
+                <p className="text-sm font-medium text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Co-Founder, REACT</p>
               </div>
             </div>
           </FadeUp>

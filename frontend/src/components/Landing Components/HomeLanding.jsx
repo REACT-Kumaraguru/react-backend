@@ -103,16 +103,16 @@ function EducationIcon({ className = 'w-8 h-8' }) {
 // ── DATA ─────────────────────────────────────────────────────────────────────
 
 const collaborators = [
-  { name: 'Ezhumin Foundation', logo: EzhuminLogo },
+  { name: 'Ezhumin Foundation', logo: EzhuminLogo, link: 'https://ezhumin.org/' },
   { name: 'Senjolai Trust', logo: SenjolaiTrustLogo },
-  { name: 'WWOOF India', logo: WwoofLogo },
+  { name: 'WWOOF India', logo: WwoofLogo, link: 'https://wwoofindia.org/' },
 ];
 
 const orgPartners = [
-  { name: 'DakshinaChitra Foundation', logo: DakshinaChitraLogo },
-  { name: 'Reboot Wellness', logo: RebootWellnessLogo },
-  { name: 'Keystone Foundation', logo: KeystoneLogo },
-  { name: 'ProtoVillage', logo: ProtoVillageLogo },
+  { name: 'DakshinaChitra Foundation', logo: DakshinaChitraLogo, link: 'https://www.dakshinachitra.net/' },
+  { name: 'Reboot Wellness', logo: RebootWellnessLogo, link: 'https://reboot-wellness.com/' },
+  { name: 'Keystone Foundation', logo: KeystoneLogo, link: 'https://keystone-foundation.org/' },
+  { name: 'ProtoVillage', logo: ProtoVillageLogo, link: 'https://www.protovillage.org/' },
 ];
 
 const testimonials = [
@@ -712,12 +712,16 @@ function WhatReactIsSection() {
 }
 
 /* ── S06: For Partners ── */
-function LogoTile({ name, logo }) {
+function LogoTile({ name, logo, link }) {
+  const Wrapper = link ? motion.a : motion.div;
+  const linkProps = link ? { href: link, target: '_blank', rel: 'noopener noreferrer' } : {};
+
   return (
-    <motion.div
+    <Wrapper
+      {...linkProps}
       whileHover={{ scale: 1.08 }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className="flex w-24 sm:w-28 shrink-0 flex-col items-center justify-center gap-2 px-2.5 py-2.5 text-center cursor-default"
+      className={`flex w-24 sm:w-28 shrink-0 flex-col items-center justify-center gap-2 px-2.5 py-2.5 text-center ${link ? 'cursor-pointer' : 'cursor-default'}`}
     >
       <div className="flex h-16 sm:h-20 items-center justify-center w-full">
         {logo ? (
@@ -729,7 +733,7 @@ function LogoTile({ name, logo }) {
       {logo && (
         <span className="text-xs font-semibold text-gray-600 leading-snug line-clamp-2">{name}</span>
       )}
-    </motion.div>
+    </Wrapper>
   );
 }
 
@@ -811,7 +815,7 @@ function PartnersSection() {
             </p>
             <div className="flex flex-wrap gap-3">
               {collaborators.map((item) => (
-                <LogoTile key={item.name} name={item.name} logo={item.logo} />
+                <LogoTile key={item.name} name={item.name} logo={item.logo} link={item.link} />
               ))}
             </div>
           </div>
@@ -822,7 +826,7 @@ function PartnersSection() {
             </p>
             <div className="flex flex-wrap gap-3">
               {orgPartners.map((item) => (
-                <LogoTile key={item.name} name={item.name} logo={item.logo} />
+                <LogoTile key={item.name} name={item.name} logo={item.logo} link={item.link} />
               ))}
             </div>
           </div>
