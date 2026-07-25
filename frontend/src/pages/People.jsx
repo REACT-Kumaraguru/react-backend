@@ -72,7 +72,7 @@ const sectionsData = {
     members: [
       { image: shankar, name: "Shankar Vanavarayar", role: ["President,", "Kumaraguru Institutions,", "Co-Founder, REACT"], link: "https://www.linkedin.com/in/shankar-vanavarayar-85048884/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BlC4hhWdaQ%2FiPvYJsO8hhEQ%3D%3D" },
       { image: lakshmimeera, name: "Lakshmi Meera B L", role: "Vice President & CPO, Forge", link: "https://www.linkedin.com/in/lakshmimeera/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BuUlhE%2FshRqycg1aJ4YSSuQ%3D%3D" },
-      { image: saravanand, name: "Saravanan D", role: "Director, Kumaraguru Institutions", link: "https://www.linkedin.com/in/saravanan-d-1a30721a7/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3ByswXzXMVR6a%2Fhhrx6L8mYQ%3D%3D" },
+      { image: saravanand, name: "Saravanan D", role: "Director - AQA, Kumaraguru College of Technology", link: "https://www.linkedin.com/in/saravanan-d-1a30721a7/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3ByswXzXMVR6a%2Fhhrx6L8mYQ%3D%3D" },
       { image: kalyan, name: "Kalyan Akkipeddi", role: "Founder, ProtoVillage", link: "https://www.linkedin.com/in/kalyanakkipeddi/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BfbmDnKFtS8aMK5H47ZCTQw%3D%3D" },
       { image: sharath, name: "Sharath Nambiar", role: "Director, DakshinaChitra Heritage Museum" },
       { image: saloni, name: "Saloni Malhotra", role: "Co-Founder, Reboot Wellness", link: "https://www.linkedin.com/in/salonimalhotra/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9Uyz6vldRni8mfU6v%2BS4ig%3D%3D" },
