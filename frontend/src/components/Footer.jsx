@@ -61,6 +61,7 @@ const Footer = () => {
                   { name: "Projects", path: "/projects" },
                   { name: "People", path: "/people" },
                   { name: "Careers", path: "/work" },
+                  { name: "Explore Us", path: "/explore-us" },
                   { name: "Contact", path: "/contact" },
                 ].map((item) => (
                   <li key={item.name} className="text-sm">

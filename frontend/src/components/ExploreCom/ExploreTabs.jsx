@@ -2,14 +2,12 @@ import {
   FaPenNib,
   FaVideo,
   FaHashtag,
-  FaCalendarAlt,
 } from "react-icons/fa";
 
 const tabs = [
   { name: "Blogs", icon: FaPenNib },
   // { name: "Videos", icon: FaVideo },
   { name: "Social Media", icon: FaHashtag },
-  { name: "Events", icon: FaCalendarAlt },
 ];
 
 const ExploreTabs = ({ active, setActive }) => {

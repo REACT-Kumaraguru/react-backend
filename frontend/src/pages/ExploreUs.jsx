@@ -78,115 +78,11 @@ const data = [
 
 ];
 
-/* ------------------ EVENTS DATA ------------------ */
-const events = [
-  {
-    title: "Inauguration ceremony",
-    date: "January 12, 2026",
-    time: "9:30 AM",
-    location: "Sir CV Raman Hall, Kumaraguru Institutions",
-    desc: "Inauguration ceremony of the REACT initiative (Real-world Engineering and Application Through Collaborative Transformation). Topic: Research Essentials and Opportunities. The program focuses on empowering learners to solve real challenges with real impact, featuring Dr. Balasubramanian Venkataraman as the Chief Guest.",
-    status: "past",
-  },
-  {
-    title: "Hackathon problem compendium",
-    date: "March 9-14, 2026",
-    time: "9:30 AM - 10.00 PM",
-    location: "Library, Kumaraguru Institutions, Coimbatore",
-    desc: "The hackathon problem compendium is a collection of real-world problems that are relevant to the REACT initiative (Real-world Engineering and Application Through Collaborative Transformation). The program focuses on empowering learners to solve real challenges with real impact, featuring Dr. Balasubramanian Venkataraman as the Chief Guest.",
-    status: "upcoming",
-  }
-
-];
-
-/* ------------------ EVENTS SECTION ------------------ */
-const EventsSection = () => {
-  const [tab, setTab] = useState("Upcoming");
-
-  const filteredEvents =
-    tab === "Upcoming"
-      ? events.filter((e) => e.status === "upcoming")
-      : events.filter((e) => e.status === "past");
-
-  return (
-    <div className="bg-white rounded-3xl p-10 shadow-sm border border-slate-200">
-      {/* Header */}
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold text-slate-900">
-          REACT Fellowship Events
-        </h2>
-        <p className="text-slate-500 mt-2 max-w-2xl mx-auto">
-          Join us for a series of events designed to enhance your understanding of responsible AI in healthcare and maximize your fellowship experience.
-        </p>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex justify-center mb-10">
-        <div className="inline-flex bg-slate-100 rounded-lg p-1">
-          <button
-            onClick={() => setTab("Upcoming")}
-            className={`px-6 py-2 text-sm font-medium rounded-md transition
-              ${tab === "Upcoming"
-                ? "bg-black text-white"
-                : "text-slate-600 hover:bg-white"
-              }`}
-          >
-            Upcoming Events
-          </button>
-          <button
-            onClick={() => setTab("Past")}
-            className={`px-6 py-2 text-sm font-medium rounded-md transition
-              ${tab === "Past"
-                ? "bg-black text-white"
-                : "text-slate-600 hover:bg-white"
-              }`}
-          >
-            Past Events
-          </button>
-        </div>
-      </div>
-
-      {/* Event Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {filteredEvents.map((event, index) => (
-          <div
-            key={index}
-            className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition"
-          >
-            {/* Title + Badge */}
-            <div className="flex items-start justify-between mb-4">
-              <h3 className="font-semibold text-lg text-slate-900">
-                {event.title}
-              </h3>
-              <span className="text-xs px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-medium">
-                Upcoming
-              </span>
-            </div>
-
-            {/* Meta */}
-            <div className="space-y-2 text-sm text-slate-600 mb-4">
-              <p> {event.date}</p>
-              <p> {event.time}</p>
-              <p> {event.location}</p>
-            </div>
-
-            {/* Description */}
-            <p className="text-slate-700 text-sm leading-relaxed mb-6">
-              {event.desc}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
 /* ------------------ MAIN PAGE ------------------ */
 const ExploreUs = () => {
   const location = useLocation();
   const [active, setActive] = useState("Blogs");
 
-  // 🔁 Auto-switch to Events when coming from "More Events"
   useEffect(() => {
     if (location.state?.section) {
       setActive(location.state.section);
@@ -206,17 +102,18 @@ const ExploreUs = () => {
         <ExploreTabs active={active} setActive={setActive} />
 
         {/* Section Header */}
-        <div className="mt-12 mb-10">
-          <h2 className="text-3xl font-bold text-[#0F172A] border-b-4 border-[#059669] inline-block pb-2">
-            {active === "Blogs" ? "Academic Insights" : active}
-          </h2>
-        </div>
+        {active !== "Social Media" && (
+          <div className="mt-12 mb-10">
+            <h2 className="text-3xl font-bold text-[#0F172A] border-b-4 border-[#059669] inline-block pb-2">
+              {active === "Blogs" ? "Academic Insights" : active}
+            </h2>
+          </div>
+        )}
 
         <main className="transition-all duration-500">
           {active === "Blogs" && <ExploreSection items={data} />}
           {active === "Videos" && <VideoSection />}
           {active === "Social Media" && <SocialMedia />}
-          {active === "Events" && <EventsSection />}
         </main>
       </div>
 

@@ -51,7 +51,7 @@ const Events = () => {
 
           {/* Button */}
           <div className="mt-10">
-            <Link to="/explore-us" state={{ section: "Events" }}>
+            <Link to="/explore-us">
               <button className="bg-black text-white px-6 py-3 rounded-full hover:bg-gray-800 transition">
                 More Events
               </button>

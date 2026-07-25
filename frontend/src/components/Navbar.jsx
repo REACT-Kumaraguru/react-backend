@@ -22,8 +22,8 @@ export const Navbar = () => {
     { name: "Projects", path: "/projects" }, // Hidden until reworks are complete
     { name: "People", path: "/people" },
     //{ name: "Why India?", path: "/why-india?" },
-    //{ name: "Explore Us", path: "/explore-us" },
     { name: "Careers", path: "/work" },
+    { name: "Explore Us", path: "/explore-us" },
     { name: "Contact", path: "/contact" },
 
   ];

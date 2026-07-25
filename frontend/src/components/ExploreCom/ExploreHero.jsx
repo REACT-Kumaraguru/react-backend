@@ -41,7 +41,7 @@ const ExploreHero = () => {
   {/* HIGHLIGHT TAGLINE */}
   <div className="mt-6">
     <ShinyText
-      text="Real-world Engineering & Application for Collaborative Transformation"
+      text="Real-world Engineering and Application through Collaborative Transformation"
       speed={2}
       color="black"
       shineColor="#ffffff"
