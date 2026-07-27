@@ -37,6 +37,12 @@ import { MechInfo } from './components/WorkCom/MechInfo';
 import { ElecInfo } from './components/WorkCom/ElecInfo';
 import { MechForm } from './components/WorkCom/MechForm';
 import { ElecForm } from './components/WorkCom/ElecForm';
+import { TextileInfo } from './components/WorkCom/TextileInfo';
+import { TextileForm } from './components/WorkCom/TextileForm';
+import { BiotechInfo } from './components/WorkCom/BiotechInfo';
+import { BiotechForm } from './components/WorkCom/BiotechForm';
+import { CSInfo } from './components/WorkCom/CSInfo';
+import { CSForm } from './components/WorkCom/CSForm';
 import { AdvisorInfo } from './components/WorkCom/AdvisorInfo';
 import { AdviForm } from './components/WorkCom/AdvisorForm';
 import { LeadInfo } from './components/WorkCom/LeadInfo';
@@ -168,6 +174,15 @@ function AppContent() {
 
         <Route path="/work-mech-info" element={<MechInfo />} />
         <Route path="/work-mech-form" element={<MechForm />} />
+
+        <Route path="/work-textile-info" element={<TextileInfo />} />
+        <Route path="/work-textile-form" element={<TextileForm />} />
+
+        <Route path="/work-biotech-info" element={<BiotechInfo />} />
+        <Route path="/work-biotech-form" element={<BiotechForm />} />
+
+        <Route path="/work-cs-info" element={<CSInfo />} />
+        <Route path="/work-cs-form" element={<CSForm />} />
 
         <Route path="/work-elec-info" element={<ElecInfo />} />
         <Route path="/work-elec-form" element={<ElecForm />} />

@@ -201,7 +201,117 @@ export const Work = () => {
           </div>
         </div>
       </div>
-      
+
+      {/* CARD: Textile Engineer */}
+      <div className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col md:flex-row">
+        <div className="w-full md:w-3 bg-[#059669]"></div>
+        <div className="p-8 flex-1">
+          <div className="flex justify-between items-start mb-4">
+            <div>
+              <span className="text-[10px] font-bold text-[#059669] uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+                Full-Time role
+              </span>
+              <h2 className="text-2xl font-bold text-gray-800 mt-3 tracking-tight">
+                Textile Engineer – Smart Materials & Sustainable Innovation
+              </h2>
+            </div>
+            <div className="hidden md:block text-right">
+              <p className="text-xs text-gray-400 uppercase font-bold tracking-tighter">Location</p>
+              <p className="text-sm font-semibold text-gray-700 uppercase">Coimbatore</p>
+            </div>
+          </div>
+          <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
+            Drive innovation in advanced textiles, sustainable materials, and wearable technologies.
+            Support research, prototyping, and interdisciplinary product development at REACT.
+          </p>
+          <div className="flex flex-wrap gap-2 mb-8">
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Textile / Apparel Technology Degree Required</span>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Link to="/work-textile-info" className="inline-flex items-center justify-center border-2 border-[#059669] text-[#059669] hover:bg-emerald-50 px-6 py-2 rounded-lg font-bold transition-all text-sm">
+              View Details
+            </Link>
+            <Link to="/work-textile-form" className="inline-flex items-center justify-center bg-[#059669] hover:bg-[#047857] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
+              Apply Now
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* CARD: Biotechnology Engineer */}
+      <div className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col md:flex-row">
+        <div className="w-full md:w-3 bg-[#0d9488]"></div>
+        <div className="p-8 flex-1">
+          <div className="flex justify-between items-start mb-4">
+            <div>
+              <span className="text-[10px] font-bold text-[#0d9488] uppercase tracking-widest bg-teal-50 px-3 py-1 rounded-full border border-teal-100">
+                Full-Time role
+              </span>
+              <h2 className="text-2xl font-bold text-gray-800 mt-3 tracking-tight">
+                Biotechnology Engineer – Research & Innovation
+              </h2>
+            </div>
+            <div className="hidden md:block text-right">
+              <p className="text-xs text-gray-400 uppercase font-bold tracking-tighter">Location</p>
+              <p className="text-sm font-semibold text-gray-700 uppercase">Coimbatore</p>
+            </div>
+          </div>
+          <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
+            Lead biotechnology research and product innovation at REACT. Develop sustainable
+            biological solutions and mentor student researchers through hands-on research.
+          </p>
+          <div className="flex flex-wrap gap-2 mb-8">
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Biotechnology / Life Sciences Degree Required</span>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Link to="/work-biotech-info" className="inline-flex items-center justify-center border-2 border-[#0d9488] text-[#0d9488] hover:bg-teal-50 px-6 py-2 rounded-lg font-bold transition-all text-sm">
+              View Details
+            </Link>
+            <Link to="/work-biotech-form" className="inline-flex items-center justify-center bg-[#0d9488] hover:bg-[#0f766e] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
+              Apply Now
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* CARD: Computer Science Engineer */}
+      <div className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col md:flex-row">
+        <div className="w-full md:w-3 bg-[#7c3aed]"></div>
+        <div className="p-8 flex-1">
+          <div className="flex justify-between items-start mb-4">
+            <div>
+              <span className="text-[10px] font-bold text-[#7c3aed] uppercase tracking-widest bg-purple-50 px-3 py-1 rounded-full border border-purple-100">
+                Full-Time role
+              </span>
+              <h2 className="text-2xl font-bold text-gray-800 mt-3 tracking-tight">
+                Computer Science Engineer – AI, Software & Digital Innovation
+              </h2>
+            </div>
+            <div className="hidden md:block text-right">
+              <p className="text-xs text-gray-400 uppercase font-bold tracking-tighter">Location</p>
+              <p className="text-sm font-semibold text-gray-700 uppercase">Coimbatore</p>
+            </div>
+          </div>
+          <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
+            Build intelligent software systems, AI solutions, and digital platforms that accelerate
+            research, product development, and interdisciplinary innovation at REACT.
+          </p>
+          <div className="flex flex-wrap gap-2 mb-8">
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Computer Science / IT / AI Degree Required</span>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <Link to="/work-cs-info" className="inline-flex items-center justify-center border-2 border-[#7c3aed] text-[#7c3aed] hover:bg-purple-50 px-6 py-2 rounded-lg font-bold transition-all text-sm">
+              View Details
+            </Link>
+            <Link to="/work-cs-form" className="inline-flex items-center justify-center bg-[#7c3aed] hover:bg-[#6d28d9] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
+              Apply Now
+            </Link>
+          </div>
+        </div>
+      </div>
 
       {/* CARD 4: Electronics / EEE Engineer – Embedded Systems & Automation */}
       <div className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col md:flex-row">
