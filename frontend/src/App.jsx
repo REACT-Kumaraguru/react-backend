@@ -28,6 +28,8 @@ import { Journey } from './pages/Journey';
 import { SocialInnovationJourney } from './pages/SocialInnovationJourney';
 import FellowshipApplyPage from './pages/FellowshipApplyPage';
 import IdeathonLanding from './pages/IdeathonLanding';
+import GuruPurnima from './pages/GuruPurnima';
+
 
 // ================= Work Role Components =================
 import { WorkForm } from './components/WorkCom/WorkForm';
@@ -143,7 +145,9 @@ function AppContent() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/explore-us" element={<ExploreUS />} />
         <Route path="/contact" element={<ContactUs />} />
+        <Route path="/guru-purnima" element={<GuruPurnima />} />
         <Route path="/ideathon" element={<IdeathonLanding />} />
+       
         <Route path="/announcements" element={<Announcement />} />
         <Route path="/work" element={<Work />} />
         <Route path="/entrepreneur-index" element={<EntrepreneurIndex />} />
