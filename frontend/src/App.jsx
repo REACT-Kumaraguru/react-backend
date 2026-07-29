@@ -27,6 +27,7 @@ import { EntrepreneurIndex } from './pages/EntrepreneurIndex';
 import { Journey } from './pages/Journey';
 import { SocialInnovationJourney } from './pages/SocialInnovationJourney';
 import FellowshipApplyPage from './pages/FellowshipApplyPage';
+import IdeathonLanding from './pages/IdeathonLanding';
 
 // ================= Work Role Components =================
 import { WorkForm } from './components/WorkCom/WorkForm';
@@ -120,13 +121,14 @@ function AppContent() {
   const isTherbelPage = location.pathname === '/projects/therbel';
   const isRetinoVRPage = location.pathname.toLowerCase().startsWith('/projects/retinovr');
   const isWorkplace = location.pathname.startsWith('/workplace');
+  const isIdeathonPage = location.pathname === '/ideathon';
 
   return (
     <>
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && <Navbar />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && <Navbar />}
 
       <Routes>
 
@@ -141,6 +143,7 @@ function AppContent() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/explore-us" element={<ExploreUS />} />
         <Route path="/contact" element={<ContactUs />} />
+        <Route path="/ideathon" element={<IdeathonLanding />} />
         <Route path="/announcements" element={<Announcement />} />
         <Route path="/work" element={<Work />} />
         <Route path="/entrepreneur-index" element={<EntrepreneurIndex />} />
@@ -270,7 +273,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && <Footer />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && <Footer />}
     </>
   );
 }
