@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import './SocialImpactFellowshipForm.css';
-import { submitSocialImpactFellowshipForm } from '../api/googleFormApi';
+import { submitSocialImpactFellowshipForm, MAX_SIF_UPLOAD_SIZE_MB, MAX_SIF_UPLOAD_SIZE_BYTES } from '../api/googleFormApi';
 
-const PAYMENT_URL = 'https://events.kumaraguru.in/pay/react-one-year-social-impact-fellowship';
+const PAYMENT_URL = 'https://events.kumaraguru.in/pay/react-one-year-diploma-social-entrepreneruship';
 const PAYMENT_ORIGIN = 'https://events.kumaraguru.in';
 
 // Shown instantly inside the new payment tab so the user sees a branded
@@ -47,10 +47,11 @@ const EXTRAS_LIST = [
 // ─── Upload field ─────────────────────────────────────────────────────────────
 function UploadField({ accept, hint, onUpload, onFileChange, hasError, name }) {
   const [filename, setFilename] = useState(null);
+  const [sizeError, setSizeError] = useState('');
   const inputRef = useRef(null);
   return (
     <div
-      className={`sif-upload-field${hasError ? ' sif-error-upload' : ''}`}
+      className={`sif-upload-field${(hasError || sizeError) ? ' sif-error-upload' : ''}`}
       onClick={() => inputRef.current?.click()}
     >
       <input
@@ -61,6 +62,15 @@ function UploadField({ accept, hint, onUpload, onFileChange, hasError, name }) {
         style={{ display: 'none' }}
         onChange={e => {
           const file = e.target.files?.[0] || null;
+          if (file && file.size > MAX_SIF_UPLOAD_SIZE_BYTES) {
+            setSizeError(`${file.name} is ${(file.size / (1024 * 1024)).toFixed(1)} MB — please upload a file under ${MAX_SIF_UPLOAD_SIZE_MB} MB.`);
+            setFilename(null);
+            e.target.value = '';
+            onUpload && onUpload(false);
+            onFileChange && onFileChange(null);
+            return;
+          }
+          setSizeError('');
           setFilename(file ? file.name : null);
           onUpload && onUpload(Boolean(file));
           onFileChange && onFileChange(file);
@@ -69,6 +79,7 @@ function UploadField({ accept, hint, onUpload, onFileChange, hasError, name }) {
       <span className="sif-upload-icon">⬆</span>
       <span className="sif-upload-text">{hint}</span>
       {filename && <div className="sif-filename">✓ {filename}</div>}
+      {sizeError && <div className="sif-field-error">{sizeError}</div>}
     </div>
   );
 }
@@ -524,7 +535,7 @@ export const SocialImpactFellowshipForm = () => {
                 <UploadField
                   name="Personal Information - Upload identity document (PDF/JPG)"
                   accept=".pdf,.jpg,.jpeg"
-                  hint="Click to upload — PDF or JPG"
+                  hint={`Click to upload — PDF or JPG, up to ${MAX_SIF_UPLOAD_SIZE_MB} MB`}
                   onUpload={setIdDocUploaded}
                   onFileChange={setIdDocumentFile}
                   hasError={idDocError}
@@ -615,7 +626,7 @@ export const SocialImpactFellowshipForm = () => {
                     <UploadField
                       name="Educational Background - Upload resume"
                       accept=".pdf"
-                      hint="Click to upload your resume — PDF only"
+                      hint={`Click to upload your resume — PDF only, up to ${MAX_SIF_UPLOAD_SIZE_MB} MB`}
                       onUpload={setResumeUploaded}
                       onFileChange={setResumeFile}
                       hasError={resumeError}

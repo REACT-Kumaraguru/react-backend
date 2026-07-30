@@ -193,7 +193,9 @@ function AppContent() {
         <Route path="/fellowship/venture-fellowship" element={<Navigate to="/programmes" replace />} />
         <Route path="/fellowship/:slug/forms" element={<FellowshipTrackFormPage />} />
         <Route path="/fellowship/:slug/form" element={<FellowshipFormLegacyRedirect />} />
-        <Route path="/fellowship/social-impact-fellowship/apply" element={<SocialImpactFellowshipForm />} />
+        <Route path="/fellowship/social-entrepreneurship/apply" element={<SocialImpactFellowshipForm />} />
+        <Route path="/fellowship/social-impact-fellowship/apply" element={<Navigate to="/fellowship/social-entrepreneurship/apply" replace />} />
+        <Route path="/fellowship/social-impact-fellowship" element={<Navigate to="/fellowship/social-entrepreneurship" replace />} />
         <Route path="/fellowship/:slug" element={<FellowshipTrackPage />} />
         <Route path="/fellowship" element={<FellowShip />} />
         <Route path="/apply" element={<FellowshipApplyPage />} />

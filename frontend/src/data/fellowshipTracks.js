@@ -81,7 +81,7 @@ export const FELLOWSHIP_TRACKS = [
     externalFormUrl: '',
   },
   {
-    slug: 'social-impact-fellowship',
+    slug: 'social-entrepreneurship',
     title: 'The Diploma in Social Entrepreneurship',
     heroFor: 'Any postgraduate or working professional from any discipline or institution, anywhere in the world, who is ready to go deep on a real problem.',
     accent: '#0F2A44',
@@ -102,7 +102,7 @@ export const FELLOWSHIP_TRACKS = [
     admission:
       'One year, full-time, immersive. 40 credits. Intake once a year, February to August application window. Reach out and we will walk you through the process.',
     externalFormUrl: '',
-    applyPath: '/fellowship/social-impact-fellowship/apply',
+    applyPath: '/fellowship/social-entrepreneurship/apply',
   },
   {
     slug: 'social-innovation-certification',

@@ -115,7 +115,7 @@ const programmes = [
     applyLabel: 'Apply for the Diploma in Social Entrepreneurship',
     learnLabel: 'Learn more about this program',
     learnHref: '/programmes/social-entrepreneurship-journey',
-    applyHref: '/fellowship/social-impact-fellowship/apply',
+    applyHref: '/fellowship/social-entrepreneurship/apply',
   },
   {
     id: 'social-innovation-certification',

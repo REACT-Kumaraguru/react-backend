@@ -47,10 +47,10 @@ const fellowships = [
     accentTopBar: 'linear-gradient(90deg, #0A1A5C, #0A4FCC, #0EA5C8, #22D3EE, transparent)',
     accentHolo: 'rgba(34,211,238,0.55)',
     applyLabel: 'Apply for the Diploma in Social Entrepreneurship',
-    applyHref: '/fellowship/social-impact-fellowship/apply',
+    applyHref: '/fellowship/social-entrepreneurship/apply',
     applyExternal: false,
     learnLabel: 'Learn more about this program',
-    learnHref: '/fellowship/social-impact-fellowship',
+    learnHref: '/fellowship/social-entrepreneurship',
     learnExternal: false,
   },
 ];

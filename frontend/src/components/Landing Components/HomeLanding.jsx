@@ -228,7 +228,7 @@ const programmes = [
     credential: 'Diploma in Social Entrepreneurship',
     eligibility: 'Postgraduates and working professionals, anywhere in the world',
     tag: null,
-    link: '/fellowship/social-impact-fellowship',
+    link: '/fellowship/social-entrepreneurship',
     accentColor: '#38BDF8',
     cardBg: '#001826',
     conicColors: '#38bdf8 0%, #0ea5e9 22%, #7dd3fc 50%, #6366f1 75%, #38bdf8 100%',

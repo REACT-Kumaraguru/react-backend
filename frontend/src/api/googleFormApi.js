@@ -4,8 +4,8 @@
 // (script.google.com → New project → paste code → Deploy → Web App → Execute as Me, Anyone)
 // then paste the /exec URL below.
 const SIF_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby_nj9J4WsqzPPoAfxDmxPKnv8ylrr44lYdV7uVqXu1WfLJYKh4PNSYxMH5rD44i1O6yA/exec";
-const MAX_SIF_UPLOAD_SIZE_MB = 10;
-const MAX_SIF_UPLOAD_SIZE_BYTES = MAX_SIF_UPLOAD_SIZE_MB * 1024 * 1024;
+export const MAX_SIF_UPLOAD_SIZE_MB = 2;
+export const MAX_SIF_UPLOAD_SIZE_BYTES = MAX_SIF_UPLOAD_SIZE_MB * 1024 * 1024;
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
