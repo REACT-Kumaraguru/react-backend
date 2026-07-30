@@ -39,6 +39,8 @@ import MechanicalSystems from "./pages/ideathon/MechanicalSystems";
 import MechanicalSystemsApply from "./pages/ideathon/MechanicalSystemsApply";
 import MechanicalSystemsRegulations from "./pages/ideathon/MechanicalSystemsRegulations";
 import CivilEngineering from "./pages/ideathon/CivilEngineering";
+import CivilEngineeringApply from "./pages/ideathon/CivilEngineeringApply";
+import CivilEngineeringRegulations from "./pages/ideathon/CivilEngineeringRegulations";
 
 import GuruPurnima from './pages/GuruPurnima';
 import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
@@ -171,6 +173,8 @@ function AppContent() {
         <Route path="/ideathon/mechanical-systems/apply" element={<MechanicalSystemsApply />} />
         <Route path="/ideathon/mechanical-systems/regulations" element={<MechanicalSystemsRegulations />} />
         <Route path="/ideathon/civil-engineering" element={<CivilEngineering />} />
+        <Route path="/ideathon/civil-engineering/apply" element={<CivilEngineeringApply />} />
+        <Route path="/ideathon/civil-engineering/regulations" element={<CivilEngineeringRegulations />} />
         <Route path="/announcements" element={<Announcement />} />
         <Route path="/work" element={<Work />} />
         <Route path="/entrepreneur-index" element={<EntrepreneurIndex />} />
