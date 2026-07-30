@@ -1,0 +1,425 @@
+/* ============================================================
+   DesignTextile Scoped Styles
+   ============================================================ */
+
+.design-textile-page {
+  --indigo: #17213A;
+  --indigo-deep: #0D1524;
+  --ivory: #F6F1E7;
+  --ivory-soft: #FBF8F2;
+  --turmeric: #D9A441;
+  --kumkum: #B23A48;
+  --ink: #201D1A;
+  --thread-green: #5C7A5C;
+  --thread-blue: #3E6B8C;
+  --line: rgba(23,33,58,0.12);
+
+  --display: "Big Shoulders Display", sans-serif;
+  --body: "Work Sans", sans-serif;
+  --mono: "Space Mono", monospace;
+
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.design-textile-page img { max-width: 100%; display: block; }
+.design-textile-page a { color: inherit; text-decoration: none; }
+.design-textile-page ul { list-style: none; }
+
+.design-textile-page .eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.design-textile-page h1,
+.design-textile-page h2,
+.design-textile-page h3 {
+  font-family: var(--display);
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.design-textile-page .wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------------- NAV ---------------- */
+.design-textile-page header {
+  position: sticky; top:0; z-index:50;
+  background: rgba(23,33,58,0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.design-textile-page nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 28px;
+  max-width: 1180px; margin: 0 auto;
+}
+.design-textile-page .logo {
+  font-family: var(--display);
+  color: var(--ivory);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  display: flex; align-items: center; gap: 8px;
+}
+.design-textile-page .logo span { color: var(--turmeric); }
+.design-textile-page .nav-links {
+  display: flex; gap: 28px; align-items: center;
+}
+.design-textile-page .nav-links a {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: rgba(246,241,231,0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+.design-textile-page .nav-links a:hover { color: var(--turmeric); }
+.design-textile-page .btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 12px 22px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+}
+.design-textile-page .btn:hover { transform: translateY(-2px); }
+.design-textile-page .btn-primary { background: var(--kumkum); color: var(--ivory-soft); }
+.design-textile-page .btn-primary:hover { background: #9c2f3c; }
+.design-textile-page .btn-ghost {
+  border-color: rgba(246,241,231,0.4);
+  color: var(--ivory);
+}
+.design-textile-page .btn-ghost:hover { border-color: var(--turmeric); color: var(--turmeric); }
+.design-textile-page .btn-dark { background: var(--indigo); color: var(--ivory-soft); }
+.design-textile-page .btn-dark:hover { background: var(--indigo-deep); }
+
+.design-textile-page .mobile-toggle { display: none; background: none; border: none; color: var(--ivory); font-size: 22px; cursor: pointer; }
+
+/* ---------------- HERO ---------------- */
+.design-textile-page .hero {
+  position: relative;
+  background: var(--indigo);
+  color: var(--ivory);
+  padding: 110px 0 90px;
+  overflow: hidden;
+}
+.design-textile-page .hero-weave {
+  position: absolute; inset: 0; opacity: 0.5; pointer-events: none; height: 100%; width: 100%;
+}
+.design-textile-page .hero-inner {
+  position: relative; z-index: 2;
+  max-width: 880px;
+}
+.design-textile-page .hero .eyebrow { color: var(--turmeric); margin-bottom: 22px; }
+.design-textile-page .hero h1 {
+  font-size: clamp(48px, 8.2vw, 104px);
+  font-weight: 700;
+  margin-bottom: 26px;
+}
+.design-textile-page .hero h1 em {
+  font-style: normal;
+  color: var(--turmeric);
+}
+.design-textile-page .hero p.sub {
+  font-size: clamp(16px, 2vw, 20px);
+  max-width: 560px;
+  line-height: 1.6;
+  color: rgba(246,241,231,0.85);
+  margin-bottom: 40px;
+}
+.design-textile-page .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* stat strip */
+.design-textile-page .stat-strip {
+  background: var(--indigo-deep);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.design-textile-page .stat-strip .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.design-textile-page .stat {
+  padding: 26px 20px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.design-textile-page .stat:last-child { border-right: none; }
+.design-textile-page .stat .num {
+  font-family: var(--display);
+  font-size: 34px;
+  color: var(--turmeric);
+  font-weight: 700;
+}
+.design-textile-page .stat .lbl {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(246,241,231,0.7);
+  margin-top: 4px;
+}
+
+/* ---------------- SECTION GENERIC ---------------- */
+.design-textile-page section { padding: 100px 0; }
+.design-textile-page .section-head { max-width: 640px; margin-bottom: 56px; }
+.design-textile-page .section-head .eyebrow { color: var(--kumkum); margin-bottom: 14px; }
+.design-textile-page .section-head h2 {
+  font-size: clamp(32px, 4.5vw, 48px);
+  color: var(--indigo);
+  margin-bottom: 18px;
+}
+.design-textile-page .section-head p {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(32,29,26,0.75);
+}
+
+/* ---------------- WHY / ABOUT ---------------- */
+.design-textile-page .why { background: var(--ivory-soft); }
+.design-textile-page .why-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: start;
+}
+.design-textile-page .why-copy p {
+  font-size: 18px;
+  line-height: 1.75;
+  color: rgba(32,29,26,0.85);
+  margin-bottom: 20px;
+}
+.design-textile-page .thread-divider {
+  height: 2px;
+  width: 100%;
+  background: repeating-linear-gradient(90deg, var(--turmeric) 0 24px, transparent 24px 34px);
+  margin: 60px 0;
+  opacity: 0.6;
+}
+.design-textile-page .why-list { display: flex; flex-direction: column; gap: 22px; }
+.design-textile-page .why-item {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--turmeric);
+}
+.design-textile-page .why-item .tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--kumkum);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.design-textile-page .why-item p { font-size: 14.5px; line-height: 1.55; color: rgba(32,29,26,0.8); }
+
+/* ---------------- TRACKS ---------------- */
+.design-textile-page .tracks { background: var(--ivory); }
+.design-textile-page .track-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.design-textile-page .track-card {
+  position: relative;
+  background: var(--ivory-soft);
+  border: 1px solid var(--line);
+  padding: 26px 22px 24px;
+  min-height: 200px;
+  display: flex; flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  opacity: 0; transform: translateY(16px);
+}
+.design-textile-page .track-card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+.design-textile-page .track-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(23,33,58,0.12); }
+.design-textile-page .swatch {
+  width: 30px; height: 10px;
+  margin-bottom: 18px;
+}
+.design-textile-page .track-card h3 {
+  font-size: 21px;
+  color: var(--indigo);
+  margin-bottom: 10px;
+  letter-spacing: 0;
+}
+.design-textile-page .track-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(32,29,26,0.72);
+  flex-grow: 1;
+}
+.design-textile-page .track-card .idx {
+  position: absolute; top: 20px; right: 22px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgba(32,29,26,0.35);
+}
+
+/* ---------------- FLOW / TIMELINE ---------------- */
+.design-textile-page .flow { background: var(--indigo); color: var(--ivory); }
+.design-textile-page .flow .section-head p { color: rgba(246,241,231,0.75); }
+.design-textile-page .flow .section-head h2 { color: var(--ivory); }
+.design-textile-page .flow .eyebrow { color: var(--turmeric); }
+.design-textile-page .flow-list {
+  display: flex; flex-direction: column;
+}
+.design-textile-page .flow-item {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(246,241,231,0.15);
+}
+.design-textile-page .flow-item:last-child { border-bottom: 1px solid rgba(246,241,231,0.15); }
+.design-textile-page .flow-item .fnum {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--turmeric);
+  padding-top: 4px;
+}
+.design-textile-page .flow-item h4 {
+  font-family: var(--display);
+  font-size: 22px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.design-textile-page .flow-item p { font-size: 14.5px; color: rgba(246,241,231,0.7); line-height: 1.5; }
+.design-textile-page .flow-item .fdate {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--turmeric);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ---------------- WHAT YOU GET ---------------- */
+.design-textile-page .perks { background: var(--ivory-soft); }
+.design-textile-page .perks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.design-textile-page .perk {
+  padding: 28px 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.design-textile-page .perk .num {
+  font-family: var(--mono);
+  color: var(--kumkum);
+  font-size: 12px;
+  margin-bottom: 14px;
+  display: block;
+}
+.design-textile-page .perk h4 {
+  font-family: var(--display);
+  font-size: 19px;
+  color: var(--indigo);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.design-textile-page .perk p { font-size: 13.5px; line-height: 1.5; color: rgba(32,29,26,0.7); }
+
+/* ---------------- ORGANIZERS ---------------- */
+.design-textile-page .orgs { background: var(--ivory); text-align: center; }
+.design-textile-page .orgs .eyebrow { display: block; margin-bottom: 30px; color: rgba(32,29,26,0.5); }
+.design-textile-page .org-row {
+  display: flex; justify-content: center; align-items: center; gap: 50px; flex-wrap: wrap;
+}
+.design-textile-page .org-pill {
+  font-family: var(--display);
+  font-size: 20px;
+  color: var(--indigo);
+  text-transform: uppercase;
+  padding: 14px 26px;
+  border: 1px solid var(--line);
+  letter-spacing: 0.02em;
+}
+
+/* ---------------- FINAL CTA ---------------- */
+.design-textile-page .final-cta {
+  background: var(--kumkum);
+  color: var(--ivory-soft);
+  text-align: center;
+  padding: 90px 0;
+}
+.design-textile-page .final-cta h2 {
+  font-size: clamp(34px, 6vw, 64px);
+  margin-bottom: 22px;
+}
+.design-textile-page .final-cta p {
+  font-size: 17px;
+  max-width: 520px;
+  margin: 0 auto 34px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.6;
+}
+.design-textile-page .final-cta .btn-ghost { border-color: rgba(255,255,255,0.5); color: #fff; }
+.design-textile-page .final-cta .btn-ghost:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,0.1); }
+.design-textile-page .final-cta .deadline {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  margin-top: 22px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+}
+
+/* ---------------- FOOTER ---------------- */
+.design-textile-page footer {
+  background: var(--indigo-deep);
+  color: rgba(246,241,231,0.6);
+  padding: 40px 0;
+}
+.design-textile-page .footer-row {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.design-textile-page footer .logo { font-size: 18px; }
+.design-textile-page .footer-meta { font-family: var(--mono); font-size: 12px; display: flex; gap: 22px; flex-wrap: wrap; }
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 900px) {
+  .design-textile-page .nav-links { display: none; }
+  .design-textile-page .mobile-toggle { display: block; }
+  .design-textile-page .why-grid { grid-template-columns: 1fr; }
+  .design-textile-page .track-grid { grid-template-columns: repeat(2, 1fr); }
+  .design-textile-page .perks-grid { grid-template-columns: repeat(2, 1fr); }
+  .design-textile-page .stat-strip .wrap { grid-template-columns: repeat(2,1fr); }
+  .design-textile-page .stat:nth-child(2) { border-right: none; }
+  .design-textile-page .flow-item { grid-template-columns: 46px 1fr; }
+}
+@media (max-width: 560px) {
+  .design-textile-page .track-grid { grid-template-columns: 1fr; }
+  .design-textile-page .perks-grid { grid-template-columns: 1fr; }
+  .design-textile-page .stat-strip .wrap { grid-template-columns: 1fr 1fr; }
+  .design-textile-page section { padding: 70px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design-textile-page { scroll-behavior: auto; }
+  .design-textile-page .track-card { transition: none; opacity: 1; transform: none; }
+  .design-textile-page * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+.design-textile-page:focus-visible {
+  outline: 2px solid var(--turmeric);
+  outline-offset: 3px;
+}

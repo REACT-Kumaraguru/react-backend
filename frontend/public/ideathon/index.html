@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REACT Ideathon — FT & TXT, KCT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     EDITABLE EVENT DETAILS — change values in the CONFIG object
+     near the bottom of this file, inside the <script> tag.
+     ============================================================ */
+
+  :root{
+    --indigo: #17213A;
+    --indigo-deep: #0D1524;
+    --ivory: #F6F1E7;
+    --ivory-soft: #FBF8F2;
+    --turmeric: #D9A441;
+    --kumkum: #B23A48;
+    --ink: #201D1A;
+    --thread-green: #5C7A5C;
+    --thread-blue: #3E6B8C;
+    --line: rgba(23,33,58,0.12);
+
+    --display: "Big Shoulders Display", sans-serif;
+    --body: "Work Sans", sans-serif;
+    --mono: "Space Mono", monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--ivory);
+    -webkit-font-smoothing: antialiased;
+    overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  h1,h2,h3{
+    font-family: var(--display);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------------- NAV ---------------- */
+  header{
+    position: sticky; top:0; z-index:50;
+    background: rgba(23,33,58,0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px;
+    max-width: 1180px; margin:0 auto;
+  }
+  .logo{
+    font-family: var(--display);
+    color: var(--ivory);
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo span{ color: var(--turmeric); }
+  .nav-links{
+    display:flex; gap:28px; align-items:center;
+  }
+  .nav-links a{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: rgba(246,241,231,0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover{ color: var(--turmeric); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 12px 22px;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    cursor:pointer;
+    transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn-primary{ background: var(--kumkum); color: var(--ivory-soft); }
+  .btn-primary:hover{ background:#9c2f3c; }
+  .btn-ghost{
+    border-color: rgba(246,241,231,0.4);
+    color: var(--ivory);
+  }
+  .btn-ghost:hover{ border-color: var(--turmeric); color: var(--turmeric); }
+  .btn-dark{ background: var(--indigo); color: var(--ivory-soft); }
+  .btn-dark:hover{ background: var(--indigo-deep); }
+
+  .mobile-toggle{ display:none; background:none; border:none; color:var(--ivory); font-size:22px; cursor:pointer; }
+
+  /* ---------------- HERO ---------------- */
+  .hero{
+    position: relative;
+    background: var(--indigo);
+    color: var(--ivory);
+    padding: 110px 0 90px;
+    overflow: hidden;
+  }
+  .hero-weave{
+    position:absolute; inset:0; opacity:0.5; pointer-events:none;
+  }
+  .hero-inner{
+    position: relative; z-index:2;
+    max-width: 880px;
+  }
+  .hero .eyebrow{ color: var(--turmeric); margin-bottom: 22px; }
+  .hero h1{
+    font-size: clamp(48px, 8.2vw, 104px);
+    font-weight: 700;
+    margin-bottom: 26px;
+  }
+  .hero h1 em{
+    font-style: normal;
+    color: var(--turmeric);
+  }
+  .hero p.sub{
+    font-size: clamp(16px, 2vw, 20px);
+    max-width: 560px;
+    line-height: 1.6;
+    color: rgba(246,241,231,0.85);
+    margin-bottom: 40px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  /* stat strip */
+  .stat-strip{
+    background: var(--indigo-deep);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-strip .wrap{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .stat{
+    padding: 26px 20px;
+    text-align:center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat:last-child{ border-right:none; }
+  .stat .num{
+    font-family: var(--display);
+    font-size: 34px;
+    color: var(--turmeric);
+    font-weight:700;
+  }
+  .stat .lbl{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(246,241,231,0.7);
+    margin-top: 4px;
+  }
+
+  /* ---------------- SECTION GENERIC ---------------- */
+  section{ padding: 100px 0; }
+  .section-head{ max-width: 640px; margin-bottom: 56px; }
+  .section-head .eyebrow{ color: var(--kumkum); margin-bottom: 14px; }
+  .section-head h2{
+    font-size: clamp(32px, 4.5vw, 48px);
+    color: var(--indigo);
+    margin-bottom: 18px;
+  }
+  .section-head p{
+    font-size: 17px;
+    line-height: 1.7;
+    color: rgba(32,29,26,0.75);
+  }
+
+  /* ---------------- WHY / ABOUT ---------------- */
+  .why{ background: var(--ivory-soft); }
+  .why-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items:start;
+  }
+  .why-copy p{
+    font-size: 18px;
+    line-height: 1.75;
+    color: rgba(32,29,26,0.85);
+    margin-bottom: 20px;
+  }
+  .thread-divider{
+    height: 2px;
+    width: 100%;
+    background: repeating-linear-gradient(90deg, var(--turmeric) 0 24px, transparent 24px 34px);
+    margin: 60px 0;
+    opacity: 0.6;
+  }
+  .why-list{ display:flex; flex-direction:column; gap:22px; }
+  .why-item{
+    display:flex; gap:16px; align-items:flex-start;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--turmeric);
+  }
+  .why-item .tag{
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--kumkum);
+    text-transform:uppercase;
+    letter-spacing: 0.06em;
+    white-space:nowrap;
+  }
+  .why-item p{ font-size: 14.5px; line-height:1.55; color: rgba(32,29,26,0.8); }
+
+  /* ---------------- TRACKS ---------------- */
+  .tracks{ background: var(--ivory); }
+  .track-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .track-card{
+    position:relative;
+    background: var(--ivory-soft);
+    border: 1px solid var(--line);
+    padding: 26px 22px 24px;
+    min-height: 200px;
+    display:flex; flex-direction:column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    opacity:0; transform: translateY(16px);
+  }
+  .track-card.visible{ opacity:1; transform:translateY(0); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .track-card:hover{ transform: translateY(-6px); box-shadow: 0 14px 28px rgba(23,33,58,0.12); }
+  .swatch{
+    width: 30px; height: 10px;
+    margin-bottom: 18px;
+  }
+  .track-card h3{
+    font-size: 21px;
+    color: var(--indigo);
+    margin-bottom: 10px;
+    letter-spacing: 0;
+  }
+  .track-card p{
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(32,29,26,0.72);
+    flex-grow:1;
+  }
+  .track-card .idx{
+    position:absolute; top:20px; right:22px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: rgba(32,29,26,0.35);
+  }
+
+  /* ---------------- FLOW / TIMELINE ---------------- */
+  .flow{ background: var(--indigo); color: var(--ivory); }
+  .flow .section-head p{ color: rgba(246,241,231,0.75); }
+  .flow .section-head h2{ color: var(--ivory); }
+  .flow .eyebrow{ color: var(--turmeric); }
+  .flow-list{
+    display:flex; flex-direction:column;
+  }
+  .flow-item{
+    display:grid;
+    grid-template-columns: 70px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid rgba(246,241,231,0.15);
+  }
+  .flow-item:last-child{ border-bottom: 1px solid rgba(246,241,231,0.15); }
+  .flow-item .fnum{
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--turmeric);
+    padding-top: 4px;
+  }
+  .flow-item h4{
+    font-family: var(--display);
+    font-size: 22px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .flow-item p{ font-size: 14.5px; color: rgba(246,241,231,0.7); line-height:1.5; }
+  .flow-item .fdate{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--turmeric);
+    margin-top:6px;
+    display:block;
+  }
+
+  /* ---------------- WHAT YOU GET ---------------- */
+  .perks{ background: var(--ivory-soft); }
+  .perks-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  .perk{
+    padding: 28px 22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    text-align:left;
+  }
+  .perk .num{
+    font-family: var(--mono);
+    color: var(--kumkum);
+    font-size: 12px;
+    margin-bottom: 14px;
+    display:block;
+  }
+  .perk h4{
+    font-family: var(--display);
+    font-size: 19px;
+    color: var(--indigo);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .perk p{ font-size: 13.5px; line-height:1.5; color: rgba(32,29,26,0.7); }
+
+  /* ---------------- ORGANIZERS ---------------- */
+  .orgs{ background: var(--ivory); text-align:center; }
+  .orgs .eyebrow{ display:block; margin-bottom: 30px; color: rgba(32,29,26,0.5); }
+  .org-row{
+    display:flex; justify-content:center; align-items:center; gap: 50px; flex-wrap:wrap;
+  }
+  .org-pill{
+    font-family: var(--display);
+    font-size: 20px;
+    color: var(--indigo);
+    text-transform: uppercase;
+    padding: 14px 26px;
+    border: 1px solid var(--line);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---------------- FINAL CTA ---------------- */
+  .final-cta{
+    background: var(--kumkum);
+    color: var(--ivory-soft);
+    text-align:center;
+    padding: 90px 0;
+  }
+  .final-cta h2{
+    font-size: clamp(34px, 6vw, 64px);
+    margin-bottom: 22px;
+  }
+  .final-cta p{
+    font-size: 17px;
+    max-width: 520px;
+    margin: 0 auto 34px;
+    color: rgba(255,255,255,0.85);
+    line-height:1.6;
+  }
+  .final-cta .btn-ghost{ border-color: rgba(255,255,255,0.5); color:#fff; }
+  .final-cta .btn-ghost:hover{ border-color:#fff; color:#fff; background: rgba(255,255,255,0.1); }
+  .final-cta .deadline{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    margin-top: 22px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ---------------- FOOTER ---------------- */
+  footer{
+    background: var(--indigo-deep);
+    color: rgba(246,241,231,0.6);
+    padding: 40px 0;
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  footer .logo{ font-size:18px; }
+  .footer-meta{ font-family: var(--mono); font-size: 12px; display:flex; gap:22px; flex-wrap:wrap; }
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width: 900px){
+    .nav-links{ display:none; }
+    .mobile-toggle{ display:block; }
+    .why-grid{ grid-template-columns: 1fr; }
+    .track-grid{ grid-template-columns: repeat(2, 1fr); }
+    .perks-grid{ grid-template-columns: repeat(2, 1fr); }
+    .stat-strip .wrap{ grid-template-columns: repeat(2,1fr); }
+    .stat:nth-child(2){ border-right:none; }
+    .flow-item{ grid-template-columns: 46px 1fr; }
+  }
+  @media (max-width: 560px){
+    .track-grid{ grid-template-columns: 1fr; }
+    .perks-grid{ grid-template-columns: 1fr; }
+    .stat-strip .wrap{ grid-template-columns: 1fr 1fr; }
+    section{ padding: 70px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .track-card{ transition:none; opacity:1; transform:none; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--turmeric);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">IDEA<span>THON</span></div>
+    <div class="nav-links">
+      <a href="#tracks">Tracks</a>
+      <a href="#flow">Format</a>
+      <a href="#perks">Why Join</a>
+      <a href="#organizers">Organizers</a>
+    </div>
+    <a href="#apply" class="btn btn-ghost" style="padding:10px 18px;">Apply</a>
+    <button class="mobile-toggle" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <svg class="hero-weave" viewBox="0 0 1200 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#D9A441" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#3E6B8C" stop-opacity="0.15"/>
+      </linearGradient>
+    </defs>
+    <g id="warp" stroke="url(#fade)" stroke-width="1.2" fill="none"></g>
+    <g id="weft" stroke="url(#fade)" stroke-width="1.2" fill="none"></g>
+    <g id="nodes" fill="#D9A441"></g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">REACT × FT &amp; Textile Department Association × Idea Lab present</div>
+    <h1>Solve what<br>only you <em>see</em></h1>
+    <p class="sub">A five-day ideathon for 2nd and 3rd year UG students of Fashion Technology and Textile Technology at KCT. Eight tracks. Real mentors. And a path that doesn't end when the pitching does.</p>
+    <div class="hero-ctas">
+      <a href="#apply" class="btn btn-primary">Apply to Compete</a>
+      <a href="#tracks" class="btn btn-ghost">Explore the Tracks</a>
+    </div>
+  </div>
+</section>
+
+<div class="stat-strip">
+  <div class="wrap">
+    <div class="stat"><div class="num" id="stat-tracks">8</div><div class="lbl">Tracks</div></div>
+    <div class="stat"><div class="num" id="stat-duration">5 DAYS</div><div class="lbl">3 &ndash; 7 Aug 2026</div></div>
+    <div class="stat"><div class="num" id="stat-team">TEAMS OF 4</div><div class="lbl">Squad Size</div></div>
+    <div class="stat"><div class="num" id="stat-prize">&#8377;10,000</div><div class="lbl">Prize Money</div></div>
+  </div>
+</div>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="why-copy">
+      <div class="eyebrow">Why this, why now</div>
+      <h2 style="color:var(--indigo); font-size:clamp(28px,4vw,40px); margin-bottom:20px;">Some problems only you can see</h2>
+      <p>Every fabric, garment and factory floor is carrying a problem that most people walk straight past &mdash; because most people don't know how to look. You do. Four years into fibre, finish and fit, you can see what a supply chain wastes, what a garment gets wrong, and what a machine could do better, in ways no outsider ever will.</p>
+      <p>This ideathon exists to turn that eye into a product. It follows REACT's own way of working: go into the field, find the real problem behind the obvious one, and build something that actually solves it &mdash; not a slide deck, a working idea with a future.</p>
+      <div class="thread-divider"></div>
+      <p style="font-size:15px; color:rgba(32,29,26,0.6);">Open exclusively to 2nd and 3rd year UG students of Fashion Technology and Textile Technology at KCT.</p>
+    </div>
+    <div class="why-list">
+      <div class="why-item"><div class="tag">Eligibility</div><p>2nd and 3rd year UG students of FT and TXT, KCT only.</p></div>
+      <div class="why-item"><div class="tag">Format</div><p>Five days on campus, 8:30 AM &ndash; 4:30 PM, with mentoring rounds and a live final pitch.</p></div>
+      <div class="why-item"><div class="tag">Backing</div><p>Run in association with REACT, the FT &amp; Textile Department Association, and the Idea Lab.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tracks" id="tracks">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pick your thread</div>
+      <h2>Eight tracks, one loom</h2>
+      <p>Every track is its own thread colour. Pick the one your idea is made of, or pull from more than one.</p>
+    </div>
+    <div class="track-grid">
+      <div class="track-card" style="border-top:3px solid var(--thread-green);"><div class="swatch" style="background:var(--thread-green);"></div><h3>Sustainable Textile</h3><p>Fabric that gives back more than it takes &mdash; fibres, dyes and processes that don't cost the earth to make.</p></div>
+      <div class="track-card" style="border-top:3px solid var(--thread-blue);"><div class="swatch" style="background:var(--thread-blue);"></div><h3>Smart Textiles</h3><p>Cloth that senses, responds and remembers &mdash; wearables and fabric electronics that do more than cover skin.</p></div>
+      <div class="track-card" style="border-top:3px solid #7A8C5C;"><div class="swatch" style="background:#7A8C5C;"></div><h3>Sustainable Fashion</h3><p>Style that doesn't outlive its conscience &mdash; circularity, repair and design that plans for a second life.</p></div>
+      <div class="track-card" style="border-top:3px solid #5A5F6E;"><div class="swatch" style="background:#5A5F6E;"></div><h3>Apparel Manufacturing</h3><p>Rebuilding the production line, stitch by stitch, with automation that respects the people running it.</p></div>
+      <div class="track-card" style="border-top:3px solid #4C6B77;"><div class="swatch" style="background:#4C6B77;"></div><h3>Technical Textiles</h3><p>Fabric engineered for a job, not just a look &mdash; medical, industrial, protective and performance materials.</p></div>
+      <div class="track-card" style="border-top:3px solid var(--turmeric);"><div class="swatch" style="background:var(--turmeric);"></div><h3>Retail Innovation</h3><p>Shopping that understands you before you scroll &mdash; the store, the app and the supply chain behind both.</p></div>
+      <div class="track-card" style="border-top:3px solid var(--kumkum);"><div class="swatch" style="background:var(--kumkum);"></div><h3>Inclusive Apparel</h3><p>Clothing designed for every body and every ability, not sized around an average that fits almost no one.</p></div>
+      <div class="track-card" style="border-top:3px solid var(--indigo);"><div class="swatch" style="background:var(--indigo);"></div><h3>Open Innovation</h3><p>Your idea, your track. For everything genuinely new that doesn't sit neatly in the other seven.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How it runs</div>
+      <h2>From sign-up to stage</h2>
+      <p>A tight, mentored format built to take an idea from a napkin sketch to a pitch a panel will remember.</p>
+    </div>
+    <div class="flow-list">
+      <div class="flow-item"><div class="fnum">01</div><div><h4>Applications Close</h4><p>Form your team, pick your track, and get your application in.</p><span class="fdate" id="flow-reg">31 July 2026</span></div></div>
+      <div class="flow-item"><div class="fnum">02</div><div><h4>Day 1 &ndash; Kickoff &amp; Briefing</h4><p>Meet your mentors and get the problem statements for your track.</p><span class="fdate">3 August, 8:30 AM &ndash; 4:30 PM</span></div></div>
+      <div class="flow-item"><div class="fnum">03</div><div><h4>Days 2&ndash;4 &ndash; Build</h4><p>Prototype, test and refine your idea on campus, mentored throughout.</p><span class="fdate">4&ndash;6 August, 8:30 AM &ndash; 4:30 PM</span></div></div>
+      <div class="flow-item"><div class="fnum">04</div><div><h4>Day 5 &ndash; Final Pitch</h4><p>Present live to the judging panel and take questions.</p><span class="fdate">7 August, 8:30 AM &ndash; 4:30 PM</span></div></div>
+      <div class="flow-item"><div class="fnum">05</div><div><h4>Results &amp; Prizes</h4><p>Winning teams announced across all eight tracks.</p></div></div>
+      <div class="flow-item"><div class="fnum">06</div><div><h4>The Path Forward</h4><p>Selected teams move on to product development with REACT.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="perks" id="perks">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What you walk away with</div>
+      <h2 style="color:var(--indigo);">Worth more than a certificate</h2>
+    </div>
+    <div class="perks-grid">
+      <div class="perk"><span class="num">01</span><h4>Prize Money</h4><p>&#8377;10,000 for the winning team.</p></div>
+      <div class="perk"><span class="num">02</span><h4>Industrial Visits</h4><p>See how the ideas you're building on already run at scale.</p></div>
+      <div class="perk"><span class="num">03</span><h4>Mentorship</h4><p>Direct time with textile and product development practitioners across all five days.</p></div>
+      <div class="perk"><span class="num">04</span><h4>Visibility</h4><p>Your pitch in front of faculty, industry partners and the department.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="beyond" style="background:var(--indigo-deep);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">For teams who go further</div>
+      <h2>The prize is the start, not the finish</h2>
+      <p>Selected teams don't have to stop at results day. If your idea has legs, REACT is where it keeps walking.</p>
+    </div>
+    <div class="perks-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="perk" style="background:transparent; border-color:rgba(246,241,231,0.18);">
+        <span class="num" style="color:var(--turmeric);">01</span>
+        <h4 style="color:var(--ivory);">Product Development with REACT</h4>
+        <p style="color:rgba(246,241,231,0.72);">Take your prototype further with hands-on support to turn it into a real product.</p>
+      </div>
+      <div class="perk" style="background:transparent; border-color:rgba(246,241,231,0.18);">
+        <span class="num" style="color:var(--turmeric);">02</span>
+        <h4 style="color:var(--ivory);">Specialised Technical Mentorship</h4>
+        <p style="color:rgba(246,241,231,0.72);">Focused, one-on-one guidance on the tech development your idea specifically needs.</p>
+      </div>
+      <div class="perk" style="background:transparent; border-color:rgba(246,241,231,0.18);">
+        <span class="num" style="color:var(--turmeric);">03</span>
+        <h4 style="color:var(--ivory);">International Competitions</h4>
+        <p style="color:rgba(246,241,231,0.72);">Selected teams are taken to compete on an international stage.</p>
+      </div>
+      <div class="perk" style="background:transparent; border-color:rgba(246,241,231,0.18);">
+        <span class="num" style="color:var(--turmeric);">04</span>
+        <h4 style="color:var(--ivory);">A Venture of Your Own</h4>
+        <p style="color:rgba(246,241,231,0.72);">Encouraged and supported to build your idea into your own start-up, with a full support system behind you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="orgs" id="organizers">
+  <div class="wrap">
+    <div class="eyebrow">In association with</div>
+    <div class="org-row">
+      <div class="org-pill">REACT</div>
+      <div class="org-pill">FT &amp; Textile Dept. Association</div>
+      <div class="org-pill">Idea Lab</div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="apply">
+  <div class="wrap">
+    <h2>Ready to weave<br>your idea in?</h2>
+    <p>Bring your team, pick your track, and see where it goes. Open only to FT and TXT UG 2nd &amp; 3rd years at KCT.</p>
+    <a href="application.html" class="btn btn-ghost" style="background:#fff; color:var(--kumkum); border-color:#fff;">Go to Application Form</a>
+    <div class="deadline" id="deadline-note">Applications close 31 July 2026 &mdash; hackathon runs 3&ndash;7 August 2026</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="logo">IDEA<span style="color:var(--turmeric);">THON</span></div>
+    <div class="footer-meta">
+      <span id="footer-venue">Venue: TBA</span>
+      <span id="footer-date">3&ndash;7 August 2026, 8:30 AM &ndash; 4:30 PM</span>
+      <span>Contact: [add contact email]</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // EDIT THESE VALUES with your real event details, then the
+  // page updates itself automatically. Leave a field as "" to
+  // fall back to the default placeholder text already in the HTML.
+  // ============================================================
+  const CONFIG = {
+    teamSize: "",     // e.g. "TEAMS OF 4" — confirm exact team size if different
+    venue: "",         // e.g. "Idea Lab, Kumaraguru College of Technology"
+    applyLink: ""      // e.g. "https://forms.gle/xxxx" — replace application.html hrefs with this
+  };
+
+  if(CONFIG.teamSize) document.getElementById('stat-team').textContent = CONFIG.teamSize;
+  if(CONFIG.venue) document.getElementById('footer-venue').textContent = "Venue: " + CONFIG.venue;
+  if(CONFIG.applyLink){
+    document.querySelectorAll('a[href="application.html"]').forEach(a => a.href = CONFIG.applyLink);
+  }
+
+  // Scroll reveal for track cards
+  const cards = document.querySelectorAll('.track-card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  cards.forEach(c => io.observe(c));
+
+  // Generate a woven warp/weft pattern in the hero background
+  (function weave(){
+    const warp = document.getElementById('warp');
+    const weft = document.getElementById('weft');
+    const nodes = document.getElementById('nodes');
+    const w = 1200, h = 600, gap = 48;
+    let warpPaths = '', weftPaths = '', dots = '';
+    for(let x = -gap; x <= w + gap; x += gap){
+      warpPaths += `M${x} 0 L${x} ${h} `;
+    }
+    for(let y = 0; y <= h; y += gap * 1.4){
+      weftPaths += `M0 ${y} L${w} ${y} `;
+    }
+    warp.setAttribute('d', warpPaths);
+    weft.setAttribute('d', weftPaths);
+    for(let x = 0; x <= w; x += gap){
+      for(let y = 0; y <= h; y += gap * 1.4){
+        if(Math.random() > 0.88){
+          dots += `<circle cx="${x}" cy="${y}" r="2.4" opacity="0.5"/>`;
+        }
+      }
+    }
+    nodes.innerHTML = dots;
+  })();
+</script>
+
+</body>
+</html>

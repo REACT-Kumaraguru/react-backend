@@ -3,6 +3,7 @@ import kiLogo from '../assets/hackathon/KILogo.jpeg';
 import reactLogo from '../assets/hackathon/react logo.jpeg';
 import ideaLab from '../assets/hackathon/idea-lab.png';
 import needMission from '../assets/hackathon/NEED MISSION.png';
+import { Link } from "react-router-dom";
 
 /* ─── Design tokens ─── */
 const T = {
@@ -28,30 +29,34 @@ const logos = [
 
 /* ─── 4 Competition cards ─── */
 const tracks = [
-    {
-        idx: '01',
-        title: 'Design & Textile',
-        color: T.threadGreen,
-        depts: ['Fashion Technology', 'Textile Technology'],
-    },
-    {
-        idx: '02',
-        title: 'Engineering & Computing',
-        color: T.threadBlue,
-        depts: ['EEE', 'ECE', 'E&I', 'CSC', 'IT', 'AI & DS'],
-    },
-    {
-        idx: '03',
-        title: 'Mechanical Systems',
-        color: T.turmeric,
-        depts: ['Mechanical Engineering', 'Mechatronics'],
-    },
-    {
-        idx: '04',
-        title: 'Civil Engineering',
-        color: T.kumkum,
-        depts: ['Civil Engineering'],
-    },
+  {
+    idx: "01",
+    slug: "design-textile",
+    title: "Design & Textile",
+    color: T.threadGreen,
+    depts: ["Fashion Technology", "Textile Technology"],
+  },
+  {
+    idx: "02",
+    slug: "engineering-computing",
+    title: "Engineering & Computing",
+    color: T.threadBlue,
+    depts: ["EEE", "ECE", "E&I", "CSC", "IT", "AI & DS"],
+  },
+  {
+    idx: "03",
+    slug: "mechanical-systems",
+    title: "Mechanical Systems",
+    color: T.turmeric,
+    depts: ["Mechanical Engineering", "Mechatronics"],
+  },
+  {
+    idx: "04",
+    slug: "civil-engineering",
+    title: "Civil Engineering",
+    color: T.kumkum,
+    depts: ["Civil Engineering"],
+  },
 ];
 
 /* ─── Woven SVG hero background ─── */
@@ -192,18 +197,53 @@ export default function IdeathonLanding() {
 
                         {/* 4 Cards */}
                         <div className="ig-track-grid">
-                            {tracks.map(t => (
-                                <div key={t.idx} className="ig-track-card" style={{ borderTop: `3px solid ${t.color}` }}>
-                                    <div className="ig-swatch" style={{ background: t.color }} />
-                                    <div className="ig-track-idx">{t.idx}</div>
-                                    <h3 style={{ fontFamily: '"Big Shoulders Display",sans-serif', textTransform: 'uppercase', lineHeight: 1.05, fontSize: 22, color: T.indigo, letterSpacing: 0 }}>
-                                        {t.title}
-                                    </h3>
-                                    <div className="ig-dept-tags">
-                                        {t.depts.map(d => <span key={d} className="ig-dept-tag">{d}</span>)}
-                                    </div>
+                          {tracks.map((t) => (
+                            <Link
+                              key={t.idx}
+                              to={`/ideathon/${t.slug}`}
+                              style={{
+                                textDecoration: "none",
+                                color: "inherit",
+                              }}
+                            >
+                              <div
+                                className="ig-track-card"
+                                style={{
+                                  borderTop: `3px solid ${t.color}`,
+                                  height: "100%",
+                                  cursor: "pointer",
+                                }}
+                              >
+                                <div
+                                  className="ig-swatch"
+                                  style={{ background: t.color }}
+                                />
+
+                                <div className="ig-track-idx">{t.idx}</div>
+
+                                <h3
+                                  style={{
+                                    fontFamily: '"Big Shoulders Display",sans-serif',
+                                    textTransform: "uppercase",
+                                    lineHeight: 1.05,
+                                    fontSize: 22,
+                                    color: T.indigo,
+                                    letterSpacing: 0,
+                                  }}
+                                >
+                                  {t.title}
+                                </h3>
+
+                                <div className="ig-dept-tags">
+                                  {t.depts.map((d) => (
+                                    <span key={d} className="ig-dept-tag">
+                                      {d}
+                                    </span>
+                                  ))}
                                 </div>
-                            ))}
+                              </div>
+                            </Link>
+                          ))}
                         </div>
                     </div>
                 </section>

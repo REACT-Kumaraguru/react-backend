@@ -1,0 +1,384 @@
+.msa-page {
+    --indigo: #17213A;
+    --indigo-deep: #0D1524;
+    --ivory: #F6F1E7;
+    --ivory-soft: #FBF8F2;
+    --turmeric: #D9A441;
+    --kumkum: #B23A48;
+    --ink: #201D1A;
+    --line: rgba(23, 33, 58, 0.14);
+    font-family: "Work Sans", sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* Header */
+.msa-header {
+    background: var(--indigo);
+    padding: 20px 28px;
+}
+
+.msa-header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.msa-logo {
+    font-family: "Big Shoulders Display", sans-serif;
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 700;
+    color: #F6F1E7;
+}
+
+.msa-logo span {
+    color: var(--turmeric);
+}
+
+.msa-back {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    color: rgba(246, 241, 231, 0.75);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+}
+
+.msa-back:hover {
+    color: var(--turmeric);
+}
+
+/* Main */
+.msa-main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 28px 100px;
+}
+
+.msa-eyebrow {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kumkum);
+    margin-bottom: 16px;
+}
+
+.msa-h1 {
+    font-family: "Big Shoulders Display", sans-serif;
+    text-transform: uppercase;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 0.95;
+    color: var(--indigo);
+    margin-bottom: 18px;
+}
+
+.msa-intro p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(32, 29, 26, 0.75);
+    max-width: 560px;
+    margin-bottom: 10px;
+}
+
+.msa-link {
+    color: var(--kumkum);
+    text-decoration: underline;
+}
+
+.msa-deadline-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--indigo-deep);
+    color: #F6F1E7;
+    font-family: "Space Mono", monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    padding: 10px 18px;
+    margin: 22px 0 44px;
+    border-left: 3px solid var(--kumkum);
+}
+
+/* Form */
+.msa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+.msa-fgroup {
+    background: var(--ivory-soft);
+    border: 1px solid var(--line);
+    padding: 28px 26px;
+}
+
+.msa-fgroup-title {
+    font-family: "Big Shoulders Display", sans-serif;
+    text-transform: uppercase;
+    font-size: 20px;
+    color: var(--indigo);
+    margin-bottom: 22px;
+    letter-spacing: 0.01em;
+}
+
+.msa-tag {
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    color: var(--kumkum);
+    display: block;
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+}
+
+.msa-field {
+    margin-bottom: 20px;
+}
+
+.msa-field:last-child {
+    margin-bottom: 0;
+}
+
+.msa-field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+
+.msa-req {
+    color: var(--kumkum);
+}
+
+.msa-hint {
+    display: block;
+    font-weight: 400;
+    font-size: 12.5px;
+    color: rgba(32, 29, 26, 0.55);
+    margin-top: 3px;
+}
+
+.msa-field input[type="text"],
+.msa-field input[type="email"],
+.msa-field input[type="tel"],
+.msa-field select,
+.msa-field textarea {
+    width: 100%;
+    font-family: "Work Sans", sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    transition: border-color 0.2s;
+}
+
+.msa-field input:focus,
+.msa-field select:focus,
+.msa-field textarea:focus {
+    outline: none;
+    border-color: var(--turmeric);
+}
+
+.msa-field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.msa-row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* Radio */
+.msa-radio-group {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.msa-radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    flex: 1;
+    min-width: 120px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.msa-radio-option.checked {
+    border-color: var(--turmeric);
+    background: rgba(217, 164, 65, 0.1);
+}
+
+.msa-radio-option input {
+    accent-color: var(--kumkum);
+}
+
+/* Member block */
+.msa-member-block {
+    border: 1px dashed var(--line);
+    padding: 18px;
+    margin-bottom: 14px;
+}
+
+.msa-member-block:last-child {
+    margin-bottom: 0;
+}
+
+.msa-mtitle {
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(32, 29, 26, 0.5);
+    margin-bottom: 14px;
+}
+
+/* Checkbox */
+.msa-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+}
+
+.msa-checkbox-row:last-child {
+    margin-bottom: 0;
+}
+
+.msa-checkbox-row input {
+    margin-top: 3px;
+    accent-color: var(--kumkum);
+    flex-shrink: 0;
+}
+
+.msa-checkbox-row p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(32, 29, 26, 0.8);
+    margin: 0;
+}
+
+/* Submit */
+.msa-submit-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.msa-btn-submit {
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 16px 34px;
+    border: none;
+    cursor: pointer;
+    background: var(--kumkum);
+    color: #fff;
+    transition: transform 0.15s, background 0.2s;
+}
+
+.msa-btn-submit:hover:not(:disabled) {
+    background: #9c2f3c;
+    transform: translateY(-2px);
+}
+
+.msa-btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.msa-submit-note {
+    font-size: 13px;
+    color: rgba(32, 29, 26, 0.55);
+    max-width: 340px;
+}
+
+/* Confirmation */
+.msa-confirmation {
+    display: none;
+    text-align: center;
+    padding: 60px 30px;
+    background: var(--indigo);
+    color: #F6F1E7;
+}
+
+.msa-confirmation h2 {
+    font-family: "Big Shoulders Display", sans-serif;
+    text-transform: uppercase;
+    font-size: clamp(28px, 5vw, 42px);
+    color: var(--turmeric);
+    margin-bottom: 14px;
+}
+
+.msa-confirmation p {
+    font-size: 15px;
+    color: rgba(246, 241, 231, 0.8);
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.msa-back-link {
+    display: inline-block;
+    margin-top: 28px;
+    font-family: "Space Mono", monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(246, 241, 231, 0.75);
+    text-decoration: none;
+}
+
+.msa-back-link:hover {
+    color: var(--turmeric);
+}
+
+/* Errors */
+.msa-err {
+    display: block;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--kumkum);
+    font-family: "Work Sans", sans-serif;
+}
+
+.msa-field input.invalid,
+.msa-field select.invalid,
+.msa-field textarea.invalid {
+    border-color: var(--kumkum);
+}
+
+.msa-submit-error {
+    background: rgba(178, 58, 72, 0.1);
+    border-left: 3px solid var(--kumkum);
+    color: var(--kumkum);
+    padding: 14px 18px;
+    font-size: 14px;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .msa-row2 {
+        grid-template-columns: 1fr;
+    }
+}

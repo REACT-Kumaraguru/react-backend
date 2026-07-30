@@ -230,7 +230,7 @@ const GuruPurnimaMentors = () => {
                       error={errors.email}
                     />
                     <Field
-                      label="Phone Number *"
+                      label="Phone Number "
                       type="tel"
                       name="phone"
                       inputMode="numeric"

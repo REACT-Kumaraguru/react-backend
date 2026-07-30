@@ -28,6 +28,18 @@ import { Journey } from './pages/Journey';
 import { SocialInnovationJourney } from './pages/SocialInnovationJourney';
 import FellowshipApplyPage from './pages/FellowshipApplyPage';
 import IdeathonLanding from './pages/IdeathonLanding';
+import DesignTextile from "./pages/ideathon/DesignTextile";
+import DesignTextileApply from "./pages/ideathon/DesignTextileApply";
+import DesignTextileRegulations from "./pages/ideathon/DesignTextileRegulations";
+
+import EngineeringComputing from "./pages/ideathon/EngineeringComputing";
+import EngineeringComputingApply from "./pages/ideathon/EngineeringComputingApply";
+import EngineeringComputingRegulations from "./pages/ideathon/EngineeringComputingRegulations";
+import MechanicalSystems from "./pages/ideathon/MechanicalSystems";
+import MechanicalSystemsApply from "./pages/ideathon/MechanicalSystemsApply";
+import MechanicalSystemsRegulations from "./pages/ideathon/MechanicalSystemsRegulations";
+import CivilEngineering from "./pages/ideathon/CivilEngineering";
+
 import GuruPurnima from './pages/GuruPurnima';
 import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
 
@@ -124,7 +136,7 @@ function AppContent() {
   const isTherbelPage = location.pathname === '/projects/therbel';
   const isRetinoVRPage = location.pathname.toLowerCase().startsWith('/projects/retinovr');
   const isWorkplace = location.pathname.startsWith('/workplace');
-  const isIdeathonPage = location.pathname === '/ideathon';
+  const isIdeathonPage = location.pathname.startsWith('/ideathon');
 
   return (
     <>
@@ -149,7 +161,16 @@ function AppContent() {
         <Route path="/guru-purnima" element={<GuruPurnima />} />
         <Route path="/guru-purnima26" element={<GuruPurnimaMentors />} />
         <Route path="/ideathon" element={<IdeathonLanding />} />
-       
+        <Route path="/ideathon/design-textile" element={<DesignTextile />} />
+        <Route path="/ideathon/design-textile/apply" element={<DesignTextileApply />} />
+        <Route path="/ideathon/design-textile/regulations" element={<DesignTextileRegulations />} />
+        <Route path="/ideathon/engineering-computing" element={<EngineeringComputing />} />
+        <Route path="/ideathon/engineering-computing/apply" element={<EngineeringComputingApply />} />
+        <Route path="/ideathon/engineering-computing/regulations" element={<EngineeringComputingRegulations />} />
+        <Route path="/ideathon/mechanical-systems" element={<MechanicalSystems />} />
+        <Route path="/ideathon/mechanical-systems/apply" element={<MechanicalSystemsApply />} />
+        <Route path="/ideathon/mechanical-systems/regulations" element={<MechanicalSystemsRegulations />} />
+        <Route path="/ideathon/civil-engineering" element={<CivilEngineering />} />
         <Route path="/announcements" element={<Announcement />} />
         <Route path="/work" element={<Work />} />
         <Route path="/entrepreneur-index" element={<EntrepreneurIndex />} />
