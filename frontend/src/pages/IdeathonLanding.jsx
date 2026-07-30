@@ -132,6 +132,20 @@ export default function IdeathonLanding() {
           color:${T.indigo}; background:rgba(23,33,58,0.07);
           border:1px solid rgba(23,33,58,0.18); padding:3px 9px; border-radius:2px;
         }
+        .ig-track-cta {
+          display:flex; align-items:center; gap:6px;
+          font-family:"Space Mono",monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em;
+          color:${T.kumkum}; margin-top:2px;
+        }
+        .ig-track-card:hover .ig-track-cta { color:${T.indigo}; }
+
+        /* Footer contact number */
+        .ig-footer-contact {
+          font-family:"Big Shoulders Display",sans-serif;
+          font-size:17px; font-weight:700; letter-spacing:0.02em;
+          color:${T.turmeric}; text-decoration:none;
+        }
+        .ig-footer-contact:hover { color:${T.ivory}; }
 
         @media(max-width:900px){ .ig-track-grid { grid-template-columns:repeat(2,1fr); } }
         @media(max-width:560px){ .ig-track-grid { grid-template-columns:1fr; } .ig-logo-row { gap:12px; } }
@@ -241,6 +255,10 @@ export default function IdeathonLanding() {
                                     </span>
                                   ))}
                                 </div>
+
+                                <div className="ig-track-cta">
+                                  Know More →
+                                </div>
                               </div>
                             </Link>
                           ))}
@@ -254,8 +272,11 @@ export default function IdeathonLanding() {
                         <div style={{ fontFamily: '"Big Shoulders Display",sans-serif', color: T.ivory, fontSize: 18, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                             IDEA<span style={{ color: T.turmeric }}>THON</span>
                         </div>
-                        <div style={{ fontFamily: '"Space Mono",monospace', fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                            KCT · 2nd &amp; 3rd Year UG · 5 Days
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 22, flexWrap: 'wrap' }}>
+                            <div style={{ fontFamily: '"Space Mono",monospace', fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                                KCT · 2nd &amp; 3rd Year UG · 5 Days
+                            </div>
+                            <a href="tel:+919976450087" className="ig-footer-contact">📞 99764 50087</a>
                         </div>
                     </div>
                 </footer>

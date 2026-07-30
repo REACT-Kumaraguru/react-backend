@@ -224,7 +224,9 @@ const DesignTextile = () => {
           <div className="footer-meta">
             <span id="footer-venue">Venue: TBA</span>
             <span id="footer-date">3&ndash;7 August 2026, 8:30 AM &ndash; 4:30 PM</span>
-            <span>Contact: [add contact email]</span>
+            <span style={{ fontFamily: '"Big Shoulders Display", sans-serif', fontSize: "16px", fontWeight: 700, color: "var(--turmeric)", letterSpacing: "0.02em" }}>
+              <a href="tel:+919976450087" style={{ color: "inherit", textDecoration: "none" }}>&#128222; 99764 50087</a>
+            </span>
           </div>
         </div>
       </footer>

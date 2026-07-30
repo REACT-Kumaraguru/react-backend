@@ -115,6 +115,9 @@ export default function DesignTextileRegulations() {
 
             <footer className="dtr-footer">
                 <p>REACT Ideathon · FT &amp; TXT, KCT · 3–7 August 2026</p>
+                <p style={{ marginTop: "8px", fontSize: "15px", fontWeight: 700, color: "var(--turmeric)" }}>
+                    <a href="tel:+919976450087" style={{ color: "inherit", textDecoration: "none" }}>&#128222; 99764 50087</a>
+                </p>
             </footer>
         </div>
     );

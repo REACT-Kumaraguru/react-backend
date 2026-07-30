@@ -235,6 +235,9 @@ export default function DesignTextileApply() {
                     <p>Your application has been recorded. Watch your team lead's KCT email for confirmation and further instructions before 3 August.</p>
                     <Link to="/ideathon/design-textile" className="dta-back-link">← Back to event page</Link>
                 </div>
+                <footer className="dta-footer">
+                    <p>Contact: <a href="tel:+919976450087" className="dta-footer-phone">&#128222; 99764 50087</a></p>
+                </footer>
             </div>
         );
     }
@@ -361,6 +364,9 @@ export default function DesignTextileApply() {
                     </div>
                 </form>
             </main>
+            <footer className="dta-footer">
+                <p>Contact: <a href="tel:+919976450087" className="dta-footer-phone">&#128222; 99764 50087</a></p>
+            </footer>
         </div>
     );
 }

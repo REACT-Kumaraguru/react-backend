@@ -232,7 +232,9 @@ export default function EngineeringComputing() {
           <div className="footer-meta">
             <span>Venue: TBA</span>
             <span>Dates: TBA</span>
-            <span>Contact: hello@reactkct.com</span>
+            <span style={{ fontFamily: '"Big Shoulders Display", sans-serif', fontSize: "16px", fontWeight: 700, color: "var(--turmeric)", letterSpacing: "0.02em" }}>
+              <a href="tel:+919976450087" style={{ color: "inherit", textDecoration: "none" }}>&#128222; 99764 50087</a>
+            </span>
           </div>
         </div>
       </footer>

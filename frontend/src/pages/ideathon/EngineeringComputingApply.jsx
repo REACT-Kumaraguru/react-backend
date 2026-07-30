@@ -236,6 +236,9 @@ export default function EngineeringComputingApply() {
                     <p>Your application has been recorded. Watch your team lead's KCT email for confirmation and further instructions closer to the event.</p>
                     <Link to="/ideathon/engineering-computing" className="eca-back-link">← Back to event page</Link>
                 </div>
+                <footer className="eca-footer">
+                    <p>Contact: <a href="tel:+919976450087" className="eca-footer-phone">&#128222; 99764 50087</a></p>
+                </footer>
             </div>
         );
     }
@@ -362,6 +365,9 @@ export default function EngineeringComputingApply() {
                     </div>
                 </form>
             </main>
+            <footer className="eca-footer">
+                <p>Contact: <a href="tel:+919976450087" className="eca-footer-phone">&#128222; 99764 50087</a></p>
+            </footer>
         </div>
     );
 }

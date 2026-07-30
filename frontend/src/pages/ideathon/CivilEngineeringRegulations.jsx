@@ -170,6 +170,9 @@ export default function CivilEngineeringRegulations() {
 
             <footer className="cer-footer">
                 <p>IDEATHON &middot; Civil Engineering, KCT</p>
+                <p style={{ marginTop: "8px", fontSize: "15px", fontWeight: 700, color: "var(--turmeric)" }}>
+                    <a href="tel:+919976450087" style={{ color: "inherit", textDecoration: "none" }}>&#128222; 99764 50087</a>
+                </p>
             </footer>
         </div>
     );

@@ -236,6 +236,9 @@ export default function MechanicalSystemsApply() {
                     <p>Your application has been recorded. Watch your team lead's KCT email for confirmation and further instructions closer to the event.</p>
                     <Link to="/ideathon/mechanical-systems" className="msa-back-link">← Back to event page</Link>
                 </div>
+                <footer className="msa-footer">
+                    <p>Contact: <a href="tel:+919976450087" className="msa-footer-phone">&#128222; 99764 50087</a></p>
+                </footer>
             </div>
         );
     }
@@ -362,6 +365,9 @@ export default function MechanicalSystemsApply() {
                     </div>
                 </form>
             </main>
+            <footer className="msa-footer">
+                <p>Contact: <a href="tel:+919976450087" className="msa-footer-phone">&#128222; 99764 50087</a></p>
+            </footer>
         </div>
     );
 }

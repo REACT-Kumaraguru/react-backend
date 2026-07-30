@@ -222,6 +222,9 @@ export default function CivilEngineeringApply() {
                     <p>Your application has been recorded. Watch your team lead's KCT email for confirmation and further instructions closer to the event.</p>
                     <Link to="/ideathon/civil-engineering" className="cea-back-link">← Back to event page</Link>
                 </div>
+                <footer className="cea-footer">
+                    <p>Contact: <a href="tel:+919976450087" className="cea-footer-phone">&#128222; 99764 50087</a></p>
+                </footer>
             </div>
         );
     }
@@ -349,6 +352,9 @@ export default function CivilEngineeringApply() {
                     </div>
                 </form>
             </main>
+            <footer className="cea-footer">
+                <p>Contact: <a href="tel:+919976450087" className="cea-footer-phone">&#128222; 99764 50087</a></p>
+            </footer>
         </div>
     );
 }

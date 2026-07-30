@@ -170,6 +170,9 @@ export default function MechanicalSystemsRegulations() {
 
             <footer className="msr-footer">
                 <p>IDEATHON &middot; Mechanical &amp; Mechatronics, KCT</p>
+                <p style={{ marginTop: "8px", fontSize: "15px", fontWeight: 700, color: "var(--turmeric)" }}>
+                    <a href="tel:+919976450087" style={{ color: "inherit", textDecoration: "none" }}>&#128222; 99764 50087</a>
+                </p>
             </footer>
         </div>
     );
