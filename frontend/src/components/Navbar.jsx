@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { NavLink, Link } from "react-router-dom";
 import Logo from "../assets/images/logo.png";
@@ -11,8 +11,9 @@ export const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navItems = [
@@ -21,18 +22,17 @@ export const Navbar = () => {
     { name: "Program", path: "/programmes" },
     { name: "Projects", path: "/projects" }, // Hidden until reworks are complete
     { name: "People", path: "/people" },
-    //{ name: "Why India?", path: "/why-india?" },
-    //{ name: "Explore Us", path: "/explore-us" },
+    // { name: "Why India?", path: "/why-india?" },
+    // { name: "Explore Us", path: "/explore-us" },
     { name: "Careers", path: "/work" },
     { name: "Contact", path: "/contact" },
-
   ];
 
-  // Helper function to handle active link styling
   const activeStyle = ({ isActive }) =>
-    `relative transition-all duration-200 hover:text-black ${isActive
-      ? "text-black font-bold after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-black"
-      : "text-gray-500 font-medium"
+    `relative transition-all duration-200 hover:text-black ${
+      isActive
+        ? "text-black font-bold after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-black"
+        : "text-gray-500 font-medium"
     }`;
 
   return (
@@ -40,16 +40,20 @@ export const Navbar = () => {
       <div
         className={`
           flex items-center justify-between transition-all duration-500 ease-in-out
-          ${isScrolled
-            ? 'mt-4 w-[95%] max-w-7xl rounded-full border border-black/10 bg-white/80 backdrop-blur-xl shadow-lg px-6 py-3'
-            : 'w-full rounded-none border-b border-black/5 bg-white/70 backdrop-blur-2xl px-8 py-3'
+          ${
+            isScrolled
+              ? "mt-4 w-[95%] max-w-7xl rounded-full border border-black/10 bg-white/80 backdrop-blur-xl shadow-lg px-6 py-3"
+              : "w-full rounded-none border-b border-black/5 bg-white/70 backdrop-blur-2xl px-8 py-3"
           }
         `}
       >
-
         {/* Logo */}
         <Link to="/" className="flex items-center flex-shrink-0">
-          <div className={`flex w-auto items-center justify-center ${isScrolled ? 'h-10' : 'h-8'}`}>
+          <div
+            className={`flex w-auto items-center justify-center ${
+              isScrolled ? "h-10" : "h-8"
+            }`}
+          >
             <img
               src={Logo}
               alt="Logo"
@@ -63,29 +67,35 @@ export const Navbar = () => {
         {/* Desktop Navigation */}
         <div className="hidden lg:flex items-center gap-6 xl:gap-8 text-[11px] uppercase tracking-widest">
           {navItems.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              className={activeStyle}
-            >
+            <NavLink key={item.name} to={item.path} className={activeStyle}>
               {item.name}
             </NavLink>
           ))}
         </div>
 
-        {/* Action + Hamburger */}
+        {/* Action Buttons + Hamburger */}
         <div className="flex items-center gap-3 flex-shrink-0">
+          {/* Ideathon Button */}
+          <Link
+            to="/ideathon"
+            className="hidden lg:inline-flex px-6 py-2 rounded-full bg-[#000000] text-white
+            text-[13px] font-bold uppercase tracking-widest
+            transition-transform duration-300 hover:scale-110"
+          >
+            Ideathon
+          </Link>
 
-<a
-  href="/apply"
-  className="navbar-float hidden lg:inline-flex px-6 py-2 rounded-full bg-[#E07B00] text-black
-  text-[13px] font-bold uppercase tracking-widest
-  transition-transform duration-300 hover:scale-110"
->
-  Apply
-</a>
+          {/* Apply Button */}
+          <Link
+            to="/apply"
+            className="navbar-float hidden lg:inline-flex px-6 py-2 rounded-full bg-[#E07B00] text-black
+            text-[13px] font-bold uppercase tracking-widest
+            transition-transform duration-300 hover:scale-110"
+          >
+            Apply
+          </Link>
 
-
+          {/* Hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="lg:hidden rounded-full border border-black/10 p-2 hover:bg-black hover:text-white transition-all"
@@ -97,8 +107,11 @@ export const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden fixed top-[58px] left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-black/10 shadow-xl transition-all duration-300 ${isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
-          }`}
+        className={`lg:hidden fixed top-[58px] left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-black/10 shadow-xl transition-all duration-300 ${
+          isOpen
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 -translate-y-4 pointer-events-none"
+        }`}
       >
         <div className="flex flex-col items-center py-6 gap-5 text-sm uppercase tracking-widest font-medium text-black">
           {navItems.map((item) => (
@@ -107,21 +120,32 @@ export const Navbar = () => {
               to={item.path}
               onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
-                isActive ? "text-black font-bold scale-110" : "text-gray-500"
+                isActive
+                  ? "text-black font-bold scale-110"
+                  : "text-gray-500"
               }
             >
               {item.name}
             </NavLink>
           ))}
 
-          <a
-            href="/apply"
+          {/* Ideathon */}
+          <Link
+            to="/ideathon"
             onClick={() => setIsOpen(false)}
-            className="rounded-full bg-black text-white px-5 py-2 mt-1"
+            className="rounded-full bg-[#2563EB] text-white px-5 py-2 mt-1"
+          >
+            Ideathon
+          </Link>
+
+          {/* Apply */}
+          <Link
+            to="/apply"
+            onClick={() => setIsOpen(false)}
+            className="rounded-full bg-black text-white px-5 py-2"
           >
             Apply
-          </a>
-
+          </Link>
         </div>
       </div>
     </nav>
