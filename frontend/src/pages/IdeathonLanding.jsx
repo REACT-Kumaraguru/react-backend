@@ -16,6 +16,7 @@ const T = {
     ink: '#201D1A',
     threadGreen: '#5C7A5C',
     threadBlue: '#3E6B8C',
+    plum: '#6E4B6E',
     line: 'rgba(23,33,58,0.12)',
 };
 
@@ -56,6 +57,13 @@ const tracks = [
     title: "Civil Engineering",
     color: T.kumkum,
     depts: ["Civil Engineering"],
+  },
+  {
+    idx: "05",
+    slug: "kclas",
+    title: "KCLAS",
+    color: T.plum,
+    depts: ["Commerce", "Science", "Arts", "Data Science"],
   },
 ];
 
@@ -116,7 +124,7 @@ export default function IdeathonLanding() {
         .ig-logo-img-wrap img { height:80px; width:auto; max-width:160px; object-fit:contain; display:block; }
 
         /* Track cards */
-        .ig-track-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+        .ig-track-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:18px; }
         .ig-track-card {
           background:${T.ivorySoft}; border:1px solid ${T.line};
           padding:28px 22px 26px;
@@ -169,7 +177,7 @@ export default function IdeathonLanding() {
 
                         {/* Eyebrow */}
                         <div style={{ fontFamily: '"Space Mono",monospace', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: T.turmeric, opacity: 0.9, marginBottom: 18 }}>
-                            REACT × KCT · Five‑Day Ideathon
+                            REACT × Kumaraguru Institutions · Five‑Day Ideathon
                         </div>
 
                         {/* Headline */}
@@ -179,7 +187,7 @@ export default function IdeathonLanding() {
 
                         {/* Brief */}
                         <p style={{ fontFamily: '"Work Sans",sans-serif', fontSize: 'clamp(15px,1.8vw,19px)', maxWidth: 560, margin: '0 auto 40px', lineHeight: 1.65, color: 'rgba(246,241,231,0.82)' }}>
-                            A five‑day ideathon for 2nd and 3rd year UG students at Kumaraguru College of Technology. Four tracks. Real mentors. Real ideas.
+                            A five‑day ideathon for UG students across Kumaraguru Institutions — KCT and KCLAS. Five tracks. Real mentors. Real ideas.
                         </p>
 
                         {/* CTA */}
@@ -274,7 +282,7 @@ export default function IdeathonLanding() {
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 22, flexWrap: 'wrap' }}>
                             <div style={{ fontFamily: '"Space Mono",monospace', fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-                                KCT · 2nd &amp; 3rd Year UG · 5 Days
+                                KCT &amp; KCLAS · 5 Days
                             </div>
                             <a href="tel:+919976450087" className="ig-footer-contact">📞 99764 50087</a>
                         </div>
