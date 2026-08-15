@@ -75,16 +75,6 @@ export const Navbar = () => {
 
         {/* Action Buttons + Hamburger */}
         <div className="flex items-center gap-3 flex-shrink-0">
-          {/* Ideathon Button */}
-          <Link
-            to="/ideathon"
-            className="hidden lg:inline-flex px-6 py-2 rounded-full bg-[#000000] text-white
-            text-[13px] font-bold uppercase tracking-widest
-            transition-transform duration-300 hover:scale-110"
-          >
-            Ideathon
-          </Link>
-
           {/* Apply Button */}
           <Link
             to="/apply"
@@ -128,15 +118,6 @@ export const Navbar = () => {
               {item.name}
             </NavLink>
           ))}
-
-          {/* Ideathon */}
-          <Link
-            to="/ideathon"
-            onClick={() => setIsOpen(false)}
-            className="rounded-full bg-[#2563EB] text-white px-5 py-2 mt-1"
-          >
-            Ideathon
-          </Link>
 
           {/* Apply */}
           <Link
