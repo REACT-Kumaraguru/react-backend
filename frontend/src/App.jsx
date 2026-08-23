@@ -45,9 +45,10 @@ import Kclas from "./pages/ideathon/Kclas";
 import KclasApply from "./pages/ideathon/KclasApply";
 import KclasRegulations from "./pages/ideathon/KclasRegulations";
 
-
 import GuruPurnima from './pages/GuruPurnima';
 import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
+
+import ArfProgramme from './pages/ArfProgramme';
 
 
 // ================= Work Role Components =================
@@ -143,7 +144,6 @@ function AppContent() {
   const isRetinoVRPage = location.pathname.toLowerCase().startsWith('/projects/retinovr');
   const isWorkplace = location.pathname.startsWith('/workplace');
   const isIdeathonPage = location.pathname.startsWith('/ideathon');
-
   return (
     <>
       <ScrollToTop />
@@ -187,6 +187,7 @@ function AppContent() {
         <Route path="/entrepreneur-index" element={<EntrepreneurIndex />} />
         <Route path="/programmes/social-entrepreneurship-journey" element={<Journey />} />
         <Route path="/programmes/social-innovation-journey" element={<SocialInnovationJourney />} />
+        <Route path="/programmes/arf" element={<ArfProgramme />} />
         <Route path="/journey" element={<Navigate to="/programmes/social-entrepreneurship-journey" replace />} />
         <Route path="/enterpernur-index" element={<Navigate to="/entrepreneur-index" replace />} />
 
