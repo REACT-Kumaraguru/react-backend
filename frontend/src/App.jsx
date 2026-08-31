@@ -45,7 +45,6 @@ import Kclas from "./pages/ideathon/Kclas";
 import KclasApply from "./pages/ideathon/KclasApply";
 import KclasRegulations from "./pages/ideathon/KclasRegulations";
 
-import KctSecondYearIntakePage from "./pages/KctSecondYearIntake";
 import Quiz from "./pages/Quiz";
 
 import GuruPurnima from './pages/GuruPurnima';
@@ -147,7 +146,6 @@ function AppContent() {
   const isRetinoVRPage = location.pathname.toLowerCase().startsWith('/projects/retinovr');
   const isWorkplace = location.pathname.startsWith('/workplace');
   const isIdeathonPage = location.pathname.startsWith('/ideathon');
-  const isKctSecondYearIntakePage = location.pathname === '/kct-second-year-intake';
   const isQuizPage = location.pathname === '/quiz';
 
   return (
@@ -155,7 +153,7 @@ function AppContent() {
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isKctSecondYearIntakePage && !isQuizPage && <Navbar />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && <Navbar />}
 
       <Routes>
 
@@ -171,7 +169,6 @@ function AppContent() {
         <Route path="/projects" element={<Projects />} />
         <Route path="/explore-us" element={<ExploreUS />} />
         <Route path="/contact" element={<ContactUs />} />
-        <Route path="/kct-second-year-intake" element={<KctSecondYearIntakePage />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/guru-purnima" element={<GuruPurnima />} />
         <Route path="/guru-purnima26" element={<GuruPurnimaMentors />} />
