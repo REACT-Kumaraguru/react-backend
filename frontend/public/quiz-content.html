@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="REACT Quiz">
+    <meta name="theme-color" content="#667eea">
     <title>Engineering Fundamentals + REACT Quiz</title>
     <style>
         * {
@@ -399,90 +403,488 @@
             display: none;
         }
 
+        .instagram-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3);
+            animation: slideInUp 0.6s ease-out 0.3s both;
+        }
+
+        .instagram-section h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .instagram-handle {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .instagram-handle a {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .instagram-handle a:hover {
+            transform: scale(1.05);
+        }
+
+        .instagram-icon {
+            font-size: 24px;
+        }
+
+        .prize-info {
+            color: white;
+            font-size: 14px;
+            margin-top: 15px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .follow-btn {
+            background: white;
+            color: #f5576c;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .follow-btn:active {
+            transform: translateY(-1px);
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .container {
-                padding: 30px 20px;
+                padding: 25px 18px;
+                margin: 10px auto;
+            }
+
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 15px;
+                padding-bottom: 18px;
+                margin-bottom: 25px;
+            }
+
+            .progress-text {
+                font-size: 14px;
+            }
+
+            .score-badge {
+                font-size: 14px;
+                padding: 11px 22px;
+            }
+
+            .progress-bar {
+                height: 9px;
+                margin-bottom: 30px;
+                border-radius: 10px;
             }
 
             .question-title {
-                font-size: 18px;
+                font-size: 17px;
+                margin-bottom: 22px;
+                line-height: 1.6;
             }
 
-            .final-score {
-                font-size: 80px;
+            .hint {
+                font-size: 13.5px;
+                padding: 14px 18px;
+                margin-bottom: 22px;
+                border-radius: 9px;
             }
 
-            .summary-title {
-                font-size: 32px;
-            }
-
-            .btn-next {
-                padding: 12px 30px;
-                font-size: 14px;
+            .options {
+                gap: 12px;
+                margin-bottom: 22px;
             }
 
             .option-btn {
                 padding: 14px 16px;
+                font-size: 14px;
+                border-radius: 11px;
+                min-height: 50px;
             }
 
-            .header {
-                flex-direction: column;
-                gap: 15px;
-                padding-bottom: 20px;
+            .feedback {
+                padding: 20px;
+                margin-top: 25px;
+                border-radius: 11px;
             }
 
-            .score-badge {
-                width: 100%;
-                text-align: center;
+            .feedback-title {
+                font-size: 15px;
+            }
+
+            .explanation {
+                font-size: 13.5px;
+                line-height: 1.7;
+            }
+
+            .button-group {
+                gap: 12px;
+                margin-top: 30px;
+            }
+
+            .btn-next {
+                padding: 13px 32px;
+                font-size: 14px;
+                min-height: 50px;
+            }
+
+            /* Results Page */
+            .summary-title {
+                font-size: 35px;
+                margin-bottom: 15px;
+            }
+
+            .final-score {
+                font-size: 85px;
+                margin: 25px 0 20px 0;
+            }
+
+            .score-percentage {
+                font-size: 24px;
+                margin-bottom: 22px;
+            }
+
+            .message {
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .student-info-display {
+                padding: 18px;
+                margin: 22px 0;
+                border-radius: 11px;
+            }
+
+            .student-info-display p {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .instagram-section {
+                padding: 25px;
+                margin: 25px 0;
+                border-radius: 13px;
+            }
+
+            .instagram-section h3 {
+                font-size: 19px;
+                margin-bottom: 14px;
+            }
+
+            .instagram-handle {
+                padding: 14px 18px;
+                margin: 15px 0;
+                border-radius: 11px;
+            }
+
+            .instagram-handle a {
+                font-size: 17px;
+            }
+
+            .prize-info {
+                font-size: 13px;
+                margin-top: 14px;
+            }
+
+            .follow-btn {
+                padding: 13px 30px;
+                font-size: 14px;
+                margin-top: 14px;
+                min-height: 50px;
+            }
+
+            /* Form */
+            .form-group {
+                margin-bottom: 22px;
+            }
+
+            .form-group label {
+                font-size: 15px;
+                margin-bottom: 9px;
+            }
+
+            .form-group input {
+                padding: 13px 17px;
+                font-size: 15px;
+                border-radius: 11px;
+            }
+
+            .error-message {
+                font-size: 12.5px;
+                margin-top: 7px;
             }
         }
 
         @media (max-width: 480px) {
+            html, body {
+                padding: 10px;
+            }
+
             .container {
                 padding: 20px 15px;
                 border-radius: 15px;
+                margin: 0 auto;
+                max-width: 100%;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+                padding-bottom: 15px;
+                margin-bottom: 20px;
+            }
+
+            .progress-text {
+                font-size: 13px;
+            }
+
+            .score-badge {
+                font-size: 14px;
+                padding: 10px 20px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .progress-bar {
+                height: 8px;
+                margin-bottom: 25px;
             }
 
             .question-title {
                 font-size: 16px;
                 margin-bottom: 20px;
-            }
-
-            .final-score {
-                font-size: 60px;
-                margin: 20px 0 15px 0;
-            }
-
-            .summary-title {
-                font-size: 26px;
-            }
-
-            .score-percentage {
-                font-size: 20px;
-            }
-
-            .message {
-                font-size: 15px;
-            }
-
-            .btn-next {
-                padding: 12px 24px;
-                font-size: 13px;
-            }
-
-            .option-btn {
-                padding: 12px 14px;
-                font-size: 14px;
+                line-height: 1.5;
             }
 
             .hint {
                 font-size: 13px;
-                padding: 12px 16px;
+                padding: 12px 14px;
+                margin-bottom: 20px;
+                border-left-width: 4px;
+            }
+
+            .options {
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .option-btn {
+                padding: 14px 12px;
+                font-size: 13.5px;
+                border-radius: 10px;
+                min-height: 48px;
+                display: flex;
+                align-items: center;
+            }
+
+            .feedback {
+                padding: 18px;
+                margin-top: 20px;
+                border-radius: 10px;
+                border-left-width: 4px;
+            }
+
+            .feedback-title {
+                font-size: 14px;
+                margin-bottom: 10px;
             }
 
             .explanation {
+                font-size: 12.5px;
+                line-height: 1.6;
+                margin-top: 10px;
+            }
+
+            .button-group {
+                gap: 10px;
+                margin-top: 25px;
+            }
+
+            .btn-next {
+                padding: 13px 24px;
                 font-size: 13px;
+                border-radius: 50px;
+                min-height: 48px;
+                width: 100%;
+            }
+
+            /* Summary/Results Page */
+            .summary-title {
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+
+            .summary {
+                text-align: center;
+            }
+
+            .final-score {
+                font-size: 70px;
+                margin: 20px 0 15px 0;
+                line-height: 1;
+            }
+
+            .score-percentage {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .message {
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 25px;
+                padding: 0 10px;
+            }
+
+            .student-info-display {
+                padding: 15px;
+                margin: 20px 0;
+                border-left-width: 4px;
+                border-radius: 10px;
+            }
+
+            .student-info-display p {
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+
+            /* Instagram Section */
+            .instagram-section {
+                padding: 20px;
+                margin: 20px 0;
+                border-radius: 12px;
+                animation: none;
+            }
+
+            .instagram-section h3 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+
+            .instagram-section p {
+                font-size: 13px;
+                margin-bottom: 12px !important;
+            }
+
+            .instagram-handle {
+                padding: 12px 16px;
+                margin: 12px 0;
+                border-radius: 10px;
+            }
+
+            .instagram-handle a {
+                font-size: 16px;
+                gap: 8px;
+            }
+
+            .instagram-icon {
+                font-size: 20px;
+            }
+
+            .prize-info {
+                font-size: 12px;
+                margin-top: 12px;
+                line-height: 1.5;
+            }
+
+            .follow-btn {
+                padding: 12px 24px;
+                font-size: 13px;
+                margin-top: 12px;
+                width: 100%;
+                min-height: 45px;
+            }
+
+            /* Form Inputs */
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group label {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .form-group input {
+                padding: 12px 16px;
+                font-size: 16px;
+                border-radius: 10px;
+                border-width: 2px;
+            }
+
+            .error-message {
+                font-size: 12px;
+                margin-top: 6px;
+            }
+
+            /* Ensure touch targets are 48px minimum */
+            button, input {
+                min-height: 48px;
+            }
+
+            /* Better spacing for mobile */
+            .question {
+                margin-bottom: 25px;
+            }
+
+            .progress-text {
+                word-break: break-word;
+            }
+
+            /* Landscape mode adjustments */
+            @media (max-height: 600px) and (orientation: landscape) {
+                .container {
+                    padding: 15px 12px;
+                }
+
+                .header {
+                    margin-bottom: 10px;
+                }
+
+                .final-score {
+                    font-size: 50px;
+                    margin: 10px 0;
+                }
+
+                .summary-title {
+                    font-size: 22px;
+                }
+
+                .button-group {
+                    margin-top: 15px;
+                }
             }
         }
 
@@ -662,6 +1064,20 @@
                 <div class="final-score" id="final-score">6/6</div>
                 <div class="score-percentage" id="percentage">100%</div>
                 <div class="message" id="message"></div>
+                
+                <div class="instagram-section">
+                    <h3>🎁 Follow REACT on Instagram</h3>
+                    <div class="instagram-handle">
+                        <a href="https://www.instagram.com/react.tribe/" target="_blank">
+                            <span class="instagram-icon">📸</span>
+                            @react.tribe
+                        </a>
+                    </div>
+                    <button class="follow-btn" onclick="window.open('https://www.instagram.com/react.tribe/', '_blank')">
+                        Follow on Instagram
+                    </button>
+                </div>
+
                 <button class="btn-next" onclick="restartQuiz()">Try Again</button>
             </div>
         </div>
@@ -871,6 +1287,7 @@
 
         const mandatoryQuestionIds = ['q11', 'q12'];
         let quizQuestions = [];
+        let wrongQuestions = [];
         let currentIndex = 0;
         let score = 0;
         let answeredCorrectly = false;
@@ -1027,13 +1444,15 @@
                 retryBtn.style.display = 'none';
                 nextBtn.style.display = 'inline-block';
                 nextBtn.disabled = false;
-
-                if (currentIndex === quizQuestions.length - 1) {
+                
+                // Show "See Results" only when score reaches 6
+                if (score >= 6) {
                     nextBtn.textContent = '✅ See Results';
                 } else {
                     nextBtn.textContent = 'Next Question →';
                 }
             } else {
+                // Wrong answer - add to wrong questions to repeat
                 const feedbackHTML = `
                     <div class="feedback incorrect">
                         <div class="feedback-title">${question.incorrect_feedback}</div>
@@ -1043,13 +1462,22 @@
                 feedbackContainer.innerHTML = feedbackHTML;
                 feedbackContainer.classList.remove('hidden');
 
-                retryBtn.style.display = 'inline-block';
-                retryBtn.disabled = false;
-                nextBtn.style.display = 'none';
+                // Add to wrong questions list if not already marked as wrong
+                if (!question.wasWrong) {
+                    question.wasWrong = true;
+                    // Create a fresh copy to add to wrong questions
+                    wrongQuestions.push({...question, wasWrong: false});
+                }
+
+                retryBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+                nextBtn.disabled = false;
+                nextBtn.textContent = 'Next Question →';
             }
         }
 
         function retryQuestion() {
+            // No longer used - but keeping for backward compatibility
             document.getElementById('feedback-container').classList.add('hidden');
             document.getElementById('feedback-container').innerHTML = '';
 
@@ -1066,12 +1494,40 @@
         }
 
         function nextQuestion() {
+            // Check if user has reached 6 correct answers - if so, FINISH
+            if (score >= 6) {
+                showSummary();
+                return;
+            }
+
+            // Move to next question in current cycle
             if (currentIndex < quizQuestions.length - 1) {
                 currentIndex++;
                 answeredCorrectly = false;
                 loadQuestion();
             } else {
-                showSummary();
+                // End of current question cycle
+                // If there are wrong questions, repeat them
+                if (wrongQuestions.length > 0) {
+                    // Shuffle wrong questions and restart
+                    quizQuestions = shuffleArray([...wrongQuestions]);
+                    
+                    // Reset options for each question
+                    quizQuestions = quizQuestions.map(question => ({
+                        ...question,
+                        options: shuffleArray(question.options),
+                        wasWrong: false  // Reset for this cycle
+                    }));
+                    
+                    wrongQuestions = [];  // Clear the wrong questions list
+                    currentIndex = 0;
+                    answeredCorrectly = false;
+                    loadQuestion();
+                } else {
+                    // No wrong questions but score < 6? This shouldn't happen
+                    // But just in case, show summary
+                    showSummary();
+                }
             }
         }
 
@@ -1089,20 +1545,11 @@
             document.getElementById('display-roll').textContent = studentData.roll;
             document.getElementById('display-phone').textContent = studentData.phone;
 
-            const percentage = Math.round((score / quizQuestions.length) * 100);
-            document.getElementById('final-score').textContent = `${score}/${quizQuestions.length}`;
-            document.getElementById('percentage').textContent = `${percentage}%`;
+            // Display 6/6 as final score
+            document.getElementById('final-score').textContent = `${score}/6`;
+            document.getElementById('percentage').textContent = '100% 🎉';
 
-            let message = '';
-            if (percentage === 100) {
-                message = '🎉 Perfect score! You really understand engineering fundamentals!';
-            } else if (percentage >= 80) {
-                message = '✨ Excellent work! You have strong fundamentals.';
-            } else if (percentage >= 60) {
-                message = '👍 Good job! Keep exploring and learning.';
-            } else {
-                message = '📚 Keep studying! Engineering is about understanding how things work.';
-            }
+            let message = '🎉 Perfect! You got all 6 correct answers!';
 
             document.getElementById('message').textContent = message;
 
@@ -1111,8 +1558,8 @@
                 roll: studentData.roll,
                 phone: studentData.phone,
                 score,
-                total: quizQuestions.length,
-                percentage,
+                total: 6,
+                percentage: 100,
             });
         }
 
