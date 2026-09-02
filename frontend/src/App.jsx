@@ -46,6 +46,7 @@ import KclasApply from "./pages/ideathon/KclasApply";
 import KclasRegulations from "./pages/ideathon/KclasRegulations";
 
 import Quiz from "./pages/Quiz";
+import HostelHackathon from './pages/HostelHackathon';
 
 import GuruPurnima from './pages/GuruPurnima';
 import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
@@ -147,13 +148,14 @@ function AppContent() {
   const isWorkplace = location.pathname.startsWith('/workplace');
   const isIdeathonPage = location.pathname.startsWith('/ideathon');
   const isQuizPage = location.pathname === '/quiz';
+  const isHostelHackathonPage = location.pathname === '/hostel-hackathon';
 
   return (
     <>
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && <Navbar />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && <Navbar />}
 
       <Routes>
 
@@ -170,6 +172,7 @@ function AppContent() {
         <Route path="/explore-us" element={<ExploreUS />} />
         <Route path="/contact" element={<ContactUs />} />
         <Route path="/quiz" element={<Quiz />} />
+        <Route path="/hostel-hackathon" element={<HostelHackathon />} />
         <Route path="/guru-purnima" element={<GuruPurnima />} />
         <Route path="/guru-purnima26" element={<GuruPurnimaMentors />} />
         <Route path="/ideathon" element={<IdeathonLanding />} />
@@ -320,7 +323,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && <Footer />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && <Footer />}
     </>
   );
 }
