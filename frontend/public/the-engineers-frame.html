@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Engineer's Frame — Photography Contest, Engineering Day 2026</title>
+<meta name="description" content="A campus photography contest for KCT, KCLAS and KCTBS students. One photograph. One perspective. Your angle on engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete:#ECEBE6;
+    --concrete-2:#DDDBD4;
+    --ink:#161A1F;
+    --ink-2:#4A4F57;
+    --blueprint:#1E3F8F;
+    --blueprint-soft:#D9E1F5;
+    --focus:#E23D28;
+    --white:#FFFFFF;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"Instrument Sans",system-ui,sans-serif;
+    --measure:62ch;
+    --gutter:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blueprint)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+  p{margin:0 0 1em;max-width:var(--measure)}
+  ul{margin:0;padding:0;list-style:none}
+
+  /* ---- nav ---- */
+  .nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--gutter);background:color-mix(in srgb,var(--concrete) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--concrete-2);transition:box-shadow .3s ease}
+  .nav.tef-scrolled{box-shadow:0 10px 26px -20px rgba(22,26,31,.5)}
+  .nav .brand{font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+  .nav ul{display:flex;gap:22px}
+  .nav ul a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s ease}
+  .nav ul a:hover{color:var(--ink)}
+  .nav .cta{background:var(--ink);color:var(--white);text-decoration:none;padding:9px 16px;border-radius:4px;font-weight:600;font-size:15px;display:inline-block;transition:background-color .25s ease,transform .2s ease}
+  .nav .cta:hover{background:var(--blueprint);transform:translateY(-1px)}
+  @media(max-width:760px){.nav ul{display:none}}
+
+  /* ---- hero: the viewfinder ---- */
+  .hero{padding:clamp(28px,6vw,72px) var(--gutter) clamp(40px,7vw,96px)}
+  .finder{position:relative;padding:clamp(28px,6vw,80px) clamp(20px,5vw,64px);min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:flex-end}
+  .finder::before,.finder::after,.finder .c1,.finder .c2{content:"";position:absolute;width:44px;height:44px;border:3px solid var(--ink)}
+  .finder::before{top:0;left:0;border-right:0;border-bottom:0}
+  .finder::after{top:0;right:0;border-left:0;border-bottom:0}
+  .finder .c1{bottom:0;left:0;border-right:0;border-top:0}
+  .finder .c2{bottom:0;right:0;border-left:0;border-top:0}
+  .finder .cross{position:absolute;top:50%;left:50%;width:28px;height:28px;transform:translate(-50%,-50%)}
+  .finder .cross::before,.finder .cross::after{content:"";position:absolute;background:var(--focus)}
+  .finder .cross::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+  .finder .cross::after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+  .finder .readout{position:absolute;top:18px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2);font-weight:500;animation:tef-fade .7s ease .5s both}
+  .finder .readout span:last-child{color:var(--focus)}
+  .finder::before,.finder::after,.finder .c1,.finder .c2{animation:tef-corner-in .6s ease both}
+  .finder .cross{animation:tef-focus-pulse 2.8s ease-in-out 1s infinite}
+  .hero h1{font-size:clamp(44px,8.5vw,124px);font-weight:700;letter-spacing:-.03em;font-variation-settings:"opsz" 96;max-width:14ch;animation:tef-rise .7s ease both}
+  .hero .lede{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;animation:tef-rise .7s ease .1s both}
+  .hero .lede p{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:48ch}
+  .hero .lede .tag{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.2;color:var(--ink);max-width:22ch}
+  @media(max-width:760px){.hero .lede{grid-template-columns:1fr}.finder .readout{left:52px;right:52px;font-size:12px}}
+  .hero .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;animation:tef-rise .7s ease .2s both}
+  .btn{display:inline-block;padding:14px 22px;border-radius:4px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid var(--ink);cursor:pointer;font-family:var(--body);transition:background-color .25s ease,border-color .25s ease,transform .2s ease,box-shadow .25s ease}
+  .btn-solid{background:var(--ink);color:var(--white)}
+  .btn-solid:hover{background:var(--blueprint);border-color:var(--blueprint);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(22,26,31,.5)}
+  .btn-solid:disabled{opacity:.6;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--white);transform:translateY(-2px)}
+  @keyframes tef-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes tef-fade{from{opacity:0}to{opacity:1}}
+  @keyframes tef-corner-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+  @keyframes tef-focus-pulse{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.14)}}
+
+  /* ---- sections ---- */
+  .section{padding:clamp(48px,7vw,104px) var(--gutter);border-top:1px solid var(--concrete-2)}
+  .grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .section h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.025em;position:sticky;top:84px}
+  .section h2::after{content:"";display:block;width:0;height:3px;margin-top:16px;background:var(--focus);transition:width .6s ease .15s}
+  .tef-in h2::after{width:48px}
+  .section h3{font-size:22px;margin:0 0 12px}
+  .tef-reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .tef-reveal.tef-in{opacity:1;transform:translateY(0)}
+  /* opacity-only variant: safe on elements containing position:sticky descendants (transform would break sticky) */
+  .tef-reveal-fade{opacity:0;transition:opacity .7s ease}
+  .tef-reveal-fade.tef-in{opacity:1}
+  .blue{background:var(--blueprint);color:var(--white)}
+  .blue p{color:#D7DEF0}
+  .blue .section h2, .blue h2{color:var(--white)}
+  .white{background:var(--white)}
+
+  /* about */
+  .stack>*+*{margin-top:28px}
+
+  /* eligibility */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+  .list li{padding:12px 0;border-bottom:1px solid var(--concrete-2);display:flex;gap:14px;align-items:baseline;transition:padding-left .2s ease}
+  .list li:hover{padding-left:6px}
+  .list li::before{content:"";flex:none;width:10px;height:10px;border:2px solid var(--blueprint);margin-top:2px;transition:transform .2s ease}
+  .list li:hover::before{transform:scale(1.25)}
+  .blue .list li{border-color:rgba(255,255,255,.18)}
+  .blue .list li::before{border-color:var(--white)}
+  .campus{display:flex;gap:12px;flex-wrap:wrap}
+  .campus span{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;padding:10px 20px;border:2px solid var(--white);border-radius:4px;transition:background-color .25s ease,color .25s ease,transform .2s ease}
+  .campus span:hover{background:var(--white);color:var(--blueprint);transform:translateY(-2px)}
+
+  /* dates */
+  .dates{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+  @media(max-width:760px){.dates{grid-template-columns:1fr}}
+  .dates div{padding:24px 24px 28px 0;border-right:1px solid var(--concrete-2);transition:transform .25s ease}
+  .dates div:hover{transform:translateY(-3px)}
+  .dates div:last-child{border-right:0}
+  @media(max-width:760px){.dates div{border-right:0;border-bottom:1px solid var(--concrete-2);padding-left:0}}
+  .dates .d{font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1;transition:color .25s ease}
+  .dates div:hover .d{color:var(--blueprint)}
+  .dates .m{color:var(--ink-2);margin-top:6px;font-size:15px}
+  .dates .l{margin-top:18px;font-weight:600}
+  .dates .now{color:var(--focus);font-size:14px;font-weight:600;margin-top:4px}
+
+  /* theme */
+  .theme-title{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,84px);letter-spacing:-.035em;line-height:.98;max-width:12ch;margin-bottom:32px}
+  .subjects{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 32px;max-width:640px}
+  .subjects span{border:1px solid var(--ink);padding:6px 12px;border-radius:999px;font-size:15px;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+  .subjects span:hover{background:var(--blueprint-soft);border-color:var(--blueprint);color:var(--blueprint)}
+  .examples{max-width:var(--measure);border-left:3px solid var(--blueprint);padding-left:20px;color:var(--ink-2)}
+
+  /* steps */
+  .steps{counter-reset:s;border-top:2px solid var(--ink)}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:72px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid var(--concrete-2);align-items:baseline;transition:background-color .2s ease}
+  .steps li:hover{background:rgba(30,63,143,.045)}
+  .steps li::before{content:counter(s);font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--blueprint);line-height:1;transition:transform .25s ease}
+  .steps li:hover::before{transform:translateX(3px)}
+  .steps strong{display:block;font-size:20px;font-family:var(--display);font-weight:600;margin-bottom:4px}
+  .steps span{color:var(--ink-2)}
+
+  /* policy */
+  .policy{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  @media(max-width:640px){.policy{grid-template-columns:1fr}}
+  .policy .box{padding:24px;border-radius:6px;background:var(--white);border:1px solid var(--concrete-2);transition:transform .25s ease,box-shadow .25s ease}
+  .policy .box:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(22,26,31,.4)}
+  .policy .box.no{background:#FBEDEA;border-color:#F0C9C2}
+  .policy .box h3{display:flex;align-items:center;gap:10px}
+  .policy .box.ok h3::before{content:"";width:14px;height:14px;background:var(--blueprint);border-radius:50%}
+  .policy .box.no h3::before{content:"";width:14px;height:14px;background:var(--focus);border-radius:2px}
+  .policy li{padding:7px 0;border-bottom:1px solid var(--concrete-2)}
+  .policy .box.no li{border-color:#F0C9C2}
+  .policy li:last-child{border-bottom:0}
+  .fine{margin-top:32px;max-width:var(--measure);color:var(--ink-2);font-size:15px}
+
+  /* form */
+  form{max-width:680px}
+  fieldset{border:0;padding:0;margin:0 0 44px}
+  legend{font-family:var(--display);font-size:24px;font-weight:600;margin-bottom:18px;padding:0}
+  .field{margin-bottom:22px}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  label small{font-weight:400;color:var(--ink-2)}
+  .hint{font-size:14px;color:var(--ink-2);margin-top:6px}
+  input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--concrete-2);border-radius:4px;background:var(--white);color:var(--ink);transition:border-color .2s ease,outline-color .2s ease}
+  input:focus,select:focus,textarea:focus{border-color:var(--blueprint);outline:3px solid var(--blueprint-soft);outline-offset:0}
+  textarea{min-height:170px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .count{font-size:13px;color:var(--ink-2);text-align:right;margin-top:6px;transition:color .2s ease}
+  .count.over{color:var(--focus);font-weight:600}
+  .drop{border:2px dashed var(--concrete-2);border-radius:6px;padding:28px;text-align:center;background:var(--white);cursor:pointer;transition:border-color .25s ease,background-color .25s ease,transform .2s ease}
+  .drop:hover{border-color:var(--blueprint);background:var(--blueprint-soft)}
+  .drop.over-drag{border-color:var(--blueprint);background:var(--blueprint-soft);transform:scale(1.01)}
+  .drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .drop .big{font-family:var(--display);font-size:20px;font-weight:600}
+  .preview{margin-top:14px;display:none;gap:16px;align-items:center}
+  .preview.show{display:flex;animation:tef-rise .35s ease both}
+  .preview img{width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid var(--concrete-2)}
+  .preview .meta{font-size:14px;color:var(--ink-2)}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--concrete-2);transition:background-color .2s ease}
+  .check:hover{background:rgba(30,63,143,.035)}
+  .check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blueprint);flex:none}
+  .check label{font-weight:400;margin:0}
+  .err{color:var(--focus);font-size:14px;margin-top:6px;display:none}
+  .field.invalid .err{display:block}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--focus)}
+  .done{display:none;padding:32px;background:var(--white);border:2px solid var(--blueprint);border-radius:6px;max-width:680px}
+  .done.show{display:block;animation:tef-rise .4s ease both}
+  .done h3{font-size:28px;margin-bottom:8px}
+  .note{background:var(--blueprint-soft);border-left:3px solid var(--blueprint);padding:12px 16px;font-size:14px;color:var(--ink-2);margin-bottom:28px;max-width:680px}
+
+  /* closing */
+  .closing{padding:clamp(72px,10vw,140px) var(--gutter);background:var(--ink);color:var(--white)}
+  .closing p{color:#B8BDC6;font-size:clamp(18px,1.8vw,24px);max-width:36ch}
+  .closing .big{font-family:var(--display);font-size:clamp(36px,6vw,88px);font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--white);max-width:14ch;margin:32px 0}
+  .closing .tef-reveal:nth-child(2){transition-delay:.1s}
+  .closing .tef-reveal:nth-child(3){transition-delay:.2s}
+  .closing .big em{font-style:normal;color:var(--focus)}
+  footer{padding:24px var(--gutter);background:var(--ink);color:#8A9099;font-size:14px;border-top:1px solid #2A2F36;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">The Engineer's Frame</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#eligibility">Who can enter</a></li>
+    <li><a href="#dates">Dates</a></li>
+    <li><a href="#theme">Theme</a></li>
+    <li><a href="#rules">Rules</a></li>
+  </ul>
+  <a class="cta" href="#submit">Submit your photo</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="finder">
+    <span class="c1"></span><span class="c2"></span>
+    <div class="readout" aria-hidden="true">
+      <span>Photography Contest</span>
+      <span>Engineering Day 2026</span>
+      <span>1 frame</span>
+    </div>
+    <div class="cross" aria-hidden="true"></div>
+    <h1>Engineering is everywhere. You just need the right angle.</h1>
+    <div class="lede">
+      <p>A photography challenge for students who see engineering beyond textbooks, labs and machines. Look around campus, notice the details others miss, find the engineering hidden in everyday life, and capture it your way.</p>
+      <p class="tag">One photograph. One perspective. Your angle on engineering.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-solid" href="#submit">Submit your photo</a>
+      <a class="btn btn-ghost" href="#theme">Read the theme</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="about">
+  <div class="grid tef-reveal-fade">
+    <h2>About the contest</h2>
+    <div class="stack">
+      <p>Engineering is everywhere: not only in laboratories, workshops and classrooms, but in the systems, people, structures and moments that shape everyday campus life.</p>
+      <p>The Engineer's Frame invites students to discover and document engineering through their own perspective. You are challenged to capture a single photograph that tells a story, reveals a hidden detail, celebrates innovation, or shows the connection between engineering and the world around us.</p>
+      <p>Whether you use a smartphone or a professional camera, every participant has the chance to frame engineering in a unique and meaningful way.</p>
+    </div>
+  </div>
+</section>
+
+<div class="blue">
+<section class="section" id="eligibility">
+  <div class="grid tef-reveal-fade">
+    <h2>Who can participate</h2>
+    <div class="two">
+      <div>
+        <h3>Open to students from</h3>
+        <div class="campus"><span>KCT</span><span>KCLAS</span><span>KCTBS</span></div>
+      </div>
+      <div>
+        <h3>Participation rules</h3>
+        <ul class="list">
+          <li>Individual participation only</li>
+          <li>Only one photograph per participant</li>
+          <li>Photograph must be captured within the campus</li>
+          <li>Submission must be completed before the deadline</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section white" id="dates">
+  <div class="grid tef-reveal-fade">
+    <h2>Key dates</h2>
+    <div class="dates">
+      <div>
+        <div class="d">7–14</div>
+        <div class="m">September 2026</div>
+        <div class="l">Photography period</div>
+        <div class="now" id="now-open"></div>
+      </div>
+      <div>
+        <div class="d">14</div>
+        <div class="m">September 2026</div>
+        <div class="l">Submission deadline</div>
+      </div>
+      <div>
+        <div class="d">15</div>
+        <div class="m">September 2026</div>
+        <div class="l">Winner announcement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="theme">
+  <div class="grid tef-reveal-fade">
+    <h2>Theme</h2>
+    <div>
+      <div class="theme-title">The engineering behind everyday</div>
+      <p>Engineering isn't always about circuits, equations, machines or code. Capture any of these through your own lens:</p>
+      <div class="subjects">
+        <span>structures</span><span>mechanisms</span><span>materials</span><span>technology</span><span>movement</span><span>design</span><span>systems</span><span>innovation</span><span>human interaction</span><span>problem-solving</span><span>patterns</span><span>processes</span><span>everyday objects</span>
+      </div>
+      <div class="examples">
+        <p>A bridge can tell a story about strength. A machine can reveal precision. A staircase can show design. A crowded space can reveal a system. A tiny detail can reveal a huge idea. Even something completely ordinary can become extraordinary when you find the right perspective.</p>
+      </div>
+      <p style="margin-top:28px">If you can connect your photograph to the world of engineering, it's your frame to explore. Look beyond the obvious. Find the detail. Capture the idea.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="how">
+  <div class="grid tef-reveal-fade">
+    <h2>How to participate</h2>
+    <ol class="steps">
+      <li><div><strong>Capture</strong><span>Take a photograph within the campus.</span></div></li>
+      <li><div><strong>Edit responsibly</strong><span>Stay within the permitted editing guidelines below.</span></div></li>
+      <li><div><strong>Upload</strong><span>Upload your photograph and complete the submission form.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="rules">
+  <div class="grid tef-reveal-fade">
+    <h2>Editing policy</h2>
+    <div>
+      <p style="margin-bottom:28px">Respect people, privacy, campus rules and safety while photographing.</p>
+      <div class="policy">
+        <div class="box ok">
+          <h3>Permitted</h3>
+          <ul>
+            <li>Brightness and contrast</li>
+            <li>Exposure</li>
+            <li>Colour correction</li>
+            <li>Cropping</li>
+            <li>Sharpening</li>
+            <li>Noise reduction</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>Not allowed</h3>
+          <ul>
+            <li>AI-generated or AI-assisted images</li>
+            <li>Generative fill</li>
+            <li>AI-based object insertion or removal</li>
+            <li>Background replacement</li>
+            <li>AI enhancement that changes image content</li>
+            <li>Photomontage and composite images</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fine">
+        <p>The submitted photograph must be an original image captured by the participant, and the final submission must accurately represent the photograph as originally taken.</p>
+        <p>By participating, you grant the organisers permission to display selected entries as part of Engineering Day 2026 and on official REACT/Kumaraguru platforms, with appropriate participant credit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="submit">
+  <div class="grid tef-reveal-fade">
+    <h2>Submission form</h2>
+    <div>
+      <form id="entry" novalidate>
+        <fieldset>
+          <legend>Participant information</legend>
+          <div class="row">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" required autocomplete="name">
+              <div class="err">Enter your full name.</div>
+            </div>
+            <div class="field">
+              <label for="roll">Roll number</label>
+              <input id="roll" name="roll" type="text" required>
+              <div class="err">Enter your roll number.</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="inst">Institution</label>
+              <select id="inst" name="inst" required>
+                <option value="">Select</option>
+                <option>KCT</option><option>KCLAS</option><option>KCTBS</option>
+              </select>
+              <div class="err">Select your institution.</div>
+            </div>
+            <div class="field">
+              <label for="dept">Department / Program</label>
+              <input id="dept" name="dept" type="text" required>
+              <div class="err">Enter your department or program.</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="year">Year of study <small>(optional)</small></label>
+              <input id="year" name="year" type="text">
+            </div>
+            <div class="field">
+              <label for="mobile">Mobile number</label>
+              <input id="mobile" name="mobile" type="tel" required autocomplete="tel" inputmode="numeric">
+              <div class="err">Enter a valid mobile number.</div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+            <div class="err">Enter a valid email address.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your photograph</legend>
+          <div class="field">
+            <label for="title">Photograph title <small>(max 100 characters)</small></label>
+            <input id="title" name="title" type="text" maxlength="100" required>
+            <div class="count" id="title-count">0 / 100</div>
+            <div class="err">Give your photograph a title.</div>
+          </div>
+          <div class="field">
+            <label for="story">Short description / story behind the photograph <small>(max 300 words)</small></label>
+            <textarea id="story" name="story" required></textarea>
+            <div class="hint">Briefly explain what you captured, why you chose it, and how it relates to the theme.</div>
+            <div class="count" id="story-count">0 / 300 words</div>
+            <div class="err">Write a short description (up to 300 words).</div>
+          </div>
+          <div class="field">
+            <label for="photo">Upload photograph <small>(JPG / JPEG only, max 8 MB)</small></label>
+            <label class="drop" id="drop" for="photo" tabindex="0">
+              <div class="big">Choose a JPG file</div>
+              <div class="hint">or drag it here</div>
+              <input id="photo" name="photo" type="file" accept=".jpg,.jpeg,image/jpeg" required>
+            </label>
+            <div class="preview" id="preview"><img id="preview-img" alt=""><div class="meta" id="preview-meta"></div></div>
+            <div class="err">Upload a JPG or JPEG file, up to 8 MB.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Declaration</legend>
+          <div class="field" id="decl">
+            <div class="check"><input type="checkbox" id="d1" required><label for="d1">I confirm that this photograph was captured by me.</label></div>
+            <div class="check"><input type="checkbox" id="d2" required><label for="d2">I confirm that the image complies with all contest rules.</label></div>
+            <div class="check"><input type="checkbox" id="d3" required><label for="d3">I confirm that no AI-generated or AI-assisted content has been used.</label></div>
+            <div class="check"><input type="checkbox" id="d4" required><label for="d4">I agree to allow the organisers to display my photograph with proper credit for event-related promotional and exhibition purposes.</label></div>
+            <div class="err">Tick all four declarations to continue.</div>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-solid" type="submit">Submit entry</button>
+      </form>
+
+      <div class="done" id="done" role="status">
+        <h3>Entry received</h3>
+        <p>Thanks, <span id="done-name"></span>. Your photograph "<span id="done-title"></span>" is in. Winners will be announced on 15 September 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="closing">
+  <p class="tef-reveal">You pass hundreds of engineered things every day. But what happens when you stop? Look closer. Change the angle. Find the detail.</p>
+  <div class="big tef-reveal">Frame what others overlook. Your camera sees it. <em>Your perspective makes it engineering.</em></div>
+  <a class="btn btn-solid tef-reveal" style="border-color:var(--white);background:var(--white);color:var(--ink)" href="#submit">Submit your photo</a>
+</section>
+<footer>
+  <span>The Engineer's Frame — Photography Contest, Engineering Day 2026</span>
+  <span>REACT · Kumaraguru Institutions</span>
+</footer>
+
+<script>
+(function(){
+  // Status line under photography period
+  var now=new Date(), open=new Date(2026,8,7), close=new Date(2026,8,14,23,59,59), el=document.getElementById('now-open');
+  if(now<open) el.textContent='Opens soon';
+  else if(now<=close){var d=Math.ceil((close-now)/86400000); el.textContent='Open now — '+d+' day'+(d===1?'':'s')+' left';}
+  else el.textContent='Closed';
+
+  // Nav gains a subtle shadow once the page has scrolled past the hero edge
+  var navEl=document.querySelector('.nav');
+  function onScroll(){navEl.classList.toggle('tef-scrolled',window.scrollY>8);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // Scroll-reveal: fade sections in the first time they enter view
+  var revealEls=document.querySelectorAll('.tef-reveal,.tef-reveal-fade');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add('tef-in');io.unobserve(entry.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(elToWatch){io.observe(elToWatch);});
+  }else{
+    revealEls.forEach(function(elToShow){elToShow.classList.add('tef-in');});
+  }
+
+  // Counters
+  var title=document.getElementById('title'), tc=document.getElementById('title-count');
+  title.addEventListener('input',function(){tc.textContent=title.value.length+' / 100';});
+  var story=document.getElementById('story'), sc=document.getElementById('story-count');
+  function words(s){return s.trim()?s.trim().split(/\s+/).length:0;}
+  story.addEventListener('input',function(){var w=words(story.value);sc.textContent=w+' / 300 words';sc.classList.toggle('over',w>300);});
+
+  // File upload
+  var photo=document.getElementById('photo'), drop=document.getElementById('drop'), pv=document.getElementById('preview'), img=document.getElementById('preview-img'), meta=document.getElementById('preview-meta');
+  function isJpg(f){return f&&(/\.jpe?g$/i.test(f.name)||f.type==='image/jpeg');}
+  function showFile(f){
+    if(!isJpg(f)){pv.classList.remove('show');photo.value='';return;}
+    img.src=URL.createObjectURL(f);
+    meta.textContent=f.name+' — '+(f.size/1048576).toFixed(1)+' MB';
+    pv.classList.add('show');
+  }
+  photo.addEventListener('change',function(){showFile(photo.files[0]);});
+  ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over-drag');});});
+  ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over-drag');});});
+  drop.addEventListener('drop',function(ev){if(ev.dataTransfer.files.length){photo.files=ev.dataTransfer.files;showFile(photo.files[0]);}});
+  drop.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();photo.click();}});
+
+  // Submission — paste the Google Apps Script Web App /exec URL below
+  // (see google-scripts/the-engineers-frame.gs for the receiving script and setup steps).
+  var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxDKK68vgZ_DN5KXaDxVfOzSWZF2HKXZcqoaqRtoEMIv0511LPYq_WFWqa1zjBhY_LL/exec";
+  var MAX_PHOTO_BYTES = 8 * 1024 * 1024;
+
+  function fileToBase64(file){
+    return new Promise(function(resolve,reject){
+      var reader=new FileReader();
+      reader.onload=function(){resolve(String(reader.result).split(',').pop());};
+      reader.onerror=reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // Validation + submit
+  var form=document.getElementById('entry');
+  var submitBtn=form.querySelector('button[type=submit]');
+  function field(id){return document.getElementById(id).closest('.field');}
+  form.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var ok=true, first=null;
+    function mark(id,valid){var f=field(id);f.classList.toggle('invalid',!valid);if(!valid){ok=false;first=first||f;}}
+    mark('name',document.getElementById('name').value.trim().length>1);
+    mark('roll',document.getElementById('roll').value.trim().length>0);
+    mark('inst',document.getElementById('inst').value!=='');
+    mark('dept',document.getElementById('dept').value.trim().length>0);
+    mark('mobile',/^\+?[\d\s-]{10,15}$/.test(document.getElementById('mobile').value.trim()));
+    mark('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim()));
+    mark('title',title.value.trim().length>0&&title.value.length<=100);
+    var w=words(story.value); mark('story',w>0&&w<=300);
+    var chosenPhoto=photo.files[0];
+    mark('photo',isJpg(chosenPhoto)&&!!chosenPhoto&&chosenPhoto.size<=MAX_PHOTO_BYTES);
+    var allChecked=['d1','d2','d3','d4'].every(function(i){return document.getElementById(i).checked;});
+    var decl=document.getElementById('decl'); decl.classList.toggle('invalid',!allChecked); if(!allChecked){ok=false;first=first||decl;}
+    if(!ok){first.scrollIntoView({behavior:'smooth',block:'center'});var inp=first.querySelector('input,select,textarea');if(inp)inp.focus({preventScroll:true});return;}
+
+    if(!WEB_APP_URL||WEB_APP_URL.indexOf('PASTE_')===0){
+      alert('This form is not connected yet. Add the Google Apps Script Web App URL.');
+      return;
+    }
+
+    var originalText=submitBtn.textContent;
+    submitBtn.disabled=true;
+    submitBtn.textContent='Submitting...';
+
+    try{
+      var photoBase64=await fileToBase64(chosenPhoto);
+      var payload={
+        name:document.getElementById('name').value.trim(),
+        roll:document.getElementById('roll').value.trim(),
+        inst:document.getElementById('inst').value,
+        dept:document.getElementById('dept').value.trim(),
+        year:document.getElementById('year').value.trim(),
+        mobile:document.getElementById('mobile').value.trim(),
+        email:document.getElementById('email').value.trim(),
+        title:title.value.trim(),
+        story:story.value.trim(),
+        declarations:allChecked,
+        photo:{data:photoBase64,name:chosenPhoto.name,type:chosenPhoto.type||'image/jpeg'}
+      };
+      var response=await fetch(WEB_APP_URL,{
+        method:'POST',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(payload)
+      });
+      var result=await response.json();
+      if(!response.ok||result.status!=='success'){
+        throw new Error(result.message||'Entry could not be saved.');
+      }
+      document.getElementById('done-name').textContent=payload.name;
+      document.getElementById('done-title').textContent=payload.title;
+      form.style.display='none';
+      document.getElementById('done').classList.add('show');
+      document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(error){
+      alert(error.message||'Entry could not be submitted. Please try again.');
+      submitBtn.disabled=false;
+      submitBtn.textContent=originalText;
+    }
+  });
+})();
+</script>
+</body>
+</html>
