@@ -84,6 +84,9 @@ import { InternshipInfo } from './components/WorkCom/InternshipInfo';
 import { InternshipForm } from './components/WorkCom/InternshipForm';
 import { InterestInfo } from './components/WorkCom/InterestInfo';
 import { InterestForm } from './components/WorkCom/InterestForm';
+import { RoleInfo } from './components/WorkCom/RoleInfo';
+import { RoleForm } from './components/WorkCom/RoleForm';
+import { ROLE_PROFILES } from './components/WorkCom/roleProfiles';
 
 // ================= Project Specific =================
 import { CardioGuard } from './pages/projects/CardioGuard';
@@ -262,6 +265,14 @@ function AppContent() {
 
         <Route path="/work-lead-info" element={<LeadInfo />} />
         <Route path="/work-lead-form" element={<LeadForm />} />
+
+        {/* ================= REACT_Role_Profiles roles (added alongside existing roles) ================= */}
+        {Object.values(ROLE_PROFILES).map((role) => (
+          <React.Fragment key={role.slug}>
+            <Route path={`/work-${role.slug}-info`} element={<RoleInfo role={role} />} />
+            <Route path={`/work-${role.slug}-form`} element={<RoleForm role={role} />} />
+          </React.Fragment>
+        ))}
 
         {/* ================= React Workplace (auth + admin) ================= */}
         <Route path="/workplace/login" element={<WorkplaceLogin />} />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { InterestInfo } from '../components/WorkCom/InterestInfo';
+import { ROLE_PROFILES } from '../components/WorkCom/roleProfiles';
 
 export const Work = () => {
   const location = useLocation();
@@ -565,9 +566,58 @@ export const Work = () => {
         </div>
       </div> */}
 
+      {/* CARDS: REACT_Role_Profiles roles (added alongside existing roles above) */}
+      {Object.values(ROLE_PROFILES).map((role) => (
+        <div key={role.slug} className="bg-white border border-gray-100 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col md:flex-row">
+          <div className="w-full md:w-3" style={{ backgroundColor: role.accent }}></div>
+          <div className="p-8 flex-1">
+            <div className="flex justify-between items-start mb-4">
+              <div>
+                <span
+                  className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border"
+                  style={{ color: role.accent, backgroundColor: role.accentSoft, borderColor: role.accentSoft }}
+                >
+                  {role.badge}
+                </span>
+                <h2 className="text-2xl font-bold text-gray-800 mt-3 tracking-tight">
+                  {role.title}
+                </h2>
+              </div>
+              <div className="hidden md:block text-right">
+                <p className="text-xs text-gray-400 uppercase font-bold tracking-tighter">Location</p>
+                <p className="text-sm font-semibold text-gray-700 uppercase">{role.meta["Based at"]}</p>
+              </div>
+            </div>
+            <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
+              {role.tagline}
+            </p>
+            <div className="flex flex-wrap gap-2 mb-8">
+              <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">{role.meta["Level"]}</span>
+              <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">{role.meta["Nature of engagement"]}</span>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link
+                to={`/work-${role.slug}-info`}
+                className="inline-flex items-center justify-center border-2 px-6 py-2 rounded-lg font-bold transition-all text-sm"
+                style={{ borderColor: role.accent, color: role.accent }}
+              >
+                View Details
+              </Link>
+              <Link
+                to={`/work-${role.slug}-form`}
+                className="inline-flex items-center justify-center text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm"
+                style={{ backgroundColor: role.accent }}
+              >
+                Apply Now
+              </Link>
+            </div>
+          </div>
+        </div>
+      ))}
+
       <InterestInfo />
 
-      
+
       </div>
 
       {/* Footer Note */}
