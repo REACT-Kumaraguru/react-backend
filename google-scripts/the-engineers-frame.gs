@@ -45,7 +45,8 @@ const DRIVE_FOLDER_ID = "PASTE_YOUR_DRIVE_FOLDER_ID_HERE";
 const DRIVE_FOLDER_NAME = "The Engineer's Frame '26 — Photos";
 const MAX_JPEG_BYTES = 15 * 1024 * 1024;
 const MAX_RAW_BYTES = 100 * 1024 * 1024;
-const RAW_EXTS = ["cr2", "cr3", "nef", "nrw", "arw", "srf", "sr2", "dng", "orf", "rw2", "raf", "pef", "srw", "x3f"];
+const RAW_EXTS = ["jpg", "jpeg", "png", "cr2", "cr3", "nef", "nrw", "arw", "srf", "sr2", "dng", "orf", "rw2", "raf", "pef", "srw", "x3f"];
+const NAMED_INSTITUTIONS = ["KCT", "KCLAS", "KCTBS", "KIA"];
 const UPLOAD_SESSION_TTL_SECONDS = 3600;
 
 const HEADERS = [
@@ -53,6 +54,8 @@ const HEADERS = [
   "Full Name",
   "Mobile Number",
   "Email Address",
+  "Institution",
+  "Roll Number",
   "Photograph Title",
   "Description / Story",
   "Declarations Confirmed",
@@ -62,7 +65,7 @@ const HEADERS = [
   "RAW Drive Link"
 ];
 
-const REQUIRED_FIELDS = ["name", "mobile", "email", "title", "story"];
+const REQUIRED_FIELDS = ["name", "mobile", "email", "institution", "title", "story"];
 
 function doOptions() {
   return jsonResponse_({ status: "ok" });
@@ -111,25 +114,40 @@ function handleStartUpload_(data) {
     throw new Error("All declarations must be confirmed before submitting.");
   }
 
+  const institution = safeString_(data.institution);
+  const isNamedInstitution = NAMED_INSTITUTIONS.indexOf(institution) > -1;
+  let institutionValue, rollValue;
+  if (institution === "Others") {
+    institutionValue = safeString_(data.institutionOther);
+    if (!institutionValue) throw new Error("Enter your college or organisation name.");
+    rollValue = "";
+  } else if (isNamedInstitution) {
+    institutionValue = institution;
+    rollValue = safeString_(data.roll);
+    if (!rollValue) throw new Error("Enter your roll number.");
+  } else {
+    throw new Error("Select a valid institution.");
+  }
+
   const jpegMeta = data.jpeg;
   const rawMeta = data.raw;
   if (!jpegMeta || !safeString_(jpegMeta.name) || !jpegMeta.size) {
-    throw new Error("Missing JPEG file metadata.");
+    throw new Error("Missing final photo file metadata.");
   }
   if (!rawMeta || !safeString_(rawMeta.name) || !rawMeta.size) {
-    throw new Error("Missing RAW file metadata.");
+    throw new Error("Missing original file metadata.");
   }
   if (!isJpegFileName_(jpegMeta.name)) {
-    throw new Error("The final photo must be a JPG/JPEG file.");
+    throw new Error("The final photo must be a JPG, JPEG or PNG file.");
   }
   if (jpegMeta.size > MAX_JPEG_BYTES) {
-    throw new Error("The JPEG is " + mbLabel_(jpegMeta.size) + ", which is over the " + mbLabel_(MAX_JPEG_BYTES) + " limit.");
+    throw new Error("The final photo is " + mbLabel_(jpegMeta.size) + ", which is over the " + mbLabel_(MAX_JPEG_BYTES) + " limit.");
   }
   if (!isRawFileName_(rawMeta.name)) {
-    throw new Error("The original file must be a recognized camera RAW format (CR2, CR3, NEF, ARW, DNG, etc.).");
+    throw new Error("The original file must be a JPEG, JPG, PNG, or recognized camera RAW format (CR2, CR3, NEF, ARW, DNG, etc.).");
   }
   if (rawMeta.size > MAX_RAW_BYTES) {
-    throw new Error("The RAW file is " + mbLabel_(rawMeta.size) + ", which is over the " + mbLabel_(MAX_RAW_BYTES) + " limit.");
+    throw new Error("The original file is " + mbLabel_(rawMeta.size) + ", which is over the " + mbLabel_(MAX_RAW_BYTES) + " limit.");
   }
 
   const baseName = fileBaseName_(data.name, data.title);
@@ -145,6 +163,8 @@ function handleStartUpload_(data) {
       name: data.name,
       mobile: data.mobile,
       email: data.email,
+      institution: institutionValue,
+      roll: rollValue,
       title: data.title,
       story: data.story,
       declarations: !!data.declarations
@@ -241,6 +261,8 @@ function handleFinalize_(data) {
       safeCell_(state.form.name),
       safeCell_(state.form.mobile),
       safeCell_(state.form.email),
+      safeCell_(state.form.institution),
+      safeCell_(state.form.roll),
       safeCell_(state.form.title),
       safeCell_(state.form.story),
       state.form.declarations ? "Yes" : "No",
@@ -346,7 +368,7 @@ function rawExtension_(photo) {
 }
 
 function isJpegFileName_(name) {
-  return /\.jpe?g$/i.test(safeString_(name));
+  return /\.(jpe?g|png)$/i.test(safeString_(name));
 }
 
 function isRawFileName_(name) {

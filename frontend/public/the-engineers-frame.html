@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Engineer's Frame '26 — Photography Contest, Engineering Day 2026</title>
-<meta name="description" content="Photography contest for KCT, KCLAS and KCTBS students — Engineering Day 2026. One photograph. One perspective. Your frame on engineering. Total prize pool ₹2,000.">
+<meta name="description" content="A photography contest open to Kumaraguru Institutions, other colleges, and anyone passionate about engineering — Engineering Day 2026. One photograph. One perspective. Your frame on engineering. Total prize pool ₹2,000.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
   .hero .lede{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;animation:tef-rise .7s ease .1s both}
   .hero .lede p{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:48ch}
   .hero .lede .tag{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.2;color:var(--ink);max-width:22ch}
-  @media(max-width:760px){.hero .lede{grid-template-columns:1fr}.finder .readout{left:52px;right:52px;font-size:12px}}
+  @media(max-width:760px){.hero .lede{grid-template-columns:1fr}.finder .readout,.finder .cross{display:none}}
   .hero .prize{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:8px 16px;border:1.5px solid var(--focus);border-radius:999px;color:var(--focus);font-weight:700;font-size:14px;letter-spacing:.02em;background:rgba(226,61,40,.06);animation:tef-rise .7s ease .18s both}
   .hero .actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;animation:tef-rise .7s ease .26s both}
   .btn{display:inline-block;padding:14px 22px;border-radius:4px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid var(--ink);cursor:pointer;font-family:var(--body);transition:background-color .25s ease,border-color .25s ease,transform .2s ease,box-shadow .25s ease}
@@ -261,9 +261,9 @@
     <h2>Who can participate</h2>
     <div class="two">
       <div>
-        <h3>Open to students from</h3>
-        <div class="campus"><span>KCT</span><span>KCLAS</span><span>KCTBS</span></div>
-        <p style="margin-top:22px">The Engineer's Frame '26 invites photography enthusiasts to explore, interpret, and capture the world of engineering through their unique perspective.</p>
+        <h3>Open to everyone</h3>
+        <div class="campus"><span>KCT</span><span>KCLAS</span><span>KCTBS</span><span>KIA</span><span>& beyond</span></div>
+        <p style="margin-top:22px">Students from Kumaraguru Institutions and other colleges, as well as anyone interested in capturing and showcasing engineering through photography, are welcome to participate.</p>
       </div>
       <div>
         <h3>Participation rules</h3>
@@ -395,6 +395,24 @@
               <div class="err">Enter a valid email address.</div>
             </div>
           </div>
+          <div class="field">
+            <label for="institution">Institution</label>
+            <select id="institution" name="institution" required>
+              <option value="">Select</option>
+              <option>KCT</option><option>KCLAS</option><option>KCTBS</option><option>KIA</option><option>Others</option>
+            </select>
+            <div class="err">Select your institution.</div>
+          </div>
+          <div class="field" id="field-institution-other" hidden>
+            <label for="institutionOther">Your college or organisation name</label>
+            <input id="institutionOther" name="institutionOther" type="text">
+            <div class="err">Enter your college or organisation name.</div>
+          </div>
+          <div class="field" id="field-roll" hidden>
+            <label for="roll">Roll number</label>
+            <input id="roll" name="roll" type="text">
+            <div class="err">Enter your roll number.</div>
+          </div>
         </fieldset>
 
         <fieldset>
@@ -414,25 +432,25 @@
           </div>
 
           <div class="field">
-            <label for="jpeg">Final JPEG file <small>(edited photograph submitted for judging)</small></label>
+            <label for="jpeg">Final photo file <small>(edited photograph submitted for judging)</small></label>
             <label class="drop" id="drop-jpeg" for="jpeg" tabindex="0">
-              <div class="big">Choose a JPG file</div>
-              <div class="hint">or drag it here</div>
-              <input id="jpeg" name="jpeg" type="file" accept=".jpg,.jpeg,image/jpeg" required>
+              <div class="big">Choose your final photo</div>
+              <div class="hint">JPEG, JPG or PNG — or drag it here</div>
+              <input id="jpeg" name="jpeg" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
             </label>
             <div class="preview" id="preview-jpeg"><img id="preview-jpeg-img" alt=""><div class="meta" id="preview-jpeg-meta"></div></div>
-            <div class="err">Upload a JPG or JPEG file, up to 15 MB.</div>
+            <div class="err">Upload a JPG, JPEG or PNG file, up to 15 MB.</div>
           </div>
 
           <div class="field">
-            <label for="raw">Original RAW file <small>(unedited, straight out of the camera)</small></label>
+            <label for="raw">Original file <small>(unedited, straight out of the camera or mobile)</small></label>
             <label class="drop" id="drop-raw" for="raw" tabindex="0">
-              <div class="big">Choose a RAW file</div>
-              <div class="hint">CR2, CR3, NEF, ARW, DNG and similar — or drag it here</div>
-              <input id="raw" name="raw" type="file" accept=".cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.x3f" required>
+              <div class="big">Choose your original file</div>
+              <div class="hint">JPEG, JPG, PNG, CR2, CR3, NEF, ARW, DNG and more — or drag it here</div>
+              <input id="raw" name="raw" type="file" accept=".jpg,.jpeg,.png,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.x3f" required>
             </label>
             <div class="preview" id="preview-raw"><div class="meta" id="preview-raw-meta"></div></div>
-            <div class="err">Upload the original camera RAW file, up to 100 MB.</div>
+            <div class="err">Upload the original file, up to 100 MB.</div>
           </div>
 
           <ul class="list" style="margin-top:8px">
@@ -514,8 +532,8 @@
   // File uploads: final JPEG (with image preview) + original RAW (filename/size only)
   var MAX_JPEG_BYTES = 15 * 1024 * 1024;
   var MAX_RAW_BYTES = 100 * 1024 * 1024;
-  var RAW_EXTS = ['cr2','cr3','nef','nrw','arw','srf','sr2','dng','orf','rw2','raf','pef','srw','x3f'];
-  function isJpg(f){return !!f&&(/\.jpe?g$/i.test(f.name)||f.type==='image/jpeg');}
+  var RAW_EXTS = ['jpg','jpeg','png','cr2','cr3','nef','nrw','arw','srf','sr2','dng','orf','rw2','raf','pef','srw','x3f'];
+  function isJpg(f){return !!f&&(/\.(jpe?g|png)$/i.test(f.name)||f.type==='image/jpeg'||f.type==='image/png');}
   function isRawFile(f){if(!f)return false;var ext=(f.name.split('.').pop()||'').toLowerCase();return RAW_EXTS.indexOf(ext)>-1;}
   function mb(bytes){return (bytes/1048576).toFixed(1);}
 
@@ -554,8 +572,8 @@
       document.getElementById('preview-jpeg-meta').textContent=f.name+' — '+mb(f.size)+' MB';
     },
     function(f){
-      if(!isJpg(f)) return 'That file isn\'t a JPG/JPEG image (got "'+f.name+'").';
-      return 'That JPEG is '+mb(f.size)+' MB, which is over the 15 MB limit.';
+      if(!isJpg(f)) return 'That file isn\'t a JPG, JPEG or PNG image (got "'+f.name+'").';
+      return 'That file is '+mb(f.size)+' MB, which is over the 15 MB limit.';
     });
 
   var rawInput=wireUpload('raw','drop-raw',
@@ -564,9 +582,32 @@
       document.getElementById('preview-raw-meta').textContent=f.name+' — '+mb(f.size)+' MB';
     },
     function(f){
-      if(!isRawFile(f)) return 'That file type isn\'t recognized as a RAW file (got "'+f.name+'"). Expected .cr2, .cr3, .nef, .arw, .dng or similar.';
-      return 'That RAW file is '+mb(f.size)+' MB, which is over the 100 MB limit.';
+      if(!isRawFile(f)) return 'That file type isn\'t recognized (got "'+f.name+'"). Expected JPEG, JPG, PNG, .cr2, .cr3, .nef, .arw, .dng or similar.';
+      return 'That file is '+mb(f.size)+' MB, which is over the 100 MB limit.';
     });
+
+  // Institution -> conditional "other institution" / "roll number" fields
+  var institutionSelect=document.getElementById('institution');
+  var otherField=document.getElementById('field-institution-other');
+  var otherInput=document.getElementById('institutionOther');
+  var rollFieldEl=document.getElementById('field-roll');
+  var rollInput=document.getElementById('roll');
+  var NAMED_INSTITUTIONS=['KCT','KCLAS','KCTBS','KIA'];
+  function syncInstitutionFields(){
+    var val=institutionSelect.value;
+    if(val==='Others'){
+      otherField.hidden=false; otherInput.setAttribute('required','required');
+      rollFieldEl.hidden=true; rollFieldEl.classList.remove('invalid'); rollInput.removeAttribute('required'); rollInput.value='';
+    }else if(NAMED_INSTITUTIONS.indexOf(val)>-1){
+      rollFieldEl.hidden=false; rollInput.setAttribute('required','required');
+      otherField.hidden=true; otherField.classList.remove('invalid'); otherInput.removeAttribute('required'); otherInput.value='';
+    }else{
+      otherField.hidden=true; otherField.classList.remove('invalid'); otherInput.removeAttribute('required'); otherInput.value='';
+      rollFieldEl.hidden=true; rollFieldEl.classList.remove('invalid'); rollInput.removeAttribute('required'); rollInput.value='';
+    }
+  }
+  institutionSelect.addEventListener('change',syncInstitutionFields);
+  syncInstitutionFields();
 
   // Submission — paste the Google Apps Script Web App /exec URL below
   // (see google-scripts/the-engineers-frame.gs for the receiving script and setup steps).
@@ -650,6 +691,13 @@
     mark('name',document.getElementById('name').value.trim().length>1);
     mark('mobile',/^\+?[\d\s-]{10,15}$/.test(document.getElementById('mobile').value.trim()));
     mark('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim()));
+    var instVal=institutionSelect.value;
+    mark('institution',instVal!=='');
+    if(instVal==='Others'){
+      mark('institutionOther',otherInput.value.trim().length>0);
+    }else if(instVal!==''){
+      mark('roll',rollInput.value.trim().length>0);
+    }
     mark('title',title.value.trim().length>0&&title.value.length<=100);
     var w=words(story.value); mark('story',w>0&&w<=300);
     var chosenJpeg=jpegInput.files[0];
@@ -680,6 +728,9 @@
         name:formName,
         mobile:document.getElementById('mobile').value.trim(),
         email:document.getElementById('email').value.trim(),
+        institution:instVal,
+        institutionOther:instVal==='Others'?otherInput.value.trim():'',
+        roll:(instVal!==''&&instVal!=='Others')?rollInput.value.trim():'',
         title:formTitle,
         story:story.value.trim(),
         declarations:allChecked,
