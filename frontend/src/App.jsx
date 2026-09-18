@@ -48,6 +48,7 @@ import KclasRegulations from "./pages/ideathon/KclasRegulations";
 import Quiz from "./pages/Quiz";
 import HostelHackathon from './pages/HostelHackathon';
 import TheEngineersFrame from './pages/TheEngineersFrame';
+import IntakeA from './pages/IntakeA';
 
 import GuruPurnima from './pages/GuruPurnima';
 import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
@@ -154,13 +155,14 @@ function AppContent() {
   const isQuizPage = location.pathname === '/quiz';
   const isHostelHackathonPage = location.pathname === '/hostel-hackathon';
   const isTheEngineersFramePage = location.pathname === '/the-engineers-frame';
+  const isIntakeAPage = location.pathname === '/intake/a';
 
   return (
     <>
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && <Navbar />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && <Navbar />}
 
       <Routes>
 
@@ -179,6 +181,7 @@ function AppContent() {
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/hostel-hackathon" element={<HostelHackathon />} />
         <Route path="/the-engineers-frame" element={<TheEngineersFrame />} />
+        <Route path="/intake/a" element={<IntakeA />} />
         <Route path="/guru-purnima" element={<GuruPurnima />} />
         <Route path="/guru-purnima26" element={<GuruPurnimaMentors />} />
         <Route path="/ideathon" element={<IdeathonLanding />} />
@@ -337,7 +340,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && <Footer />}
+      {!isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && <Footer />}
     </>
   );
 }
