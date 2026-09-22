@@ -20,7 +20,7 @@ import saravanand from '../assets/people/saravanan-d.png'
 import kalyan from '../assets/people/kalyan-akkipeddi.jpeg'
 import sharath from '../assets/people/sharath-nambiar.jpeg'
 import saloni from '../assets/people/saloni-malhotra.jpg'
-import pratim from '../assets/people/pratim-roy.jpg'
+import pratim from '../assets/people/pratim-roy.jpeg'
 
 // Core Team Additional Imports
 import narmatha from '../assets/people/narmatha.jpeg'
@@ -76,7 +76,7 @@ const sectionsData = {
       { image: kalyan, name: "Kalyan Akkipeddi", role: "Founder, ProtoVillage", link: "https://www.linkedin.com/in/kalyanakkipeddi/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BfbmDnKFtS8aMK5H47ZCTQw%3D%3D" },
       { image: sharath, name: "Sharath Nambiar", role: "Director, DakshinaChitra Heritage Museum" },
       { image: saloni, name: "Saloni Malhotra", role: "Co-Founder, Reboot Wellness", link: "https://www.linkedin.com/in/salonimalhotra/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9Uyz6vldRni8mfU6v%2BS4ig%3D%3D" },
-      { image: pratim, name: "Pratim Roy", role: "Director, Keystone Foundation", link: "https://www.linkedin.com/in/pratim-roy-791aa76/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B63MILYOISUugN7eeXp%2FCTw%3D%3D" }
+      { image: pratim, name: "Pratim Roy", role: "Founder Director, Keystone Foundation", link: "https://www.linkedin.com/in/pratim-roy-791aa76/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B63MILYOISUugN7eeXp%2FCTw%3D%3D" }
     ]
   },
   coreTeam: {

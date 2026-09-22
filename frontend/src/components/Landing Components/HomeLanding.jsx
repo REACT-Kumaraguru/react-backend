@@ -31,7 +31,7 @@ import SenjolaiTrustLogo from '../../assets/logos/partners/senjolai-trust.png';
 import WwoofLogo from '../../assets/logos/partners/wwoof-india.png';
 import DakshinaChitraLogo from '../../assets/logos/partners/dakshina-chitra.jpg';
 import RebootWellnessLogo from '../../assets/logos/partners/reboot-wellness.png';
-import KeystoneLogo from '../../assets/logos/partners/keystone-foundation.jpeg';
+import KeystoneLogo from '../../assets/logos/partners/keystone-foundation.png';
 import ProtoVillageLogo from '../../assets/logos/partners/protovillage.jpeg';
 
 // ── CONFIG ───────────────────────────────────────────────────────────────────
@@ -111,7 +111,7 @@ const collaborators = [
 const orgPartners = [
   { name: 'DakshinaChitra Foundation', logo: DakshinaChitraLogo, link: 'https://www.dakshinachitra.net/' },
   { name: 'Reboot Wellness', logo: RebootWellnessLogo, link: 'https://reboot-wellness.com/' },
-  { name: 'Keystone Foundation', logo: KeystoneLogo, link: 'https://keystone-foundation.org/' },
+  { name: 'Keystone Foundation', logo: KeystoneLogo, link: 'https://keystone-foundation.org/', logoClassName: 'w-full max-w-none scale-125 translate-y-2' },
   { name: 'ProtoVillage', logo: ProtoVillageLogo, link: 'https://www.protovillage.org/' },
 ];
 
@@ -712,7 +712,7 @@ function WhatReactIsSection() {
 }
 
 /* ── S06: For Partners ── */
-function LogoTile({ name, logo, link }) {
+function LogoTile({ name, logo, link, logoClassName = 'max-w-[78%]' }) {
   const Wrapper = link ? motion.a : motion.div;
   const linkProps = link ? { href: link, target: '_blank', rel: 'noopener noreferrer' } : {};
 
@@ -725,7 +725,7 @@ function LogoTile({ name, logo, link }) {
     >
       <div className="flex h-16 sm:h-20 items-center justify-center w-full">
         {logo ? (
-          <img src={logo} alt={name} className="max-h-full max-w-[78%] object-contain" />
+          <img src={logo} alt={name} className={`max-h-full object-contain ${logoClassName}`} />
         ) : (
           <span className="text-xs font-semibold text-gray-500 leading-snug line-clamp-3">{name}</span>
         )}
@@ -826,7 +826,7 @@ function PartnersSection() {
             </p>
             <div className="flex flex-wrap gap-3">
               {orgPartners.map((item) => (
-                <LogoTile key={item.name} name={item.name} logo={item.logo} link={item.link} />
+                <LogoTile key={item.name} name={item.name} logo={item.logo} link={item.link} logoClassName={item.logoClassName} />
               ))}
             </div>
           </div>
