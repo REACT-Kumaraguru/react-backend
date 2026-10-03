@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBL Attendance System</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --button-bg: #0f172a;
+            --button-hover: #1e293b;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --success-dot: #22c55e;
+            --danger-bg: #fee2e2;
+            --danger-text: #991b1b;
+            --danger-dot: #ef4444;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Login Overlay */
+        #login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .login-card {
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .login-card h2 {
+            margin-top: 0;
+            letter-spacing: -0.04em;
+            color: var(--text-dark);
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: var(--font-mono);
+            text-align: center;
+            box-sizing: border-box;
+            outline: none;
+            transition: none;
+        }
+
+        .login-input:focus {
+            border-color: var(--text-dark);
+        }
+
+        .btn {
+            background-color: var(--button-bg);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 500;
+            transition: none;
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover);
+        }
+
+        #login-error {
+            color: var(--danger-text);
+            margin-top: 10px;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        /* Dashboard */
+        #dashboard {
+            display: none;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: -0.04em;
+        }
+
+        #current-date {
+            font-weight: 500;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            font-weight: 500;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        select {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: var(--font-mono);
+            outline: none;
+            background: #ffffff;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 2rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: #fafafa;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Badges */
+        .attendance-toggles {
+            display: flex;
+            gap: 8px;
+        }
+        .toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #ffffff;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: none;
+        }
+        .toggle-btn::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: transparent;
+        }
+        .toggle-btn:hover {
+            border-color: #d1d5db;
+        }
+
+        .toggle-btn.present.active {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border-color: transparent;
+        }
+        .toggle-btn.present.active::before {
+            background-color: var(--success-dot);
+        }
+
+        .toggle-btn.absent.active {
+            background-color: var(--danger-bg);
+            color: var(--danger-text);
+            border-color: transparent;
+        }
+        .toggle-btn.absent.active::before {
+            background-color: var(--danger-dot);
+        }
+
+        .submit-container {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .submit-btn {
+            background-color: var(--button-bg);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            width: auto;
+            min-width: 150px;
+            font-weight: 500;
+            transition: none;
+        }
+        .submit-btn:hover {
+            background-color: var(--button-hover);
+        }
+
+        #loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+        }
+        .spinner {
+            border: 2px solid var(--border);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border-top-color: var(--text-dark);
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Stats */
+        .stats-banner {
+            display: flex;
+            justify-content: flex-start;
+            gap: 30px;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+        .stat-item {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            font-family: var(--font-mono);
+            color: var(--text-dark);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Bulk Actions */
+        .bulk-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .btn-bulk {
+            background-color: #ffffff;
+            color: var(--text-dark);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.8rem;
+            transition: none;
+        }
+        .btn-bulk:hover {
+            background-color: #f9fafb;
+        }
+
+        /* Toast */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: var(--text-dark);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .submit-container {
+                justify-content: stretch;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <!-- ExcelJS for Excel Export with formatting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Login Overlay -->
+    <div id="login-overlay">
+        <div class="login-card">
+            <h2>PBL Attendance</h2>
+            <p>Enter your PIN to access the dashboard</p>
+            <input type="password" id="pin-input" class="login-input" placeholder="Enter PIN"
+                onkeypress="handleLogin(event)">
+            <button class="btn" onclick="verifyPin()">Unlock</button>
+            <div id="login-error">Incorrect PIN. Please try again.</div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard">
+        <div class="header">
+            <h1>Attendance Marker</h1>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <div id="current-date"></div>
+                <button class="btn" style="width: auto; padding: 6px 12px; font-size: 0.85rem;" onclick="exportAttendance()">Export Report</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="date-select">Select Date</label>
+                <input type="date" id="date-select" onchange="handleDateChange()">
+            </div>
+            <div class="control-group">
+                <label for="period-select">Select Period</label>
+                <select id="period-select" onchange="renderStudents()">
+                    <option value="">-- Select Period --</option>
+                    <option value="1">1 (8:30 - 9:30 AM)</option>
+                    <option value="2">2 (9:45 - 10:45 AM)</option>
+                    <option value="3">3 (10:45 - 11:45 AM)</option>
+                    <option value="4">4 (12:30 - 1:30 PM)</option>
+                    <option value="5">5 (1:30 - 2:30 PM)</option>
+                    <option value="6">6 (2:45 - 3:45 PM)</option>
+                    <option value="7">7 (3:45 - 4:45 PM)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats-banner" id="stats-banner" style="display: none;">
+            <div class="stat-item">
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="stat-present">0</div>
+                <div class="stat-label">Present</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="stat-absent">0</div>
+                <div class="stat-label">Absent</div>
+            </div>
+        </div>
+
+        <div class="bulk-actions" id="bulk-actions" style="display: none;">
+            <button class="btn-bulk" onclick="markAll('PRESENT')">Mark All Present</button>
+            <button class="btn-bulk" onclick="resetSession()">Reset Session</button>
+        </div>
+
+        <div class="table-container">
+            <table id="students-table">
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Dept</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody id="students-body">
+                    <!-- Dynamic rows here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="submit-container">
+            <button class="btn submit-btn" onclick="submitAttendance()">Submit Attendance</button>
+        </div>
+    </div>
+
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <h3>Submitting...</h3>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+        // Configuration
+        const VALID_PIN_HASH = '601b61a2a2577df94965ebe458075b3eeac399dcf7a154f38f6f8eebe2401fcf'; // SHA-256 Hash. No raw PIN exposed here.
+        let currentPin = '';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzJY-oPJhR3VsdOo7Kv7EVe2_WdwG3bnPMAxN7mWSJVHR7XI6mmYEAez9dM8ZSHKAw8Ag/exec'; // User replaces this with their deployed apps script url
+
+        // Master Student Data (Extracted from PBLX Final list 2026-27-18.09.26 reg no order 2.xlsx)
+        const students = [{ "ROLL.NO": "26BAE001", "NAME": "GEETHAPRIYA R", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE008", "NAME": "BHREGIN G", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE009", "NAME": "ABARNA K", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE033", "NAME": "VIVIAN JOHN V", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE049", "NAME": "SREE DHARSHINI R A", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE053", "NAME": "DEEPAK S", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAD035", "NAME": "NITHIGHA S N", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD050", "NAME": "BHUVADARSHAN S", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD062", "NAME": "TANUSHIYA M", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD064", "NAME": "AMRITH N B", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD113", "NAME": "KAVISH SEEMA", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAU003", "NAME": "SURYA T", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BAU010", "NAME": "HRIDHAY VIVEKANANDAN", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BAU022", "NAME": "KATHIR P", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BBT005", "NAME": "DENNIS RIYAN A", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT016", "NAME": "SAHANA S.B", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT025", "NAME": "ROSHINI K", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT026", "NAME": "RAEYA FRANK", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT028", "NAME": "VAIBHAVI P", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT038", "NAME": "SINDURA NAGABOOSHAN VIDHYA", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT051", "NAME": "ANANYA S", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BCE020", "NAME": "YAZHINI G", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE033", "NAME": "DIVYA SHREE R", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE086", "NAME": "DHANA SREE K", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE080", "NAME": "SHARVESH S", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCS016", "NAME": "DIVYESH", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS034", "NAME": "ASHWIN RAJ S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS044", "NAME": "JEEVIN B S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS064", "NAME": "AVYUKT AAGNEY", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS065", "NAME": "MATHIYOLI S S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS085", "NAME": "NAVEEN S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS097", "NAME": "SRIVARSHINI R T", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS118", "NAME": "THARUN P", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS124", "NAME": "MICHAEL ERNEST M", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS144", "NAME": "PRASANTH S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS152", "NAME": "ANUSUYA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS155", "NAME": "SHIVABALAKRISHNAN D", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS170", "NAME": "MITHUN VIGNESH T", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS178", "NAME": "VINOTHA N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS180", "NAME": "SIDDHARTH K", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS202", "NAME": "OVIYA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS209", "NAME": "JAGADEESWARAN R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS213", "NAME": "BHARATH.S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS218", "NAME": "NEYA VENKATRAJ", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS222", "NAME": "MITHILESH JH", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS248", "NAME": "KISHORE N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS251", "NAME": "MUHAMMAD AQHEEL. A", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS255", "NAME": "INDHUMATHI B", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS258", "NAME": "MRITHINI DEVI R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS262", "NAME": "SANJANA SREE R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS264", "NAME": "SRIPATHY.S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS278", "NAME": "VIJAY REWANTH V", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS304", "NAME": "SIVABALAJI S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS351", "NAME": "AARYAN FRANCIS RUBAN FRANCIS", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS357", "NAME": "DEETSHIDHA R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS367", "NAME": "S S SHRINITHA", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS378", "NAME": "VIKASHNI P", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS384", "NAME": "ATCHAYA KARUNA S N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS401", "NAME": "MAHIMA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS405", "NAME": "HARIHARASUDHAN K", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BEC007", "NAME": "SARVESH V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC008", "NAME": "RITHIKA S", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC024", "NAME": "ASVATHRAAM K R", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC050", "NAME": "KAAVYA SHREE VENKATESH RADHIKA", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC051", "NAME": "SANJAY MEDA PRAVEEN KUMAR", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC052", "NAME": "NIKHIL REJIS", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC061", "NAME": "AISHWARRYA VARTHINI NK", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC065", "NAME": "HARISH V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC077", "NAME": "AKSHITHA J", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC083", "NAME": "VIDHYASHREE R", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC084", "NAME": "BHAVAN RITHISH AM", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC135", "NAME": "HARSINI PRIYA V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC150", "NAME": "R RONALDRUBAN", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC151", "NAME": "PADMA VINITHA V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC170", "NAME": "RAZEEN  AHAMED.S", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC175", "NAME": "ARUDHRA D", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC176", "NAME": "VISHAHAN VEERA SENTHIL NATHAN", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC191", "NAME": "DEEPSHARAN B", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC198", "NAME": "SHALIQ HASAN A", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC203", "NAME": "RIYAS U", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEI002", "NAME": "DEEPIKA A", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI005", "NAME": "REKA CV", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI008", "NAME": "M HASSAN MAGUDOOM", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI036", "NAME": "R PRENESH KUMAR", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI054", "NAME": "LAKSHITHA S", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BIT004", "NAME": "RAYYAN MUHAMMAD AMANULLA", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT008", "NAME": "YOGESH P", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT056", "NAME": "KISHOR M", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT064", "NAME": "SAMIKSHA S R", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT070", "NAME": "VARUNAVI.B", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT077", "NAME": "SHIBI M", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT092", "NAME": "ASHMITHA THANGAM T", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT095", "NAME": "BHARATHI .S", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT102", "NAME": "SOUNDARYA S P", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BMC015", "NAME": "A.HASHIM ABDUL HALEEM", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC016", "NAME": "RS SANJITH PRATHAN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC019", "NAME": "SANJAYVISAGAN AP", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC021", "NAME": "T A KANIYAMUDHAN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC025", "NAME": "NITHISHVAR M", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC037", "NAME": "RAGAVAN D", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC044", "NAME": "MARCUS HARRISON RAJNISH SELVIN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC047", "NAME": "SRI BHAGAVAT S", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BME012", "NAME": "GLADSON ROCH J", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME024", "NAME": "KARSHAN B R", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME025", "NAME": "SYED HASFAN A", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME035", "NAME": "PRANIT SURESH KUMAR", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME041", "NAME": "INDRESH N", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME060", "NAME": "MAHIZHAN", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME067", "NAME": "SARVESH KUMAR S S", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME090", "NAME": "MADHUCHANDRAN", "DEPARTMENT": "MECH" }];
+
+        // Timetable mapping: Day -> Period -> Array of branches
+        // 'ALL' means all branches
+        // 'NONE' means no classes
+        // 'KSI' maps to CSE, IT, AI&DS
+        // 'ME' maps to MECH
+        // 'AUE' maps to AU
+        const timetable = {
+            'Monday': {
+                '1': ['BT', 'EIE'],
+                '2': ['NONE'],
+                '3': ['AU', 'ECE', 'MCE', 'MECH'],
+                '4': ['AE', 'EIE'],
+                '5': ['BT', 'CE'],
+                '6': ['AE', 'AI&DS', 'AU', 'CSE', 'ECE', 'EIE', 'IT', 'MCE', 'MECH'], // All except BT, CE
+                '7': ['ALL']
+            },
+            'Tuesday': {
+                '1': ['AE', 'AU', 'MECH', 'CE', 'EIE'],
+                '2': ['AE', 'AU', 'MECH', 'CE', 'EIE'],
+                '3': ['AU', 'EIE', 'MECH', 'MCE', 'CE'],
+                '4': ['AU', 'MECH', 'CSE', 'IT', 'AI&DS', 'ECE', 'MCE'], // KSI -> CSE, IT, AI&DS
+                '5': ['ECE', 'CSE', 'IT', 'AI&DS'],
+                '6': ['BT'],
+                '7': ['AE', 'ECE', 'MCE']
+            },
+            'Wednesday': {
+                '1': ['MCE'],
+                '2': ['AE', 'AU', 'MECH', 'CE'],
+                '3': ['ECE', 'EIE', 'CSE', 'IT', 'AI&DS'],
+                '4': ['ALL'],
+                '5': ['ALL'],
+                '6': ['ALL'],
+                '7': ['ALL']
+            },
+            'Thursday': {
+                '1': ['AE', 'AU', 'MECH', 'BT', 'ECE'],
+                '2': ['CE', 'EIE'],
+                '3': ['EIE', 'MCE'],
+                '4': ['NONE'],
+                '5': ['CSE', 'IT', 'AI&DS', 'ECE'],
+                '6': ['BT', 'CE'],
+                '7': ['NONE']
+            },
+            'Friday': {
+                '1': ['AE', 'EIE', 'CE'],
+                '2': ['AE', 'CE', 'MCE'],
+                '3': ['AE', 'CE', 'ECE', 'MCE', 'CSE', 'IT', 'AI&DS'],
+                '4': ['AE', 'AU', 'BT', 'MECH', 'ECE', 'EIE'],
+                '5': ['CE'],
+                '6': ['NONE'],
+                '7': ['BT']
+            }
+        };
+
+        let currentAttendanceState = {}; // { rollNo: 'PRESENT' | 'ABSENT' }
+        let filteredStudents = [];
+
+        // --- UI & Helper Functions ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icon = type === 'success' ? '✓' : '✕';
+            toast.innerHTML = `<span style="font-size: 1.1rem; color: ${type === 'success' ? 'var(--success-dot)' : 'var(--danger-dot)'};">${icon}</span> <span style="font-weight: 500;">${message}</span>`;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function getStorageKey() {
+            const dateStr = document.getElementById('date-select').value;
+            const period = document.getElementById('period-select').value;
+            return `pbl_attendance_${dateStr}_${period}`;
+        }
+
+        function saveToLocalStorage() {
+            if (Object.keys(currentAttendanceState).length > 0) {
+                localStorage.setItem(getStorageKey(), JSON.stringify(currentAttendanceState));
+            }
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem(getStorageKey());
+            if (saved) {
+                try { return JSON.parse(saved); } catch(e) {}
+            }
+            return null;
+        }
+
+        function updateStats() {
+            let present = 0, absent = 0;
+            filteredStudents.forEach(s => {
+                const status = currentAttendanceState[s["ROLL.NO"]];
+                if (status === 'PRESENT') present++;
+                if (status === 'ABSENT') absent++;
+            });
+            document.getElementById('stat-total').innerText = filteredStudents.length;
+            document.getElementById('stat-present').innerText = present;
+            document.getElementById('stat-absent').innerText = absent;
+        }
+
+        function markAll(status) {
+            filteredStudents.forEach(s => {
+                currentAttendanceState[s["ROLL.NO"]] = status;
+            });
+            saveToLocalStorage();
+            renderStudents(false); // false means don't clear state, just re-render UI
+        }
+
+        function resetSession() {
+            if(!confirm("Are you sure you want to reset all markings to PRESENT?")) return;
+            localStorage.removeItem(getStorageKey());
+            renderStudents();
+        }
+
+        // Set Date (local timezone)
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const todayStrLocal = `${year}-${month}-${day}`;
+        document.getElementById('date-select').value = todayStrLocal;
+        
+        function updateDateHeader(dateObj) {
+            document.getElementById('current-date').innerText = dateObj.toLocaleDateString('en-GB', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+        }
+        updateDateHeader(today);
+
+        // Auto-select period based on current time
+        function autoSelectPeriod() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const timeNum = hours * 100 + minutes;
+
+            let periodToSelect = "";
+            if (timeNum >= 800 && timeNum <= 935) periodToSelect = "1";
+            else if (timeNum > 935 && timeNum <= 1045) periodToSelect = "2";
+            else if (timeNum > 1045 && timeNum <= 1150) periodToSelect = "3";
+            else if (timeNum > 1150 && timeNum <= 1335) periodToSelect = "4";
+            else if (timeNum > 1335 && timeNum <= 1435) periodToSelect = "5";
+            else if (timeNum > 1435 && timeNum <= 1545) periodToSelect = "6";
+            else if (timeNum > 1545 && timeNum <= 1700) periodToSelect = "7";
+
+            if (periodToSelect) {
+                document.getElementById('period-select').value = periodToSelect;
+            }
+        }
+        autoSelectPeriod();
+
+        function handleDateChange() {
+            const dateStr = document.getElementById('date-select').value;
+            if (dateStr) {
+                updateDateHeader(new Date(dateStr));
+            }
+            renderStudents();
+        }
+
+        // Login Logic
+        function handleLogin(e) {
+            if (e.key === 'Enter') verifyPin();
+        }
+
+        async function verifyPin() {
+            const pin = document.getElementById('pin-input').value;
+            
+            // Hash the input to check against our stored hash
+            const encoder = new TextEncoder();
+            const data = encoder.encode(pin);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+
+            if (hashHex === VALID_PIN_HASH) {
+                currentPin = pin; // Store raw PIN in memory to send to backend (never stored on disk)
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'block';
+                renderStudents(); // Initial render
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        // Dashboard Logic
+        function renderStudents(clearState = true) {
+            const dateStr = document.getElementById('date-select').value;
+            const period = document.getElementById('period-select').value;
+            const tbody = document.getElementById('students-body');
+
+            tbody.innerHTML = '';
+            
+            if (clearState) {
+                currentAttendanceState = {};
+                filteredStudents = [];
+            }
+
+            if (!dateStr || !period) {
+                document.getElementById('stats-banner').style.display = 'none';
+                document.getElementById('bulk-actions').style.display = 'none';
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: #777;">Please select Date and Period to view students</td></tr>';
+                return;
+            }
+
+            const dateObj = new Date(dateStr);
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const day = days[dateObj.getDay()];
+
+            const allowedDepts = timetable[day] ? timetable[day][period] : null;
+
+            if (!timetable[day] || (allowedDepts && allowedDepts.includes('NONE'))) {
+                document.getElementById('stats-banner').style.display = 'none';
+                document.getElementById('bulk-actions').style.display = 'none';
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: #777;">No students are assigned for this period</td></tr>';
+                return;
+            }
+
+            if (clearState) {
+                if (allowedDepts) {
+                    if (allowedDepts.includes('ALL')) {
+                        filteredStudents = [...students];
+                    } else {
+                        filteredStudents = students.filter(s => allowedDepts.includes(s.DEPARTMENT));
+                    }
+                }
+            }
+
+            if (filteredStudents.length === 0) {
+                document.getElementById('stats-banner').style.display = 'none';
+                document.getElementById('bulk-actions').style.display = 'none';
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: #777;">No students matched for this time cluster</td></tr>';
+                return;
+            }
+
+            document.getElementById('stats-banner').style.display = 'flex';
+            document.getElementById('bulk-actions').style.display = 'flex';
+
+            const savedState = loadFromLocalStorage();
+
+            filteredStudents.forEach(student => {
+                const rollNo = student["ROLL.NO"];
+                
+                if (clearState) {
+                    // Initialize state from local storage or default to PRESENT
+                    currentAttendanceState[rollNo] = (savedState && savedState[rollNo]) ? savedState[rollNo] : 'PRESENT';
+                }
+                
+                const status = currentAttendanceState[rollNo];
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-family: var(--font-mono);">${rollNo}</td>
+                    <td style="font-weight: 500;">${student["NAME"]}</td>
+                    <td><span style="background: #f3f4f6; color: #374151; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); font-weight: 500;">${student["DEPARTMENT"]}</span></td>
+                    <td>
+                        <div class="attendance-toggles">
+                            <button class="toggle-btn present ${status === 'PRESENT' ? 'active' : ''}" onclick="setAttendance('${rollNo}', 'PRESENT', this)">Present</button>
+                            <button class="toggle-btn absent ${status === 'ABSENT' ? 'active' : ''}" onclick="setAttendance('${rollNo}', 'ABSENT', this)">Absent</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            
+            updateStats();
+        }
+
+        function setAttendance(rollNo, status, btn) {
+            currentAttendanceState[rollNo] = status;
+
+            // update UI buttons
+            const buttons = btn.parentElement.querySelectorAll('.toggle-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            saveToLocalStorage();
+            updateStats();
+        }
+
+        function submitAttendance() {
+            const dateStr = document.getElementById('date-select').value;
+            const period = document.getElementById('period-select').value;
+
+            if (!dateStr || !period) {
+                showToast("Please select Date and Period before submitting.", "error");
+                return;
+            }
+            if (filteredStudents.length === 0) {
+                showToast("No students to submit for this session.", "error");
+                return;
+            }
+
+            const dateObj = new Date(dateStr);
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const day = days[dateObj.getDay()];
+
+            // Confirm submission
+            if (!confirm(`Submit attendance for ${day} (${dateStr}) - Period ${period}?\nTotal Students: ${filteredStudents.length}`)) return;
+
+            // Prepare Payload
+            const payload = {
+                date: dateStr,
+                day: day,
+                period: period,
+                pin: currentPin, // Sending securely for backend authentication
+                records: filteredStudents.map(s => ({
+                    rollNo: s["ROLL.NO"],
+                    name: s["NAME"],
+                    department: s["DEPARTMENT"],
+                    status: currentAttendanceState[s["ROLL.NO"]]
+                }))
+            };
+
+            const overlay = document.getElementById('loading-overlay');
+            overlay.style.display = 'flex';
+
+            if (APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE') {
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    showToast("Submission simulated (URL not configured).", "success");
+                }, 1000);
+                return;
+            }
+
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Using no-cors because Apps Script doesn't return regular CORS headers easily, it handles it via JSONP or returns opaque. 
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(() => {
+                    overlay.style.display = 'none';
+                    showToast("Attendance submitted successfully!", "success");
+                    // Clear local storage after successful submission
+                    localStorage.removeItem(getStorageKey());
+                })
+                .catch(error => {
+                    overlay.style.display = 'none';
+                    console.error("Error submitting attendance:", error);
+                    showToast("Error submitting attendance.", "error");
+                });
+        }
+
+        async function exportAttendance() {
+            if (APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE' || APPS_SCRIPT_URL.includes('YOUR_GOOGLE')) {
+                showToast("Please configure the APPS_SCRIPT_URL first.", "error");
+                return;
+            }
+
+            const overlay = document.getElementById('loading-overlay');
+            const spinnerText = overlay.querySelector('h3');
+            const originalText = spinnerText.innerText;
+            spinnerText.innerText = 'Generating Report...';
+            overlay.style.display = 'flex';
+
+            try {
+                // Fetch data from Google Apps Script, including the PIN in the URL parameter
+                const response = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(currentPin)}`);
+                const data = await response.json();
+                
+                if (!data || data.length <= 1) {
+                    showToast("No attendance data found to export.", "error");
+                    overlay.style.display = 'none';
+                    spinnerText.innerText = originalText;
+                    return;
+                }
+
+                // data is a 2D array: [ ["Timestamp", "Date", "Day", "Period", "Cluster", "Roll Number", "Name", "Department", "Status"], ... ]
+                const records = data.slice(1);
+                const studentStats = {}; 
+                
+                // Initialize all known students
+                students.forEach(s => {
+                    studentStats[s["ROLL.NO"]] = {
+                        name: s["NAME"],
+                        dept: s["DEPARTMENT"],
+                        total: 0,
+                        present: 0
+                    };
+                });
+
+                // Aggregate
+                records.forEach(row => {
+                    const rollNo = row[5];
+                    const status = row[8];
+                    
+                    if (!studentStats[rollNo]) return; // ignore unknown
+                    
+                    studentStats[rollNo].total++;
+                    if (status === 'PRESENT') {
+                        studentStats[rollNo].present++;
+                    }
+                });
+
+                // Build Excel
+                const workbook = new ExcelJS.Workbook();
+                const sheet = workbook.addWorksheet('Attendance Report');
+                
+                sheet.columns = [
+                    { header: 'Roll Number', key: 'rollNo', width: 15 },
+                    { header: 'Name', key: 'name', width: 30 },
+                    { header: 'Department', key: 'dept', width: 15 },
+                    { header: 'Total Classes', key: 'total', width: 15 },
+                    { header: 'Attended', key: 'attended', width: 15 },
+                    { header: 'Percentage', key: 'percent', width: 15 }
+                ];
+
+                sheet.getRow(1).font = { bold: true };
+
+                Object.keys(studentStats).forEach(rollNo => {
+                    const stats = studentStats[rollNo];
+                    if (stats.total === 0) return;
+                    
+                    const percentage = (stats.present / stats.total) * 100;
+                    const roundedPercent = Math.round(percentage * 10) / 10;
+                    
+                    const row = sheet.addRow({
+                        rollNo: rollNo,
+                        name: stats.name,
+                        dept: stats.dept,
+                        total: stats.total,
+                        attended: stats.present,
+                        percent: roundedPercent
+                    });
+
+                    // Highlight red if below 75%
+                    if (percentage < 75) {
+                        row.eachCell((cell) => {
+                            cell.fill = {
+                                type: 'pattern',
+                                pattern: 'solid',
+                                fgColor: { argb: 'FFFFCCCC' } // light red background
+                            };
+                            cell.font = {
+                                color: { argb: 'FFCC0000' }, // dark red text
+                                bold: true
+                            };
+                        });
+                    }
+                });
+
+                const buffer = await workbook.xlsx.writeBuffer();
+                const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                
+                // Trigger Download
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'Attendance_Report_' + new Date().toISOString().split('T')[0] + '.xlsx';
+                link.click();
+                
+                showToast("Report exported successfully!", "success");
+            } catch (error) {
+                console.error("Export failed:", error);
+                showToast("Failed to export report. Ensure doGet is deployed.", "error");
+            } finally {
+                overlay.style.display = 'none';
+                spinnerText.innerText = originalText;
+            }
+        }
+    </script>
+</body>
+
+</html>

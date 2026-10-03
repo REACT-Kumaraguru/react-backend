@@ -55,6 +55,7 @@ import GuruPurnima from './pages/GuruPurnima';
 import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
 
 import ArfProgramme from './pages/ArfProgramme';
+import PblAttendance from './pages/PblAttendance';
 
 
 // ================= Work Role Components =================
@@ -158,13 +159,14 @@ function AppContent() {
   const isTheEngineersFramePage = location.pathname === '/the-engineers-frame';
   const isIntakeAPage = location.pathname === '/intake/a';
   const isReactForChangePage = /^\/reactforchange\/?$/i.test(location.pathname);
+  const isPblAttendancePage = location.pathname === '/pblattendance';
 
   return (
     <>
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && <Navbar />}
+      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && <Navbar />}
 
       <Routes>
 
@@ -209,6 +211,7 @@ function AppContent() {
         <Route path="/programmes/social-entrepreneurship-journey" element={<Journey />} />
         <Route path="/programmes/social-innovation-journey" element={<SocialInnovationJourney />} />
         <Route path="/programmes/arf" element={<ArfProgramme />} />
+        <Route path="/pblattendance" element={<PblAttendance />} />
         <Route path="/journey" element={<Navigate to="/programmes/social-entrepreneurship-journey" replace />} />
         <Route path="/enterpernur-index" element={<Navigate to="/entrepreneur-index" replace />} />
 
@@ -343,7 +346,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && <Footer />}
+      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && <Footer />}
     </>
   );
 }
