@@ -366,6 +366,137 @@
             opacity: 1;
         }
 
+        /* Dashboard Tabs */
+        .dashboard-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+        .tab-btn {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.15s ease;
+        }
+        .tab-btn:hover {
+            color: var(--text-dark);
+            border-color: #cbd5e1;
+            background: #ffffff;
+        }
+        .tab-btn.active {
+            background: var(--button-bg);
+            color: #ffffff;
+            border-color: var(--button-bg);
+        }
+
+        /* Analytics KPIs */
+        .analytics-kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            background: #ffffff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+        .kpi-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .kpi-val {
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-family: var(--font-mono);
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+        .kpi-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Analytics Controls */
+        .analytics-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fafafa;
+            align-items: flex-end;
+        }
+
+        .analytics-input {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            outline: none;
+            background: #ffffff;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        /* Percentage progress bar & badges */
+        .pct-bar-bg {
+            background: #e2e8f0;
+            height: 6px;
+            border-radius: 999px;
+            overflow: hidden;
+            width: 100%;
+            margin-top: 5px;
+        }
+        .pct-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+        .pct-bar-fill.good {
+            background: #22c55e;
+        }
+        .pct-bar-fill.warning {
+            background: #ef4444;
+        }
+
+        .badge-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .badge-status.eligible {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+        .badge-status.defaulter {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
         @media (max-width: 600px) {
             .controls {
                 grid-template-columns: 1fr;
@@ -383,6 +514,14 @@
             .submit-btn {
                 width: 100%;
             }
+
+            .dashboard-tabs {
+                flex-direction: column;
+            }
+            .tab-btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
     <!-- ExcelJS for Excel Export with formatting -->
@@ -395,82 +534,202 @@
     <div id="login-overlay">
         <div class="login-card">
             <h2>PBL Attendance</h2>
-            <p>Enter your PIN to access the dashboard</p>
-            <input type="password" id="pin-input" class="login-input" placeholder="Enter PIN"
-                onkeypress="handleLogin(event)">
-            <button class="btn" onclick="verifyPin()">Unlock</button>
-            <div id="login-error">Incorrect PIN. Please try again.</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px; margin-bottom: 20px;">
+                Enter your authorized faculty email and passkey to access the system
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+                <input type="email" id="email-input" class="login-input" style="margin: 0;" placeholder="Email ID (name@kct.ac.in)"
+                    onkeypress="handleLogin(event)" autocomplete="email">
+                <input type="password" id="passkey-input" class="login-input" style="margin: 0;" placeholder="Enter Passkey"
+                    onkeypress="handleLogin(event)" autocomplete="current-password">
+            </div>
+            <button class="btn" onclick="verifyAccess()">Access Dashboard</button>
+            <div id="login-error"></div>
         </div>
     </div>
 
     <!-- Main Dashboard -->
     <div id="dashboard">
         <div class="header">
-            <h1>Attendance Marker</h1>
-            <div style="display: flex; gap: 15px; align-items: center;">
+            <div>
+                <h1>Attendance Marker</h1>
+                <div id="user-display" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 8px;">
+                    <span>Faculty: <strong id="current-user-email" style="color: var(--text-dark); font-family: var(--font-mono);"></strong></span>
+                    <button onclick="logout()" style="background: none; border: none; color: #ef4444; font-size: 0.8rem; cursor: pointer; text-decoration: underline; padding: 0;">Sign Out</button>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
                 <div id="current-date"></div>
                 <button class="btn" style="width: auto; padding: 6px 12px; font-size: 0.85rem;" onclick="exportAttendance()">Export Report</button>
             </div>
         </div>
 
-        <div class="controls">
-            <div class="control-group">
-                <label for="date-select">Select Date</label>
-                <input type="date" id="date-select" onchange="handleDateChange()">
+        <!-- Navigation Tabs -->
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" id="tab-btn-marker" onclick="switchDashboardTab('marker')">
+                <span style="font-size: 1.05rem;">📋</span> Daily Attendance Marker
+            </button>
+            <button class="tab-btn" id="tab-btn-analytics" onclick="switchDashboardTab('analytics')">
+                <span style="font-size: 1.05rem;">📊</span> Month-End Attendance %
+            </button>
+        </div>
+
+        <!-- View 1: Daily Marker -->
+        <div id="view-marker">
+            <div class="controls">
+                <div class="control-group">
+                    <label for="date-select">Select Date</label>
+                    <input type="date" id="date-select" onchange="handleDateChange()">
+                </div>
+                <div class="control-group">
+                    <label for="period-select">Select Period</label>
+                    <select id="period-select" onchange="renderStudents()">
+                        <option value="">-- Select Period --</option>
+                        <option value="1">1 (8:30 - 9:30 AM)</option>
+                        <option value="2">2 (9:45 - 10:45 AM)</option>
+                        <option value="3">3 (10:45 - 11:45 AM)</option>
+                        <option value="4">4 (12:30 - 1:30 PM)</option>
+                        <option value="5">5 (1:30 - 2:30 PM)</option>
+                        <option value="6">6 (2:45 - 3:45 PM)</option>
+                        <option value="7">7 (3:45 - 4:45 PM)</option>
+                    </select>
+                </div>
             </div>
-            <div class="control-group">
-                <label for="period-select">Select Period</label>
-                <select id="period-select" onchange="renderStudents()">
-                    <option value="">-- Select Period --</option>
-                    <option value="1">1 (8:30 - 9:30 AM)</option>
-                    <option value="2">2 (9:45 - 10:45 AM)</option>
-                    <option value="3">3 (10:45 - 11:45 AM)</option>
-                    <option value="4">4 (12:30 - 1:30 PM)</option>
-                    <option value="5">5 (1:30 - 2:30 PM)</option>
-                    <option value="6">6 (2:45 - 3:45 PM)</option>
-                    <option value="7">7 (3:45 - 4:45 PM)</option>
-                </select>
+
+            <div class="stats-banner" id="stats-banner" style="display: none;">
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-present">0</div>
+                    <div class="stat-label">Present</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-absent">0</div>
+                    <div class="stat-label">Absent</div>
+                </div>
+            </div>
+
+            <div class="bulk-actions" id="bulk-actions" style="display: none;">
+                <button class="btn-bulk" onclick="markAll('PRESENT')">Mark All Present</button>
+                <button class="btn-bulk" onclick="resetSession()">Reset Session</button>
+            </div>
+
+            <div class="table-container">
+                <table id="students-table">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Dept</th>
+                            <th>Attendance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-body">
+                        <!-- Dynamic rows here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="submit-container">
+                <button class="btn submit-btn" onclick="submitAttendance()">Submit Attendance</button>
             </div>
         </div>
 
-        <div class="stats-banner" id="stats-banner" style="display: none;">
-            <div class="stat-item">
-                <div class="stat-value" id="stat-total">0</div>
-                <div class="stat-label">Total</div>
+        <!-- View 2: Month-End Attendance % Tracker -->
+        <div id="view-analytics" style="display: none;">
+            <!-- KPI Summary Cards -->
+            <div class="analytics-kpis">
+                <div class="kpi-card">
+                    <div class="kpi-title">Tracking Month</div>
+                    <div class="kpi-val" id="kpi-month-label">-</div>
+                    <div class="kpi-sub" id="kpi-sessions-count">0 sessions recorded</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Average Attendance</div>
+                    <div class="kpi-val" id="kpi-avg-pct" style="color: #2563eb;">-%</div>
+                    <div class="kpi-sub">Across all registered students</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Shortage (&lt; 75%)</div>
+                    <div class="kpi-val" id="kpi-shortage-count" style="color: #dc2626;">0</div>
+                    <div class="kpi-sub">Students below minimum requirement</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Eligible (&ge; 75%)</div>
+                    <div class="kpi-val" id="kpi-eligible-count" style="color: #16a34a;">0</div>
+                    <div class="kpi-sub">Students with safe percentage</div>
+                </div>
             </div>
-            <div class="stat-item">
-                <div class="stat-value" id="stat-present">0</div>
-                <div class="stat-label">Present</div>
+
+            <!-- Filter & Action Controls -->
+            <div class="analytics-controls">
+                <div class="control-group" style="min-width: 170px;">
+                    <label for="analytics-month-select">Select Month</label>
+                    <select id="analytics-month-select" onchange="onMonthSelectChange()">
+                        <option value="ALL">All Time / Cumulative</option>
+                    </select>
+                </div>
+
+                <div class="control-group" style="min-width: 140px;">
+                    <label for="analytics-dept-select">Department</label>
+                    <select id="analytics-dept-select" onchange="filterMonthlyTable()">
+                        <option value="ALL">All Depts</option>
+                        <option value="AE">AE</option>
+                        <option value="AI&DS">AI&DS</option>
+                        <option value="AU">AU</option>
+                        <option value="BT">BT</option>
+                        <option value="CE">CE</option>
+                        <option value="CSE">CSE</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EIE">EIE</option>
+                        <option value="IT">IT</option>
+                        <option value="MCE">MCE</option>
+                        <option value="MECH">MECH</option>
+                    </select>
+                </div>
+
+                <div class="control-group" style="min-width: 160px;">
+                    <label for="analytics-status-select">Attendance Filter</label>
+                    <select id="analytics-status-select" onchange="filterMonthlyTable()">
+                        <option value="ALL">All Students</option>
+                        <option value="SHORTAGE">Shortage (&lt; 75%) Only</option>
+                        <option value="ELIGIBLE">Eligible (&ge; 75%) Only</option>
+                    </select>
+                </div>
+
+                <div class="control-group" style="flex: 1; min-width: 200px;">
+                    <label for="analytics-search-input">Search Student</label>
+                    <input type="text" id="analytics-search-input" class="analytics-input" placeholder="Search Roll No or Name..." oninput="filterMonthlyTable()">
+                </div>
+
+                <div style="display: flex; gap: 8px; align-self: flex-end; margin-top: auto; flex-wrap: wrap;">
+                    <button class="btn" style="width: auto; padding: 8px 12px; font-size: 0.82rem; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border);" onclick="loadMonthlyAnalytics(true)">🔄 Sync Logs</button>
+                    <button class="btn" style="width: auto; padding: 8px 14px; font-size: 0.82rem;" onclick="exportMonthlyReportExcel()">📥 Export Month Excel</button>
+                </div>
             </div>
-            <div class="stat-item">
-                <div class="stat-value" id="stat-absent">0</div>
-                <div class="stat-label">Absent</div>
+
+            <!-- Student Percentage Table -->
+            <div class="table-container">
+                <table id="monthly-analytics-table">
+                    <thead>
+                        <tr>
+                            <th onclick="sortMonthlyTable('rollNo')" style="cursor: pointer;">Roll No <span id="sort-icon-rollNo">↕</span></th>
+                            <th onclick="sortMonthlyTable('name')" style="cursor: pointer;">Student Name <span id="sort-icon-name">↕</span></th>
+                            <th onclick="sortMonthlyTable('dept')" style="cursor: pointer;">Dept <span id="sort-icon-dept">↕</span></th>
+                            <th style="text-align: center;">Classes Conducted</th>
+                            <th style="text-align: center;">Attended</th>
+                            <th style="text-align: center;">Absent</th>
+                            <th onclick="sortMonthlyTable('percent')" style="cursor: pointer; min-width: 170px;">Attendance % <span id="sort-icon-percent">↕</span></th>
+                            <th>Month-End Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="monthly-analytics-body">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
             </div>
-        </div>
-
-        <div class="bulk-actions" id="bulk-actions" style="display: none;">
-            <button class="btn-bulk" onclick="markAll('PRESENT')">Mark All Present</button>
-            <button class="btn-bulk" onclick="resetSession()">Reset Session</button>
-        </div>
-
-        <div class="table-container">
-            <table id="students-table">
-                <thead>
-                    <tr>
-                        <th>Roll No</th>
-                        <th>Name</th>
-                        <th>Dept</th>
-                        <th>Attendance</th>
-                    </tr>
-                </thead>
-                <tbody id="students-body">
-                    <!-- Dynamic rows here -->
-                </tbody>
-            </table>
-        </div>
-
-        <div class="submit-container">
-            <button class="btn submit-btn" onclick="submitAttendance()">Submit Attendance</button>
         </div>
     </div>
 
@@ -483,8 +742,20 @@
 
     <script>
         // Configuration
-        const VALID_PIN_HASH = '601b61a2a2577df94965ebe458075b3eeac399dcf7a154f38f6f8eebe2401fcf'; // SHA-256 Hash. No raw PIN exposed here.
-        let currentPin = '';
+        const ALLOWED_EMAILS = [
+            'brathikan@kct.ac.in',
+            'krisnan.k.react@kct.ac.in',
+            'krishnan.k.react@kct.ac.in',
+            'suganya.r.react@kct.ac.in',
+            'mohanraj.sg.sci@kct.ac.in',
+            'mahalakshmi.r.sci@kct.ac.in',
+            'rathina.k.sci@kct.ac.in',
+            'anitha.n.sci@kct.ac.in',
+            'react@kct.ac.in'
+        ];
+        const VALID_PIN_HASH = '601b61a2a2577df94965ebe458075b3eeac399dcf7a154f38f6f8eebe2401fcf'; // SHA-256 Hash of React@PBL
+        let currentPin = 'React@PBL';
+        let currentUserEmail = '';
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzJY-oPJhR3VsdOo7Kv7EVe2_WdwG3bnPMAxN7mWSJVHR7XI6mmYEAez9dM8ZSHKAw8Ag/exec'; // User replaces this with their deployed apps script url
 
         // Master Student Data (Extracted from PBLX Final list 2026-27-18.09.26 reg no order 2.xlsx)
@@ -655,28 +926,85 @@
             renderStudents();
         }
 
-        // Login Logic
+        // Login & Access Control Logic
         function handleLogin(e) {
-            if (e.key === 'Enter') verifyPin();
+            if (e.key === 'Enter') verifyAccess();
         }
 
-        async function verifyPin() {
-            const pin = document.getElementById('pin-input').value;
-            
-            // Hash the input to check against our stored hash
+        async function verifyAccess() {
+            const emailVal = (document.getElementById('email-input').value || '').trim();
+            const passkeyVal = (document.getElementById('passkey-input').value || '').trim();
+            const errEl = document.getElementById('login-error');
+            errEl.style.display = 'none';
+
+            if (!emailVal) {
+                errEl.innerText = 'Please enter your email ID.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            if (!passkeyVal) {
+                errEl.innerText = 'Please enter the passkey.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            const cleanEmail = emailVal.toLowerCase();
+            const isAllowedEmail = ALLOWED_EMAILS.includes(cleanEmail);
+
+            if (!isAllowedEmail) {
+                errEl.innerText = 'Access Denied: ' + emailVal + ' is not authorized to access PBL Attendance.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            // Verify Passkey (React@PBL or hash match)
             const encoder = new TextEncoder();
-            const data = encoder.encode(pin);
+            const data = encoder.encode(passkeyVal);
             const hashBuffer = await crypto.subtle.digest('SHA-256', data);
             const hashArray = Array.from(new Uint8Array(hashBuffer));
             const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
 
-            if (hashHex === VALID_PIN_HASH) {
-                currentPin = pin; // Store raw PIN in memory to send to backend (never stored on disk)
+            const isPasskeyValid = (passkeyVal === 'React@PBL' || hashHex === VALID_PIN_HASH);
+
+            if (!isPasskeyValid) {
+                errEl.innerText = 'Incorrect passkey. Please try again.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            currentUserEmail = cleanEmail;
+            currentPin = 'React@PBL';
+            sessionStorage.setItem('pbl_user_email', currentUserEmail);
+
+            const emailDisplay = document.getElementById('current-user-email');
+            if (emailDisplay) emailDisplay.innerText = currentUserEmail;
+            document.getElementById('login-overlay').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            renderStudents(); // Initial render
+        }
+
+        function logout() {
+            sessionStorage.removeItem('pbl_user_email');
+            currentUserEmail = '';
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('login-overlay').style.display = 'flex';
+            document.getElementById('email-input').value = '';
+            const passkeyEl = document.getElementById('passkey-input');
+            if (passkeyEl) passkeyEl.value = '';
+            document.getElementById('login-error').style.display = 'none';
+        }
+
+        function checkExistingSession() {
+            const savedEmail = sessionStorage.getItem('pbl_user_email');
+            if (savedEmail && (ALLOWED_EMAILS.includes(savedEmail.toLowerCase()) || savedEmail === 'react@kct.ac.in')) {
+                currentUserEmail = savedEmail.toLowerCase();
+                currentPin = 'React@PBL';
+                const emailDisplay = document.getElementById('current-user-email');
+                if (emailDisplay) emailDisplay.innerText = currentUserEmail;
                 document.getElementById('login-overlay').style.display = 'none';
                 document.getElementById('dashboard').style.display = 'block';
-                renderStudents(); // Initial render
-            } else {
-                document.getElementById('login-error').style.display = 'block';
+                renderStudents();
             }
         }
 
@@ -801,9 +1129,12 @@
                 day: day,
                 period: period,
                 pin: currentPin, // Sending securely for backend authentication
+                facultyEmail: currentUserEmail,
+                submittedBy: currentUserEmail,
                 records: filteredStudents.map(s => ({
                     rollNo: s["ROLL.NO"],
                     name: s["NAME"],
+                    dept: s["DEPARTMENT"],
                     department: s["DEPARTMENT"],
                     status: currentAttendanceState[s["ROLL.NO"]]
                 }))
@@ -833,6 +1164,7 @@
                     showToast("Attendance submitted successfully!", "success");
                     // Clear local storage after successful submission
                     localStorage.removeItem(getStorageKey());
+                    allAttendanceLogs = null; // Refresh analytics on next view
                 })
                 .catch(error => {
                     overlay.style.display = 'none';
@@ -854,8 +1186,8 @@
             overlay.style.display = 'flex';
 
             try {
-                // Fetch data from Google Apps Script, including the PIN in the URL parameter
-                const response = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(currentPin)}`);
+                // Fetch data from Google Apps Script, including the PIN and faculty email in the URL parameters
+                const response = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(currentPin)}&email=${encodeURIComponent(currentUserEmail)}`);
                 const data = await response.json();
                 
                 if (!data || data.length <= 1) {
@@ -957,6 +1289,453 @@
                 spinnerText.innerText = originalText;
             }
         }
+
+        // ==========================================
+        // Tab Switching & Month-End Attendance Analytics
+        // ==========================================
+        let allAttendanceLogs = null;
+        let currentMonthlyStats = [];
+        let filteredMonthlyStats = [];
+        let sortCol = 'percent';
+        let sortAsc = true; // Ascending so defaulters (<75%) appear first by default
+
+        function switchDashboardTab(tab) {
+            const markerTabBtn = document.getElementById('tab-btn-marker');
+            const analyticsTabBtn = document.getElementById('tab-btn-analytics');
+            const markerView = document.getElementById('view-marker');
+            const analyticsView = document.getElementById('view-analytics');
+
+            if (tab === 'marker') {
+                markerTabBtn.classList.add('active');
+                analyticsTabBtn.classList.remove('active');
+                markerView.style.display = 'block';
+                analyticsView.style.display = 'none';
+            } else if (tab === 'analytics') {
+                analyticsTabBtn.classList.add('active');
+                markerTabBtn.classList.remove('active');
+                markerView.style.display = 'none';
+                analyticsView.style.display = 'block';
+
+                loadMonthlyAnalytics();
+            }
+        }
+
+        function parseYearMonth(dateVal) {
+            if (!dateVal) return null;
+            if (typeof dateVal === 'string') {
+                const trimmed = dateVal.trim();
+                // Match YYYY-MM or YYYY/MM or YYYY.MM
+                const matchYMD = trimmed.match(/^(\d{4})[-/.](\d{1,2})/);
+                if (matchYMD) {
+                    return `${matchYMD[1]}-${String(matchYMD[2]).padStart(2, '0')}`;
+                }
+                // Match DD-MM-YYYY or DD/MM/YYYY or DD.MM.YYYY
+                const matchDMY = trimmed.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/);
+                if (matchDMY) {
+                    return `${matchDMY[3]}-${String(matchDMY[2]).padStart(2, '0')}`;
+                }
+            }
+            const d = new Date(dateVal);
+            if (!isNaN(d.getTime())) {
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                return `${y}-${m}`;
+            }
+            return null;
+        }
+
+        function formatMonthName(yearMonth) {
+            if (!yearMonth || yearMonth === 'ALL') return 'All Time (Cumulative)';
+            const parts = yearMonth.split('-');
+            if (parts.length === 2) {
+                const y = parseInt(parts[0], 10);
+                const m = parseInt(parts[1], 10) - 1;
+                const d = new Date(y, m, 1);
+                if (!isNaN(d.getTime())) {
+                    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                }
+            }
+            return yearMonth;
+        }
+
+        async function loadMonthlyAnalytics(forceRefresh = false) {
+            if (!allAttendanceLogs || forceRefresh) {
+                const overlay = document.getElementById('loading-overlay');
+                const spinnerText = overlay.querySelector('h3');
+                const origText = spinnerText.innerText;
+                spinnerText.innerText = 'Syncing Attendance Records...';
+                overlay.style.display = 'flex';
+
+                try {
+                    if (APPS_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE' || APPS_SCRIPT_URL.includes('YOUR_GOOGLE')) {
+                        allAttendanceLogs = [];
+                    } else {
+                        const response = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(currentPin)}&email=${encodeURIComponent(currentUserEmail)}`);
+                        const data = await response.json();
+                        allAttendanceLogs = Array.isArray(data) ? data : [];
+                    }
+                    if (forceRefresh) showToast("Attendance logs refreshed successfully!", "success");
+                } catch (err) {
+                    console.error("Error loading logs for analytics:", err);
+                    showToast("Failed to fetch latest logs from server.", "error");
+                    if (!allAttendanceLogs) allAttendanceLogs = [];
+                } finally {
+                    overlay.style.display = 'none';
+                    spinnerText.innerText = origText;
+                }
+            }
+
+            populateMonthSelector();
+            computeMonthlyStats();
+        }
+
+        function populateMonthSelector() {
+            const selectEl = document.getElementById('analytics-month-select');
+            if (!selectEl) return;
+            const currentSelected = selectEl.value;
+
+            // Extract unique Year-Month combinations from logs
+            const rows = (allAttendanceLogs && allAttendanceLogs.length > 1) ? allAttendanceLogs.slice(1) : [];
+            const ymSet = new Set();
+
+            rows.forEach(r => {
+                const ym = parseYearMonth(r[1]) || parseYearMonth(r[0]);
+                if (ym) ymSet.add(ym);
+            });
+
+            // Also ensure current calendar month is available
+            const now = new Date();
+            const currentYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            ymSet.add(currentYM);
+
+            const sortedYMs = Array.from(ymSet).sort().reverse();
+
+            selectEl.innerHTML = '';
+            
+            // Add All Time option
+            const allOpt = document.createElement('option');
+            allOpt.value = 'ALL';
+            allOpt.innerText = 'All Time / Cumulative';
+            selectEl.appendChild(allOpt);
+
+            sortedYMs.forEach(ym => {
+                const opt = document.createElement('option');
+                opt.value = ym;
+                opt.innerText = formatMonthName(ym);
+                selectEl.appendChild(opt);
+            });
+
+            // Select previous selection, or current month, or first available month
+            if (currentSelected && ymSet.has(currentSelected)) {
+                selectEl.value = currentSelected;
+            } else if (ymSet.has(currentYM)) {
+                selectEl.value = currentYM;
+            } else if (sortedYMs.length > 0) {
+                selectEl.value = sortedYMs[0];
+            } else {
+                selectEl.value = 'ALL';
+            }
+        }
+
+        function onMonthSelectChange() {
+            computeMonthlyStats();
+        }
+
+        function computeMonthlyStats() {
+            const selectEl = document.getElementById('analytics-month-select');
+            const selectedMonth = selectEl ? selectEl.value : 'ALL';
+            const rows = (allAttendanceLogs && allAttendanceLogs.length > 1) ? allAttendanceLogs.slice(1) : [];
+
+            // Filter rows matching selected month
+            const matchedRows = rows.filter(r => {
+                if (selectedMonth === 'ALL') return true;
+                const ym = parseYearMonth(r[1]) || parseYearMonth(r[0]);
+                return ym === selectedMonth;
+            });
+
+            // Count unique sessions (Date + Period)
+            const sessionSet = new Set();
+            matchedRows.forEach(r => {
+                const dateKey = r[1] || '';
+                const periodKey = r[3] || '';
+                sessionSet.add(`${dateKey}_P${periodKey}`);
+            });
+            const sessionCount = sessionSet.size;
+
+            // Map all master students
+            const statsMap = {};
+            students.forEach(s => {
+                statsMap[s["ROLL.NO"]] = {
+                    rollNo: s["ROLL.NO"],
+                    name: s["NAME"],
+                    dept: s["DEPARTMENT"],
+                    total: 0,
+                    present: 0,
+                    absent: 0
+                };
+            });
+
+            matchedRows.forEach(r => {
+                const rollNo = r[5];
+                const status = (r[8] || '').trim().toUpperCase();
+                if (statsMap[rollNo]) {
+                    statsMap[rollNo].total++;
+                    if (status === 'PRESENT') {
+                        statsMap[rollNo].present++;
+                    } else if (status === 'ABSENT') {
+                        statsMap[rollNo].absent++;
+                    }
+                }
+            });
+
+            currentMonthlyStats = Object.values(statsMap).map(s => {
+                const pct = s.total > 0 ? (s.present / s.total) * 100 : 0;
+                return {
+                    ...s,
+                    percent: Math.round(pct * 10) / 10,
+                    isDefaulter: s.total > 0 && pct < 75
+                };
+            });
+
+            // Update KPI Cards
+            const monthLabelEl = document.getElementById('kpi-month-label');
+            const sessionsCountEl = document.getElementById('kpi-sessions-count');
+            const avgPctEl = document.getElementById('kpi-avg-pct');
+            const shortageCountEl = document.getElementById('kpi-shortage-count');
+            const eligibleCountEl = document.getElementById('kpi-eligible-count');
+
+            if (monthLabelEl) monthLabelEl.innerText = formatMonthName(selectedMonth);
+            if (sessionsCountEl) sessionsCountEl.innerText = `${sessionCount} class session${sessionCount === 1 ? '' : 's'} recorded`;
+
+            const activeStudents = currentMonthlyStats.filter(s => s.total > 0);
+            if (activeStudents.length > 0) {
+                const totalPct = activeStudents.reduce((acc, curr) => acc + curr.percent, 0);
+                const avgPct = Math.round((totalPct / activeStudents.length) * 10) / 10;
+                if (avgPctEl) avgPctEl.innerText = `${avgPct}%`;
+            } else {
+                if (avgPctEl) avgPctEl.innerText = '-%';
+            }
+
+            const shortageCount = currentMonthlyStats.filter(s => s.isDefaulter).length;
+            const eligibleCount = currentMonthlyStats.filter(s => s.total > 0 && !s.isDefaulter).length;
+
+            if (shortageCountEl) shortageCountEl.innerText = shortageCount;
+            if (eligibleCountEl) eligibleCountEl.innerText = eligibleCount;
+
+            filterMonthlyTable();
+        }
+
+        function filterMonthlyTable() {
+            const searchInput = document.getElementById('analytics-search-input');
+            const deptSelect = document.getElementById('analytics-dept-select');
+            const statusSelect = document.getElementById('analytics-status-select');
+
+            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            const dept = deptSelect ? deptSelect.value : 'ALL';
+            const statusFilter = statusSelect ? statusSelect.value : 'ALL';
+
+            filteredMonthlyStats = currentMonthlyStats.filter(st => {
+                if (dept !== 'ALL' && st.dept !== dept) return false;
+                if (statusFilter === 'SHORTAGE' && (!st.isDefaulter || st.total === 0)) return false;
+                if (statusFilter === 'ELIGIBLE' && (st.isDefaulter || st.total === 0)) return false;
+                if (query) {
+                    const matchRoll = st.rollNo.toLowerCase().includes(query);
+                    const matchName = st.name.toLowerCase().includes(query);
+                    if (!matchRoll && !matchName) return false;
+                }
+                return true;
+            });
+
+            // Apply Sort
+            filteredMonthlyStats.sort((a, b) => {
+                let valA = a[sortCol];
+                let valB = b[sortCol];
+
+                // If sorting by percent, secondary sort by total classes
+                if (sortCol === 'percent') {
+                    if (valA === valB) return b.total - a.total;
+                    return sortAsc ? valA - valB : valB - valA;
+                }
+
+                if (typeof valA === 'string') {
+                    return sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+                }
+                return sortAsc ? valA - valB : valB - valA;
+            });
+
+            updateSortIcons();
+            renderMonthlyTable();
+        }
+
+        function sortMonthlyTable(column) {
+            if (sortCol === column) {
+                sortAsc = !sortAsc;
+            } else {
+                sortCol = column;
+                sortAsc = (column === 'percent') ? true : true; // Default percentage ascending to see defaulters first
+            }
+            filterMonthlyTable();
+        }
+
+        function updateSortIcons() {
+            const cols = ['rollNo', 'name', 'dept', 'percent'];
+            cols.forEach(col => {
+                const el = document.getElementById(`sort-icon-${col}`);
+                if (!el) return;
+                if (sortCol === col) {
+                    el.innerText = sortAsc ? '↑' : '↓';
+                    el.style.color = 'var(--text-dark)';
+                    el.style.fontWeight = 'bold';
+                } else {
+                    el.innerText = '↕';
+                    el.style.color = '#94a3b8';
+                    el.style.fontWeight = 'normal';
+                }
+            });
+        }
+
+        function renderMonthlyTable() {
+            const tbody = document.getElementById('monthly-analytics-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = '';
+
+            if (filteredMonthlyStats.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2.5rem; color: var(--text-muted);">
+                            No student attendance records matched the filter criteria.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filteredMonthlyStats.forEach(st => {
+                const tr = document.createElement('tr');
+                const hasClasses = st.total > 0;
+                const isShortage = st.isDefaulter;
+
+                let statusBadge = '<span style="color: var(--text-muted); font-size: 0.8rem;">No Records</span>';
+                if (hasClasses) {
+                    if (isShortage) {
+                        statusBadge = '<span class="badge-status defaulter">⚠ Shortage (&lt;75%)</span>';
+                    } else {
+                        statusBadge = '<span class="badge-status eligible">✓ Eligible</span>';
+                    }
+                }
+
+                const pctColor = !hasClasses ? 'var(--text-muted)' : (isShortage ? '#dc2626' : '#16a34a');
+
+                tr.innerHTML = `
+                    <td style="font-family: var(--font-mono); font-weight: 500;">${st.rollNo}</td>
+                    <td style="font-weight: 500;">${st.name}</td>
+                    <td><span style="background: #f3f4f6; color: #374151; padding: 2px 7px; border-radius: 4px; font-size: 0.75rem; font-family: var(--font-mono); font-weight: 500;">${st.dept}</span></td>
+                    <td style="text-align: center; font-family: var(--font-mono); font-weight: 500;">${st.total}</td>
+                    <td style="text-align: center; font-family: var(--font-mono); color: #166534; font-weight: 600;">${st.present}</td>
+                    <td style="text-align: center; font-family: var(--font-mono); color: #991b1b; font-weight: 600;">${st.absent}</td>
+                    <td>
+                        <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 0.85rem; font-family: var(--font-mono); font-weight: 600;">
+                            <span style="color: ${pctColor};">${hasClasses ? st.percent + '%' : 'N/A'}</span>
+                            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 400;">${st.present}/${st.total}</span>
+                        </div>
+                        <div class="pct-bar-bg">
+                            <div class="pct-bar-fill ${isShortage ? 'warning' : 'good'}" style="width: ${hasClasses ? Math.min(100, Math.max(0, st.percent)) : 0}%;"></div>
+                        </div>
+                    </td>
+                    <td>${statusBadge}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function exportMonthlyReportExcel() {
+            const selectEl = document.getElementById('analytics-month-select');
+            const selectedMonth = selectEl ? selectEl.value : 'ALL';
+            const monthLabel = formatMonthName(selectedMonth);
+
+            if (!filteredMonthlyStats || filteredMonthlyStats.length === 0) {
+                showToast("No data to export.", "error");
+                return;
+            }
+
+            const overlay = document.getElementById('loading-overlay');
+            const spinnerText = overlay.querySelector('h3');
+            const origText = spinnerText.innerText;
+            spinnerText.innerText = 'Generating Month-End Excel...';
+            overlay.style.display = 'flex';
+
+            try {
+                const workbook = new ExcelJS.Workbook();
+                const sheet = workbook.addWorksheet('Month-End Attendance');
+
+                sheet.columns = [
+                    { header: 'Roll Number', key: 'rollNo', width: 16 },
+                    { header: 'Student Name', key: 'name', width: 32 },
+                    { header: 'Department', key: 'dept', width: 14 },
+                    { header: 'Month', key: 'month', width: 22 },
+                    { header: 'Total Classes', key: 'total', width: 16 },
+                    { header: 'Attended', key: 'present', width: 14 },
+                    { header: 'Absent', key: 'absent', width: 14 },
+                    { header: 'Attendance %', key: 'percent', width: 16 },
+                    { header: 'Month-End Status', key: 'status', width: 24 }
+                ];
+
+                sheet.getRow(1).font = { bold: true };
+                sheet.getRow(1).fill = {
+                    type: 'pattern',
+                    pattern: 'solid',
+                    fgColor: { argb: 'FFF1F5F9' }
+                };
+
+                filteredMonthlyStats.forEach(st => {
+                    const row = sheet.addRow({
+                        rollNo: st.rollNo,
+                        name: st.name,
+                        dept: st.dept,
+                        month: monthLabel,
+                        total: st.total,
+                        present: st.present,
+                        absent: st.absent,
+                        percent: st.total > 0 ? `${st.percent}%` : 'N/A',
+                        status: st.total === 0 ? 'No Classes' : (st.isDefaulter ? 'SHORTAGE (< 75%)' : 'ELIGIBLE')
+                    });
+
+                    // Highlight red if shortage (< 75%)
+                    if (st.isDefaulter) {
+                        row.eachCell(cell => {
+                            cell.fill = {
+                                type: 'pattern',
+                                pattern: 'solid',
+                                fgColor: { argb: 'FFFFECEC' }
+                            };
+                            cell.font = {
+                                color: { argb: 'FFB91C1C' },
+                                bold: true
+                            };
+                        });
+                    }
+                });
+
+                const buffer = await workbook.xlsx.writeBuffer();
+                const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `PBL_Attendance_${selectedMonth}_Report.xlsx`;
+                link.click();
+
+                showToast(`Month-end report for ${monthLabel} exported!`, "success");
+            } catch (err) {
+                console.error("Export error:", err);
+                showToast("Failed to generate report.", "error");
+            } finally {
+                overlay.style.display = 'none';
+                spinnerText.innerText = origText;
+            }
+        }
+
+        // Initialize session check
+        checkExistingSession();
     </script>
 </body>
 

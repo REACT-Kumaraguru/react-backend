@@ -1,12 +1,27 @@
-const APP_PIN = 'React@PBL'; // Only requests with this PIN will be processed
+const APP_PIN = 'React@PBL'; // Only requests with this PIN or authorized emails will be processed
+
+const ALLOWED_EMAILS = [
+  'brathikan@kct.ac.in',
+  'krisnan.k.react@kct.ac.in',
+  'krishnan.k.react@kct.ac.in',
+  'suganya.r.react@kct.ac.in',
+  'mohanraj.sg.sci@kct.ac.in',
+  'mahalakshmi.r.sci@kct.ac.in',
+  'rathina.k.sci@kct.ac.in',
+  'anitha.n.sci@kct.ac.in',
+  'react@kct.ac.in'
+];
 
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
+    const submittedEmail = (data.submittedBy || data.facultyEmail || '').trim().toLowerCase();
+    const isPinValid = (data.pin === APP_PIN);
+    const isEmailValid = ALLOWED_EMAILS.includes(submittedEmail);
     
     // Authentication Check
-    if (data.pin !== APP_PIN) {
-      return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": "Unauthorized: Invalid PIN" }))
+    if (!isPinValid && !isEmailValid) {
+      return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": "Unauthorized: Access denied" }))
         .setMimeType(ContentService.MimeType.JSON);
     }
     
@@ -21,7 +36,7 @@ function doPost(e) {
     
     if (!sheet) {
       sheet = spreadsheet.insertSheet(sheetName);
-      sheet.appendRow(['Timestamp', 'Date', 'Day', 'Period', 'Cluster', 'Roll Number', 'Name', 'Department', 'Status']);
+      sheet.appendRow(['Timestamp', 'Date', 'Day', 'Period', 'Cluster', 'Roll Number', 'Name', 'Department', 'Status', 'Submitted By']);
     }
     
     const timestamp = new Date();
@@ -36,8 +51,9 @@ function doPost(e) {
       cluster,
       record.rollNo,
       record.name,
-      record.dept,
-      record.status
+      record.dept || record.department || '',
+      record.status,
+      submittedEmail || 'Faculty'
     ]);
     
     // Append all rows at once for better performance
@@ -56,9 +72,14 @@ function doPost(e) {
 
 function doGet(e) {
   try {
+    const pin = e.parameter.pin;
+    const email = (e.parameter.email || '').trim().toLowerCase();
+    const isPinValid = (pin === APP_PIN);
+    const isEmailValid = ALLOWED_EMAILS.includes(email);
+
     // Authentication Check
-    if (e.parameter.pin !== APP_PIN) {
-      return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": "Unauthorized: Invalid PIN" }))
+    if (!isPinValid && !isEmailValid) {
+      return ContentService.createTextOutput(JSON.stringify({ "status": "error", "message": "Unauthorized: Access denied" }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
