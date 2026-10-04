@@ -155,4 +155,21 @@ export async function runMigrations() {
     CREATE INDEX IF NOT EXISTS idx_profile_req_app ON profile_update_requests(application_id);
     CREATE INDEX IF NOT EXISTS idx_profile_req_status ON profile_update_requests(status);
   `);
+  
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS pbl_attendance_logs (
+      id SERIAL PRIMARY KEY,
+      date DATE NOT NULL,
+      day VARCHAR(20) NOT NULL,
+      period VARCHAR(10) NOT NULL,
+      roll_number VARCHAR(50) NOT NULL,
+      name VARCHAR(255) NOT NULL,
+      department VARCHAR(50) NOT NULL,
+      status VARCHAR(20) NOT NULL,
+      submitted_by VARCHAR(255) NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_pbl_attendance_date ON pbl_attendance_logs (date);
+    CREATE INDEX IF NOT EXISTS idx_pbl_attendance_roll ON pbl_attendance_logs (roll_number);
+  `);
 }

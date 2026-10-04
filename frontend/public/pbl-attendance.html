@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PBL Attendance System</title>
+    <!-- ExcelJS for Exporting Reports -->
+    <script src="https://cdn.jsdelivr.net/npm/exceljs/dist/exceljs.min.js"></script>
     <style>
         :root {
             --bg-color: #ffffff;
@@ -174,16 +176,20 @@
             border-radius: 6px;
             margin-bottom: 2rem;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
         }
-        th, td {
+
+        th,
+        td {
             padding: 12px 16px;
             text-align: left;
             border-bottom: 1px solid var(--border);
             font-size: 0.9rem;
         }
+
         th {
             color: var(--text-muted);
             font-weight: 500;
@@ -192,6 +198,7 @@
             letter-spacing: 0.05em;
             background-color: #fafafa;
         }
+
         tr:last-child td {
             border-bottom: none;
         }
@@ -201,6 +208,7 @@
             display: flex;
             gap: 8px;
         }
+
         .toggle-btn {
             display: inline-flex;
             align-items: center;
@@ -215,6 +223,7 @@
             font-weight: 500;
             transition: none;
         }
+
         .toggle-btn::before {
             content: '';
             display: inline-block;
@@ -223,6 +232,7 @@
             border-radius: 50%;
             background-color: transparent;
         }
+
         .toggle-btn:hover {
             border-color: #d1d5db;
         }
@@ -232,6 +242,7 @@
             color: var(--success-text);
             border-color: transparent;
         }
+
         .toggle-btn.present.active::before {
             background-color: var(--success-dot);
         }
@@ -241,6 +252,7 @@
             color: var(--danger-text);
             border-color: transparent;
         }
+
         .toggle-btn.absent.active::before {
             background-color: var(--danger-dot);
         }
@@ -263,6 +275,7 @@
             font-weight: 500;
             transition: none;
         }
+
         .submit-btn:hover {
             background-color: var(--button-hover);
         }
@@ -280,6 +293,7 @@
             z-index: 2000;
             flex-direction: column;
         }
+
         .spinner {
             border: 2px solid var(--border);
             width: 32px;
@@ -288,9 +302,15 @@
             border-top-color: var(--text-dark);
             animation: spin 1s linear infinite;
         }
+
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         /* Stats */
@@ -301,17 +321,20 @@
             padding: 10px 0;
             margin-bottom: 20px;
         }
+
         .stat-item {
             display: flex;
             align-items: baseline;
             gap: 8px;
         }
+
         .stat-value {
             font-size: 1.25rem;
             font-weight: 600;
             font-family: var(--font-mono);
             color: var(--text-dark);
         }
+
         .stat-label {
             font-size: 0.8rem;
             color: var(--text-muted);
@@ -323,6 +346,7 @@
             gap: 10px;
             margin-bottom: 15px;
         }
+
         .btn-bulk {
             background-color: #ffffff;
             color: var(--text-dark);
@@ -334,6 +358,7 @@
             font-size: 0.8rem;
             transition: none;
         }
+
         .btn-bulk:hover {
             background-color: #f9fafb;
         }
@@ -348,6 +373,7 @@
             flex-direction: column;
             gap: 10px;
         }
+
         .toast {
             background: var(--text-dark);
             color: white;
@@ -361,6 +387,7 @@
             opacity: 0;
             transition: all 0.2s ease;
         }
+
         .toast.show {
             transform: translateY(0);
             opacity: 1;
@@ -374,6 +401,7 @@
             border-bottom: 1px solid var(--border);
             padding-bottom: 12px;
         }
+
         .tab-btn {
             background: #f8fafc;
             border: 1px solid var(--border);
@@ -388,11 +416,13 @@
             gap: 8px;
             transition: all 0.15s ease;
         }
+
         .tab-btn:hover {
             color: var(--text-dark);
             border-color: #cbd5e1;
             background: #ffffff;
         }
+
         .tab-btn.active {
             background: var(--button-bg);
             color: #ffffff;
@@ -406,6 +436,7 @@
             gap: 15px;
             margin-bottom: 20px;
         }
+
         .kpi-card {
             border: 1px solid var(--border);
             border-radius: 8px;
@@ -413,6 +444,7 @@
             background: #ffffff;
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
         }
+
         .kpi-title {
             font-size: 0.75rem;
             text-transform: uppercase;
@@ -421,6 +453,7 @@
             margin-bottom: 6px;
             font-weight: 600;
         }
+
         .kpi-val {
             font-size: 1.6rem;
             font-weight: 700;
@@ -428,6 +461,7 @@
             color: var(--text-dark);
             line-height: 1.2;
         }
+
         .kpi-sub {
             font-size: 0.75rem;
             color: var(--text-muted);
@@ -467,14 +501,17 @@
             width: 100%;
             margin-top: 5px;
         }
+
         .pct-bar-fill {
             height: 100%;
             border-radius: 999px;
             transition: width 0.3s ease;
         }
+
         .pct-bar-fill.good {
             background: #22c55e;
         }
+
         .pct-bar-fill.warning {
             background: #ef4444;
         }
@@ -488,13 +525,39 @@
             font-weight: 600;
             white-space: nowrap;
         }
+
         .badge-status.eligible {
             background: var(--success-bg);
             color: var(--success-text);
         }
+
         .badge-status.defaulter {
             background: var(--danger-bg);
             color: var(--danger-text);
+        }
+
+        .signout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-left: 4px;
+        }
+
+        .signout-btn:hover {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #b91c1c;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(220, 38, 38, 0.1);
         }
 
         @media (max-width: 600px) {
@@ -518,6 +581,7 @@
             .dashboard-tabs {
                 flex-direction: column;
             }
+
             .tab-btn {
                 width: 100%;
                 justify-content: center;
@@ -538,10 +602,10 @@
                 Enter your authorized faculty email and passkey to access the system
             </p>
             <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
-                <input type="email" id="email-input" class="login-input" style="margin: 0;" placeholder="Email ID (name@kct.ac.in)"
-                    onkeypress="handleLogin(event)" autocomplete="email">
-                <input type="password" id="passkey-input" class="login-input" style="margin: 0;" placeholder="Enter Passkey"
-                    onkeypress="handleLogin(event)" autocomplete="current-password">
+                <input type="email" id="email-input" class="login-input" style="margin: 0;"
+                    placeholder="Email ID (name@kct.ac.in)" onkeypress="handleLogin(event)" autocomplete="email">
+                <input type="password" id="passkey-input" class="login-input" style="margin: 0;"
+                    placeholder="Enter Passkey" onkeypress="handleLogin(event)" autocomplete="current-password">
             </div>
             <button class="btn" onclick="verifyAccess()">Access Dashboard</button>
             <div id="login-error"></div>
@@ -553,14 +617,20 @@
         <div class="header">
             <div>
                 <h1>Attendance Marker</h1>
-                <div id="user-display" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 8px;">
-                    <span>Faculty: <strong id="current-user-email" style="color: var(--text-dark); font-family: var(--font-mono);"></strong></span>
-                    <button onclick="logout()" style="background: none; border: none; color: #ef4444; font-size: 0.8rem; cursor: pointer; text-decoration: underline; padding: 0;">Sign Out</button>
+                <div id="user-display"
+                    style="font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <span>Faculty: <strong id="current-user-email"
+                            style="color: var(--text-dark); font-family: var(--font-mono);"></strong></span>
+                    <button onclick="logout()" class="signout-btn" title="Sign Out of PBL Attendance">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        Sign Out
+                    </button>
                 </div>
             </div>
             <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
                 <div id="current-date"></div>
-                <button class="btn" style="width: auto; padding: 6px 12px; font-size: 0.85rem;" onclick="exportAttendance()">Export Report</button>
+                <button class="btn" style="width: auto; padding: 6px 12px; font-size: 0.85rem;"
+                    onclick="exportAttendance()">Export Report</button>
             </div>
         </div>
 
@@ -571,6 +641,9 @@
             </button>
             <button class="tab-btn" id="tab-btn-analytics" onclick="switchDashboardTab('analytics')">
                 <span style="font-size: 1.05rem;">📊</span> Month-End Attendance %
+            </button>
+            <button class="tab-btn" id="tab-btn-manage" onclick="switchDashboardTab('manage')" style="display: none;">
+                <span style="font-size: 1.05rem;">⚙️</span> Manage Records
             </button>
         </div>
 
@@ -701,12 +774,16 @@
 
                 <div class="control-group" style="flex: 1; min-width: 200px;">
                     <label for="analytics-search-input">Search Student</label>
-                    <input type="text" id="analytics-search-input" class="analytics-input" placeholder="Search Roll No or Name..." oninput="filterMonthlyTable()">
+                    <input type="text" id="analytics-search-input" class="analytics-input"
+                        placeholder="Search Roll No or Name..." oninput="filterMonthlyTable()">
                 </div>
 
                 <div style="display: flex; gap: 8px; align-self: flex-end; margin-top: auto; flex-wrap: wrap;">
-                    <button class="btn" style="width: auto; padding: 8px 12px; font-size: 0.82rem; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border);" onclick="loadMonthlyAnalytics(true)">🔄 Sync Logs</button>
-                    <button class="btn" style="width: auto; padding: 8px 14px; font-size: 0.82rem;" onclick="exportMonthlyReportExcel()">📥 Export Month Excel</button>
+                    <button class="btn"
+                        style="width: auto; padding: 8px 12px; font-size: 0.82rem; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border);"
+                        onclick="loadMonthlyAnalytics(true)">🔄 Sync Logs</button>
+                    <button class="btn" style="width: auto; padding: 8px 14px; font-size: 0.82rem;"
+                        onclick="exportMonthlyReportExcel()">📥 Export Month Excel</button>
                 </div>
             </div>
 
@@ -715,13 +792,17 @@
                 <table id="monthly-analytics-table">
                     <thead>
                         <tr>
-                            <th onclick="sortMonthlyTable('rollNo')" style="cursor: pointer;">Roll No <span id="sort-icon-rollNo">↕</span></th>
-                            <th onclick="sortMonthlyTable('name')" style="cursor: pointer;">Student Name <span id="sort-icon-name">↕</span></th>
-                            <th onclick="sortMonthlyTable('dept')" style="cursor: pointer;">Dept <span id="sort-icon-dept">↕</span></th>
+                            <th onclick="sortMonthlyTable('rollNo')" style="cursor: pointer;">Roll No <span
+                                    id="sort-icon-rollNo">↕</span></th>
+                            <th onclick="sortMonthlyTable('name')" style="cursor: pointer;">Student Name <span
+                                    id="sort-icon-name">↕</span></th>
+                            <th onclick="sortMonthlyTable('dept')" style="cursor: pointer;">Dept <span
+                                    id="sort-icon-dept">↕</span></th>
                             <th style="text-align: center;">Classes Conducted</th>
                             <th style="text-align: center;">Attended</th>
                             <th style="text-align: center;">Absent</th>
-                            <th onclick="sortMonthlyTable('percent')" style="cursor: pointer; min-width: 170px;">Attendance % <span id="sort-icon-percent">↕</span></th>
+                            <th onclick="sortMonthlyTable('percent')" style="cursor: pointer; min-width: 170px;">
+                                Attendance % <span id="sort-icon-percent">↕</span></th>
                             <th>Month-End Status</th>
                         </tr>
                     </thead>
@@ -730,6 +811,35 @@
                     </tbody>
                 </table>
             </div>
+        </div>
+    </div>
+
+    <!-- View 3: Manage Records -->
+    <div id="view-manage" style="display: none;">
+        <div class="analytics-controls">
+            <div class="control-group" style="flex: 1;">
+                <label>Search Records</label>
+                <input type="text" id="manage-search-input" class="analytics-input" placeholder="Search by Roll No, Name or Date (DD-MM-YYYY)..." oninput="renderManageRecords()">
+            </div>
+            <div style="display: flex; gap: 8px; align-self: flex-end; margin-top: auto; flex-wrap: wrap;">
+                <button class="btn" style="width: auto; padding: 8px 12px; font-size: 0.82rem; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border);" onclick="loadMonthlyAnalytics(true).then(renderManageRecords)">🔄 Refresh Logs</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="min-width:100px;">Date</th>
+                        <th style="text-align:center;">Period</th>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th style="min-width:150px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="manage-records-body">
+                </tbody>
+            </table>
         </div>
     </div>
 
@@ -751,15 +861,16 @@
             'mahalakshmi.r.sci@kct.ac.in',
             'rathina.k.sci@kct.ac.in',
             'anitha.n.sci@kct.ac.in',
-            'react@kct.ac.in'
+            'react@kct.ac.in',
+            'deekshetha.25it@kct.ac.in'
         ];
-        const VALID_PIN_HASH = '601b61a2a2577df94965ebe458075b3eeac399dcf7a154f38f6f8eebe2401fcf'; // SHA-256 Hash of React@PBL
-        let currentPin = 'React@PBL';
+        const VALID_PIN_HASH = '601b61a2a2577df94965ebe458075b3eeac399dcf7a154f38f6f8eebe2401fcf'; // SHA-256 Hash of Passkey
+        let currentPin = '';
         let currentUserEmail = '';
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzJY-oPJhR3VsdOo7Kv7EVe2_WdwG3bnPMAxN7mWSJVHR7XI6mmYEAez9dM8ZSHKAw8Ag/exec'; // User replaces this with their deployed apps script url
+        const APPS_SCRIPT_URL = '/api/pbl-attendance';
 
-        // Master Student Data (Extracted from PBLX Final list 2026-27-18.09.26 reg no order 2.xlsx)
-        const students = [{ "ROLL.NO": "26BAE001", "NAME": "GEETHAPRIYA R", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE008", "NAME": "BHREGIN G", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE009", "NAME": "ABARNA K", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE033", "NAME": "VIVIAN JOHN V", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE049", "NAME": "SREE DHARSHINI R A", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE053", "NAME": "DEEPAK S", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAD035", "NAME": "NITHIGHA S N", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD050", "NAME": "BHUVADARSHAN S", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD062", "NAME": "TANUSHIYA M", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD064", "NAME": "AMRITH N B", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD113", "NAME": "KAVISH SEEMA", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAU003", "NAME": "SURYA T", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BAU010", "NAME": "HRIDHAY VIVEKANANDAN", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BAU022", "NAME": "KATHIR P", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BBT005", "NAME": "DENNIS RIYAN A", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT016", "NAME": "SAHANA S.B", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT025", "NAME": "ROSHINI K", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT026", "NAME": "RAEYA FRANK", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT028", "NAME": "VAIBHAVI P", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT038", "NAME": "SINDURA NAGABOOSHAN VIDHYA", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT051", "NAME": "ANANYA S", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BCE020", "NAME": "YAZHINI G", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE033", "NAME": "DIVYA SHREE R", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE086", "NAME": "DHANA SREE K", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE080", "NAME": "SHARVESH S", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCS016", "NAME": "DIVYESH", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS034", "NAME": "ASHWIN RAJ S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS044", "NAME": "JEEVIN B S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS064", "NAME": "AVYUKT AAGNEY", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS065", "NAME": "MATHIYOLI S S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS085", "NAME": "NAVEEN S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS097", "NAME": "SRIVARSHINI R T", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS118", "NAME": "THARUN P", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS124", "NAME": "MICHAEL ERNEST M", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS144", "NAME": "PRASANTH S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS152", "NAME": "ANUSUYA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS155", "NAME": "SHIVABALAKRISHNAN D", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS170", "NAME": "MITHUN VIGNESH T", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS178", "NAME": "VINOTHA N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS180", "NAME": "SIDDHARTH K", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS202", "NAME": "OVIYA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS209", "NAME": "JAGADEESWARAN R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS213", "NAME": "BHARATH.S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS218", "NAME": "NEYA VENKATRAJ", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS222", "NAME": "MITHILESH JH", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS248", "NAME": "KISHORE N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS251", "NAME": "MUHAMMAD AQHEEL. A", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS255", "NAME": "INDHUMATHI B", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS258", "NAME": "MRITHINI DEVI R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS262", "NAME": "SANJANA SREE R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS264", "NAME": "SRIPATHY.S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS278", "NAME": "VIJAY REWANTH V", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS304", "NAME": "SIVABALAJI S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS351", "NAME": "AARYAN FRANCIS RUBAN FRANCIS", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS357", "NAME": "DEETSHIDHA R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS367", "NAME": "S S SHRINITHA", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS378", "NAME": "VIKASHNI P", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS384", "NAME": "ATCHAYA KARUNA S N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS401", "NAME": "MAHIMA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS405", "NAME": "HARIHARASUDHAN K", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BEC007", "NAME": "SARVESH V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC008", "NAME": "RITHIKA S", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC024", "NAME": "ASVATHRAAM K R", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC050", "NAME": "KAAVYA SHREE VENKATESH RADHIKA", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC051", "NAME": "SANJAY MEDA PRAVEEN KUMAR", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC052", "NAME": "NIKHIL REJIS", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC061", "NAME": "AISHWARRYA VARTHINI NK", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC065", "NAME": "HARISH V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC077", "NAME": "AKSHITHA J", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC083", "NAME": "VIDHYASHREE R", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC084", "NAME": "BHAVAN RITHISH AM", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC135", "NAME": "HARSINI PRIYA V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC150", "NAME": "R RONALDRUBAN", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC151", "NAME": "PADMA VINITHA V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC170", "NAME": "RAZEEN  AHAMED.S", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC175", "NAME": "ARUDHRA D", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC176", "NAME": "VISHAHAN VEERA SENTHIL NATHAN", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC191", "NAME": "DEEPSHARAN B", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC198", "NAME": "SHALIQ HASAN A", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC203", "NAME": "RIYAS U", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEI002", "NAME": "DEEPIKA A", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI005", "NAME": "REKA CV", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI008", "NAME": "M HASSAN MAGUDOOM", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI036", "NAME": "R PRENESH KUMAR", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI054", "NAME": "LAKSHITHA S", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BIT004", "NAME": "RAYYAN MUHAMMAD AMANULLA", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT008", "NAME": "YOGESH P", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT056", "NAME": "KISHOR M", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT064", "NAME": "SAMIKSHA S R", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT070", "NAME": "VARUNAVI.B", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT077", "NAME": "SHIBI M", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT092", "NAME": "ASHMITHA THANGAM T", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT095", "NAME": "BHARATHI .S", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT102", "NAME": "SOUNDARYA S P", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BMC015", "NAME": "A.HASHIM ABDUL HALEEM", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC016", "NAME": "RS SANJITH PRATHAN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC019", "NAME": "SANJAYVISAGAN AP", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC021", "NAME": "T A KANIYAMUDHAN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC025", "NAME": "NITHISHVAR M", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC037", "NAME": "RAGAVAN D", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC044", "NAME": "MARCUS HARRISON RAJNISH SELVIN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC047", "NAME": "SRI BHAGAVAT S", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BME012", "NAME": "GLADSON ROCH J", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME024", "NAME": "KARSHAN B R", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME025", "NAME": "SYED HASFAN A", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME035", "NAME": "PRANIT SURESH KUMAR", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME041", "NAME": "INDRESH N", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME060", "NAME": "MAHIZHAN", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME067", "NAME": "SARVESH KUMAR S S", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME090", "NAME": "MADHUCHANDRAN", "DEPARTMENT": "MECH" }];
+        // Master Student Data (Default fallback)
+        let students = [{ "ROLL.NO": "26BAE001", "NAME": "GEETHAPRIYA R", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE008", "NAME": "BHREGIN G", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE009", "NAME": "ABARNA K", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE033", "NAME": "VIVIAN JOHN V", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE049", "NAME": "SREE DHARSHINI R A", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAE053", "NAME": "DEEPAK S", "DEPARTMENT": "AE" }, { "ROLL.NO": "26BAD035", "NAME": "NITHIGHA S N", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD050", "NAME": "BHUVADARSHAN S", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD062", "NAME": "TANUSHIYA M", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD064", "NAME": "AMRITH N B", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAD113", "NAME": "KAVISH SEEMA", "DEPARTMENT": "AI&DS" }, { "ROLL.NO": "26BAU003", "NAME": "SURYA T", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BAU010", "NAME": "HRIDHAY VIVEKANANDAN", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BAU022", "NAME": "KATHIR P", "DEPARTMENT": "AU" }, { "ROLL.NO": "26BBT005", "NAME": "DENNIS RIYAN A", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT016", "NAME": "SAHANA S.B", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT025", "NAME": "ROSHINI K", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT026", "NAME": "RAEYA FRANK", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT028", "NAME": "VAIBHAVI P", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT038", "NAME": "SINDURA NAGABOOSHAN VIDHYA", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BBT051", "NAME": "ANANYA S", "DEPARTMENT": "BT" }, { "ROLL.NO": "26BCE020", "NAME": "YAZHINI G", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE033", "NAME": "DIVYA SHREE R", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE086", "NAME": "DHANA SREE K", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCE080", "NAME": "SHARVESH S", "DEPARTMENT": "CE" }, { "ROLL.NO": "26BCS016", "NAME": "DIVYESH", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS034", "NAME": "ASHWIN RAJ S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS044", "NAME": "JEEVIN B S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS064", "NAME": "AVYUKT AAGNEY", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS065", "NAME": "MATHIYOLI S S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS085", "NAME": "NAVEEN S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS097", "NAME": "SRIVARSHINI R T", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS118", "NAME": "THARUN P", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS124", "NAME": "MICHAEL ERNEST M", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS144", "NAME": "PRASANTH S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS152", "NAME": "ANUSUYA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS155", "NAME": "SHIVABALAKRISHNAN D", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS170", "NAME": "MITHUN VIGNESH T", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS178", "NAME": "VINOTHA N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS180", "NAME": "SIDDHARTH K", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS202", "NAME": "OVIYA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS209", "NAME": "JAGADEESWARAN R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS213", "NAME": "BHARATH.S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS218", "NAME": "NEYA VENKATRAJ", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS222", "NAME": "MITHILESH JH", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS248", "NAME": "KISHORE N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS251", "NAME": "MUHAMMAD AQHEEL. A", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS255", "NAME": "INDHUMATHI B", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS258", "NAME": "MRITHINI DEVI R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS262", "NAME": "SANJANA SREE R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS264", "NAME": "SRIPATHY.S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS278", "NAME": "VIJAY REWANTH V", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS304", "NAME": "SIVABALAJI S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS351", "NAME": "AARYAN FRANCIS RUBAN FRANCIS", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS357", "NAME": "DEETSHIDHA R", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS367", "NAME": "S S SHRINITHA", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS378", "NAME": "VIKASHNI P", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS384", "NAME": "ATCHAYA KARUNA S N", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS401", "NAME": "MAHIMA S", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BCS405", "NAME": "HARIHARASUDHAN K", "DEPARTMENT": "CSE" }, { "ROLL.NO": "26BEC007", "NAME": "SARVESH V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC008", "NAME": "RITHIKA S", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC024", "NAME": "ASVATHRAAM K R", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC050", "NAME": "KAAVYA SHREE VENKATESH RADHIKA", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC051", "NAME": "SANJAY MEDA PRAVEEN KUMAR", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC052", "NAME": "NIKHIL REJIS", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC061", "NAME": "AISHWARRYA VARTHINI NK", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC065", "NAME": "HARISH V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC077", "NAME": "AKSHITHA J", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC083", "NAME": "VIDHYASHREE R", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC084", "NAME": "BHAVAN RITHISH AM", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC135", "NAME": "HARSINI PRIYA V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC150", "NAME": "R RONALDRUBAN", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC151", "NAME": "PADMA VINITHA V", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC170", "NAME": "RAZEEN  AHAMED.S", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC175", "NAME": "ARUDHRA D", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC176", "NAME": "VISHAHAN VEERA SENTHIL NATHAN", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC191", "NAME": "DEEPSHARAN B", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC198", "NAME": "SHALIQ HASAN A", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEC203", "NAME": "RIYAS U", "DEPARTMENT": "ECE" }, { "ROLL.NO": "26BEI002", "NAME": "DEEPIKA A", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI005", "NAME": "REKA CV", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI008", "NAME": "M HASSAN MAGUDOOM", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI036", "NAME": "R PRENESH KUMAR", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BEI054", "NAME": "LAKSHITHA S", "DEPARTMENT": "EIE" }, { "ROLL.NO": "26BIT004", "NAME": "RAYYAN MUHAMMAD AMANULLA", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT008", "NAME": "YOGESH P", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT056", "NAME": "KISHOR M", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT064", "NAME": "SAMIKSHA S R", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT070", "NAME": "VARUNAVI.B", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT077", "NAME": "SHIBI M", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT092", "NAME": "ASHMITHA THANGAM T", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT095", "NAME": "BHARATHI .S", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BIT102", "NAME": "SOUNDARYA S P", "DEPARTMENT": "IT" }, { "ROLL.NO": "26BMC015", "NAME": "A.HASHIM ABDUL HALEEM", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC016", "NAME": "RS SANJITH PRATHAN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC019", "NAME": "SANJAYVISAGAN AP", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC021", "NAME": "T A KANIYAMUDHAN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC025", "NAME": "NITHISHVAR M", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC037", "NAME": "RAGAVAN D", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC044", "NAME": "MARCUS HARRISON RAJNISH SELVIN", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BMC047", "NAME": "SRI BHAGAVAT S", "DEPARTMENT": "MCE" }, { "ROLL.NO": "26BME012", "NAME": "GLADSON ROCH J", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME024", "NAME": "KARSHAN B R", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME025", "NAME": "SYED HASFAN A", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME035", "NAME": "PRANIT SURESH KUMAR", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME041", "NAME": "INDRESH N", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME060", "NAME": "MAHIZHAN", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME067", "NAME": "SARVESH KUMAR S S", "DEPARTMENT": "MECH" }, { "ROLL.NO": "26BME090", "NAME": "MADHUCHANDRAN", "DEPARTMENT": "MECH" }];
 
         // Timetable mapping: Day -> Period -> Array of branches
         // 'ALL' means all branches
@@ -767,7 +878,7 @@
         // 'KSI' maps to CSE, IT, AI&DS
         // 'ME' maps to MECH
         // 'AUE' maps to AU
-        const timetable = {
+        let timetable = {
             'Monday': {
                 '1': ['BT', 'EIE'],
                 '2': ['NONE'],
@@ -825,9 +936,9 @@
             toast.className = `toast ${type}`;
             const icon = type === 'success' ? '✓' : '✕';
             toast.innerHTML = `<span style="font-size: 1.1rem; color: ${type === 'success' ? 'var(--success-dot)' : 'var(--danger-dot)'};">${icon}</span> <span style="font-weight: 500;">${message}</span>`;
-            
+
             container.appendChild(toast);
-            
+
             setTimeout(() => toast.classList.add('show'), 10);
             setTimeout(() => {
                 toast.classList.remove('show');
@@ -850,7 +961,7 @@
         function loadFromLocalStorage() {
             const saved = localStorage.getItem(getStorageKey());
             if (saved) {
-                try { return JSON.parse(saved); } catch(e) {}
+                try { return JSON.parse(saved); } catch (e) { }
             }
             return null;
         }
@@ -876,7 +987,7 @@
         }
 
         function resetSession() {
-            if(!confirm("Are you sure you want to reset all markings to PRESENT?")) return;
+            if (!confirm("Are you sure you want to reset all markings to PRESENT?")) return;
             localStorage.removeItem(getStorageKey());
             renderStudents();
         }
@@ -888,7 +999,7 @@
         const day = String(today.getDate()).padStart(2, '0');
         const todayStrLocal = `${year}-${month}-${day}`;
         document.getElementById('date-select').value = todayStrLocal;
-        
+
         function updateDateHeader(dateObj) {
             document.getElementById('current-date').innerText = dateObj.toLocaleDateString('en-GB', {
                 weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
@@ -958,35 +1069,64 @@
                 return;
             }
 
-            // Verify Passkey (React@PBL or hash match)
-            const encoder = new TextEncoder();
-            const data = encoder.encode(passkeyVal);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-
-            const isPasskeyValid = (passkeyVal === 'React@PBL' || hashHex === VALID_PIN_HASH);
+            // Verify Passkey
+            let isPasskeyValid = false;
+            
+            try {
+                if (window.crypto && window.crypto.subtle) {
+                    const encoder = new TextEncoder();
+                    const data = encoder.encode(passkeyVal);
+                    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                    const hashArray = Array.from(new Uint8Array(hashBuffer));
+                    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+                    isPasskeyValid = (hashHex === VALID_PIN_HASH);
+                } else if (APPS_SCRIPT_URL === '/api/pbl-attendance') {
+                    // Fallback for non-HTTPS (e.g. local IP network) -> verify via backend
+                    const url = `${APPS_SCRIPT_URL}?action=getConfig&email=${encodeURIComponent(cleanEmail)}&pin=${encodeURIComponent(passkeyVal)}`;
+                    const response = await fetch(url);
+                    isPasskeyValid = response.ok;
+                } else {
+                    // Unsafe fallback if no crypto and no local backend
+                    isPasskeyValid = passkeyVal === 'React@PBL';
+                }
+            } catch (e) {
+                console.error("Auth check error:", e);
+                errEl.innerText = 'Error verifying credentials. Please try again.';
+                errEl.style.display = 'block';
+                return;
+            }
 
             if (!isPasskeyValid) {
-                errEl.innerText = 'Incorrect passkey. Please try again.';
+                errEl.innerText = 'Incorrect email or passkey. Please try again.';
                 errEl.style.display = 'block';
                 return;
             }
 
             currentUserEmail = cleanEmail;
-            currentPin = 'React@PBL';
+            currentPin = passkeyVal;
             sessionStorage.setItem('pbl_user_email', currentUserEmail);
+            sessionStorage.setItem('pbl_user_passkey', passkeyVal);
 
             const emailDisplay = document.getElementById('current-user-email');
             if (emailDisplay) emailDisplay.innerText = currentUserEmail;
             document.getElementById('login-overlay').style.display = 'none';
             document.getElementById('dashboard').style.display = 'block';
+            
+            const superAdmins = ['brathikan@kct.ac.in', 'krisnan.k.react@kct.ac.in', 'suganya.r.react@kct.ac.in'];
+            if (superAdmins.includes(currentUserEmail)) {
+                const btn = document.getElementById('tab-btn-manage');
+                if(btn) btn.style.display = 'flex';
+            }
+
+            fetchDynamicConfig();
             renderStudents(); // Initial render
         }
 
         function logout() {
             sessionStorage.removeItem('pbl_user_email');
+            sessionStorage.removeItem('pbl_user_passkey');
             currentUserEmail = '';
+            currentPin = '';
             document.getElementById('dashboard').style.display = 'none';
             document.getElementById('login-overlay').style.display = 'flex';
             document.getElementById('email-input').value = '';
@@ -997,14 +1137,48 @@
 
         function checkExistingSession() {
             const savedEmail = sessionStorage.getItem('pbl_user_email');
+            const savedPasskey = sessionStorage.getItem('pbl_user_passkey') || '';
             if (savedEmail && (ALLOWED_EMAILS.includes(savedEmail.toLowerCase()) || savedEmail === 'react@kct.ac.in')) {
                 currentUserEmail = savedEmail.toLowerCase();
-                currentPin = 'React@PBL';
+                currentPin = savedPasskey;
                 const emailDisplay = document.getElementById('current-user-email');
                 if (emailDisplay) emailDisplay.innerText = currentUserEmail;
                 document.getElementById('login-overlay').style.display = 'none';
                 document.getElementById('dashboard').style.display = 'block';
+                
+                const superAdmins = ['brathikan@kct.ac.in', 'krisnan.k.react@kct.ac.in', 'suganya.r.react@kct.ac.in'];
+                if (superAdmins.includes(currentUserEmail)) {
+                    const btn = document.getElementById('tab-btn-manage');
+                    if(btn) btn.style.display = 'flex';
+                }
+
+                fetchDynamicConfig();
                 renderStudents();
+            }
+        }
+
+        async function fetchDynamicConfig() {
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) return;
+            try {
+                const url = `${APPS_SCRIPT_URL}?action=getConfig&email=${encodeURIComponent(currentUserEmail)}&pin=${encodeURIComponent(currentPin)}`;
+                const response = await fetch(url);
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data && data.status === 'success') {
+                        let updated = false;
+                        if (Array.isArray(data.students) && data.students.length > 0) {
+                            students = data.students;
+                            updated = true;
+                        }
+                        if (data.timetable && typeof data.timetable === 'object' && Object.keys(data.timetable).length > 0) {
+                            timetable = data.timetable;
+                            updated = true;
+                        }
+                        if (updated) renderStudents(true);
+                    }
+                }
+            } catch (e) {
+                console.log("Could not load dynamic config from Google Sheet, using built-in defaults:", e);
             }
         }
 
@@ -1015,7 +1189,7 @@
             const tbody = document.getElementById('students-body');
 
             tbody.innerHTML = '';
-            
+
             if (clearState) {
                 currentAttendanceState = {};
                 filteredStudents = [];
@@ -1065,12 +1239,12 @@
 
             filteredStudents.forEach(student => {
                 const rollNo = student["ROLL.NO"];
-                
+
                 if (clearState) {
                     // Initialize state from local storage or default to PRESENT
                     currentAttendanceState[rollNo] = (savedState && savedState[rollNo]) ? savedState[rollNo] : 'PRESENT';
                 }
-                
+
                 const status = currentAttendanceState[rollNo];
 
                 const tr = document.createElement('tr');
@@ -1087,7 +1261,7 @@
                 `;
                 tbody.appendChild(tr);
             });
-            
+
             updateStats();
         }
 
@@ -1098,7 +1272,7 @@
             const buttons = btn.parentElement.querySelectorAll('.toggle-btn');
             buttons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            
+
             saveToLocalStorage();
             updateStats();
         }
@@ -1153,7 +1327,6 @@
 
             fetch(APPS_SCRIPT_URL, {
                 method: 'POST',
-                mode: 'no-cors', // Using no-cors because Apps Script doesn't return regular CORS headers easily, it handles it via JSONP or returns opaque. 
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -1189,7 +1362,7 @@
                 // Fetch data from Google Apps Script, including the PIN and faculty email in the URL parameters
                 const response = await fetch(`${APPS_SCRIPT_URL}?pin=${encodeURIComponent(currentPin)}&email=${encodeURIComponent(currentUserEmail)}`);
                 const data = await response.json();
-                
+
                 if (!data || data.length <= 1) {
                     showToast("No attendance data found to export.", "error");
                     overlay.style.display = 'none';
@@ -1197,10 +1370,14 @@
                     return;
                 }
 
-                // data is a 2D array: [ ["Timestamp", "Date", "Day", "Period", "Cluster", "Roll Number", "Name", "Department", "Status"], ... ]
+                const headerRow = data[0] || [];
+                const headers = headerRow.map(h => String(h || '').trim().toLowerCase());
+                const rollIdx = headers.indexOf('roll number') !== -1 ? headers.indexOf('roll number') : (headerRow.length === 9 ? 4 : 5);
+                const statusIdx = headers.indexOf('status') !== -1 ? headers.indexOf('status') : (headerRow.length === 9 ? 7 : 8);
+
                 const records = data.slice(1);
-                const studentStats = {}; 
-                
+                const studentStats = {};
+
                 // Initialize all known students
                 students.forEach(s => {
                     studentStats[s["ROLL.NO"]] = {
@@ -1213,11 +1390,11 @@
 
                 // Aggregate
                 records.forEach(row => {
-                    const rollNo = row[5];
-                    const status = row[8];
-                    
+                    const rollNo = row[rollIdx];
+                    const status = row[statusIdx];
+
                     if (!studentStats[rollNo]) return; // ignore unknown
-                    
+
                     studentStats[rollNo].total++;
                     if (status === 'PRESENT') {
                         studentStats[rollNo].present++;
@@ -1227,7 +1404,7 @@
                 // Build Excel
                 const workbook = new ExcelJS.Workbook();
                 const sheet = workbook.addWorksheet('Attendance Report');
-                
+
                 sheet.columns = [
                     { header: 'Roll Number', key: 'rollNo', width: 15 },
                     { header: 'Name', key: 'name', width: 30 },
@@ -1242,10 +1419,10 @@
                 Object.keys(studentStats).forEach(rollNo => {
                     const stats = studentStats[rollNo];
                     if (stats.total === 0) return;
-                    
+
                     const percentage = (stats.present / stats.total) * 100;
                     const roundedPercent = Math.round(percentage * 10) / 10;
-                    
+
                     const row = sheet.addRow({
                         rollNo: rollNo,
                         name: stats.name,
@@ -1273,13 +1450,13 @@
 
                 const buffer = await workbook.xlsx.writeBuffer();
                 const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-                
+
                 // Trigger Download
                 const link = document.createElement('a');
                 link.href = URL.createObjectURL(blob);
                 link.download = 'Attendance_Report_' + new Date().toISOString().split('T')[0] + '.xlsx';
                 link.click();
-                
+
                 showToast("Report exported successfully!", "success");
             } catch (error) {
                 console.error("Export failed:", error);
@@ -1300,23 +1477,32 @@
         let sortAsc = true; // Ascending so defaulters (<75%) appear first by default
 
         function switchDashboardTab(tab) {
-            const markerTabBtn = document.getElementById('tab-btn-marker');
-            const analyticsTabBtn = document.getElementById('tab-btn-analytics');
             const markerView = document.getElementById('view-marker');
             const analyticsView = document.getElementById('view-analytics');
+            const manageView = document.getElementById('view-manage');
+            const markerTabBtn = document.getElementById('tab-btn-marker');
+            const analyticsTabBtn = document.getElementById('tab-btn-analytics');
+            const manageTabBtn = document.getElementById('tab-btn-manage');
+
+            markerTabBtn.classList.remove('active');
+            analyticsTabBtn.classList.remove('active');
+            if(manageTabBtn) manageTabBtn.classList.remove('active');
+            
+            markerView.style.display = 'none';
+            analyticsView.style.display = 'none';
+            if(manageView) manageView.style.display = 'none';
 
             if (tab === 'marker') {
                 markerTabBtn.classList.add('active');
-                analyticsTabBtn.classList.remove('active');
                 markerView.style.display = 'block';
-                analyticsView.style.display = 'none';
             } else if (tab === 'analytics') {
                 analyticsTabBtn.classList.add('active');
-                markerTabBtn.classList.remove('active');
-                markerView.style.display = 'none';
                 analyticsView.style.display = 'block';
-
                 loadMonthlyAnalytics();
+            } else if (tab === 'manage') {
+                if(manageTabBtn) manageTabBtn.classList.add('active');
+                if(manageView) manageView.style.display = 'block';
+                loadMonthlyAnalytics(false).then(renderManageRecords);
             }
         }
 
@@ -1411,7 +1597,7 @@
             const sortedYMs = Array.from(ymSet).sort().reverse();
 
             selectEl.innerHTML = '';
-            
+
             // Add All Time option
             const allOpt = document.createElement('option');
             allOpt.value = 'ALL';
@@ -1444,20 +1630,28 @@
         function computeMonthlyStats() {
             const selectEl = document.getElementById('analytics-month-select');
             const selectedMonth = selectEl ? selectEl.value : 'ALL';
+            const headerRow = (allAttendanceLogs && allAttendanceLogs.length > 0) ? allAttendanceLogs[0] : [];
+            const headers = headerRow.map(h => String(h || '').trim().toLowerCase());
+
+            const dateIdx = headers.indexOf('date') !== -1 ? headers.indexOf('date') : (headerRow.length === 9 ? 0 : 1);
+            const periodIdx = headers.indexOf('period') !== -1 ? headers.indexOf('period') : (headerRow.length === 9 ? 2 : 3);
+            const rollIdx = headers.indexOf('roll number') !== -1 ? headers.indexOf('roll number') : (headerRow.length === 9 ? 4 : 5);
+            const statusIdx = headers.indexOf('status') !== -1 ? headers.indexOf('status') : (headerRow.length === 9 ? 7 : 8);
+
             const rows = (allAttendanceLogs && allAttendanceLogs.length > 1) ? allAttendanceLogs.slice(1) : [];
 
             // Filter rows matching selected month
             const matchedRows = rows.filter(r => {
                 if (selectedMonth === 'ALL') return true;
-                const ym = parseYearMonth(r[1]) || parseYearMonth(r[0]);
+                const ym = parseYearMonth(r[dateIdx]) || parseYearMonth(r[0]);
                 return ym === selectedMonth;
             });
 
             // Count unique sessions (Date + Period)
             const sessionSet = new Set();
             matchedRows.forEach(r => {
-                const dateKey = r[1] || '';
-                const periodKey = r[3] || '';
+                const dateKey = r[dateIdx] || '';
+                const periodKey = r[periodIdx] || '';
                 sessionSet.add(`${dateKey}_P${periodKey}`);
             });
             const sessionCount = sessionSet.size;
@@ -1476,8 +1670,8 @@
             });
 
             matchedRows.forEach(r => {
-                const rollNo = r[5];
-                const status = (r[8] || '').trim().toUpperCase();
+                const rollNo = r[rollIdx];
+                const status = (r[statusIdx] || '').trim().toUpperCase();
                 if (statsMap[rollNo]) {
                     statsMap[rollNo].total++;
                     if (status === 'PRESENT') {
@@ -1736,6 +1930,136 @@
 
         // Initialize session check
         checkExistingSession();
+
+        function renderManageRecords() {
+            const tbody = document.getElementById('manage-records-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            
+            const searchInput = document.getElementById('manage-search-input');
+            const searchQ = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+            const rows = (allAttendanceLogs && allAttendanceLogs.length > 1) ? allAttendanceLogs.slice(1) : [];
+            const headerRow = (allAttendanceLogs && allAttendanceLogs.length > 0) ? allAttendanceLogs[0] : [];
+            const headers = headerRow.map(h => String(h || '').trim().toLowerCase());
+            
+            const dateIdx = headers.indexOf('date') !== -1 ? headers.indexOf('date') : (headerRow.length === 9 ? 0 : 1);
+            const periodIdx = headers.indexOf('period') !== -1 ? headers.indexOf('period') : (headerRow.length === 9 ? 2 : 3);
+            const rollIdx = headers.indexOf('roll number') !== -1 ? headers.indexOf('roll number') : (headerRow.length === 9 ? 4 : 5);
+            const nameIdx = headers.indexOf('name') !== -1 ? headers.indexOf('name') : (headerRow.length === 9 ? 5 : 6);
+            const statusIdx = headers.indexOf('status') !== -1 ? headers.indexOf('status') : (headerRow.length === 9 ? 7 : 8);
+
+            const sortedRows = [...rows].reverse();
+            let count = 0;
+
+            sortedRows.forEach(r => {
+                const dateVal = r[dateIdx] || '';
+                const periodVal = r[periodIdx] || '';
+                const rollVal = r[rollIdx] || '';
+                const nameVal = r[nameIdx] || '';
+                const statusVal = r[statusIdx] || '';
+
+                if (searchQ) {
+                    if (!dateVal.toLowerCase().includes(searchQ) && 
+                        !rollVal.toLowerCase().includes(searchQ) && 
+                        !nameVal.toLowerCase().includes(searchQ)) {
+                        return;
+                    }
+                }
+
+                if (count > 200) return;
+                count++;
+
+                const tr = document.createElement('tr');
+                const badgeColor = statusVal.toUpperCase() === 'PRESENT' ? 'color: #166534; background: #dcfce7;' : (statusVal.toUpperCase() === 'ABSENT' ? 'color: #991b1b; background: #fee2e2;' : 'color: #854d0e; background: #fef08a;');
+                tr.innerHTML = `
+                    <td style="font-family: var(--font-mono); font-size: 0.85rem;">${dateVal}</td>
+                    <td style="text-align:center; font-weight:600;">${periodVal}</td>
+                    <td style="font-family: var(--font-mono); font-weight: 500;">${rollVal}</td>
+                    <td style="font-size: 0.85rem;">${nameVal}</td>
+                    <td><span style="${badgeColor} padding:2px 6px; border-radius:4px; font-size:0.75rem; font-weight:600;">${statusVal}</span></td>
+                    <td>
+                        <div style="display: flex; gap: 4px; align-items: center;">
+                            <select onchange="updateRecordStatus('${dateVal}', '${periodVal}', '${rollVal}', this.value); this.value='';" style="padding: 3px; font-size:0.75rem; border:1px solid #d1d5db; border-radius:4px; background: white;">
+                                <option value="">Edit Status</option>
+                                <option value="Present">Set Present</option>
+                                <option value="Absent">Set Absent</option>
+                                <option value="On-Duty">Set OD</option>
+                            </select>
+                            <button onclick="deleteRecord('${dateVal}', '${periodVal}', '${rollVal}')" style="background:#ef4444; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer; font-size:0.75rem; transition: background 0.2s;" onmouseover="this.style.background='#dc2626'" onmouseout="this.style.background='#ef4444'">Delete</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            if (count === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#6b7280; padding: 20px;">No records found.</td></tr>';
+            }
+        }
+
+        async function updateRecordStatus(date, period, rollNo, newStatus) {
+            if (!newStatus) return;
+            if (!confirm('Are you sure you want to change ' + rollNo + '\\\'s status to ' + newStatus + ' on ' + date + ' (Period ' + period + ')?')) return;
+            
+            try {
+                const overlay = document.getElementById('loading-overlay');
+                overlay.querySelector('h3').innerText = 'Updating Record...';
+                overlay.style.display = 'flex';
+
+                const response = await fetch(APPS_SCRIPT_URL + '/record?pin=' + encodeURIComponent(currentPin) + '&email=' + encodeURIComponent(currentUserEmail), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date: convertToDBDate(date), period, rollNo, newStatus })
+                });
+                const res = await response.json();
+                if (res.status === 'success') {
+                    showToast('Record updated successfully', 'success');
+                    await loadMonthlyAnalytics(true);
+                    renderManageRecords();
+                } else {
+                    showToast('Error: ' + res.message, 'error');
+                }
+            } catch (e) {
+                showToast('Failed to update record', 'error');
+            } finally {
+                document.getElementById('loading-overlay').style.display = 'none';
+            }
+        }
+
+        async function deleteRecord(date, period, rollNo) {
+            if (!confirm('Are you sure you want to completely delete ' + rollNo + '\\\'s attendance on ' + date + ' (Period ' + period + ')?')) return;
+            
+            try {
+                const overlay = document.getElementById('loading-overlay');
+                overlay.querySelector('h3').innerText = 'Deleting Record...';
+                overlay.style.display = 'flex';
+
+                const response = await fetch(APPS_SCRIPT_URL + '/record?pin=' + encodeURIComponent(currentPin) + '&email=' + encodeURIComponent(currentUserEmail), {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ date: convertToDBDate(date), period, rollNo })
+                });
+                const res = await response.json();
+                if (res.status === 'success') {
+                    showToast('Record deleted successfully', 'success');
+                    await loadMonthlyAnalytics(true);
+                    renderManageRecords();
+                } else {
+                    showToast('Error: ' + res.message, 'error');
+                }
+            } catch (e) {
+                showToast('Failed to delete record', 'error');
+            } finally {
+                document.getElementById('loading-overlay').style.display = 'none';
+            }
+        }
+
+        function convertToDBDate(ddmmyyyy) {
+            if (!ddmmyyyy) return '';
+            const p = ddmmyyyy.split('-');
+            if (p.length === 3) return p[2] + '-' + p[1] + '-' + p[0];
+            return ddmmyyyy;
+        }
     </script>
 </body>
 

@@ -15,6 +15,7 @@ import { registerOdRoutes } from './odRoutes.js';
 import { registerRiskmRoutes } from './riskmRoutes.js';
 import { registerProgrammesRoutes } from './programmesRoutes.js';
 import { registerProjectsRoutes } from './projectsRoutes.js';
+import pblAttendanceRoutes from './pblAttendanceRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -862,6 +863,8 @@ registerOdRoutes(app, pool);
 registerRiskmRoutes(app, pool);
 registerProgrammesRoutes(app, pool);
 registerProjectsRoutes(app, pool);
+
+app.use('/api/pbl-attendance', pblAttendanceRoutes);
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
