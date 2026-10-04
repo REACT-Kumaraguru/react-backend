@@ -852,19 +852,8 @@
 
     <script>
         // Configuration
-        const ALLOWED_EMAILS = [
-            'brathikan@kct.ac.in',
-            'krisnan.k.react@kct.ac.in',
-            'krishnan.k.react@kct.ac.in',
-            'suganya.r.react@kct.ac.in',
-            'mohanraj.sg.sci@kct.ac.in',
-            'mahalakshmi.r.sci@kct.ac.in',
-            'rathina.k.sci@kct.ac.in',
-            'anitha.n.sci@kct.ac.in',
-            'react@kct.ac.in',
-            'deekshetha.25it@kct.ac.in'
-        ];
-        const VALID_PIN_HASH = '601b61a2a2577df94965ebe458075b3eeac399dcf7a154f38f6f8eebe2401fcf'; // SHA-256 Hash of Passkey
+
+
         let currentPin = '';
         let currentUserEmail = '';
         const APPS_SCRIPT_URL = '/api/pbl-attendance';
@@ -1061,33 +1050,22 @@
             }
 
             const cleanEmail = emailVal.toLowerCase();
-            const isAllowedEmail = ALLOWED_EMAILS.includes(cleanEmail);
-
-            if (!isAllowedEmail) {
-                errEl.innerText = 'Access Denied: ' + emailVal + ' is not authorized to access PBL Attendance.';
-                errEl.style.display = 'block';
-                return;
-            }
 
             // Verify Passkey
             let isPasskeyValid = false;
             
             try {
-                if (window.crypto && window.crypto.subtle) {
-                    const encoder = new TextEncoder();
-                    const data = encoder.encode(passkeyVal);
-                    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-                    const hashArray = Array.from(new Uint8Array(hashBuffer));
-                    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-                    isPasskeyValid = (hashHex === VALID_PIN_HASH);
-                } else if (APPS_SCRIPT_URL === '/api/pbl-attendance') {
-                    // Fallback for non-HTTPS (e.g. local IP network) -> verify via backend
-                    const url = `${APPS_SCRIPT_URL}?action=getConfig&email=${encodeURIComponent(cleanEmail)}&pin=${encodeURIComponent(passkeyVal)}`;
-                    const response = await fetch(url);
-                    isPasskeyValid = response.ok;
-                } else {
-                    // Unsafe fallback if no crypto and no local backend
-                    isPasskeyValid = passkeyVal === 'React@PBL';
+                // Always verify via backend to prevent exposing the passkey on the frontend
+                const url = `${APPS_SCRIPT_URL}?action=getConfig&email=${encodeURIComponent(cleanEmail)}&pin=${encodeURIComponent(passkeyVal)}`;
+                const response = await fetch(url);
+                isPasskeyValid = response.ok;
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.isAdmin) {
+                        sessionStorage.setItem('pbl_user_is_admin', 'true');
+                    } else {
+                        sessionStorage.setItem('pbl_user_is_admin', 'false');
+                    }
                 }
             } catch (e) {
                 console.error("Auth check error:", e);
@@ -1112,8 +1090,8 @@
             document.getElementById('login-overlay').style.display = 'none';
             document.getElementById('dashboard').style.display = 'block';
             
-            const superAdmins = ['brathikan@kct.ac.in', 'krisnan.k.react@kct.ac.in', 'suganya.r.react@kct.ac.in'];
-            if (superAdmins.includes(currentUserEmail)) {
+            const isAdmin = sessionStorage.getItem('pbl_user_is_admin') === 'true';
+            if (isAdmin) {
                 const btn = document.getElementById('tab-btn-manage');
                 if(btn) btn.style.display = 'flex';
             }
@@ -1138,7 +1116,7 @@
         function checkExistingSession() {
             const savedEmail = sessionStorage.getItem('pbl_user_email');
             const savedPasskey = sessionStorage.getItem('pbl_user_passkey') || '';
-            if (savedEmail && (ALLOWED_EMAILS.includes(savedEmail.toLowerCase()) || savedEmail === 'react@kct.ac.in')) {
+            if (savedEmail) {
                 currentUserEmail = savedEmail.toLowerCase();
                 currentPin = savedPasskey;
                 const emailDisplay = document.getElementById('current-user-email');
@@ -1146,8 +1124,8 @@
                 document.getElementById('login-overlay').style.display = 'none';
                 document.getElementById('dashboard').style.display = 'block';
                 
-                const superAdmins = ['brathikan@kct.ac.in', 'krisnan.k.react@kct.ac.in', 'suganya.r.react@kct.ac.in'];
-                if (superAdmins.includes(currentUserEmail)) {
+                const isAdmin = sessionStorage.getItem('pbl_user_is_admin') === 'true';
+                if (isAdmin) {
                     const btn = document.getElementById('tab-btn-manage');
                     if(btn) btn.style.display = 'flex';
                 }
