@@ -65,6 +65,9 @@ function doPost(e) {
 
     const data = parseRequest_(e);
     validateRequiredFields_(data);
+    if (typeof data.email !== "string" || !/^[^\s@]+@(kct|kclas)\.ac\.in$/i.test(data.email.trim())) {
+      throw new Error("Please use a valid @kct.ac.in or @kclas.ac.in email address.");
+    }
     validateTeammates_(data.teammates);
 
     const sheet = getOrCreateSheet_();

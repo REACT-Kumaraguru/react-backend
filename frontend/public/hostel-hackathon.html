@@ -166,6 +166,8 @@
   }
   .panel h3{font-family:'Space Grotesk';font-weight:600;font-size:1.2rem;margin-bottom:12px}
   .panel p{color:var(--muted)}
+  .theme-panel{grid-column:1 / -1}
+  .theme-panel p + p{margin-top:16px}
   .panel .big{font-family:'Space Grotesk';font-weight:700;font-size:1.7rem;color:var(--ink);margin-bottom:4px}
   .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .tag{
@@ -261,6 +263,9 @@
   @media (max-width:640px){.teammate-row{grid-template-columns:1fr 1fr;gap:10px}.teammate-row .remove-btn{grid-column:2;justify-self:end}}
   .form-wrap .btn{margin-top:8px;width:auto}
   .form-note{font-size:.85rem;color:var(--muted);margin-top:16px}
+  .field-error,.form-error{color:#ff6b6b;font-size:.85rem;margin-top:8px}
+  #regForm [aria-invalid="true"]{border-color:#ff6b6b}
+  .form-error{margin-bottom:12px}
   .success{
     display:none;
     background:rgba(255,207,107,.08);
@@ -292,17 +297,17 @@
 <header class="hero">
   <span class="lamp" aria-hidden="true"></span>
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span>5 evenings · Kumaraguru campus hostels</span>
+    <span class="eyebrow"><span class="dot"></span>4 evenings · Kumaraguru campus hostels</span>
     <h1>Your best idea keeps you up at night. <span class="glow">Build it there.</span></h1>
-    <p class="subhead">A five-evening hackathon for hostel students. Team up, ideate, build, and show it off — every night after class, without missing a single one.</p>
+    <p class="subhead">A four-evening hackathon for hostel students. Team up, ideate, build, and show it off — every night after class, without missing a single one.</p>
     <div class="hero-actions">
       <a href="#join" class="btn">Express interest</a>
       <a href="#how" class="btn-ghost">See how it works</a>
     </div>
     <div class="hero-meta">
-      <div><div class="k">Sep 14–18</div><div class="l">Five consecutive evenings</div></div>
-      <div><div class="k">8:00–11:00 PM</div><div class="l">After college hours</div></div>
-      <div><div class="k">M-Gate</div><div class="l">Sessions &amp; final expo</div></div>
+      <div><div class="k">Oct 12–15</div><div class="l">Four consecutive evenings</div></div>
+      <div><div class="k">6:30 PM–11:00 PM</div><div class="l">After college hours</div></div>
+      <div><div class="k">M-Gate</div><div class="l">Sessions &amp; final presentation</div></div>
       <div><div class="k">Arts + Engineering</div><div class="l">Hostel residents only</div></div>
     </div>
   </div>
@@ -311,32 +316,27 @@
 <section id="how">
   <div class="wrap">
     <h2 class="sec-head">How it works</h2>
-    <p class="sec-intro">Five evenings, three phases. You go from a rough problem you care about to something you can stand behind and present.</p>
+    <p class="sec-intro">Four evenings, three phases. You go from a rough problem you care about to something you can stand behind and present.</p>
     <div class="days">
       <div class="day">
         <div class="num">01</div>
-        <div><div class="phase">Ideate</div><div class="date">Sun–Mon, Sep 14–15</div></div>
+        <div><div class="phase">Ideate</div><div class="date">Oct 12</div></div>
         <div class="desc">Form teams and pick a problem worth solving. Discuss, refine, and lock a clear problem statement and direction.</div>
       </div>
       <div class="day">
         <div class="num">02</div>
-        <div><div class="phase">Ideate</div><div class="date">Sun–Mon, Sep 14–15</div></div>
+        <div><div class="phase">Build</div><div class="date">Oct 13</div></div>
         <div class="desc">Pressure-test the idea. Decide what you'll actually build in two nights and split the work.</div>
       </div>
       <div class="day">
         <div class="num">03</div>
-        <div><div class="phase">Build</div><div class="date">Tue–Wed, Sep 16–17</div></div>
+        <div><div class="phase">Build</div><div class="date">Oct 14</div></div>
         <div class="desc">Make it real — a prototype, app, design, or research output, whatever fits your idea.</div>
       </div>
-      <div class="day">
-        <div class="num">04</div>
-        <div><div class="phase">Build</div><div class="date">Tue–Wed, Sep 16–17</div></div>
-        <div class="desc">Finish and polish. Get it working end to end and ready to demo.</div>
-      </div>
       <div class="day expo">
-        <div class="num">05</div>
-        <div><div class="phase">Present &amp; Expo</div><div class="date">Thu, Sep 18</div></div>
-        <div class="desc">Pitch to the judging panel, then show your project to the whole campus at the open expo.</div>
+        <div class="num">04</div>
+        <div><div class="phase">Present</div><div class="date">Oct 15</div></div>
+        <div class="desc">Pitch to the judging panel.</div>
       </div>
     </div>
   </div>
@@ -367,11 +367,11 @@
     <div class="grid2">
       <div class="panel">
         <h3>When</h3>
-        <p>September 14–18, every evening from 8:00 PM to 11:00 PM. No overlap with classes, labs, or daytime commitments.</p>
+        <p>October 12–15, four evenings from 6:30 PM to 11:00 PM. No overlap with classes, labs, or daytime commitments.</p>
       </div>
       <div class="panel">
         <h3>Where</h3>
-        <p>M-Gate — evening sessions through the week and the final-day public expo.</p>
+        <p>M-Gate — evening sessions and the final-day presentation to the judging panel.</p>
       </div>
       <div class="panel">
         <h3>What you build</h3>
@@ -380,6 +380,13 @@
       <div class="panel">
         <h3>Why the evenings</h3>
         <p>It respects your academic schedule and makes real use of hostel time — a low-pressure way to build initiative and collaboration.</p>
+      </div>
+      <div class="panel theme-panel">
+        <h3>Theme</h3>
+        <p class="big">Social Innovation for Impact</p>
+        <p>The Hostellers' Ideathon 2026 is centered around the theme of Social Innovation.</p>
+        <p>Participants are expected to identify and work on a real social problem that affects individuals, communities, or society at large. Teams should engage with the problem, understand its root causes, validate its relevance through observations or interactions with stakeholders, and develop an innovative solution that can create meaningful social impact.</p>
+        <p><em>"Identify a real social problem, validate its need, and design an impactful solution that can make a positive difference in society."</em></p>
       </div>
     </div>
   </div>
@@ -451,6 +458,7 @@
           <div class="field">
             <label for="email">Email <span class="req">*</span></label>
             <input id="email" type="email" placeholder="you@kct.ac.in" required>
+            <span class="hint">Use your @kct.ac.in or @kclas.ac.in email address.</span>
           </div>
         </div>
 
@@ -472,8 +480,9 @@
           <textarea id="idea" placeholder="One or two lines on what you'd like to build or a problem you care about. Optional — ideas can form on night one."></textarea>
         </div>
 
+        <p id="formError" class="form-error" role="alert" hidden></p>
         <button type="button" class="btn" onclick="submitForm()">Submit registration</button>
-        <p class="form-note">Fields marked <span style="color:var(--lamp)">*</span> are required. Submitting opens your email app with the details pre-filled — just hit send.</p>
+        <p class="form-note">Fields marked <span style="color:var(--lamp)">*</span> are required.</p>
       </div>
 
       <div class="success" id="successBox">
@@ -489,6 +498,52 @@
   var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyvS8tKlY3MCAJEcx_u5gLXu6kW5c-bwRfIMUKwlNresPcUiyrnIs-pUlkqHhzbCNlzKw/exec";
   var MIN_TEAMMATES = 2;
   var MAX_TEAMMATES = 4;
+
+  function showFormError(message){
+    var error=document.getElementById("formError");
+    error.textContent=message;
+    error.hidden=!message;
+  }
+
+  function clearFieldError(input){
+    var errorId=input.getAttribute("data-error-id");
+    if(!errorId){return;}
+    var error=document.getElementById(errorId);
+    if(error){error.remove();}
+    var descriptions=(input.getAttribute("aria-describedby")||"").split(" ").filter(function(id){return id&&id!==errorId;});
+    if(descriptions.length){input.setAttribute("aria-describedby",descriptions.join(" "));}
+    else{input.removeAttribute("aria-describedby");}
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("data-error-id");
+  }
+
+  var fieldErrorCount=0;
+  function showFieldError(input,message){
+    clearFieldError(input);
+    var error=document.createElement("p");
+    error.id="fieldError"+(++fieldErrorCount);
+    error.className="field-error";
+    error.textContent=message;
+    if(input.closest(".teammate-row")){input.parentNode.appendChild(error);}
+    else{input.insertAdjacentElement("afterend",error);}
+    input.setAttribute("aria-invalid","true");
+    input.setAttribute("data-error-id",error.id);
+    input.setAttribute("aria-describedby",((input.getAttribute("aria-describedby")||"")+" "+error.id).trim());
+  }
+
+  function clearFormErrors(){
+    document.querySelectorAll('#regForm [data-error-id]').forEach(clearFieldError);
+    showFormError("");
+  }
+
+  document.getElementById("regForm").addEventListener("input",function(event){
+    clearFieldError(event.target);
+    showFormError("");
+  });
+  document.getElementById("regForm").addEventListener("change",function(event){
+    clearFieldError(event.target);
+    showFormError("");
+  });
 
   function addTeammate(){
     var list=document.getElementById("teammateList");
@@ -538,7 +593,7 @@
   function validateTeammates(){
     var rows=document.querySelectorAll(".teammate-row");
     if(rows.length<MIN_TEAMMATES||rows.length>MAX_TEAMMATES){
-      alert("Please add between 2 and 4 teammates.");
+      showFormError("Please add between 2 and 4 teammates.");
       return false;
     }
     for(var i=0;i<rows.length;i++){
@@ -546,8 +601,7 @@
       for(var j=0;j<inputs.length;j++){
         if(!inputs[j].value.trim()){
           inputs[j].focus();
-          inputs[j].style.borderColor="#ff6b6b";
-          setTimeout(function(input){input.style.borderColor="";},1500,inputs[j]);
+          showFieldError(inputs[j],"Please enter the teammate's "+inputs[j].placeholder.toLowerCase()+".");
           return false;
         }
       }
@@ -560,19 +614,26 @@
   });
 
   async function submitForm(){
+    clearFormErrors();
     var required = ["name","roll","dept","stream","year","hostel","room","phone","email"];
     for(var i=0;i<required.length;i++){
       var el=document.getElementById(required[i]);
       if(!el.value.trim()){
         el.focus();
-        el.style.borderColor="#ff6b6b";
-        setTimeout(function(e){e.style.borderColor="";},1500,el);
+        var label=document.querySelector('label[for="'+el.id+'"]');
+        showFieldError(el,"Please enter your "+(label?label.textContent.replace('*','').trim().toLowerCase():el.id)+".");
         return;
       }
     }
+    var emailInput=document.getElementById("email");
+    if(!/^[^\s@]+@(kct|kclas)\.ac\.in$/i.test(emailInput.value.trim())||!emailInput.checkValidity()){
+      showFieldError(emailInput,"Please use a valid @kct.ac.in or @kclas.ac.in email address.");
+      emailInput.focus();
+      return;
+    }
     if(!validateTeammates()){return;}
     if(!WEB_APP_URL){
-      alert("Registration is not configured yet. Add the Google Apps Script Web App URL.");
+      showFormError("Registration is not configured yet. Please contact the organizers.");
       return;
     }
 
@@ -609,7 +670,7 @@
       document.getElementById("regForm").style.display="none";
       document.getElementById("successBox").style.display="block";
     }catch(error){
-      alert(error.message||"Registration could not be submitted. Please try again.");
+      showFormError(error.message||"Registration could not be submitted. Please try again.");
       button.disabled=false;
       button.textContent=originalText;
     }
@@ -619,7 +680,7 @@
 <footer>
   <div class="wrap">
     <div>Campus Hostel Hackathon · Kumaraguru</div>
-    <div>Arts &amp; Engineering · Sep 14–18, 2025</div>
+    <div>Arts &amp; Engineering · Oct 12–15, 2026</div>
   </div>
 </footer>
 
