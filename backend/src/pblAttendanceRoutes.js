@@ -13,9 +13,14 @@ const ALLOWED_EMAILS = [
   'rathina.k.sci@kct.ac.in',
   'anitha.n.sci@kct.ac.in',
   'react@kct.ac.in',
-  'deekshetha.25it@kct.ac.in'
+  'sivakumar.s.auto@kct.ac.in'
 ];
 
+const SUPER_ADMINS = [
+  'brathikan@kct.ac.in',
+  'krisnan.k.react@kct.ac.in',
+  'suganya.r.react@kct.ac.in'
+];
 function formatDateIndian(dateString) {
   if (!dateString) return '';
   const parts = String(dateString).trim().split('-');
@@ -36,14 +41,14 @@ const authenticate = (req, res, next) => {
   const pin = req.method === 'POST' ? req.body.pin : req.query.pin;
   const email = (req.method === 'POST' ? (req.body.submittedBy || req.body.facultyEmail) : req.query.email) || '';
   const cleanEmail = email.trim().toLowerCase();
-  
+
   const isPinValid = (pin === APP_PIN);
   const isEmailValid = ALLOWED_EMAILS.includes(cleanEmail);
-  
-  if (!isPinValid && !isEmailValid) {
+
+  if (!isPinValid || !isEmailValid) {
     return res.status(401).json({ status: 'error', message: 'Unauthorized: Access denied' });
   }
-  
+
   req.userEmail = cleanEmail;
   next();
 };
@@ -52,7 +57,7 @@ router.post('/', authenticate, async (req, res) => {
   try {
     const { date, period, records } = req.body;
     const submittedEmail = req.userEmail || 'Faculty';
-    
+
     if (!records || records.length === 0) {
       return res.json({ status: 'success', message: 'No records to save' });
     }
@@ -63,7 +68,7 @@ router.post('/', authenticate, async (req, res) => {
     const client = await pool.connect();
     try {
       await client.query('BEGIN');
-      
+
       const insertQuery = `
         INSERT INTO pbl_attendance_logs 
         (date, day, period, roll_number, name, department, status, submitted_by) 
@@ -82,7 +87,7 @@ router.post('/', authenticate, async (req, res) => {
           submittedEmail
         ]);
       }
-      
+
       await client.query('COMMIT');
       res.json({ status: 'success', message: 'Attendance saved successfully' });
     } catch (err) {
@@ -106,21 +111,22 @@ router.get('/', authenticate, async (req, res) => {
       return res.json({
         status: 'success',
         students: [],
-        timetable: {}
+        timetable: {},
+        isAdmin: SUPER_ADMINS.includes(req.userEmail)
       });
     }
 
     // Default: Fetch Attendance Logs and return as 2D array
     const { rows } = await pool.query('SELECT * FROM pbl_attendance_logs ORDER BY date ASC, period ASC');
-    
+
     const headers = ['Date', 'Day', 'Period', 'Roll Number', 'Name', 'Department', 'Status', 'Submitted By'];
-    
+
     const data = [headers];
     for (const row of rows) {
       // Format date to DD-MM-YYYY for compatibility with existing frontend expecting this format
       const dateStr = row.date.toISOString().split('T')[0];
       const formattedDate = formatDateIndian(dateStr);
-      
+
       data.push([
         formattedDate,
         row.day,
@@ -132,7 +138,7 @@ router.get('/', authenticate, async (req, res) => {
         row.submitted_by
       ]);
     }
-    
+
     res.json(data);
   } catch (error) {
     console.error('Error fetching attendance logs:', error);
@@ -140,11 +146,7 @@ router.get('/', authenticate, async (req, res) => {
   }
 });
 
-const SUPER_ADMINS = [
-  'brathikan@kct.ac.in',
-  'krisnan.k.react@kct.ac.in',
-  'suganya.r.react@kct.ac.in'
-];
+
 
 router.delete('/record', authenticate, async (req, res) => {
   try {
