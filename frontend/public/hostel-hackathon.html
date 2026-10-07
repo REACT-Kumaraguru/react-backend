@@ -397,11 +397,11 @@
       <div id="regForm">
         <div class="row2">
           <div class="field">
-            <label for="name">Full name <span class="req">*</span></label>
-            <input id="name" type="text" placeholder="Your name" required>
+            <label for="name">Lead's name <span class="req">*</span></label>
+            <input id="name" type="text" placeholder="Lead's name" required>
           </div>
           <div class="field">
-            <label for="roll">Roll number <span class="req">*</span></label>
+            <label for="roll">Lead's role number <span class="req">*</span></label>
             <input id="roll" type="text" placeholder="e.g. 21BCS001" required>
           </div>
         </div>
@@ -434,7 +434,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="hostel">Hostel name <span class="req">*</span></label>
+            <label for="hostel">Hostel block name <span class="req">*</span></label>
             <input id="hostel" type="text" placeholder="e.g. MH - 01 " required>
           </div>
         </div>
@@ -456,11 +456,19 @@
             <input id="email" type="email" placeholder="you@kct.ac.in" required>
             <span class="hint">Use your @kct.ac.in or @kclas.ac.in email address.</span>
           </div>
+          <div class="field">
+            <label for="hostelType">Hostel <span class="req">*</span></label>
+            <select id="hostelType" required>
+              <option value="" disabled selected>Select hostel</option>
+              <option value="Boys hostel">Boys hostel</option>
+              <option value="Girls hostel">Girls hostel</option>
+            </select>
+          </div>
         </div>
 
         <div class="field">
-          <label for="team">Team name <span class="hint" style="display:inline;margin:0">(optional — leave blank)</span></label>
-          <input id="team" type="text" placeholder="Your team name, if you have one">
+          <label for="team">Team name <span class="req">*</span></label>
+          <input id="team" type="text" placeholder="Your team name" required>
         </div>
 
         <div class="teammates">
@@ -611,7 +619,7 @@
 
   async function submitForm(){
     clearFormErrors();
-    var required = ["name","roll","dept","stream","year","hostel","room","phone","email"];
+    var required = ["name","roll","dept","stream","year","hostel","hostelType","room","phone","email","team"];
     for(var i=0;i<required.length;i++){
       var el=document.getElementById(required[i]);
       if(!el.value.trim()){
@@ -641,6 +649,7 @@
       stream:g("stream"),
       year:g("year"),
       hostel:g("hostel"),
+      hostelType:g("hostelType"),
       room:g("room"),
       phone:g("phone"),
       email:g("email"),

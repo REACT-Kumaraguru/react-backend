@@ -16,16 +16,16 @@ const SPREADSHEET_ID = "1yg_RlnrFS5VRSluXyJbh7IAVg_2PvkyLl2iKiCzscVM";
 const SHEET_NAME = "Hostel Hackathon";
 const MIN_TEAMMATES = 2;
 const MAX_TEAMMATES = 4;
-const SCHEMA_VERSION = "separate-teammate-columns-v2";
+const SCHEMA_VERSION = "required-hostel-and-team-v3";
 
 const HEADERS = [
   "Submitted At",
-  "Full Name",
-  "Roll Number",
+  "Lead's Name",
+  "Lead's Role Number",
   "Department",
   "Stream",
   "Year of Study",
-  "Hostel Name",
+  "Hostel Block Name",
   "Room Number",
   "Phone",
   "Email",
@@ -42,7 +42,8 @@ const HEADERS = [
   "Teammate 4 Name",
   "Teammate 4 Roll Number",
   "Teammate 4 Department",
-  "Idea / Problem Area"
+  "Idea / Problem Area",
+  "Hostel"
 ];
 
 const REQUIRED_FIELDS = [
@@ -52,9 +53,11 @@ const REQUIRED_FIELDS = [
   "stream",
   "year",
   "hostel",
+  "hostelType",
   "room",
   "phone",
-  "email"
+  "email",
+  "team"
 ];
 
 function doPost(e) {
@@ -65,6 +68,9 @@ function doPost(e) {
 
     const data = parseRequest_(e);
     validateRequiredFields_(data);
+    if (["Boys hostel", "Girls hostel"].indexOf(safeString_(data.hostelType)) === -1) {
+      throw new Error("Please select Boys hostel or Girls hostel.");
+    }
     if (typeof data.email !== "string" || !/^[^\s@]+@(kct|kclas)\.ac\.in$/i.test(data.email.trim())) {
       throw new Error("Please use a valid @kct.ac.in or @kclas.ac.in email address.");
     }
@@ -98,7 +104,8 @@ function doPost(e) {
       teammateCells[9],
       teammateCells[10],
       teammateCells[11],
-      safeCell_(data.idea)
+      safeCell_(data.idea),
+      safeCell_(data.hostelType)
     ]);
 
     return jsonResponse_({
