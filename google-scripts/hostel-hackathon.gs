@@ -57,7 +57,8 @@ const REQUIRED_FIELDS = [
   "room",
   "phone",
   "email",
-  "team"
+  "team",
+  "idea"
 ];
 
 function doPost(e) {

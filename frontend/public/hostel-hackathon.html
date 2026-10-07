@@ -480,8 +480,8 @@
         </div>
 
         <div class="field">
-          <label for="idea">Your idea or problem area</label>
-          <textarea id="idea" placeholder="One or two lines on what you'd like to build or a problem you care about. Optional — ideas can form on night one."></textarea>
+          <label for="idea">Your idea or problem area <span class="req">*</span></label>
+          <textarea id="idea" placeholder="One or two lines on what you'd like to build or a problem you care about." required></textarea>
         </div>
 
         <p id="formError" class="form-error" role="alert" hidden></p>
@@ -619,7 +619,7 @@
 
   async function submitForm(){
     clearFormErrors();
-    var required = ["name","roll","dept","stream","year","hostel","hostelType","room","phone","email","team"];
+    var required = ["name","roll","dept","stream","year","hostel","hostelType","room","phone","email","team","idea"];
     for(var i=0;i<required.length;i++){
       var el=document.getElementById(required[i]);
       if(!el.value.trim()){
