@@ -56,6 +56,7 @@ import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
 
 import ArfProgramme from './pages/ArfProgramme';
 import PblAttendance from './pages/PblAttendance';
+import FellowshipAttendance from './pages/FellowshipAttendance';
 
 
 // ================= Work Role Components =================
@@ -160,13 +161,14 @@ function AppContent() {
   const isIntakeAPage = location.pathname === '/intake/a';
   const isReactForChangePage = /^\/reactforchange\/?$/i.test(location.pathname);
   const isPblAttendancePage = location.pathname === '/pblattendance';
+  const isStudentWorkspacePage = location.pathname.startsWith('/student-workspace') || location.pathname.startsWith('/fellowship-attendance') || location.pathname.startsWith('/fellowshipattendance');
 
   return (
     <>
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && <Navbar />}
+      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isStudentWorkspacePage && <Navbar />}
 
       <Routes>
 
@@ -212,6 +214,9 @@ function AppContent() {
         <Route path="/programmes/social-innovation-journey" element={<SocialInnovationJourney />} />
         <Route path="/programmes/arf" element={<ArfProgramme />} />
         <Route path="/pblattendance" element={<PblAttendance />} />
+        <Route path="/student-workspace" element={<FellowshipAttendance />} />
+        <Route path="/fellowship-attendance" element={<Navigate to="/student-workspace" replace />} />
+        <Route path="/fellowshipattendance" element={<Navigate to="/student-workspace" replace />} />
         <Route path="/journey" element={<Navigate to="/programmes/social-entrepreneurship-journey" replace />} />
         <Route path="/enterpernur-index" element={<Navigate to="/entrepreneur-index" replace />} />
 
@@ -346,7 +351,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && <Footer />}
+      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isStudentWorkspacePage && <Footer />}
     </>
   );
 }

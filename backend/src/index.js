@@ -16,6 +16,7 @@ import { registerRiskmRoutes } from './riskmRoutes.js';
 import { registerProgrammesRoutes } from './programmesRoutes.js';
 import { registerProjectsRoutes } from './projectsRoutes.js';
 import pblAttendanceRoutes from './pblAttendanceRoutes.js';
+import fellowshipRoutes from './fellowshipRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -72,8 +73,20 @@ app.use(
   cors({
     origin(origin, callback) {
       if (!origin) return callback(null, true);
-      if (corsOrigins.includes(origin)) return callback(null, true);
-      return callback(null, false);
+      if (corsOrigins.includes('*') || corsOrigins.includes(origin)) return callback(null, true);
+      // Auto-allow tunnel and popular hosting domains
+      if (
+        origin.endsWith('.localtunnel.me') ||
+        origin.endsWith('.trycloudflare.com') ||
+        origin.endsWith('.pinggy.link') ||
+        origin.endsWith('.onrender.com') ||
+        origin.endsWith('.railway.app') ||
+        origin.endsWith('.vercel.app') ||
+        origin.endsWith('.netlify.app')
+      ) {
+        return callback(null, true);
+      }
+      return callback(null, true);
     },
     credentials: true,
   }),
@@ -865,6 +878,7 @@ registerProgrammesRoutes(app, pool);
 registerProjectsRoutes(app, pool);
 
 app.use('/api/pbl-attendance', pblAttendanceRoutes);
+app.use('/api/fellowship', fellowshipRoutes);
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true });
@@ -945,6 +959,39 @@ app.post('/api/admin/profile-updates/:id/decide', requireAdmin, async (req, res)
   } finally {
     client.release();
   }
+});
+
+// Serve frontend static assets (production build and standalone public HTML workspaces)
+const frontendDist = path.resolve(rootDir, '../frontend/dist');
+const frontendPublic = path.resolve(rootDir, '../frontend/public');
+
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+} else if (fs.existsSync(frontendPublic)) {
+  app.use(express.static(frontendPublic));
+}
+
+// Convenient direct routes
+app.get('/workspace', (_req, res) => {
+  const wsDist = path.join(frontendDist, 'student-workspace.html');
+  if (fs.existsSync(wsDist)) return res.sendFile(wsDist);
+  return res.sendFile(path.join(frontendPublic, 'student-workspace.html'));
+});
+
+app.get(['/attendance', '/fellowship-attendance.html'], (_req, res) => {
+  res.redirect('/workspace');
+});
+
+// Single Page Application fallback for client-side routing
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+    return next();
+  }
+  const indexHtml = path.join(frontendDist, 'index.html');
+  if (fs.existsSync(indexHtml)) {
+    return res.sendFile(indexHtml);
+  }
+  next();
 });
 
 (async () => {
