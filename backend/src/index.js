@@ -44,7 +44,7 @@ const PORT = Number(process.env.PORT) || 4000;
 const SESSION_SECRET =
   process.env.SESSION_SECRET || process.env.JWT_SECRET || 'dev-secret-change-in-production';
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'react@kct.ac.in';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'react@2026';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'React@Admin2026';
 const BCRYPT_ROUNDS = 10;
 
 /**

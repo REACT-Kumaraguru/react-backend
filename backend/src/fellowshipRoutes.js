@@ -10,7 +10,7 @@ router.use((req, res, next) => {
   next();
 });
 
-const ADMIN_PIN = 'React@Fellowship';
+const ADMIN_PIN = process.env.FELLOWSHIP_ADMIN_PIN || 'React@Admin2026';
 const STUDENT_PIN = 'Student@Fellowship';
 
 const SUPER_ADMINS = [
@@ -148,19 +148,23 @@ function isStudentPasskeyValid(pin, email) {
   const cleanPin = String(pin).trim();
   const lowerPin = cleanPin.toLowerCase();
 
-  // 1. Primary passkey: 'Student@Fellowship' (case-insensitive for convenience)
+  // 1. Dynamic personalized passkey: '<name>@StudentReact' (case-insensitive)
+  // E.g. email = 'deekshetha.25it@kct.ac.in' -> name is 'deekshetha' -> passkey is 'deekshetha@StudentReact'
+  const namePart = (email ? email.split('.')[0].split('@')[0] : '').toLowerCase();
+  if (namePart && lowerPin === `${namePart}@studentreact`) {
+    return true;
+  }
+
+  // 2. Also accept previous / alternative formats for backward-compatibility
   if (lowerPin === 'student@fellowship' || cleanPin === STUDENT_PIN) {
     return true;
   }
-
-  // Also accept admin PIN or name-based fallback if entered
-  if (cleanPin === ADMIN_PIN || lowerPin === 'react@fellowship') {
+  if (namePart && (lowerPin === `${namePart}@reactfellowship` || lowerPin === `${namePart}@studentfellowship`)) {
     return true;
   }
 
-  // 2. '<name>@ReactFellowship' or '<name>@StudentFellowship'
-  const namePart = (email ? email.split('.')[0].split('@')[0] : '').toLowerCase();
-  if (namePart && (lowerPin === `${namePart}@reactfellowship` || lowerPin === `${namePart}@studentfellowship`)) {
+  // Master Admin PIN fallback
+  if (cleanPin === ADMIN_PIN || lowerPin === (ADMIN_PIN || '').toLowerCase()) {
     return true;
   }
 
@@ -176,7 +180,7 @@ const authenticate = async (req, res, next) => {
     return res.status(401).json({ status: 'error', message: 'Email is required' });
   }
 
-  const isAdminPin = (pin === ADMIN_PIN);
+  const isAdminPin = (pin === ADMIN_PIN || String(pin || '').trim().toLowerCase() === ADMIN_PIN.toLowerCase());
   const isSuperAdmin = SUPER_ADMINS.includes(email);
   const isStaff = ALLOWED_STAFF_EMAILS.includes(email);
 
@@ -215,7 +219,7 @@ router.post('/login', async (req, res) => {
     const isSuperAdmin = SUPER_ADMINS.includes(cleanEmail);
 
     if (role === 'staff') {
-      const isAdminValid = (cleanPin === ADMIN_PIN) && ALLOWED_STAFF_EMAILS.includes(cleanEmail);
+      const isAdminValid = (cleanPin === ADMIN_PIN || cleanPin.toLowerCase() === ADMIN_PIN.toLowerCase()) && ALLOWED_STAFF_EMAILS.includes(cleanEmail);
       if (!isAdminValid) {
         return res.status(401).json({ status: 'error', message: 'Invalid Admin email or passkey' });
       }
