@@ -1,0 +1,614 @@
+/* Google Fonts MUST be at the top */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+/* Inter / Inter Tight — used only by the /projects/shrimp-feeder page */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800;900&display=swap');
+/* Cormorant Garamond — used only by the /projects/vrsimulator page */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap');
+/* Space Grotesk — used only by the /projects/therbel page */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Tailwind import */
+@import "tailwindcss";
+
+/*
+ * Shrimp Feeder page's scoped styles (fonts, buttons, .wrap/.section layout,
+ * typography scale — all scoped under .shrimp-feeder-page). Bundled here
+ * (instead of left to load only via the lazy route chunk) so the page never
+ * renders unstyled if that chunk fails to fetch after deployment.
+ */
+@import "./components/projectCom/shrimpfeeder/shrimpFeederCom/shrimp-feeder.css";
+
+/*
+ * Therbel page's scoped styles (same reasoning as ShrimpFeeder above —
+ * bundled into the main stylesheet instead of the lazy route chunk so it
+ * never renders unstyled if that chunk fails to load after deployment).
+ */
+@import "./components/projectCom/therbelCom/therbel.css";
+
+html {
+  font-size: 118%;
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 108%;
+  }
+}
+
+/* ── Global guard against horizontal overflow ──
+   Some sections (3D carousel, scroll watermarks, wide headings) can extend a
+   few px past the viewport on small screens, producing a horizontal scrollbar
+   and empty space to the right that also throws off the fixed navbar.
+   `overflow-x: clip` removes that without creating a scroll container, so
+   `position: sticky` elements keep working (unlike `overflow: hidden`). */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@keyframes navbar-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
+}
+
+.navbar-float {
+  animation: navbar-float 2.5s ease-in-out infinite;
+}
+
+@keyframes rotateAnim {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.prog-border-anim {
+  animation: rotateAnim 3s linear infinite;
+}
+
+/* ── Home page: Recognition card ──
+   The card layers four independent effects: a drifting dot-grid, a slow
+   aurora wash, a rotating conic border shimmer, and a one-shot shine sweep
+   on hover. Each is a separate layer so they compose without fighting for
+   the same transform. */
+.recognition-dots {
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .recognition-dots {
+  transform: translate(8px, -6px);
+}
+
+@keyframes recognition-aurora {
+  0%   { transform: translate3d(-6%, -4%, 0) scale(1.05); opacity: 0.75; }
+  50%  { transform: translate3d(6%, 4%, 0) scale(1.18);   opacity: 1; }
+  100% { transform: translate3d(-6%, -4%, 0) scale(1.05); opacity: 0.75; }
+}
+
+.recognition-aurora {
+  animation: recognition-aurora 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Rotating conic sheen behind the card, revealed as a 1px ring by an inset
+   mask on the layer above it. */
+@keyframes recognition-shimmer {
+  to { transform: rotate(360deg); }
+}
+
+.recognition-shimmer {
+  animation: recognition-shimmer 8s linear infinite;
+  will-change: transform;
+}
+
+/* Diagonal light beam that crosses the card once per hover. */
+.recognition-sweep {
+  transform: translateX(-130%) skewX(-18deg);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+.group:hover .recognition-sweep {
+  transform: translateX(130%) skewX(-18deg);
+  opacity: 1;
+}
+
+@keyframes recognition-orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.recognition-orbit {
+  animation: recognition-orbit 9s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recognition-aurora,
+  .recognition-shimmer,
+  .recognition-orbit {
+    animation: none;
+  }
+  .recognition-dots,
+  .recognition-sweep {
+    transition: none;
+  }
+  .group:hover .recognition-sweep {
+    opacity: 0;
+  }
+}
+
+/* ── Home page: Six Domains — folded index-card style ──
+   Each card reads like a tabbed field-dossier card: a colour spine
+   for at-a-glance identity, a ribbon-shaped icon tag, and a folded
+   page corner that peels further on hover. */
+.domain-card {
+  border: 1px solid rgba(15, 42, 68, 0.08);
+  box-shadow: 0 1px 2px rgba(15, 42, 68, 0.04);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.domain-card:hover {
+  border-color: rgba(15, 42, 68, 0.14);
+  box-shadow: 0 22px 44px rgba(15, 42, 68, 0.12), 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.domain-card-spine {
+  background: var(--domain-accent);
+  opacity: 0.9;
+}
+
+.domain-card-fold {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, transparent 50%, var(--domain-accent) 50%);
+  opacity: 0.92;
+  transition: width 0.35s ease, height 0.35s ease;
+}
+.domain-card:hover .domain-card-fold {
+  width: 40px;
+  height: 40px;
+}
+
+.domain-card-tag {
+  border: 1.5px solid;
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.domain-card:hover .domain-card-tag {
+  transform: translateY(-3px) rotate(-3deg);
+}
+
+/* ── Journey page: Five Phases — plain vertical timeline ──
+   No pinning, no scrubbed scroll, no synthetic scroll height:
+   cards sit in normal document flow so the page scrolls at
+   native speed with zero jank, and every card shows all of
+   its content without any inner scrolling. */
+.phase-card {
+  border: 1px solid rgba(15, 42, 68, 0.07);
+  background: linear-gradient(165deg, #ffffff 0%, #fdfaf8 100%);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+  transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.phase-card:hover {
+  translate: 0 -4px;
+  border-color: rgba(224, 92, 58, 0.28);
+  box-shadow: 0 24px 48px rgba(15, 42, 68, 0.12), 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.phase-card-ghost {
+  position: absolute;
+  right: 14px;
+  bottom: -14px;
+  font-size: 7rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #1a2c4e;
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+}
+
+.phase-timeline-line {
+  position: absolute;
+  left: 24px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(224, 92, 58, 0.55), rgba(26, 44, 78, 0.12));
+}
+.phase-timeline-item {
+  margin-left: 56px;
+}
+.phase-timeline-dot {
+  position: absolute;
+  left: -32px;
+  top: 40px;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid #E05C3A;
+  box-shadow: 0 0 0 5px #f8f6f3;
+  z-index: 2;
+}
+@media (min-width: 768px) {
+  .phase-timeline-line { left: 32px; }
+  .phase-timeline-item { margin-left: 72px; }
+  .phase-timeline-dot { left: -40px; top: 46px; width: 18px; height: 18px; }
+}
+@media (max-width: 639px) {
+  .phase-timeline-line,
+  .phase-timeline-dot {
+    display: none;
+  }
+  .phase-timeline-item {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phase-card {
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   Shrimp Feeder page — Tailwind token mappings (ADDITIVE).
+   Translates the source project's tailwind.config.js (Tailwind v3) into a
+   v4 @theme block. Colour values are var-indirected and defined scoped on
+   `.shrimp-feeder-page` (in shrimpFeederCom/shrimp-feeder.css), so these
+   utilities resolve only inside that page. Animations are namespaced `sf-*`
+   to avoid colliding with the Khyora `float/ripple/shimmer` keyframes.
+   Names verified unused elsewhere in react-backend.
+   ========================================================================= */
+@theme inline {
+  --color-abyss: var(--sf-abyss);
+  --color-ocean: var(--sf-ocean);
+  --color-cyanic: var(--sf-cyanic);
+  --color-teal: var(--sf-teal);
+  --color-seafoam: var(--sf-seafoam);
+
+  --font-display: "Inter Tight", system-ui, -apple-system, sans-serif;
+
+  --shadow-glow: 0 0 40px -8px rgba(34, 211, 238, 0.45);
+  --shadow-glow-lg: 0 0 80px -10px rgba(34, 211, 238, 0.5);
+  --shadow-glow-teal: 0 0 50px -8px rgba(45, 212, 191, 0.45);
+  --shadow-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+
+  --animate-sf-float: sf-float 6s ease-in-out infinite;
+  --animate-sf-float-slow: sf-float-slow 9s ease-in-out infinite;
+  --animate-sf-ripple: sf-ripple 3s ease-out infinite;
+  --animate-sf-shimmer: sf-shimmer 3s linear infinite;
+  --animate-sf-pulse-glow: sf-pulse-glow 3s ease-in-out infinite;
+  --animate-sf-spin-slow: sf-spin-slow 24s linear infinite;
+  --animate-sf-gradient-x: sf-gradient-x 6s ease infinite;
+}
+
+/* =========================================================================
+   Khyora "Disappearing Pad" page — Tailwind token mappings (ADDITIVE).
+   These only register extra Tailwind color/animation utilities
+   (text-foreground, bg-background, bg-card, text-pearl, border-border,
+   animate-float, ...). The actual token *values* are defined, scoped, on
+   `.khyora-page` in disappearing/khyora.css, so these utilities resolve
+   only inside that page and are inert everywhere else. No existing
+   react-backend class or token uses these names.
+   ========================================================================= */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-aqua: var(--aqua);
+  --color-teal-soft: var(--teal-soft);
+  --color-pearl: var(--pearl);
+  --color-lavender: var(--lavender);
+  --color-deep: var(--deep);
+
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-ripple: ripple 4s ease-out infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-drift: drift 20s linear infinite;
+  --animate-rise: rise 12s linear infinite;
+}
+
+/* =========================================================================
+   Therbel "Modular Solar Drying Sheet" page — Tailwind token mappings
+   (ADDITIVE). Reuses the shadcn-style names (bg-background, text-primary,
+   border-border, ...) already registered by the Khyora block above — this
+   only adds the therbel-specific extras. Values are scoped on `.therbel-page`
+   in therbelCom/therbel.css, so these utilities resolve only inside that
+   page. Not to be confused with the old, misspelled "Therbal" block below
+   (a different, earlier, now-removed project).
+   NOTE: deliberately does NOT register --radius-sm/md/lg/xl — the source
+   project var-indirects those through a bare `--radius` token, and since
+   Tailwind's radius scale isn't otherwise var-indirected site-wide, doing
+   that here would make `rounded-lg` etc. resolve to nothing everywhere else
+   on the site. Therbel just uses Tailwind's default radius scale instead
+   (visually within a pixel or two of the source).
+   ========================================================================= */
+@theme inline {
+  --color-gold: var(--gold);
+  --color-copper: var(--copper);
+  --color-thermal: var(--thermal);
+  --color-warm: var(--warm);
+}
+
+/* =========================================================================
+   Shared base palette — Tailwind token mappings (ADDITIVE).
+   Originally introduced for the (now removed) Therbal page; kept because
+   `bg-paper`, `bg-cream`, and `shadow-soft` are still actively used by the
+   ShrimpFeeder and CardioGuard pages, which assume these utility names are
+   already registered and only override the underlying var values scoped to
+   their own wrapper. Do not remove without checking those pages first.
+   ========================================================================= */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-terracotta: var(--terracotta);
+  --color-olive: var(--olive);
+  --color-charcoal: var(--charcoal);
+
+  --shadow-soft: 0 24px 80px rgba(80, 61, 39, 0.10);
+  --shadow-lift: 0 18px 45px rgba(69, 54, 34, 0.12);
+}
+
+/* =========================================================================
+   CardioGuard / SeedVision page — Tailwind token mappings (ADDITIVE).
+   Translates the source's tailwind.config.js (Tailwind v3) palette into a
+   v4 @theme block. Colour values are var-indirected and defined scoped on
+   `.cardioguard-page` (in cardioguardCom/cardioguard.css), so these
+   utilities resolve only inside that page via the cascade. `--color-paper`,
+   `--color-cream`, `--color-muted`, `--shadow-soft`, and `--shadow-glow`
+   already exist (from therbal/khyora/shrimp-feeder); the cardioguard
+   wrapper just overrides the underlying var values inside its subtree, so
+   no global value is changed.
+   ========================================================================= */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-sage: var(--sage);
+  --color-sage-glow: var(--sage-glow);
+  --color-sage-deep: var(--sage-deep);
+  --color-green: var(--green);
+  --color-green-glow: var(--green-glow);
+  --color-green-deep: var(--green-deep);
+  --color-earth: var(--earth);
+  --color-earth-soft: var(--earth-soft);
+  --color-earth-deep: var(--earth-deep);
+
+  --shadow-earth: 0 0 46px rgba(184, 121, 69, 0.22);
+}
+
+/* =========================================================================
+   ShrimpFeeder page (shrimpfeeder-main) — Tailwind token mappings (ADDITIVE).
+   Translates shrimpfeeder-main's own tailwind.config.js (Tailwind v3,
+   unused by this v4 build) into a v4 @theme block. Colour values are
+   var-indirected and defined scoped on `.shrimpfeeder-page` (in
+   shrimpfeeder-main/src/index.css), so these utilities resolve only inside
+   that page. `--color-paper` and `--color-accent` reuse the same
+   indirection names already registered above (therbal/khyora blocks); the
+   shrimpfeeder-page wrapper defines its own local values for those vars,
+   so no existing page's rendering changes.
+   ========================================================================= */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-steel: var(--steel);
+  --color-steel-soft: var(--steel-soft);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-silver-1: var(--silver-1);
+  --color-silver-2: var(--silver-2);
+  --color-accent: var(--accent);
+  --color-accent-br: var(--accent-br);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-mut: var(--on-dark-mut);
+  --color-on-light: var(--on-light);
+  --color-on-light-mut: var(--on-light-mut);
+
+  --shadow-soft: 0 24px 60px -28px rgba(0, 0, 0, 0.55);
+
+  --container-site: 1240px;
+
+  --ease-smooth: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-cue: cue 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  --animate-spin-slow: spin-sf 22s linear infinite;
+  --animate-float: floatBob-sf 8s ease-in-out infinite;
+  --animate-glow: glowPulse-sf 6s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0% { transform: translateY(0); }
+  60%, 100% { transform: translateY(80px); }
+}
+@keyframes spin-sf {
+  to { transform: rotate(360deg); }
+}
+@keyframes floatBob-sf {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+@keyframes glowPulse-sf {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+/* =========================================================================
+   Shrimp Feeder page (new standalone folder, /projects/shrimpfeeder) reuses
+   every color, shadow-soft, and animate token already registered above
+   (same indirection names, same keyframe shapes), so the only gap is
+   `max-w-site`, which needs its own Tailwind v4 namespace (`--max-width-*`,
+   distinct from the `--container-*` one already declared above).
+   ========================================================================= */
+@theme inline {
+  --max-width-site: 1240px;
+}
+
+/* =========================================================================
+   Modern custom scrollbars — modal panels
+   ========================================================================= */
+
+/* Thin scrollbar for dark-background panels (left modal panel) */
+.scroll-modern-light {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.22) transparent;
+}
+.scroll-modern-light::-webkit-scrollbar {
+  width: 4px;
+}
+.scroll-modern-light::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 99px;
+}
+.scroll-modern-light::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.22);
+  border-radius: 99px;
+  transition: background 0.2s;
+}
+.scroll-modern-light::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.42);
+}
+
+/* Thin scrollbar for light-background panels (right modal panel) */
+.scroll-modern-dark {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.12) transparent;
+}
+.scroll-modern-dark::-webkit-scrollbar {
+  width: 4px;
+}
+.scroll-modern-dark::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 99px;
+}
+.scroll-modern-dark::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.12);
+  border-radius: 99px;
+  transition: background 0.2s;
+}
+.scroll-modern-dark::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.26);
+}
+
+/* Animations */
+@keyframes vertical-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+.animate-vertical-scroll {
+  animation: vertical-scroll 8s linear infinite;
+}
+
+/* Pause when the user wants to read a specific item */
+.animate-vertical-scroll:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Profile dashboard: seamless horizontal ticker */
+.profile-marquee-inner {
+  display: flex;
+  width: 200%;
+  animation: marquee 42s linear infinite;
+}
+.profile-marquee-inner:hover {
+  animation-play-state: paused;
+}
+/* ── HomeLanding: scroll-bounce indicator ── */
+@keyframes home-bounce {
+  0%, 100% { transform: translateY(0) translateX(-50%); opacity: 0.6; }
+  50% { transform: translateY(8px) translateX(-50%); opacity: 1; }
+}
+
+
+/* ── Journey page animations ── */
+@keyframes journey-pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(0.5); opacity: 0.1; }
+}
+@keyframes journey-pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+@keyframes journey-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.journey-pulse-ring {
+  animation: journey-pulse-ring 2s ease-in-out infinite alternate;
+}
+.journey-pulse-dot {
+  animation: journey-pulse-dot 2s ease-in-out infinite;
+}
+.journey-marquee-inner {
+  display: flex;
+  animation: journey-marquee 28s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-pulse-ring,
+  .journey-pulse-dot,
+  .journey-marquee-inner { animation: none; }
+}
+
+/* ── Journey page: Venture Cards — corner expansion hover ── */
+.venture-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.venture-card::before,
+.venture-card::after {
+  content: "";
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  background-color: rgba(224, 92, 58, 0.13);
+  transition: width 0.5s ease, height 0.5s ease, border-radius 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.venture-card::before {
+  top: 0;
+  right: 0;
+  border-radius: 0 16px 0 100%;
+}
+
+.venture-card::after {
+  bottom: 0;
+  left: 0;
+  border-radius: 0 100% 0 16px;
+}
+
+.venture-card:hover::before,
+.venture-card:hover::after {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+}

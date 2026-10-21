@@ -1,0 +1,276 @@
+.cer-page {
+    --indigo: #17213A;
+    --indigo-deep: #0D1524;
+    --ivory: #F6F1E7;
+    --ivory-soft: #FBF8F2;
+    --turmeric: #D9A441;
+    --kumkum: #B23A48;
+    --thread-green: #5C7A5C;
+    --ink: #201D1A;
+    --line: rgba(23, 33, 58, 0.14);
+    font-family: "Work Sans", sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* Header */
+.cer-header {
+    background: var(--indigo);
+    padding: 20px 28px;
+}
+
+.cer-header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cer-logo {
+    font-family: "Big Shoulders Display", sans-serif;
+    text-transform: uppercase;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ivory);
+}
+
+.cer-logo span {
+    color: var(--turmeric);
+}
+
+.cer-back {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    color: rgba(246, 241, 231, 0.75);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+}
+
+.cer-back:hover {
+    color: var(--turmeric);
+}
+
+/* Main */
+.cer-main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 28px 100px;
+}
+
+.cer-eyebrow {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kumkum);
+    margin-bottom: 16px;
+}
+
+.cer-h1 {
+    font-family: "Big Shoulders Display", sans-serif;
+    text-transform: uppercase;
+    font-size: clamp(34px, 6vw, 52px);
+    line-height: 0.95;
+    color: var(--indigo);
+    margin-bottom: 20px;
+}
+
+.cer-intro p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(32, 29, 26, 0.75);
+    max-width: 600px;
+    margin-bottom: 12px;
+}
+
+/* TOC */
+.cer-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 34px 0 54px;
+    padding: 18px;
+    background: var(--ivory-soft);
+    border: 1px solid var(--line);
+}
+
+.cer-toc a {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--indigo);
+    text-decoration: none;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    transition: all 0.2s;
+}
+
+.cer-toc a:hover {
+    border-color: var(--turmeric);
+    color: var(--kumkum);
+}
+
+/* Sections */
+.cer-reg {
+    margin-bottom: 54px;
+}
+
+.cer-reg h2 {
+    font-family: "Big Shoulders Display", sans-serif;
+    text-transform: uppercase;
+    font-size: 26px;
+    color: var(--indigo);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--turmeric);
+    padding-bottom: 10px;
+}
+
+/* Do / Don't */
+.cer-dodont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.cer-do-col,
+.cer-dont-col {
+    padding: 22px;
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.cer-do-col {
+    border-top: 3px solid var(--thread-green);
+}
+
+.cer-dont-col {
+    border-top: 3px solid var(--kumkum);
+}
+
+.cer-dodont h3 {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+}
+
+.cer-do-col h3 {
+    color: var(--thread-green);
+}
+
+.cer-dont-col h3 {
+    color: var(--kumkum);
+}
+
+.cer-dodont ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+}
+
+.cer-dodont li {
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: rgba(32, 29, 26, 0.85);
+    padding-left: 20px;
+    position: relative;
+}
+
+.cer-do-col li:before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    color: var(--thread-green);
+    font-weight: 700;
+}
+
+.cer-dont-col li:before {
+    content: "\2013";
+    position: absolute;
+    left: 0;
+    color: var(--kumkum);
+    font-weight: 700;
+}
+
+/* Rules */
+.cer-rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cer-rule {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+}
+
+.cer-rnum {
+    font-family: "Space Mono", monospace;
+    font-size: 14px;
+    color: var(--turmeric);
+    padding-top: 2px;
+}
+
+.cer-rule p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(32, 29, 26, 0.85);
+    margin: 0;
+}
+
+.cer-rule strong {
+    color: var(--indigo);
+}
+
+/* Notes */
+.cer-note-block {
+    background: var(--indigo);
+    color: var(--ivory);
+    padding: 28px 26px;
+    margin-top: 10px;
+}
+
+.cer-note-block p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(246, 241, 231, 0.85);
+    margin: 0;
+}
+
+.cer-note-block strong {
+    color: var(--turmeric);
+}
+
+/* Footer */
+.cer-footer {
+    background: var(--indigo-deep);
+    color: rgba(246, 241, 231, 0.6);
+    padding: 34px 28px;
+    text-align: center;
+}
+
+.cer-footer p {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .cer-dodont {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,37 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT || 22 }}
+          timeout: 60s
+          command_timeout: 20m
+          script: |
+            set -e
+            cd /opt/React
+            git fetch --all --prune
+            git reset --hard origin/main
+            echo "Deployed commit: $(git rev-parse HEAD)"
+            # Option A: rebuild in place. No `down` and no `--force-recreate`,
+            # so the old containers keep serving until the new images are ready
+            # (near-zero downtime) and only changed services are recreated.
+            docker compose up -d --build --remove-orphans
+            docker image prune -f
+            # The idea-lab-nginx reverse proxy resolves upstream container IPs
+            # once at startup and caches them. When a rebuild gives react-frontend
+            # a new IP, the proxy keeps hitting the old one and returns 502.
+            # Restart it so it re-resolves the current IPs after every deploy.
+            docker restart idea-lab-nginx-1

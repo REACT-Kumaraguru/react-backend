@@ -1,0 +1,245 @@
+/* ============ TOKENS ============ */
+.shrimp-feeder-page {
+  --ink: #0e1417;
+  --ink-2: #11191d;
+  --steel: #16222b;
+  --steel-soft: #1c2b35;
+  --paper: #f6f5f2;
+  --paper-2: #efede7;
+  --silver-1: #c7cdd2;
+  --silver-2: #8a949b;
+  --hair-dark: rgba(199, 205, 210, 0.14);
+  --hair-light: rgba(14, 20, 23, 0.12);
+  --on-dark: #eaedef;
+  --on-dark-mut: #9ba6ad;
+  --on-light: #14201f;
+  --on-light-mut: #5c6a6c;
+  --accent: #d2a24c;
+  --accent-br: #e7c67e;
+  --accent-ink: #936a1e;
+  --accent-soft: rgba(210, 162, 76, 0.14);
+  --maxw: 1240px;
+  --gut: clamp(20px, 5vw, 64px);
+  --r: 4px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-soft: 0 24px 60px -28px rgba(0, 0, 0, 0.55);
+
+  /*
+   * CRITICAL FIX: The global index.css sets html { font-size: 118% },
+   * which inflates all rem values inside this page in production.
+   * Reset to 16px here so all clamp() / rem values match what was
+   * designed (and what localhost showed).
+   */
+  font-size: 16px;
+}
+/* ============ BASE ============ */
+@layer  base  {
+.shrimp-feeder-page {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+@media  (prefers-reduced-motion: reduce)  {
+.shrimp-feeder-page {
+      scroll-behavior: auto;
+    }
+}
+.shrimp-feeder-page {
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--on-light);
+    line-height: 1.62;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    /* Explicitly carry the font-size reset into the layer too */
+    font-size: 16px;
+  }
+.shrimp-feeder-page img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+.shrimp-feeder-page a {
+    color: inherit;
+    text-decoration: none;
+  }
+.shrimp-feeder-page button {
+    font: inherit;
+    cursor: pointer;
+  }
+.shrimp-feeder-page ::selection {
+    background: var(--accent);
+    color: var(--ink);
+  }
+/*
+ * Tailwind v4 preflight strips all heading sizes globally.
+ * Re-apply them scoped inside the shrimp wrapper so the project
+ * heading hierarchy is restored in production (where preflight runs).
+ */
+.shrimp-feeder-page h1, .shrimp-feeder-page h2, .shrimp-feeder-page h3 {
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+.shrimp-feeder-page :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ============ COMPONENT CLASSES (ported from original design) ============ */
+@layer  components  {
+.shrimp-feeder-page .wrap {
+    max-width: var(--maxw);
+    margin-inline: auto;
+    padding-inline: var(--gut);
+  }
+.shrimp-feeder-page .section {
+    padding-block: clamp(80px, 12vh, 160px);
+    position: relative;
+  }
+.shrimp-feeder-page .mono {
+    font-family: "Space Mono", ui-monospace, monospace;
+  }
+.shrimp-feeder-page .eyebrow {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+.shrimp-feeder-page .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+.shrimp-feeder-page .on-dark .eyebrow {
+    color: var(--accent);
+  }
+.shrimp-feeder-page .display {
+    font-size: clamp(40px, 7.4vw, 88px);
+    font-weight: 250;
+    letter-spacing: -0.03em;
+  }
+.shrimp-feeder-page .h2 {
+    font-size: clamp(30px, 4.6vw, 60px);
+    font-weight: 300;
+  }
+.shrimp-feeder-page .lead {
+    font-size: clamp(17px, 1.5vw, 21px);
+    color: var(--on-light-mut);
+    max-width: 62ch;
+    font-weight: 400;
+  }
+.shrimp-feeder-page .on-dark .lead {
+    color: var(--on-dark-mut);
+  }
+.shrimp-feeder-page .btn {
+    --bc: currentColor;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 26px;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    border: 1px solid var(--bc);
+    border-radius: var(--r);
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+.shrimp-feeder-page .btn .arr {
+    transition: transform 0.45s var(--ease);
+  }
+.shrimp-feeder-page .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--ease);
+  }
+.shrimp-feeder-page .btn:hover::after {
+    transform: scaleX(1);
+  }
+.shrimp-feeder-page .btn:hover .arr {
+    transform: translateX(5px);
+  }
+.shrimp-feeder-page .btn--primary {
+    color: var(--ink);
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+.shrimp-feeder-page .btn--primary::after {
+    background: var(--accent-br);
+    transform: scaleX(0);
+  }
+.shrimp-feeder-page .btn--primary:hover {
+    color: var(--ink);
+  }
+.shrimp-feeder-page .btn--ghost-light {
+    color: var(--on-light);
+    border-color: rgba(14, 20, 23, 0.28);
+  }
+.shrimp-feeder-page .btn--ghost-light:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+.shrimp-feeder-page .btn--ghost-dark {
+    color: var(--on-dark);
+    border-color: rgba(234, 237, 239, 0.3);
+  }
+.shrimp-feeder-page .btn--ghost-dark:hover {
+    color: var(--ink);
+    border-color: var(--accent);
+  }
+.shrimp-feeder-page .textlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    font-weight: 500;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s var(--ease), color 0.4s var(--ease);
+  }
+.shrimp-feeder-page .textlink .arr {
+    transition: transform 0.4s var(--ease);
+  }
+.shrimp-feeder-page .textlink:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+.shrimp-feeder-page .textlink:hover .arr {
+    transform: translateX(4px);
+  }
+.shrimp-feeder-page .spark {
+    display: inline-block;
+    color: var(--accent);
+  }
+.shrimp-feeder-page .spark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+/* ============ MOTION UTILITIES ============ */
+@media  (prefers-reduced-motion: reduce)  {
+.shrimp-feeder-page .reduce-safe {
+    animation: none !important;
+    transform: none !important;
+  }
+}

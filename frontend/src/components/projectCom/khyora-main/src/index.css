@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* Bespoke Khyora design system. Every rule in it is scoped under `.khyora-page`
+   so the same file can be dropped into the react-backend host app without
+   leaking (see the scoping contract at the top of khyora.css). */
+@import "./styles/khyora.css";
+
+/* Standalone-build globals only — this file is NOT loaded by the embedded
+   build, which inherits the host app's reset and page background. The
+   `.khyora-page` wrapper paints the real background over all of this. */
+html,
+body {
+  margin: 0;
+  background: #F7F3EC;
+}

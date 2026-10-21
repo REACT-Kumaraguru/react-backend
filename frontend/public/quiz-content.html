@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="REACT Quiz">
+    <meta name="theme-color" content="#667eea">
+    <title>Engineering Fundamentals + REACT Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15),
+                        0 0 60px rgba(102, 126, 234, 0.2);
+            padding: 50px;
+            min-height: 600px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 25px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .progress-text {
+            font-size: 15px;
+            color: #667eea;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .score-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .score-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #f0f0f0 0%, #e0e0e0 100%);
+            border-radius: 10px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+        }
+
+        .question {
+            margin-bottom: 40px;
+            animation: fadeIn 0.6s ease-out 0.1s both;
+        }
+
+        .question-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            line-height: 1.7;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hint {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-left: 5px solid #ffc107;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #856404;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15);
+            animation: slideInLeft 0.4s ease-out;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f0f0 100%);
+            border: 2px solid #e0e0e0;
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #e8e8e8 0%, #e0e0e0 100%);
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .option-btn:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-color: #28a745;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+            transform: scale(1.02);
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+            color: white;
+            border-color: #dc3545;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+            animation: shake 0.3s ease-in-out;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .feedback {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%);
+            padding: 24px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+            animation: slideInDown 0.4s ease-out;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left-color: #28a745;
+            color: #155724;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-left-color: #dc3545;
+            color: #721c24;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .explanation {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 14px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            justify-content: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .btn-next {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-next::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-next:hover::before {
+            left: 100%;
+        }
+
+        .btn-next:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .summary {
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .summary-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .final-score {
+            font-size: 120px;
+            font-weight: 800;
+            color: transparent;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 30px 0 20px 0;
+            animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .score-percentage {
+            font-size: 28px;
+            color: #764ba2;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .message {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            font-weight: 500;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .instagram-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3);
+            animation: slideInUp 0.6s ease-out 0.3s both;
+        }
+
+        .instagram-section h3 {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .instagram-handle {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .instagram-handle a {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .instagram-handle a:hover {
+            transform: scale(1.05);
+        }
+
+        .instagram-icon {
+            font-size: 24px;
+        }
+
+        .prize-info {
+            color: white;
+            font-size: 14px;
+            margin-top: 15px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .follow-btn {
+            background: white;
+            color: #f5576c;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .follow-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .follow-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px 18px;
+                margin: 10px auto;
+            }
+
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 15px;
+                padding-bottom: 18px;
+                margin-bottom: 25px;
+            }
+
+            .progress-text {
+                font-size: 14px;
+            }
+
+            .score-badge {
+                font-size: 14px;
+                padding: 11px 22px;
+            }
+
+            .progress-bar {
+                height: 9px;
+                margin-bottom: 30px;
+                border-radius: 10px;
+            }
+
+            .question-title {
+                font-size: 17px;
+                margin-bottom: 22px;
+                line-height: 1.6;
+            }
+
+            .hint {
+                font-size: 13.5px;
+                padding: 14px 18px;
+                margin-bottom: 22px;
+                border-radius: 9px;
+            }
+
+            .options {
+                gap: 12px;
+                margin-bottom: 22px;
+            }
+
+            .option-btn {
+                padding: 14px 16px;
+                font-size: 14px;
+                border-radius: 11px;
+                min-height: 50px;
+            }
+
+            .feedback {
+                padding: 20px;
+                margin-top: 25px;
+                border-radius: 11px;
+            }
+
+            .feedback-title {
+                font-size: 15px;
+            }
+
+            .explanation {
+                font-size: 13.5px;
+                line-height: 1.7;
+            }
+
+            .button-group {
+                gap: 12px;
+                margin-top: 30px;
+            }
+
+            .btn-next {
+                padding: 13px 32px;
+                font-size: 14px;
+                min-height: 50px;
+            }
+
+            /* Results Page */
+            .summary-title {
+                font-size: 35px;
+                margin-bottom: 15px;
+            }
+
+            .final-score {
+                font-size: 85px;
+                margin: 25px 0 20px 0;
+            }
+
+            .score-percentage {
+                font-size: 24px;
+                margin-bottom: 22px;
+            }
+
+            .message {
+                font-size: 15px;
+                margin-bottom: 30px;
+            }
+
+            .student-info-display {
+                padding: 18px;
+                margin: 22px 0;
+                border-radius: 11px;
+            }
+
+            .student-info-display p {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .instagram-section {
+                padding: 25px;
+                margin: 25px 0;
+                border-radius: 13px;
+            }
+
+            .instagram-section h3 {
+                font-size: 19px;
+                margin-bottom: 14px;
+            }
+
+            .instagram-handle {
+                padding: 14px 18px;
+                margin: 15px 0;
+                border-radius: 11px;
+            }
+
+            .instagram-handle a {
+                font-size: 17px;
+            }
+
+            .prize-info {
+                font-size: 13px;
+                margin-top: 14px;
+            }
+
+            .follow-btn {
+                padding: 13px 30px;
+                font-size: 14px;
+                margin-top: 14px;
+                min-height: 50px;
+            }
+
+            /* Form */
+            .form-group {
+                margin-bottom: 22px;
+            }
+
+            .form-group label {
+                font-size: 15px;
+                margin-bottom: 9px;
+            }
+
+            .form-group input {
+                padding: 13px 17px;
+                font-size: 15px;
+                border-radius: 11px;
+            }
+
+            .error-message {
+                font-size: 12.5px;
+                margin-top: 7px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html, body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px 15px;
+                border-radius: 15px;
+                margin: 0 auto;
+                max-width: 100%;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+                padding-bottom: 15px;
+                margin-bottom: 20px;
+            }
+
+            .progress-text {
+                font-size: 13px;
+            }
+
+            .score-badge {
+                font-size: 14px;
+                padding: 10px 20px;
+                width: 100%;
+                text-align: center;
+            }
+
+            .progress-bar {
+                height: 8px;
+                margin-bottom: 25px;
+            }
+
+            .question-title {
+                font-size: 16px;
+                margin-bottom: 20px;
+                line-height: 1.5;
+            }
+
+            .hint {
+                font-size: 13px;
+                padding: 12px 14px;
+                margin-bottom: 20px;
+                border-left-width: 4px;
+            }
+
+            .options {
+                gap: 10px;
+                margin-bottom: 20px;
+            }
+
+            .option-btn {
+                padding: 14px 12px;
+                font-size: 13.5px;
+                border-radius: 10px;
+                min-height: 48px;
+                display: flex;
+                align-items: center;
+            }
+
+            .feedback {
+                padding: 18px;
+                margin-top: 20px;
+                border-radius: 10px;
+                border-left-width: 4px;
+            }
+
+            .feedback-title {
+                font-size: 14px;
+                margin-bottom: 10px;
+            }
+
+            .explanation {
+                font-size: 12.5px;
+                line-height: 1.6;
+                margin-top: 10px;
+            }
+
+            .button-group {
+                gap: 10px;
+                margin-top: 25px;
+            }
+
+            .btn-next {
+                padding: 13px 24px;
+                font-size: 13px;
+                border-radius: 50px;
+                min-height: 48px;
+                width: 100%;
+            }
+
+            /* Summary/Results Page */
+            .summary-title {
+                font-size: 28px;
+                margin-bottom: 12px;
+            }
+
+            .summary {
+                text-align: center;
+            }
+
+            .final-score {
+                font-size: 70px;
+                margin: 20px 0 15px 0;
+                line-height: 1;
+            }
+
+            .score-percentage {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .message {
+                font-size: 14px;
+                line-height: 1.6;
+                margin-bottom: 25px;
+                padding: 0 10px;
+            }
+
+            .student-info-display {
+                padding: 15px;
+                margin: 20px 0;
+                border-left-width: 4px;
+                border-radius: 10px;
+            }
+
+            .student-info-display p {
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+
+            /* Instagram Section */
+            .instagram-section {
+                padding: 20px;
+                margin: 20px 0;
+                border-radius: 12px;
+                animation: none;
+            }
+
+            .instagram-section h3 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+
+            .instagram-section p {
+                font-size: 13px;
+                margin-bottom: 12px !important;
+            }
+
+            .instagram-handle {
+                padding: 12px 16px;
+                margin: 12px 0;
+                border-radius: 10px;
+            }
+
+            .instagram-handle a {
+                font-size: 16px;
+                gap: 8px;
+            }
+
+            .instagram-icon {
+                font-size: 20px;
+            }
+
+            .prize-info {
+                font-size: 12px;
+                margin-top: 12px;
+                line-height: 1.5;
+            }
+
+            .follow-btn {
+                padding: 12px 24px;
+                font-size: 13px;
+                margin-top: 12px;
+                width: 100%;
+                min-height: 45px;
+            }
+
+            /* Form Inputs */
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group label {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .form-group input {
+                padding: 12px 16px;
+                font-size: 16px;
+                border-radius: 10px;
+                border-width: 2px;
+            }
+
+            .error-message {
+                font-size: 12px;
+                margin-top: 6px;
+            }
+
+            /* Ensure touch targets are 48px minimum */
+            button, input {
+                min-height: 48px;
+            }
+
+            /* Better spacing for mobile */
+            .question {
+                margin-bottom: 25px;
+            }
+
+            .progress-text {
+                word-break: break-word;
+            }
+
+            /* Landscape mode adjustments */
+            @media (max-height: 600px) and (orientation: landscape) {
+                .container {
+                    padding: 15px 12px;
+                }
+
+                .header {
+                    margin-bottom: 10px;
+                }
+
+                .final-score {
+                    font-size: 50px;
+                    margin: 10px 0;
+                }
+
+                .summary-title {
+                    font-size: 22px;
+                }
+
+                .button-group {
+                    margin-top: 15px;
+                }
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f0f0 100%);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        #student-info-content {
+            display: block;
+        }
+
+        #student-info-content.hidden {
+            display: none;
+        }
+
+        .student-info-display {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f0f0 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+        }
+
+        .student-info-display p {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .student-info-display p:last-child {
+            margin-bottom: 0;
+        }
+
+        .student-info-display strong {
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .student-info-display span {
+            color: #555;
+            font-weight: 600;
+        }
+
+        .form-group.error input {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="student-info-content">
+            <div class="summary">
+                <div class="summary-title">Welcome to Quiz 🎓</div>
+                <div style="font-size: 18px; color: #667eea; margin-bottom: 30px; font-weight: 600;">
+                    Engineering Fundamentals + REACT Programme
+                </div>
+                <form id="student-form" onsubmit="startQuiz(event)">
+                    <div class="form-group" id="name-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" minlength="2" required>
+                        <div class="error-message">Please enter a valid name (at least 2 characters)</div>
+                    </div>
+
+                    <div class="form-group" id="roll-group">
+                        <label for="roll">Roll Number</label>
+                        <input type="text" id="roll" name="roll" placeholder="Enter your roll number" minlength="2" required>
+                        <div class="error-message">Please enter a valid roll number (at least 2 characters)</div>
+                    </div>
+
+                    <div class="form-group" id="phone-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number (10 digits)" pattern="[0-9]{10}" minlength="10" maxlength="10" required>
+                        <div class="error-message">Please enter a valid phone number (exactly 10 digits)</div>
+                    </div>
+
+                    <button type="submit" class="btn-next" style="margin-top: 30px;">Start Quiz →</button>
+                </form>
+            </div>
+        </div>
+        <div id="quiz-content" class="hidden">
+            <div class="header">
+                <div class="progress-text">
+                    <span id="current-q">1</span> of <span id="total-q">6</span>
+                </div>
+                <div class="score-badge">
+                    Score: <span id="score">0</span>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 16.67%;"></div>
+            </div>
+
+            <div class="question">
+                <div class="question-title" id="question-text"></div>
+                <div id="hint-container" class="hidden"></div>
+                <div class="options" id="options-container"></div>
+                <div id="feedback-container" class="hidden"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-next" id="next-btn" onclick="nextQuestion()" style="display: none;">Next Question →</button>
+                <button class="btn-next" id="retry-btn" onclick="retryQuestion()" style="display: none;">🔄 Retry</button>
+            </div>
+        </div>
+
+        <div id="summary-content" class="hidden">
+            <div class="summary">
+                <div class="summary-title">Congratulations! 🎉</div>
+                <div style="font-size: 20px; color: #667eea; margin-bottom: 20px; font-weight: 600;">
+                    Quiz Complete!
+                </div>
+                <div class="student-info-display">
+                    <p><strong>Name:</strong> <span id="display-name"></span></p>
+                    <p><strong>Roll Number:</strong> <span id="display-roll"></span></p>
+                    <p><strong>Phone:</strong> <span id="display-phone"></span></p>
+                </div>
+                <div class="final-score" id="final-score">6/6</div>
+                <div class="score-percentage" id="percentage">100%</div>
+                <div class="message" id="message"></div>
+                
+                <div class="instagram-section">
+                    <h3>🎁 Follow REACT on Instagram</h3>
+                    <div class="instagram-handle">
+                        <a href="https://www.instagram.com/react.tribe/" target="_blank">
+                            <span class="instagram-icon">📸</span>
+                            @react.tribe
+                        </a>
+                    </div>
+                    <button class="follow-btn" onclick="window.open('https://www.instagram.com/react.tribe/', '_blank')">
+                        Follow on Instagram
+                    </button>
+                </div>
+
+                <button class="btn-next" onclick="restartQuiz()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const allQuestions = [
+            {
+                id: 'q1',
+                prompt: "You've plugged in your phone or laptop charger countless times and felt the charger brick (or the cable near it) get noticeably warm. Where is that heat actually coming from, and does a warmer charger mean it's charging faster?",
+                options: [
+                    { id: 'a', text: "It's a sign the charger is broken or degrading and should be replaced soon" },
+                    { id: 'b', text: "Every wire and circuit component has some electrical resistance, and current flowing through resistance always dissipates some power as heat (P = I²R) — this is energy lost rather than delivered to the battery, and a cooler-running charger is actually more efficient" },
+                    { id: 'c', text: "The phone's battery is chemically reacting and releasing heat that travels back up the cable into the charger" },
+                    { id: 'd', text: "Faster charging always requires more heat by definition, so the warmth is a direct, unavoidable measure of charging speed" }
+                ],
+                correct_option_id: 'b',
+                hint: "Every real wire and circuit component has some electrical resistance. What happens, physically, whenever current flows through resistance?",
+                explanation: "Every real-world electrical component has some internal resistance — the charger's transformer/converter circuitry, the cable's copper wires, even your phone's own charging circuit. Whenever current flows through any resistance, power is dissipated as heat according to P = I²R — this is simply energy that couldn't be converted into useful stored battery charge, lost instead as heat. A charger that runs noticeably cooler while delivering the same charging speed is doing a better job: it has lower internal resistance and better power-conversion efficiency, wasting less input energy as heat and delivering more of it as actual usable charge.",
+                correct_feedback: "Exactly — that warmth is wasted energy, and less of it means a better charger!",
+                incorrect_feedback: "Not quite — batteries do have some internal chemical activity, but that's not the dominant source of the WARMTH you feel in your hand from the charger/cable itself."
+            },
+            {
+                id: 'q2',
+                prompt: "You've charged your phone or laptop hundreds of times and noticed: it zooms from 20% to 80% quickly, but crawls painfully slowly from 80% to 100%. Why does charging speed drop so dramatically near the end?",
+                options: [
+                    { id: 'a', text: "The battery becomes physically full of stored energy, so like filling a container with liquid, it naturally takes longer to top off the last bit" },
+                    { id: 'b', text: "The phone deliberately throttles the last 20% to force you to unplug sooner and reduce electricity bills" },
+                    { id: 'c', text: "Lithium-ion batteries charge fast (constant current) up to about 80%, then switch to a constant-voltage mode where current tapers off gradually — a deliberate protective measure to prevent lithium plating, heat buildup, and long-term battery degradation from pushing high current into a nearly-full, high-voltage cell" },
+                    { id: 'd', text: "Background apps and screen activity consume increasing power as the battery percentage rises, competing directly with the incoming charge" }
+                ],
+                correct_option_id: 'c',
+                hint: "The charger doesn't apply the same charging strategy the whole way — it deliberately changes behavior partway through. What happens to CURRENT and VOLTAGE differently in the first 80% versus the last 20%?",
+                explanation: "Lithium-ion batteries charge in two distinct phases. From roughly 0-80%, the charger applies Constant Current (CC) mode — pushing in charge as fast as the battery chemistry and thermal limits safely allow. Above about 80%, the battery's voltage approaches its maximum safe limit, and the charger switches to Constant Voltage (CV) mode: it holds voltage steady and lets current taper off gradually, because pushing more current into an already near-full cell at high voltage risks lithium plating, heat buildup, and accelerated degradation. This is a deliberate protective strategy baked into every lithium-ion charging circuit, from phones to EVs.",
+                correct_feedback: "Exactly — the last 20% takes forever because the battery is protecting itself!",
+                incorrect_feedback: "Not quite — the charger itself is working exactly as designed here. Think about what changes in the charging STRATEGY as the battery approaches full."
+            },
+            {
+                id: 'q3',
+                prompt: "You've probably used or seen a pressure cooker whistle while cooking dal or rice, finishing in a fraction of the time an open pot would take. Why does sealing the lid and building up pressure make food cook so much faster?",
+                options: [
+                    { id: 'a', text: "The sealed lid traps more heat energy overall inside the pot, similar to an oven, cooking food faster through sheer higher total heat" },
+                    { id: 'b', text: "Trapped steam raises the internal pressure well above normal atmospheric pressure, which raises water's boiling point to around 120°C instead of 100°C — this higher cooking temperature speeds up the chemical reactions that soften and cook food" },
+                    { id: 'c', text: "The pressure cooker uses microwave-like radiation generated by the trapped steam to cook food from the inside out" },
+                    { id: 'd', text: "Sealing the lid simply prevents heat from escaping as steam, so all the stove's heat output goes directly into the food instead of being lost to the air" }
+                ],
+                correct_option_id: 'b',
+                hint: "Remember: boiling point isn't fixed at 100°C — it depends on the surrounding pressure. What does a SEALED cooker do to the pressure above the water compared to an open pot?",
+                explanation: "A pressure cooker's sealed lid traps escaping steam, building internal pressure well above atmospheric. Just as lowering pressure at altitude lowers boiling point, raising pressure inside the sealed cooker raises water's boiling point to around 120°C, before the weighted valve vents to keep pressure controlled. Cooking at this higher temperature dramatically speeds up the chemical reactions that soften starches and proteins — not because more total heat is pumped in, but because the same heat now cooks at a more chemically effective temperature.",
+                correct_feedback: "Exactly — pressure, not extra heat, is doing the real work here!",
+                incorrect_feedback: "Not quite — the stove isn't putting in dramatically more heat energy for a sealed pot. Think about what a sealed, pressurized lid does to water's actual BOILING TEMPERATURE."
+            },
+            {
+                id: 'q4',
+                prompt: "Every cyclist has shifted to a lower gear while climbing a steep hill, making pedaling feel much easier — but you have to pedal a lot faster to maintain the same speed. What's actually happening when you shift gears?",
+                options: [
+                    { id: 'a', text: "Lower gears simply make the chain move faster around the sprockets, directly transferring more raw power to the wheel" },
+                    { id: 'b', text: "Gears trade off torque and speed: a low gear multiplies your leg's force (torque) at the wheel for easier climbing, at the cost of the wheel turning slower per pedal stroke; a high gear does the opposite, converting force into wheel speed for fast flat cruising" },
+                    { id: 'c', text: "Lower gears reduce the total distance the chain has to travel, so less of your pedaling energy is lost to chain friction" },
+                    { id: 'd', text: "Gears change the effective weight of the bicycle that your legs have to push against" }
+                ],
+                correct_option_id: 'b',
+                hint: "Gears don't create extra energy from nowhere — they trade one quantity for another. Which two quantities get traded off against each other?",
+                explanation: "A bicycle's gears work through the ratio between the front chainring and rear cog. In a low gear, one pedal rotation only turns the wheel a small amount, but the force your legs apply gets multiplied at the wheel — easier climbing, slower wheel speed per stroke. In a high gear, each pedal stroke turns the wheel much more, converting leg force into wheel speed instead. You're not creating energy — you're choosing the trade-off point between force and speed, the same torque-speed trade-off found in any gearbox.",
+                correct_feedback: "Exactly — you're trading speed for torque, and vice versa!",
+                incorrect_feedback: "Not quite — gears can't create extra energy out of nothing. Think about what's being traded off: your leg force versus how fast the wheel spins."
+            },
+            {
+                id: 'q5',
+                prompt: "You've drunk from a sealed plastic water bottle and noticed the walls slowly cave in and crumple as the water level drops, even without squeezing it. What's actually pushing the bottle inward?",
+                options: [
+                    { id: 'a', text: "The plastic is simply weak and loses its rigid shape once enough weight (water) is removed from inside it" },
+                    { id: 'b', text: "As you drink, the fixed air trapped above the water expands into the larger empty space, dropping its internal pressure below the atmospheric pressure outside — the higher outside air pressure then pushes the flexible plastic walls inward until the bottle crumples" },
+                    { id: 'c', text: "Sucking on the bottle to drink directly pulls the plastic walls inward through the suction force of your mouth alone" },
+                    { id: 'd', text: "The temperature of the water drops slightly as you drink it, and the plastic contracts thermally in response" }
+                ],
+                correct_option_id: 'b',
+                hint: "The space above the water level has a fixed amount of air — but as you drink, that space gets bigger while no new air comes in. What happens to the PRESSURE of that trapped air?",
+                explanation: "A sealed bottle contains a fixed amount of trapped air at atmospheric pressure. As you drink, that space expands to fill the volume the water used to occupy, but no new air enters through the sealed cap while drinking. The trapped air's pressure drops below outside atmospheric pressure, and the higher outside pressure pushes the flexible walls inward — the same principle as a classic crushing-can demonstration.",
+                correct_feedback: "Exactly — the bottle is fighting an invisible vacuum, not the water's weight!",
+                incorrect_feedback: "Not quite — water's weight pulling down doesn't explain the walls caving IN sideways. Think about the air trapped above the water line."
+            },
+            {
+                id: 'q6',
+                prompt: "A thermos flask keeps tea or coffee noticeably hot for many hours, far outperforming a regular insulated cup of similar wall thickness. What makes a thermos so much more effective at retaining heat?",
+                options: [
+                    { id: 'a', text: "The metal or plastic walls of the flask are simply very thick and made of naturally excellent insulating material" },
+                    { id: 'b', text: "A sealed vacuum gap exists between the flask's inner and outer walls; since conduction and convection both require some material medium to carry heat, a true vacuum almost completely blocks both, and a reflective inner coating handles the remaining radiant heat loss" },
+                    { id: 'c', text: "The flask's narrow opening at the top is the main reason — it simply limits how much hot air/steam can escape compared to a wide-mouthed cup" },
+                    { id: 'd', text: "Thermos flasks use a chemical coating on the inside that continuously generates a small amount of heat to compensate for losses" }
+                ],
+                correct_option_id: 'b',
+                hint: "There are three ways heat can travel: conduction, convection, and radiation. Which of these can a total vacuum completely block?",
+                explanation: "A thermos is a double-walled container with a vacuum sealed between the inner and outer walls. Conduction and convection both require a material medium to carry heat, so a true vacuum blocks both almost completely, unlike foam insulation which still contains trapped air. The only mechanism a vacuum can't stop is radiation, which is why the inner wall is coated with a reflective, mirror-like finish to reflect radiant heat back in.",
+                correct_feedback: "Exactly — the empty gap is doing almost all the insulating work!",
+                incorrect_feedback: "Not quite — the thin walls themselves aren't great insulators alone. What's actually BETWEEN the two walls of a thermos?"
+            },
+            {
+                id: 'q7',
+                prompt: "You've probably seen or used an induction cooktop — the glass surface stays cool enough to touch safely, but the moment you place a compatible metal pan on it, the pan gets scorching hot almost instantly. How does the heat actually get into the pan without heating the cooktop surface itself?",
+                options: [
+                    { id: 'a', text: "The cooktop surface has a hidden resistive heating element just below the glass, exactly like a traditional electric stove, but insulated so it doesn't feel hot to the touch" },
+                    { id: 'b', text: "A coil beneath the cooktop generates a rapidly changing magnetic field, which induces circulating electrical currents (eddy currents) directly inside the metal pan's base; the pan's own electrical resistance converts these induced currents into heat right inside the cookware itself" },
+                    { id: 'c', text: "The cooktop uses focused infrared light beams that specifically target and heat only metal surfaces, passing harmlessly through glass, plastic, and skin" },
+                    { id: 'd', text: "The pan's metal reacts chemically with a special coating on the cooktop's glass surface, generating heat through that chemical reaction" }
+                ],
+                correct_option_id: 'b',
+                hint: "What happens when a changing magnetic field passes through a conductor with electrical resistance — does the field itself need to be hot?",
+                explanation: "An induction cooktop has a coil beneath its glass surface carrying high-frequency AC, generating a rapidly changing magnetic field. A ferromagnetic pan placed on top has this changing field induce circulating eddy currents inside its own metal, and the pan's electrical resistance converts these currents into heat directly inside the cookware — the same I²R principle as a warm charger, but happening inside the pan itself. The glass surface never gets directly heated by this process.",
+                correct_feedback: "Exactly — the pan is the resistor, and the cooktop never even gets hot itself!",
+                incorrect_feedback: "Not quite — there's no hidden resistive element or chemical reaction. Think about what happens INSIDE the metal pan when a changing magnetic field passes through it."
+            },
+            {
+                id: 'q8',
+                prompt: "You've turned a ceiling fan's regulator knob countless times to change its speed. An old-style regulator often feels warm to the touch, especially on lower settings — what is the regulator actually doing electrically to slow the fan down?",
+                options: [
+                    { id: 'a', text: "The regulator mechanically adjusts the pitch/angle of the fan blades themselves, changing how much air each rotation pushes" },
+                    { id: 'b', text: "Older regulators add resistance that drops the voltage reaching the motor (lower voltage means less torque and slower spin, but wastes the difference as heat inside the regulator); modern electronic regulators instead rapidly switch power on/off to reduce average power more efficiently, without that wasted heat" },
+                    { id: 'c', text: "The regulator changes the frequency of the AC power supplied to the motor, and induction motors spin proportionally slower at lower frequencies" },
+                    { id: 'd', text: "Turning the knob physically applies light mechanical friction/braking to the fan's central shaft, slowing its rotation directly" }
+                ],
+                correct_option_id: 'b',
+                hint: "The fan motor's natural spin speed is set by the electrical supply's frequency, not by the knob. So what is the regulator actually changing?",
+                explanation: "An AC induction motor's speed is largely set by the AC supply's frequency, not by the knob. Old-style regulators add resistance in series with the motor, dropping voltage and reducing torque/speed — at the cost of wasting the lost voltage as heat in the regulator, which is why it feels warm, especially on low settings. Modern electronic regulators rapidly switch power on/off (like a triac dimmer) to reduce average power without that wasted heat.",
+                correct_feedback: "Exactly — you're throttling voltage, not squeezing the blades to move slower!",
+                incorrect_feedback: "Not quite — the AC supply's frequency doesn't change when you turn a knob. Think about what electrical quantity IS being reduced."
+            },
+            {
+                id: 'q9',
+                prompt: "You've plugged in a USB-C cable countless times — and unlike older USB cables, it always works no matter which way you flip it. How does the connector actually manage to work correctly in both orientations?",
+                options: [
+                    { id: 'a', text: "USB-C ports contain a small sensor that automatically detects which way the cable was inserted and electronically reroutes the internal signals to match" },
+                    { id: 'b', text: "USB-C's connector was deliberately designed with genuine rotational symmetry — its internal pins are mirrored/duplicated on both sides, so the correct signal and power connections line up correctly no matter which way you flip and insert the plug" },
+                    { id: 'c', text: "USB-C cables only carry power (not data) in one orientation, and automatically default to a slower charging-only mode if inserted the 'wrong' way" },
+                    { id: 'd', text: "The USB-C connector's outer shell is simply thinner and more flexible, letting it physically bend into the correct position regardless of insertion orientation" }
+                ],
+                correct_option_id: 'b',
+                hint: "Older USB cables are NOT symmetric inside. What would the connector's INTERNAL pin layout need to look like to make both orientations work?",
+                explanation: "Older USB connectors have an internally asymmetric pin layout, so the plug only fits correctly one way. USB-C was deliberately engineered with true rotational symmetry — its internal pins are mirrored/duplicated so whichever orientation you insert it in, the correct signal and power pins line up. This required deliberately duplicating pins during USB-C's design specifically to eliminate the old 'wrong way' frustration.",
+                correct_feedback: "Exactly — the connector was redesigned so you literally can't get it wrong!",
+                incorrect_feedback: "Not quite — there's no software or sensing involved. The real answer is about the connector's PHYSICAL, internal design."
+            },
+            {
+                id: 'q10',
+                prompt: "You've used a touchscreen phone every day — your bare finger works instantly, but a gloved hand or most plastic pens don't register at all, no matter how hard you press. What is the screen actually detecting?",
+                options: [
+                    { id: 'a', text: "The screen detects the physical pressure and weight of whatever is pressing on it, and gloves/pens simply don't apply enough concentrated pressure" },
+                    { id: 'b', text: "The screen holds a small electrical charge across its surface via a conductive grid; a conductive material like human skin draws away a tiny, detectable amount of that charge at the touch point, while non-conductive materials like plastic or dry fabric don't disturb the electrical field at all" },
+                    { id: 'c', text: "The screen uses a heat-sensing layer that responds specifically to the warmth of a human finger, which gloves and styluses lack" },
+                    { id: 'd', text: "The screen has thousands of tiny mechanical pressure switches embedded under the glass that only activate above a certain precise force threshold" }
+                ],
+                correct_option_id: 'b',
+                hint: "The screen doesn't detect PRESSURE — it detects something ELECTRICAL. What property does your bare finger have that a plastic pen or dry glove doesn't?",
+                explanation: "A capacitive touchscreen has a thin conductive grid beneath the glass holding a uniform electrical charge. Human skin is conductive, so a bare finger locally draws away a tiny amount of charge at the touch point, distorting the electric field in a way the controller can detect and translate into a coordinate. A dry glove or plastic stylus is electrically insulating and never disturbs that field, so the screen has no way to sense it.",
+                correct_feedback: "Exactly — your finger is literally part of the circuit!",
+                incorrect_feedback: "Not quite — these touchscreens don't detect physical pressure at all. Think about what's special, electrically, about human skin."
+            },
+            {
+                id: 'q11',
+                prompt: "When was REACT (Real World Engineering and Application through Collaborative Transformation) formed at KCT?",
+                options: [
+                    { id: 'a', text: "August 2024" },
+                    { id: 'b', text: "February 2025" },
+                    { id: 'c', text: "November 2025" },
+                    { id: 'd', text: "January 2026" }
+                ],
+                correct_option_id: 'b',
+                hint: null,
+                explanation: "REACT was formed in February 2025 as a field-based experiential learning and innovation programme at KCT, running student teams across multiple sites in partnership with organisations like WWF-India and the Keystone Foundation.",
+                correct_feedback: "Correct — REACT began in February 2025!",
+                incorrect_feedback: "Not quite — REACT was formed in February 2025."
+            },
+            {
+                id: 'q12',
+                prompt: "What does REACT (Real World Engineering and Application through Collaborative Transformation) do for students at KCT?",
+                options: [
+                    { id: 'a', text: "Product development" },
+                    { id: 'b', text: "Entrepreneurship support" },
+                    { id: 'c', text: "International competitions" },
+                    { id: 'd', text: "All of the above" }
+                ],
+                correct_option_id: 'd',
+                hint: null,
+                explanation: "REACT brings together product development, entrepreneurship support, and international competitions under one field-based, experiential learning programme — giving students hands-on exposure to building real products, launching ventures, and representing their work on international platforms, all as part of the same collaborative innovation ecosystem at KCT.",
+                correct_feedback: "Exactly — REACT covers all three, which is exactly what makes it appealing to freshers!",
+                incorrect_feedback: "Not quite — REACT actually spans all three of these areas together."
+            }
+        ];
+
+        // Paste the Apps Script Web App URL here (Deploy → New deployment → Web app) to log
+        // each completed quiz to a Google Sheet. Leave blank to skip logging entirely.
+        const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwRgkYTtLl7IVZywLcmb8no9quhb68KI7j-GchTy1lF2uEhbkqC7a1i-z96WdJ-lvuX/exec';
+
+        function submitToSheet(payload) {
+            if (!SHEET_WEBHOOK_URL) return;
+            // no-cors + text/plain avoids a CORS preflight that Apps Script doesn't handle;
+            // the response is opaque (unreadable) but the row still gets appended server-side.
+            fetch(SHEET_WEBHOOK_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload),
+            }).catch(() => {
+                // Best-effort — a failed log shouldn't block the student from seeing their result.
+            });
+        }
+
+        const mandatoryQuestionIds = ['q11', 'q12'];
+        let quizQuestions = [];
+        let wrongQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answeredCorrectly = false;
+
+        let studentData = {
+            name: '',
+            roll: '',
+            phone: ''
+        };
+
+        function startQuiz(event) {
+            event.preventDefault();
+            
+            const nameInput = document.getElementById('name');
+            const rollInput = document.getElementById('roll');
+            const phoneInput = document.getElementById('phone');
+            
+            const nameGroup = document.getElementById('name-group');
+            const rollGroup = document.getElementById('roll-group');
+            const phoneGroup = document.getElementById('phone-group');
+            
+            // Remove all error classes
+            nameGroup.classList.remove('error');
+            rollGroup.classList.remove('error');
+            phoneGroup.classList.remove('error');
+            
+            const name = nameInput.value.trim();
+            const roll = rollInput.value.trim();
+            const phone = phoneInput.value.trim();
+            
+            let hasError = false;
+            
+            // Validate name
+            if (!name || name.length < 2) {
+                nameGroup.classList.add('error');
+                hasError = true;
+            }
+            
+            // Validate roll number
+            if (!roll || roll.length < 2) {
+                rollGroup.classList.add('error');
+                hasError = true;
+            }
+            
+            // Validate phone number
+            if (!phone || phone.length !== 10 || !/^[0-9]{10}$/.test(phone)) {
+                phoneGroup.classList.add('error');
+                hasError = true;
+            }
+            
+            // If there are errors, stop here
+            if (hasError) {
+                return;
+            }
+            
+            // All validations passed - store data and start quiz
+            studentData.name = name;
+            studentData.roll = roll;
+            studentData.phone = phone;
+
+            // Hide form, show quiz
+            document.getElementById('student-info-content').classList.add('hidden');
+            document.getElementById('quiz-content').classList.remove('hidden');
+            
+            // Start quiz
+            initializeQuiz();
+        }
+
+        function shuffleArray(array) {
+            return [...array].sort(() => Math.random() - 0.5);
+        }
+
+        function initializeQuiz() {
+            const mandatoryQuestions = allQuestions.filter(q => mandatoryQuestionIds.includes(q.id));
+            const engineeringQuestions = allQuestions.filter(q => !mandatoryQuestionIds.includes(q.id));
+            const randomQuestions = shuffleArray(engineeringQuestions).slice(0, 4);
+
+            let combined = [...randomQuestions, ...mandatoryQuestions];
+            combined = shuffleArray(combined);
+
+            combined = combined.map(question => ({
+                ...question,
+                options: shuffleArray(question.options)
+            }));
+
+            quizQuestions = combined;
+            document.getElementById('total-q').textContent = quizQuestions.length;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = quizQuestions[currentIndex];
+
+            document.getElementById('current-q').textContent = currentIndex + 1;
+            document.getElementById('question-text').textContent = question.prompt;
+            document.getElementById('feedback-container').classList.add('hidden');
+            document.getElementById('feedback-container').innerHTML = '';
+
+            const hintContainer = document.getElementById('hint-container');
+            if (question.hint) {
+                hintContainer.innerHTML = `<div class="hint">💡 Hint: ${question.hint}</div>`;
+                hintContainer.classList.remove('hidden');
+            } else {
+                hintContainer.classList.add('hidden');
+            }
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            question.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.text;
+                btn.onclick = () => selectOption(option.id);
+                optionsContainer.appendChild(btn);
+            });
+
+            answeredCorrectly = false;
+            updateProgress();
+        }
+
+        function selectOption(selectedId) {
+            const question = quizQuestions[currentIndex];
+            const isCorrect = selectedId === question.correct_option_id;
+
+            const feedbackContainer = document.getElementById('feedback-container');
+            const nextBtn = document.getElementById('next-btn');
+            const retryBtn = document.getElementById('retry-btn');
+
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, idx) => {
+                const optionId = question.options[idx].id;
+                if (optionId === selectedId) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                    btn.disabled = true;
+                } else {
+                    btn.disabled = true;
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('score').textContent = score;
+                answeredCorrectly = true;
+
+                const feedbackHTML = `
+                    <div class="feedback correct">
+                        <div class="feedback-title">✅ ${question.correct_feedback}</div>
+                        <div class="explanation">${question.explanation}</div>
+                    </div>
+                `;
+                feedbackContainer.innerHTML = feedbackHTML;
+                feedbackContainer.classList.remove('hidden');
+
+                retryBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+                nextBtn.disabled = false;
+                
+                // Show "See Results" only when score reaches 6
+                if (score >= 6) {
+                    nextBtn.textContent = '✅ See Results';
+                } else {
+                    nextBtn.textContent = 'Next Question →';
+                }
+            } else {
+                // Wrong answer - add to wrong questions to repeat
+                const feedbackHTML = `
+                    <div class="feedback incorrect">
+                        <div class="feedback-title">${question.incorrect_feedback}</div>
+                        <div class="explanation">${question.explanation}</div>
+                    </div>
+                `;
+                feedbackContainer.innerHTML = feedbackHTML;
+                feedbackContainer.classList.remove('hidden');
+
+                // Add to wrong questions list if not already marked as wrong
+                if (!question.wasWrong) {
+                    question.wasWrong = true;
+                    // Create a fresh copy to add to wrong questions
+                    wrongQuestions.push({...question, wasWrong: false});
+                }
+
+                retryBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+                nextBtn.disabled = false;
+                nextBtn.textContent = 'Next Question →';
+            }
+        }
+
+        function retryQuestion() {
+            // No longer used - but keeping for backward compatibility
+            document.getElementById('feedback-container').classList.add('hidden');
+            document.getElementById('feedback-container').innerHTML = '';
+
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('correct', 'incorrect', 'selected');
+                btn.disabled = false;
+            });
+
+            document.getElementById('retry-btn').style.display = 'none';
+            document.getElementById('next-btn').style.display = 'none';
+
+            answeredCorrectly = false;
+        }
+
+        function nextQuestion() {
+            // Check if user has reached 6 correct answers - if so, FINISH
+            if (score >= 6) {
+                showSummary();
+                return;
+            }
+
+            // Move to next question in current cycle
+            if (currentIndex < quizQuestions.length - 1) {
+                currentIndex++;
+                answeredCorrectly = false;
+                loadQuestion();
+            } else {
+                // End of current question cycle
+                // If there are wrong questions, repeat them
+                if (wrongQuestions.length > 0) {
+                    // Shuffle wrong questions and restart
+                    quizQuestions = shuffleArray([...wrongQuestions]);
+                    
+                    // Reset options for each question
+                    quizQuestions = quizQuestions.map(question => ({
+                        ...question,
+                        options: shuffleArray(question.options),
+                        wasWrong: false  // Reset for this cycle
+                    }));
+                    
+                    wrongQuestions = [];  // Clear the wrong questions list
+                    currentIndex = 0;
+                    answeredCorrectly = false;
+                    loadQuestion();
+                } else {
+                    // No wrong questions but score < 6? This shouldn't happen
+                    // But just in case, show summary
+                    showSummary();
+                }
+            }
+        }
+
+        function updateProgress() {
+            const percentage = ((currentIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('progress-fill').style.width = percentage + '%';
+        }
+
+        function showSummary() {
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('summary-content').classList.remove('hidden');
+
+            // Display student info
+            document.getElementById('display-name').textContent = studentData.name;
+            document.getElementById('display-roll').textContent = studentData.roll;
+            document.getElementById('display-phone').textContent = studentData.phone;
+
+            // Display 6/6 as final score
+            document.getElementById('final-score').textContent = `${score}/6`;
+            document.getElementById('percentage').textContent = '100% 🎉';
+
+            let message = '🎉 Perfect! You got all 6 correct answers!';
+
+            document.getElementById('message').textContent = message;
+
+            submitToSheet({
+                name: studentData.name,
+                roll: studentData.roll,
+                phone: studentData.phone,
+                score,
+                total: 6,
+                percentage: 100,
+            });
+        }
+
+        function restartQuiz() {
+            currentIndex = 0;
+            score = 0;
+            answeredCorrectly = false;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('summary-content').classList.add('hidden');
+            document.getElementById('student-info-content').classList.remove('hidden');
+            
+            // Reset form
+            document.getElementById('student-form').reset();
+            studentData = { name: '', roll: '', phone: '' };
+        }
+
+        // Start with student info form
+        // initializeQuiz() removed from here
+    </script>
+</body>
+</html>

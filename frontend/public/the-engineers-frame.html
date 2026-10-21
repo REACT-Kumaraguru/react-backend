@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Engineer's Frame '26 — Photography Contest, Engineering Day 2026</title>
+<meta name="description" content="A photography contest open to Kumaraguru Institutions, other colleges, and anyone passionate about engineering — Engineering Day 2026. One photograph. One perspective. Your frame on engineering. Total prize pool ₹2,000.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --concrete:#ECEBE6;
+    --concrete-2:#DDDBD4;
+    --ink:#161A1F;
+    --ink-2:#4A4F57;
+    --blueprint:#1E3F8F;
+    --blueprint-soft:#D9E1F5;
+    --focus:#E23D28;
+    --white:#FFFFFF;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"Instrument Sans",system-ui,sans-serif;
+    --measure:62ch;
+    --gutter:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--blueprint)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+  p{margin:0 0 1em;max-width:var(--measure)}
+  ul{margin:0;padding:0;list-style:none}
+
+  /* ---- nav ---- */
+  .nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--gutter);background:color-mix(in srgb,var(--concrete) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--concrete-2);transition:box-shadow .3s ease}
+  .nav.tef-scrolled{box-shadow:0 10px 26px -20px rgba(22,26,31,.5)}
+  .nav .brand{font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+  .nav ul{display:flex;gap:22px}
+  .nav ul a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500;transition:color .2s ease}
+  .nav ul a:hover{color:var(--ink)}
+  .nav .cta{background:var(--ink);color:var(--white);text-decoration:none;padding:9px 16px;border-radius:4px;font-weight:600;font-size:15px;display:inline-block;transition:background-color .25s ease,transform .2s ease}
+  .nav .cta:hover{background:var(--blueprint);transform:translateY(-1px)}
+  @media(max-width:760px){.nav ul{display:none}}
+
+  /* ---- hero: the viewfinder ---- */
+  .hero{padding:clamp(28px,6vw,72px) var(--gutter) clamp(40px,7vw,96px)}
+  .finder{position:relative;padding:clamp(28px,6vw,80px) clamp(20px,5vw,64px);min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:flex-end}
+  .finder::before,.finder::after,.finder .c1,.finder .c2{content:"";position:absolute;width:44px;height:44px;border:3px solid var(--ink)}
+  .finder::before{top:0;left:0;border-right:0;border-bottom:0}
+  .finder::after{top:0;right:0;border-left:0;border-bottom:0}
+  .finder .c1{bottom:0;left:0;border-right:0;border-top:0}
+  .finder .c2{bottom:0;right:0;border-left:0;border-top:0}
+  .finder .cross{position:absolute;top:50%;left:50%;width:28px;height:28px;transform:translate(-50%,-50%)}
+  .finder .cross::before,.finder .cross::after{content:"";position:absolute;background:var(--focus)}
+  .finder .cross::before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
+  .finder .cross::after{top:50%;left:0;height:2px;width:100%;transform:translateY(-50%)}
+  .finder .readout{position:absolute;top:18px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:14px;color:var(--ink-2);font-weight:500;animation:tef-fade .7s ease .5s both}
+  .finder .readout span:last-child{color:var(--focus)}
+  .finder::before,.finder::after,.finder .c1,.finder .c2{animation:tef-corner-in .6s ease both}
+  .finder .cross{animation:tef-focus-pulse 2.8s ease-in-out 1s infinite}
+  .hero h1{font-size:clamp(44px,8.5vw,124px);font-weight:700;letter-spacing:-.03em;font-variation-settings:"opsz" 96;max-width:14ch;animation:tef-rise .7s ease both}
+  .hero .lede{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;animation:tef-rise .7s ease .1s both}
+  .hero .lede p{font-size:clamp(17px,1.4vw,20px);color:var(--ink-2);max-width:48ch}
+  .hero .lede .tag{font-family:var(--display);font-weight:600;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;line-height:1.2;color:var(--ink);max-width:22ch}
+  @media(max-width:760px){.hero .lede{grid-template-columns:1fr}.finder .readout,.finder .cross{display:none}}
+  .hero .prize{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:8px 16px;border:1.5px solid var(--focus);border-radius:999px;color:var(--focus);font-weight:700;font-size:14px;letter-spacing:.02em;background:rgba(226,61,40,.06);animation:tef-rise .7s ease .18s both}
+  .hero .actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;animation:tef-rise .7s ease .26s both}
+  .btn{display:inline-block;padding:14px 22px;border-radius:4px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid var(--ink);cursor:pointer;font-family:var(--body);transition:background-color .25s ease,border-color .25s ease,transform .2s ease,box-shadow .25s ease}
+  .btn-solid{background:var(--ink);color:var(--white)}
+  .btn-solid:hover{background:var(--blueprint);border-color:var(--blueprint);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(22,26,31,.5)}
+  .btn-solid:disabled{opacity:.6;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--white);transform:translateY(-2px)}
+  @keyframes tef-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes tef-fade{from{opacity:0}to{opacity:1}}
+  @keyframes tef-corner-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+  @keyframes tef-focus-pulse{0%,100%{opacity:.85;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.14)}}
+
+  /* ---- sections ---- */
+  .section{padding:clamp(48px,7vw,104px) var(--gutter);border-top:1px solid var(--concrete-2)}
+  .grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .section h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.025em;position:sticky;top:84px}
+  .section h2::after{content:"";display:block;width:0;height:3px;margin-top:16px;background:var(--focus);transition:width .6s ease .15s}
+  .tef-in h2::after{width:48px}
+  .section h3{font-size:22px;margin:0 0 12px}
+  .tef-reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .tef-reveal.tef-in{opacity:1;transform:translateY(0)}
+  /* opacity-only variant: safe on elements containing position:sticky descendants (transform would break sticky) */
+  .tef-reveal-fade{opacity:0;transition:opacity .7s ease}
+  .tef-reveal-fade.tef-in{opacity:1}
+  .blue{background:var(--blueprint);color:var(--white)}
+  .blue p{color:#D7DEF0}
+  .blue .section h2, .blue h2{color:var(--white)}
+  .white{background:var(--white)}
+
+  /* about */
+  .stack>*+*{margin-top:28px}
+
+  /* eligibility */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:640px){.two{grid-template-columns:1fr}}
+  .list li{padding:12px 0;border-bottom:1px solid var(--concrete-2);display:flex;gap:14px;align-items:baseline;transition:padding-left .2s ease}
+  .list li:hover{padding-left:6px}
+  .list li::before{content:"";flex:none;width:10px;height:10px;border:2px solid var(--blueprint);margin-top:2px;transition:transform .2s ease}
+  .list li:hover::before{transform:scale(1.25)}
+  .blue .list li{border-color:rgba(255,255,255,.18)}
+  .blue .list li::before{border-color:var(--white)}
+  .campus{display:flex;gap:12px;flex-wrap:wrap}
+  .campus span{font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;padding:10px 20px;border:2px solid var(--white);border-radius:4px;transition:background-color .25s ease,color .25s ease,transform .2s ease}
+  .campus span:hover{background:var(--white);color:var(--blueprint);transform:translateY(-2px)}
+
+  /* dates */
+  .dates{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+  @media(max-width:760px){.dates{grid-template-columns:1fr}}
+  .dates div{padding:24px 24px 28px 0;border-right:1px solid var(--concrete-2);transition:transform .25s ease}
+  .dates div:hover{transform:translateY(-3px)}
+  .dates div:last-child{border-right:0}
+  @media(max-width:760px){.dates div{border-right:0;border-bottom:1px solid var(--concrete-2);padding-left:0}}
+  .dates .d{font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1;transition:color .25s ease}
+  .dates div:hover .d{color:var(--blueprint)}
+  .dates .m{color:var(--ink-2);margin-top:6px;font-size:15px}
+  .dates .l{margin-top:18px;font-weight:600}
+  .dates .now{color:var(--focus);font-size:14px;font-weight:600;margin-top:4px}
+
+  /* theme */
+  .theme-title{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,84px);letter-spacing:-.035em;line-height:.98;max-width:12ch;margin-bottom:32px}
+  .subjects{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 32px;max-width:640px}
+  .subjects span{border:1px solid var(--ink);padding:6px 12px;border-radius:999px;font-size:15px;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+  .subjects span:hover{background:var(--blueprint-soft);border-color:var(--blueprint);color:var(--blueprint)}
+  .examples{max-width:var(--measure);border-left:3px solid var(--blueprint);padding-left:20px;color:var(--ink-2)}
+
+  /* steps */
+  .steps{counter-reset:s;border-top:2px solid var(--ink)}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:72px 1fr;gap:16px;padding:26px 0;border-bottom:1px solid var(--concrete-2);align-items:baseline;transition:background-color .2s ease}
+  .steps li:hover{background:rgba(30,63,143,.045)}
+  .steps li::before{content:counter(s);font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--blueprint);line-height:1;transition:transform .25s ease}
+  .steps li:hover::before{transform:translateX(3px)}
+  .steps strong{display:block;font-size:20px;font-family:var(--display);font-weight:600;margin-bottom:4px}
+  .steps span{color:var(--ink-2)}
+
+  /* policy */
+  .policy{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  @media(max-width:640px){.policy{grid-template-columns:1fr}}
+  .policy .box{padding:24px;border-radius:6px;background:var(--white);border:1px solid var(--concrete-2);transition:transform .25s ease,box-shadow .25s ease}
+  .policy .box:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(22,26,31,.4)}
+  .policy .box.no{background:#FBEDEA;border-color:#F0C9C2}
+  .policy .box h3{display:flex;align-items:center;gap:10px}
+  .policy .box.ok h3::before{content:"";width:14px;height:14px;background:var(--blueprint);border-radius:50%}
+  .policy .box.no h3::before{content:"";width:14px;height:14px;background:var(--focus);border-radius:2px}
+  .policy li{padding:7px 0;border-bottom:1px solid var(--concrete-2)}
+  .policy .box.no li{border-color:#F0C9C2}
+  .policy li:last-child{border-bottom:0}
+  .fine{margin-top:32px;max-width:var(--measure);color:var(--ink-2);font-size:15px}
+
+  /* form */
+  form{max-width:680px}
+  fieldset{border:0;padding:0;margin:0 0 44px}
+  legend{font-family:var(--display);font-size:24px;font-weight:600;margin-bottom:18px;padding:0}
+  .field{margin-bottom:22px}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  label small{font-weight:400;color:var(--ink-2)}
+  .hint{font-size:14px;color:var(--ink-2);margin-top:6px}
+  input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--concrete-2);border-radius:4px;background:var(--white);color:var(--ink);transition:border-color .2s ease,outline-color .2s ease}
+  input:focus,select:focus,textarea:focus{border-color:var(--blueprint);outline:3px solid var(--blueprint-soft);outline-offset:0}
+  textarea{min-height:170px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .count{font-size:13px;color:var(--ink-2);text-align:right;margin-top:6px;transition:color .2s ease}
+  .count.over{color:var(--focus);font-weight:600}
+  .drop{border:2px dashed var(--concrete-2);border-radius:6px;padding:28px;text-align:center;background:var(--white);cursor:pointer;transition:border-color .25s ease,background-color .25s ease,transform .2s ease}
+  .drop:hover{border-color:var(--blueprint);background:var(--blueprint-soft)}
+  .drop.over-drag{border-color:var(--blueprint);background:var(--blueprint-soft);transform:scale(1.01)}
+  .drop input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .drop .big{font-family:var(--display);font-size:20px;font-weight:600}
+  .preview{margin-top:14px;display:none;gap:16px;align-items:center}
+  .preview.show{display:flex;animation:tef-rise .35s ease both}
+  .preview img{width:120px;height:90px;object-fit:cover;border-radius:4px;border:1px solid var(--concrete-2)}
+  .preview .meta{font-size:14px;color:var(--ink-2)}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--concrete-2);transition:background-color .2s ease}
+  .check:hover{background:rgba(30,63,143,.035)}
+  .check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blueprint);flex:none}
+  .check label{font-weight:400;margin:0}
+  .err{color:var(--focus);font-size:14px;margin-top:6px;display:none}
+  .field.invalid .err{display:block}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--focus)}
+  .done{display:none;padding:32px;background:var(--white);border:2px solid var(--blueprint);border-radius:6px;max-width:680px}
+  .done.show{display:block;animation:tef-rise .4s ease both}
+  .done h3{font-size:28px;margin-bottom:8px}
+  .note{background:var(--blueprint-soft);border-left:3px solid var(--blueprint);padding:12px 16px;font-size:14px;color:var(--ink-2);margin-bottom:28px;max-width:680px}
+
+  /* closing */
+  .closing{padding:clamp(72px,10vw,140px) var(--gutter);background:var(--ink);color:var(--white)}
+  .closing p{color:#B8BDC6;font-size:clamp(18px,1.8vw,24px);max-width:36ch}
+  .closing .kicker{color:var(--focus);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;max-width:none}
+  .closing .big{font-family:var(--display);font-size:clamp(36px,6vw,88px);font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--white);max-width:14ch;margin:32px 0}
+  .closing .tef-reveal:nth-child(2){transition-delay:.1s}
+  .closing .tef-reveal:nth-child(3){transition-delay:.2s}
+  .closing .tef-reveal:nth-child(4){transition-delay:.3s}
+  .closing .big em{font-style:normal;color:var(--focus)}
+  footer{padding:24px var(--gutter);background:var(--ink);color:#8A9099;font-size:14px;border-top:1px solid #2A2F36;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top">The Engineer's Frame '26</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#eligibility">Who can enter</a></li>
+    <li><a href="#dates">Dates</a></li>
+    <li><a href="#theme">Theme</a></li>
+    <li><a href="#rules">Rules</a></li>
+  </ul>
+  <a class="cta" href="#submit">Submit your photo</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="finder">
+    <span class="c1"></span><span class="c2"></span>
+    <div class="readout" aria-hidden="true">
+      <span>Photography Contest</span>
+      <span>Engineering Day 2026</span>
+      <span>1 frame</span>
+    </div>
+    <div class="cross" aria-hidden="true"></div>
+    <h1>See it. Frame it. Make engineering your perspective.</h1>
+    <div class="lede">
+      <p>Engineering isn't just in machines, circuits, or textbooks — it's all around us. From the details you walk past every day to the ideas that shape the world, there's a story waiting to be captured. Look closer, find your angle, and turn an ordinary moment into an extraordinary frame.</p>
+      <p class="tag">One Photograph. One Perspective. Your Frame.</p>
+    </div>
+    <div class="prize" aria-label="Total prize pool">Total Prize Pool: ₹2,000</div>
+    <div class="actions">
+      <a class="btn btn-solid" href="#submit">Submit your photo</a>
+      <a class="btn btn-ghost" href="#theme">Read the theme</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="about">
+  <div class="grid tef-reveal-fade">
+    <h2>About the contest</h2>
+    <div class="stack">
+      <h3>What is The Engineer's Frame '26?</h3>
+      <p>Engineering is more than what meets the eye.</p>
+      <p>It lives in the structures we build, the technology we create, the systems that connect us, and the ideas that shape the way we experience the world.</p>
+      <p>The Engineer's Frame '26 is a photography challenge that invites participants to see engineering from a fresh perspective and capture it through a single, powerful frame. From innovation and technology to design, precision, problem-solving, and the engineering hidden in everyday life — every frame can tell a story.</p>
+      <p>Whether you shoot on a smartphone or a professional camera, what matters is how you see it, how you frame it, and the story you choose to tell.</p>
+      <p><strong>One concept. One frame. Your perspective.</strong></p>
+    </div>
+  </div>
+</section>
+
+<div class="blue">
+<section class="section" id="eligibility">
+  <div class="grid tef-reveal-fade">
+    <h2>Who can participate</h2>
+    <div class="two">
+      <div>
+        <h3>Open to everyone</h3>
+        <div class="campus"><span>KCT</span><span>KCLAS</span><span>KCTBS</span><span>KIA</span><span>& beyond</span></div>
+        <p style="margin-top:22px">Students from Kumaraguru Institutions and other colleges, as well as anyone interested in capturing and showcasing engineering through photography, are welcome to participate.</p>
+      </div>
+      <div>
+        <h3>Participation rules</h3>
+        <ul class="list">
+          <li>Individual participation only</li>
+          <li>Only one photograph per participant</li>
+          <li>The photograph must be based on the concept of engineering</li>
+          <li>Entries should creatively reflect engineering, innovation, technology, design, or problem-solving</li>
+          <li>Submission must be completed before the deadline</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="section white" id="dates">
+  <div class="grid tef-reveal-fade">
+    <h2>Key dates</h2>
+    <div class="dates">
+      <div>
+        <div class="d">9–14</div>
+        <div class="m">September 2026</div>
+        <div class="l">Photography period</div>
+        <div class="now" id="now-open"></div>
+      </div>
+      <div>
+        <div class="d">14</div>
+        <div class="m">September 2026</div>
+        <div class="l">Submission deadline</div>
+      </div>
+      <div>
+        <div class="d">15</div>
+        <div class="m">September 2026</div>
+        <div class="l">Winner announcement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="theme">
+  <div class="grid tef-reveal-fade">
+    <h2>Theme</h2>
+    <div>
+      <div class="theme-title">The engineering behind everyday</div>
+      <p>Engineering is all around us if you know where to look. Look beyond the obvious and discover the engineering hidden in everyday life. Your frame could capture the things that make life work:</p>
+      <div class="subjects">
+        <span>structures</span><span>transportation</span><span>technology</span><span>tools</span><span>materials</span><span>architecture</span><span>energy</span><span>automation</span><span>processes</span><span>patterns</span><span>infrastructure</span><span>innovative solutions</span>
+      </div>
+      <div class="examples">
+        <p>Even the smallest detail can reveal a bigger engineering idea. A perfectly designed staircase. The mechanics behind a bicycle. The geometry of a structure. The movement of a railway. The technology behind a smartphone. The engineering that keeps a city moving. Or an ordinary object with an extraordinary design.</p>
+      </div>
+      <p style="margin-top:28px">There is no single way to photograph engineering. Find something that makes you stop, look closer, and think, "There's engineering behind this." See it. Frame it. Tell the story.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="how">
+  <div class="grid tef-reveal-fade">
+    <h2>How to participate</h2>
+    <ol class="steps">
+      <li><div><strong>Capture</strong><span>Take a photograph that reflects the theme "The Engineering Behind Everyday."</span></div></li>
+      <li><div><strong>Edit responsibly</strong><span>Stay within the permitted editing guidelines below.</span></div></li>
+      <li><div><strong>Upload</strong><span>Upload your photograph and complete the submission form.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="rules">
+  <div class="grid tef-reveal-fade">
+    <h2>Editing policy</h2>
+    <div>
+      <p style="margin-bottom:28px">To maintain fairness and preserve the authenticity of the competition, participants are expected to ensure that their submissions remain a true representation of the original scene captured.</p>
+      <div class="policy">
+        <div class="box ok">
+          <h3>Permitted</h3>
+          <ul>
+            <li>Brightness and contrast</li>
+            <li>Exposure</li>
+            <li>Colour correction</li>
+            <li>White balance</li>
+            <li>Cropping</li>
+            <li>Sharpening</li>
+            <li>Noise reduction</li>
+          </ul>
+        </div>
+        <div class="box no">
+          <h3>Not allowed</h3>
+          <ul>
+            <li>AI-generated or AI-assisted image creation</li>
+            <li>Generative fill, AI object insertion, removal, or background replacement</li>
+            <li>Addition, removal, replacement, or relocation of people, objects, or significant visual elements</li>
+            <li>Composite images, photomontages, or merging multiple photographs into one</li>
+            <li>Manipulations that substantially alter the original scene, context, or story</li>
+            <li>Use of stock images, internet-sourced images, or photographs by another person</li>
+            <li>Any editing intended to misrepresent the reality of the photographed scene</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fine">
+        <p>Participants are free to make reasonable manual edits to improve image quality, provided the originality, authenticity, and content of the photograph remain unchanged.</p>
+        <p>The organizing committee reserves the right to request the original image file for verification. Entries found to violate the editing policy may be disqualified.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="submit">
+  <div class="grid tef-reveal-fade">
+    <h2>Submission form</h2>
+    <div>
+      <form id="entry" novalidate>
+        <fieldset>
+          <legend>Participant information</legend>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" required autocomplete="name">
+            <div class="err">Enter your full name.</div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="mobile">Mobile number</label>
+              <input id="mobile" name="mobile" type="tel" required autocomplete="tel" inputmode="numeric">
+              <div class="err">Enter a valid mobile number.</div>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" required autocomplete="email">
+              <div class="err">Enter a valid email address.</div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="institution">Institution</label>
+            <select id="institution" name="institution" required>
+              <option value="">Select</option>
+              <option>KCT</option><option>KCLAS</option><option>KCTBS</option><option>KIA</option><option>Others</option>
+            </select>
+            <div class="err">Select your institution.</div>
+          </div>
+          <div class="field" id="field-institution-other" hidden>
+            <label for="institutionOther">Your college or organisation name</label>
+            <input id="institutionOther" name="institutionOther" type="text">
+            <div class="err">Enter your college or organisation name.</div>
+          </div>
+          <div class="field" id="field-roll" hidden>
+            <label for="roll">Roll number</label>
+            <input id="roll" name="roll" type="text">
+            <div class="err">Enter your roll number.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your photograph</legend>
+          <div class="field">
+            <label for="title">Photograph title <small>(max 100 characters)</small></label>
+            <input id="title" name="title" type="text" maxlength="100" required>
+            <div class="count" id="title-count">0 / 100</div>
+            <div class="err">Give your photograph a title.</div>
+          </div>
+          <div class="field">
+            <label for="story">Short description / story behind the photograph <small>(250–300 words)</small></label>
+            <textarea id="story" name="story" required></textarea>
+            <div class="hint">Briefly explain what you captured, why you chose it, and how it relates to your selected theme.</div>
+            <div class="count" id="story-count">0 / 300 words</div>
+            <div class="err">Write a short description (up to 300 words).</div>
+          </div>
+
+          <div class="field">
+            <label for="jpeg">Final photo file <small>(edited photograph submitted for judging)</small></label>
+            <label class="drop" id="drop-jpeg" for="jpeg" tabindex="0">
+              <div class="big">Choose your final photo</div>
+              <div class="hint">JPEG, JPG or PNG — or drag it here</div>
+              <input id="jpeg" name="jpeg" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+            </label>
+            <div class="preview" id="preview-jpeg"><img id="preview-jpeg-img" alt=""><div class="meta" id="preview-jpeg-meta"></div></div>
+            <div class="err">Upload a JPG, JPEG or PNG file, up to 15 MB.</div>
+          </div>
+
+          <div class="field">
+            <label for="raw">Original file <small>(unedited, straight out of the camera or mobile)</small></label>
+            <label class="drop" id="drop-raw" for="raw" tabindex="0">
+              <div class="big">Choose your original file</div>
+              <div class="hint">JPEG, JPG, PNG, CR2, CR3, NEF, ARW, DNG and more — or drag it here</div>
+              <input id="raw" name="raw" type="file" accept=".jpg,.jpeg,.png,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.dng,.orf,.rw2,.raf,.pef,.srw,.x3f" required>
+            </label>
+            <div class="preview" id="preview-raw"><div class="meta" id="preview-raw-meta"></div></div>
+            <div class="err">Upload the original file, up to 100 MB.</div>
+          </div>
+
+          <ul class="list" style="margin-top:8px">
+            <li>Both files must correspond to the same photograph</li>
+            <li>Only original photographs are accepted</li>
+            <li>JPEG file naming format EF26_[ParticipantName]_[Title].jpg is applied automatically on submission</li>
+          </ul>
+        </fieldset>
+
+        <fieldset>
+          <legend>Declaration</legend>
+          <div class="field" id="decl">
+            <div class="check"><input type="checkbox" id="d1" required><label for="d1">I confirm that this photograph was captured by me and is my original work.</label></div>
+            <div class="check"><input type="checkbox" id="d2" required><label for="d2">I confirm that the photograph complies with all contest rules and guidelines.</label></div>
+            <div class="check"><input type="checkbox" id="d3" required><label for="d3">I confirm that no AI-generated or AI-assisted content has been used in creating or altering the photograph.</label></div>
+            <div class="check"><input type="checkbox" id="d4" required><label for="d4">I agree to allow the organizers to display and use my photograph with appropriate credit for event-related promotion, exhibition, and communication purposes.</label></div>
+            <div class="err">Tick all four declarations to continue.</div>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-solid" type="submit">Submit entry</button>
+      </form>
+
+      <div class="done" id="done" role="status">
+        <h3>Entry received</h3>
+        <p>Thanks, <span id="done-name"></span>. Your photograph "<span id="done-title"></span>" is in. Winners will be announced on 15 September 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="closing">
+  <p class="tef-reveal kicker">See engineering differently.</p>
+  <p class="tef-reveal">You pass hundreds of engineered things every day. But what happens when you stop? Look closer. Change the angle. Find the detail.</p>
+  <div class="big tef-reveal">Frame what others overlook. Your camera sees it. <em>Your perspective makes it engineering.</em></div>
+  <a class="btn btn-solid tef-reveal" style="border-color:var(--white);background:var(--white);color:var(--ink)" href="#submit">Submit your photo</a>
+</section>
+<footer>
+  <span>The Engineer's Frame '26 — Photography Contest, Engineering Day 2026</span>
+  <span>REACT · Kumaraguru Institutions</span>
+</footer>
+
+<script>
+(function(){
+  // Status line under photography period
+  var now=new Date(), open=new Date(2026,8,9), close=new Date(2026,8,14,23,59,59), el=document.getElementById('now-open');
+  if(now<open) el.textContent='Opens soon';
+  else if(now<=close){var d=Math.ceil((close-now)/86400000); el.textContent='Open now — '+d+' day'+(d===1?'':'s')+' left';}
+  else el.textContent='Closed';
+
+  // Nav gains a subtle shadow once the page has scrolled past the hero edge
+  var navEl=document.querySelector('.nav');
+  function onScroll(){navEl.classList.toggle('tef-scrolled',window.scrollY>8);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // Scroll-reveal: fade sections in the first time they enter view
+  var revealEls=document.querySelectorAll('.tef-reveal,.tef-reveal-fade');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add('tef-in');io.unobserve(entry.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(function(elToWatch){io.observe(elToWatch);});
+  }else{
+    revealEls.forEach(function(elToShow){elToShow.classList.add('tef-in');});
+  }
+
+  // Counters
+  var title=document.getElementById('title'), tc=document.getElementById('title-count');
+  title.addEventListener('input',function(){tc.textContent=title.value.length+' / 100';});
+  var story=document.getElementById('story'), sc=document.getElementById('story-count');
+  function words(s){return s.trim()?s.trim().split(/\s+/).length:0;}
+  story.addEventListener('input',function(){var w=words(story.value);sc.textContent=w+' / 300 words';sc.classList.toggle('over',w>300);});
+
+  // File uploads: final JPEG (with image preview) + original RAW (filename/size only)
+  var MAX_JPEG_BYTES = 15 * 1024 * 1024;
+  var MAX_RAW_BYTES = 100 * 1024 * 1024;
+  var RAW_EXTS = ['jpg','jpeg','png','cr2','cr3','nef','nrw','arw','srf','sr2','dng','orf','rw2','raf','pef','srw','x3f'];
+  function isJpg(f){return !!f&&(/\.(jpe?g|png)$/i.test(f.name)||f.type==='image/jpeg'||f.type==='image/png');}
+  function isRawFile(f){if(!f)return false;var ext=(f.name.split('.').pop()||'').toLowerCase();return RAW_EXTS.indexOf(ext)>-1;}
+  function mb(bytes){return (bytes/1048576).toFixed(1);}
+
+  function wireUpload(inputId,dropId,isValid,render,describeInvalid){
+    var input=document.getElementById(inputId), dropEl=document.getElementById(dropId);
+    var fieldEl=input.closest('.field');
+    var previewEl=fieldEl.querySelector('.preview');
+    var errEl=fieldEl.querySelector('.err');
+    var defaultErrText=errEl.textContent;
+    function show(f){
+      if(!f) return;
+      if(!isValid(f)){
+        previewEl.classList.remove('show');
+        input.value='';
+        fieldEl.classList.add('invalid');
+        errEl.textContent=describeInvalid(f);
+        return;
+      }
+      fieldEl.classList.remove('invalid');
+      errEl.textContent=defaultErrText;
+      render(f);
+      previewEl.classList.add('show');
+    }
+    input.addEventListener('change',function(){show(input.files[0]);});
+    ['dragenter','dragover'].forEach(function(e){dropEl.addEventListener(e,function(ev){ev.preventDefault();dropEl.classList.add('over-drag');});});
+    ['dragleave','drop'].forEach(function(e){dropEl.addEventListener(e,function(ev){ev.preventDefault();dropEl.classList.remove('over-drag');});});
+    dropEl.addEventListener('drop',function(ev){if(ev.dataTransfer.files.length){input.files=ev.dataTransfer.files;show(input.files[0]);}});
+    dropEl.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();input.click();}});
+    return input;
+  }
+
+  var jpegInput=wireUpload('jpeg','drop-jpeg',
+    function(f){return isJpg(f)&&f.size<=MAX_JPEG_BYTES;},
+    function(f){
+      document.getElementById('preview-jpeg-img').src=URL.createObjectURL(f);
+      document.getElementById('preview-jpeg-meta').textContent=f.name+' — '+mb(f.size)+' MB';
+    },
+    function(f){
+      if(!isJpg(f)) return 'That file isn\'t a JPG, JPEG or PNG image (got "'+f.name+'").';
+      return 'That file is '+mb(f.size)+' MB, which is over the 15 MB limit.';
+    });
+
+  var rawInput=wireUpload('raw','drop-raw',
+    function(f){return isRawFile(f)&&f.size<=MAX_RAW_BYTES;},
+    function(f){
+      document.getElementById('preview-raw-meta').textContent=f.name+' — '+mb(f.size)+' MB';
+    },
+    function(f){
+      if(!isRawFile(f)) return 'That file type isn\'t recognized (got "'+f.name+'"). Expected JPEG, JPG, PNG, .cr2, .cr3, .nef, .arw, .dng or similar.';
+      return 'That file is '+mb(f.size)+' MB, which is over the 100 MB limit.';
+    });
+
+  // Institution -> conditional "other institution" / "roll number" fields
+  var institutionSelect=document.getElementById('institution');
+  var otherField=document.getElementById('field-institution-other');
+  var otherInput=document.getElementById('institutionOther');
+  var rollFieldEl=document.getElementById('field-roll');
+  var rollInput=document.getElementById('roll');
+  var NAMED_INSTITUTIONS=['KCT','KCLAS','KCTBS','KIA'];
+  function syncInstitutionFields(){
+    var val=institutionSelect.value;
+    if(val==='Others'){
+      otherField.hidden=false; otherInput.setAttribute('required','required');
+      rollFieldEl.hidden=true; rollFieldEl.classList.remove('invalid'); rollInput.removeAttribute('required'); rollInput.value='';
+    }else if(NAMED_INSTITUTIONS.indexOf(val)>-1){
+      rollFieldEl.hidden=false; rollInput.setAttribute('required','required');
+      otherField.hidden=true; otherField.classList.remove('invalid'); otherInput.removeAttribute('required'); otherInput.value='';
+    }else{
+      otherField.hidden=true; otherField.classList.remove('invalid'); otherInput.removeAttribute('required'); otherInput.value='';
+      rollFieldEl.hidden=true; rollFieldEl.classList.remove('invalid'); rollInput.removeAttribute('required'); rollInput.value='';
+    }
+  }
+  institutionSelect.addEventListener('change',syncInstitutionFields);
+  syncInstitutionFields();
+
+  // Submission — paste the Google Apps Script Web App /exec URL below
+  // (see google-scripts/the-engineers-frame.gs for the receiving script and setup steps).
+  var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxDKK68vgZ_DN5KXaDxVfOzSWZF2HKXZcqoaqRtoEMIv0511LPYq_WFWqa1zjBhY_LL/exec";
+
+  // Large files are never sent to Apps Script as one request — a single
+  // base64 body for a 60-100MB RAW file can silently hang against Apps
+  // Script's undocumented request-size ceiling, with no error ever coming
+  // back. Instead each file is sliced into ~6MB chunks and relayed through
+  // three small calls: startUpload (open a Drive session per file),
+  // repeated uploadChunk calls (stream the bytes), then finalize (share the
+  // files + write the sheet row). See the .gs file's doPost for the server side.
+  var CHUNK_BYTES = 6 * 1024 * 1024;
+
+  function fileSliceToBase64(file,start,end){
+    return new Promise(function(resolve,reject){
+      var reader=new FileReader();
+      reader.onload=function(){resolve(String(reader.result).split(',').pop());};
+      reader.onerror=reject;
+      reader.readAsDataURL(file.slice(start,end));
+    });
+  }
+
+  function postAction_(action,body,timeoutMs){
+    var controller=new AbortController();
+    var timeoutId=setTimeout(function(){controller.abort();},timeoutMs);
+    return fetch(WEB_APP_URL,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(Object.assign({action:action},body)),
+      signal:controller.signal
+    }).then(function(response){
+      return response.json().then(function(result){
+        if(!response.ok||result.status!=='success'){
+          throw new Error(result.message||(action+' failed.'));
+        }
+        return result;
+      });
+    }).finally(function(){clearTimeout(timeoutId);});
+  }
+
+  // uploadChunk is retried on transient network failures only (never on a
+  // real error response from the server) — safe because a chunk that never
+  // reached the server hasn't advanced its byte offset there.
+  function postChunkWithRetry_(uploadId,fileKey,chunkBase64,maxAttempts){
+    var attempt=0;
+    function tryOnce(){
+      attempt++;
+      return postAction_('uploadChunk',{uploadId:uploadId,fileKey:fileKey,chunk:chunkBase64},45000)
+        .catch(function(error){
+          var transient=error&&(error.name==='AbortError'||error instanceof TypeError);
+          if(transient&&attempt<maxAttempts){
+            return new Promise(function(r){setTimeout(r,700*attempt);}).then(tryOnce);
+          }
+          throw error;
+        });
+    }
+    return tryOnce();
+  }
+
+  async function uploadFileInChunks_(uploadId,fileKey,file,onProgress){
+    var offset=0;
+    while(offset<file.size){
+      var end=Math.min(offset+CHUNK_BYTES,file.size);
+      var chunkBase64=await fileSliceToBase64(file,offset,end);
+      var result=await postChunkWithRetry_(uploadId,fileKey,chunkBase64,3);
+      offset=result.bytesUploaded;
+      onProgress(offset);
+      if(result.done) return result.fileId;
+    }
+  }
+
+  // Validation + submit
+  var form=document.getElementById('entry');
+  var submitBtn=form.querySelector('button[type=submit]');
+  function field(id){return document.getElementById(id).closest('.field');}
+  form.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var ok=true, first=null;
+    function mark(id,valid){var f=field(id);f.classList.toggle('invalid',!valid);if(!valid){ok=false;first=first||f;}}
+    mark('name',document.getElementById('name').value.trim().length>1);
+    mark('mobile',/^\+?[\d\s-]{10,15}$/.test(document.getElementById('mobile').value.trim()));
+    mark('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('email').value.trim()));
+    var instVal=institutionSelect.value;
+    mark('institution',instVal!=='');
+    if(instVal==='Others'){
+      mark('institutionOther',otherInput.value.trim().length>0);
+    }else if(instVal!==''){
+      mark('roll',rollInput.value.trim().length>0);
+    }
+    mark('title',title.value.trim().length>0&&title.value.length<=100);
+    var w=words(story.value); mark('story',w>0&&w<=300);
+    var chosenJpeg=jpegInput.files[0];
+    mark('jpeg',isJpg(chosenJpeg)&&!!chosenJpeg&&chosenJpeg.size<=MAX_JPEG_BYTES);
+    var chosenRaw=rawInput.files[0];
+    mark('raw',isRawFile(chosenRaw)&&!!chosenRaw&&chosenRaw.size<=MAX_RAW_BYTES);
+    var allChecked=['d1','d2','d3','d4'].every(function(i){return document.getElementById(i).checked;});
+    var decl=document.getElementById('decl'); decl.classList.toggle('invalid',!allChecked); if(!allChecked){ok=false;first=first||decl;}
+    if(!ok){first.scrollIntoView({behavior:'smooth',block:'center'});var inp=first.querySelector('input,select,textarea');if(inp)inp.focus({preventScroll:true});return;}
+
+    if(!WEB_APP_URL||WEB_APP_URL.indexOf('PASTE_')===0){
+      alert('This form is not connected yet. Add the Google Apps Script Web App URL.');
+      return;
+    }
+
+    var originalText=submitBtn.textContent;
+    submitBtn.disabled=true;
+    submitBtn.textContent='Preparing files...';
+    function warnBeforeUnload(ev){ev.preventDefault();ev.returnValue='';}
+    window.addEventListener('beforeunload',warnBeforeUnload);
+
+    var formName=document.getElementById('name').value.trim();
+    var formTitle=title.value.trim();
+
+    try{
+      submitBtn.textContent='Starting upload...';
+      var startResult=await postAction_('startUpload',{
+        name:formName,
+        mobile:document.getElementById('mobile').value.trim(),
+        email:document.getElementById('email').value.trim(),
+        institution:instVal,
+        institutionOther:instVal==='Others'?otherInput.value.trim():'',
+        roll:(instVal!==''&&instVal!=='Others')?rollInput.value.trim():'',
+        title:formTitle,
+        story:story.value.trim(),
+        declarations:allChecked,
+        jpeg:{name:chosenJpeg.name,type:chosenJpeg.type||'image/jpeg',size:chosenJpeg.size},
+        raw:{name:chosenRaw.name,type:chosenRaw.type||'application/octet-stream',size:chosenRaw.size}
+      },20000);
+      var uploadId=startResult.uploadId;
+
+      var totalBytes=chosenJpeg.size+chosenRaw.size;
+      var jpegDone=0, rawDone=0;
+      function updateProgress(){
+        var pct=Math.min(99,Math.round(((jpegDone+rawDone)/totalBytes)*100));
+        submitBtn.textContent='Uploading... '+pct+'%';
+      }
+
+      var jpegFileId=await uploadFileInChunks_(uploadId,'jpeg',chosenJpeg,function(uploaded){jpegDone=uploaded;updateProgress();});
+      var rawFileId=await uploadFileInChunks_(uploadId,'raw',chosenRaw,function(uploaded){rawDone=uploaded;updateProgress();});
+
+      submitBtn.textContent='Finishing up...';
+      await postAction_('finalize',{uploadId:uploadId},30000);
+
+      document.getElementById('done-name').textContent=formName;
+      document.getElementById('done-title').textContent=formTitle;
+      form.style.display='none';
+      document.getElementById('done').classList.add('show');
+      document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(error){
+      if(error && error.name==='AbortError'){
+        alert('That step timed out without a response. Check your connection and try again — you may need to reselect your files.');
+      }else{
+        alert((error && error.message)||'Entry could not be submitted. Please try again.');
+      }
+      submitBtn.disabled=false;
+      submitBtn.textContent=originalText;
+    }finally{
+      window.removeEventListener('beforeunload',warnBeforeUnload);
+    }
+  });
+})();
+</script>
+</body>
+</html>

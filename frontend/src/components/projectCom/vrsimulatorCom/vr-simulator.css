@@ -1,0 +1,71 @@
+/* ============ TOKENS (scoped to .vrsimulator-page) ============ */
+.vrsimulator-page {
+  --ink: oklch(0.92 0.01 240);
+  --ink-muted: oklch(0.70 0.02 250);
+  --cyan-glow: oklch(0.78 0.14 200);
+  --vr-blue: oklch(0.68 0.18 240);
+  --teal-soft: oklch(0.72 0.11 190);
+  --foreground: oklch(0.98 0.005 240);
+  --font-display: "Cormorant Garamond", "Playfair Display", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  background: radial-gradient(ellipse at top, #071A2D 0%, #041321 40%, #02060A 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.vrsimulator-page .font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.vrsimulator-page .glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.vrsimulator-page .glass-strong {
+  background: linear-gradient(180deg, rgba(0, 194, 209, 0.06), rgba(0, 163, 255, 0.02));
+  border: 1px solid rgba(0, 194, 209, 0.18);
+  backdrop-filter: blur(24px);
+}
+.vrsimulator-page .text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #00C2D1 50%, #00A3FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vrsimulator-page .glow-cyan {
+  box-shadow: 0 0 60px -10px rgba(0, 194, 209, 0.55), 0 0 120px -40px rgba(0, 163, 255, 0.35);
+}
+.vrsimulator-page .ring-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(0, 194, 209, 0.55) 0%, transparent 70%);
+  animation: vrsim-pulse-glow 2.4s ease-in-out infinite;
+}
+@keyframes vrsim-pulse-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+@keyframes vrsim-float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.vrsimulator-page .float-slow {
+  animation: vrsim-float-y 7s ease-in-out infinite;
+}
+
+.vrsimulator-page .light-section {
+  background: linear-gradient(180deg, #F5F7FA 0%, #E8EDF3 100%);
+  color: #0A1828;
+}
+.vrsimulator-page .light-section .ink-muted {
+  color: #5A6B80;
+}
