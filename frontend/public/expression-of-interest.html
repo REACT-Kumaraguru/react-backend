@@ -12,6 +12,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5}
+<<<<<<< HEAD
 nav{display:none}
 header{max-width:920px;margin:56px auto 32px;padding:0 24px}
 h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em;text-align:center}
@@ -27,6 +28,17 @@ header .lead{margin:0;font-size:18px;color:var(--ink2);text-align:left}
 .benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;padding-left:22px;margin:12px 0 0}
 .benefits li{padding-left:3px}
 .benefits li::marker{color:var(--accent)}
+=======
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:12px auto 0;padding:12px 28px;background:var(--nav);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.logo{height:34px;width:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:invert(1)}}
+:root[data-theme="dark"] .logo{filter:invert(1)}
+.links{display:flex;gap:34px;font-size:13px;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
+.apply{background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:.14em;font-size:13px;padding:12px 28px;border-radius:999px;text-transform:uppercase}
+header{text-align:center;max-width:820px;margin:64px auto 40px;padding:0 20px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+header p{margin:0;font-size:clamp(16px,2.2vw,20px);color:var(--ink2)}
+>>>>>>> 8f7b3ec54582d0708ddf4b704184013f71c57c26
 form{max-width:820px;margin:0 auto 80px;background:var(--card);border-radius:24px;padding:44px;box-shadow:0 2px 14px rgba(0,0,0,.05);display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
 .f{display:flex;flex-direction:column}.full{grid-column:1/-1}
 label{font-weight:700;font-size:16px;color:var(--ink)}
@@ -49,7 +61,11 @@ button.submit{font:inherit;font-weight:700;font-size:18px;padding:16px 40px;bord
 button.submit:disabled{background:var(--dis);color:var(--dis-ink);cursor:not-allowed}
 .done{grid-column:1/-1;text-align:center;padding:40px 10px}
 .done h2{margin:0 0 8px}
+<<<<<<< HEAD
 @media (max-width:760px){header{margin:40px auto 26px;padding:0 18px}.overview{padding:0 18px}.benefits{grid-template-columns:1fr;gap:12px}form{grid-template-columns:1fr;padding:26px 20px;border-radius:20px;margin:0 12px 60px}}
+=======
+@media (max-width:760px){.links{display:none}form{grid-template-columns:1fr;padding:26px 20px;border-radius:20px;margin:0 12px 60px}nav{margin:8px 12px 0;padding:10px 16px}}
+>>>>>>> 8f7b3ec54582d0708ddf4b704184013f71c57c26
 </style>
 </head>
 <body>
@@ -60,6 +76,7 @@ button.submit:disabled{background:var(--dis);color:var(--dis-ink);cursor:not-all
 </nav>
 <header>
   <h1>Expression of Interest – Internship (REACT)</h1>
+<<<<<<< HEAD
   <p class="tagline">Learn. Experience. Create Impact.</p>
   <p class="lead">Are you a postgraduate student passionate about education and social impact? Join REACT for an experiential internship where you can work on real-world educational initiatives, develop professional skills, and contribute to meaningful change in the education sector.</p>
 </header>
@@ -91,6 +108,11 @@ button.submit:disabled{background:var(--dis);color:var(--dis-ink);cursor:not-all
   </section>
 </main>
 
+=======
+  <p>Interested in interning with REACT in the education sector? Submit your expression of interest. This internship is open to master’s students from any background, including MSW and MBA.</p>
+</header>
+
+>>>>>>> 8f7b3ec54582d0708ddf4b704184013f71c57c26
 <form id="form" novalidate>
   <div class="f"><label for="name">Full Name<i>*</i></label><input id="name" required autocomplete="name"></div>
   <div class="f"><label for="email">Email Address<i>*</i></label><input id="email" type="email" required autocomplete="email"></div>
