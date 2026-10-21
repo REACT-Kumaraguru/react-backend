@@ -57,6 +57,7 @@ import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
 import ArfProgramme from './pages/ArfProgramme';
 import PblAttendance from './pages/PblAttendance';
 import ExpressionOfInterest from './pages/ExpressionOfInterest';
+import ExpressionOfInterestUg from './pages/ExpressionOfInterestUg';
 import FellowshipAttendance from './pages/FellowshipAttendance';
 
 
@@ -162,7 +163,7 @@ function AppContent() {
   const isIntakeAPage = location.pathname === '/intake/a';
   const isReactForChangePage = /^\/reactforchange\/?$/i.test(location.pathname);
   const isPblAttendancePage = location.pathname === '/pblattendance';
-  const isExpressionOfInterestPage = /^\/expression-of-interest\/?$/i.test(location.pathname);
+  const isExpressionOfInterestPage = /^\/expression-of-interest(?:-ug)?\/?$/i.test(location.pathname);
   const isStudentWorkspacePage = location.pathname.startsWith('/student-workspace') || location.pathname.startsWith('/fellowship-attendance') || location.pathname.startsWith('/fellowshipattendance');
 
   return (
@@ -217,6 +218,7 @@ function AppContent() {
         <Route path="/programmes/arf" element={<ArfProgramme />} />
         <Route path="/pblattendance" element={<PblAttendance />} />
         <Route path="/expression-of-interest" element={<ExpressionOfInterest />} />
+        <Route path="/expression-of-interest-ug" element={<ExpressionOfInterestUg />} />
         <Route path="/student-workspace" element={<FellowshipAttendance />} />
         <Route path="/fellowship-attendance" element={<Navigate to="/student-workspace" replace />} />
         <Route path="/fellowshipattendance" element={<Navigate to="/student-workspace" replace />} />
