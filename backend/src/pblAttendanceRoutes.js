@@ -3,7 +3,7 @@ import { pool } from './db.js';
 
 const router = express.Router();
 
-const APP_PIN = process.env.PBL_ADMIN_PIN || 'React@Admin2026';
+const APP_PIN = process.env.PBL_ADMIN_PIN || 'React@PBL';
 const ALLOWED_EMAILS = [
   'brathikan@kct.ac.in',
   'krisnan.k.react@kct.ac.in',

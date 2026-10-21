@@ -686,6 +686,7 @@
 
             <div class="bulk-actions" id="bulk-actions" style="display: none;">
                 <button class="btn-bulk" onclick="markAll('PRESENT')">Mark All Present</button>
+                <button class="btn-bulk" onclick="markAll('ABSENT')">Mark All Absent</button>
                 <button class="btn-bulk" onclick="resetSession()">Reset Session</button>
             </div>
 
@@ -850,6 +851,18 @@
 
     <div id="toast-container"></div>
 
+    <!-- Custom In-Page Confirmation Modal -->
+    <div id="custom-confirm-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); justify-content: center; align-items: center; z-index: 3000;">
+        <div style="background: #ffffff; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.05); max-width: 440px; width: 90%; padding: 24px; box-sizing: border-box; text-align: left;">
+            <h3 id="confirm-modal-title" style="margin-top: 0; margin-bottom: 12px; font-size: 1.15rem; color: var(--text-dark); letter-spacing: -0.02em;">Confirm Action</h3>
+            <div id="confirm-modal-message" style="color: #4b5563; font-size: 0.95rem; line-height: 1.5; margin-bottom: 24px;"></div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button id="confirm-modal-cancel" class="btn" style="width: auto; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border); padding: 8px 16px; font-weight: 500;">Cancel</button>
+                <button id="confirm-modal-ok" class="btn" style="width: auto; padding: 8px 18px; font-weight: 500;">Confirm</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // Configuration
 
@@ -935,6 +948,43 @@
             }, 3000);
         }
 
+        function showConfirmModal(message, title = 'Confirm Action', confirmBtnText = 'Confirm', isDanger = false) {
+            return new Promise((resolve) => {
+                const overlay = document.getElementById('custom-confirm-modal');
+                const titleEl = document.getElementById('confirm-modal-title');
+                const msgEl = document.getElementById('confirm-modal-message');
+                const okBtn = document.getElementById('confirm-modal-ok');
+                const cancelBtn = document.getElementById('confirm-modal-cancel');
+
+                titleEl.innerText = title;
+                msgEl.innerHTML = message;
+                okBtn.innerText = confirmBtnText;
+                if (isDanger) {
+                    okBtn.style.backgroundColor = '#ef4444';
+                } else {
+                    okBtn.style.backgroundColor = 'var(--button-bg)';
+                }
+
+                overlay.style.display = 'flex';
+
+                function cleanup(result) {
+                    overlay.style.display = 'none';
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    document.removeEventListener('keydown', onKeyDown);
+                    resolve(result);
+                }
+
+                function onKeyDown(e) {
+                    if (e.key === 'Escape') cleanup(false);
+                }
+
+                okBtn.onclick = () => cleanup(true);
+                cancelBtn.onclick = () => cleanup(false);
+                document.addEventListener('keydown', onKeyDown);
+            });
+        }
+
         function getStorageKey() {
             const dateStr = document.getElementById('date-select').value;
             const period = document.getElementById('period-select').value;
@@ -975,8 +1025,13 @@
             renderStudents(false); // false means don't clear state, just re-render UI
         }
 
-        function resetSession() {
-            if (!confirm("Are you sure you want to reset all markings to PRESENT?")) return;
+        async function resetSession() {
+            const confirmed = await showConfirmModal(
+                "Are you sure you want to reset all markings to PRESENT?",
+                "Reset Session",
+                "Reset"
+            );
+            if (!confirmed) return;
             localStorage.removeItem(getStorageKey());
             renderStudents();
         }
@@ -1255,7 +1310,7 @@
             updateStats();
         }
 
-        function submitAttendance() {
+        async function submitAttendance() {
             const dateStr = document.getElementById('date-select').value;
             const period = document.getElementById('period-select').value;
 
@@ -1272,8 +1327,13 @@
             const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
             const day = days[dateObj.getDay()];
 
-            // Confirm submission
-            if (!confirm(`Submit attendance for ${day} (${dateStr}) - Period ${period}?\nTotal Students: ${filteredStudents.length}`)) return;
+            // Confirm submission via custom modal
+            const confirmed = await showConfirmModal(
+                `Submit attendance for <strong>${day} (${dateStr}) - Period ${period}</strong>?<br><span style="color:var(--text-muted); font-size:0.9rem; margin-top:6px; display:inline-block;">Total Students: ${filteredStudents.length}</span>`,
+                "Confirm Attendance Submission",
+                "Submit Attendance"
+            );
+            if (!confirmed) return;
 
             // Prepare Payload
             const payload = {
@@ -1977,7 +2037,12 @@
 
         async function updateRecordStatus(date, period, rollNo, newStatus) {
             if (!newStatus) return;
-            if (!confirm('Are you sure you want to change ' + rollNo + '\\\'s status to ' + newStatus + ' on ' + date + ' (Period ' + period + ')?')) return;
+            const confirmed = await showConfirmModal(
+                `Are you sure you want to change <strong>${rollNo}</strong>'s status to <strong>${newStatus}</strong> on ${date} (Period ${period})?`,
+                "Update Record Status",
+                "Update Status"
+            );
+            if (!confirmed) return;
             
             try {
                 const overlay = document.getElementById('loading-overlay');
@@ -2005,7 +2070,13 @@
         }
 
         async function deleteRecord(date, period, rollNo) {
-            if (!confirm('Are you sure you want to completely delete ' + rollNo + '\\\'s attendance on ' + date + ' (Period ' + period + ')?')) return;
+            const confirmed = await showConfirmModal(
+                `Are you sure you want to completely delete <strong>${rollNo}</strong>'s attendance on ${date} (Period ${period})?<br><span style="color:#ef4444; font-size:0.85rem; margin-top:4px; display:inline-block;">This action cannot be undone.</span>`,
+                "Delete Attendance Record",
+                "Delete",
+                true
+            );
+            if (!confirmed) return;
             
             try {
                 const overlay = document.getElementById('loading-overlay');
