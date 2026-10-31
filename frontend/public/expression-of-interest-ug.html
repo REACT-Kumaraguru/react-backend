@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expression of Interest – Internship (REACT)</title>
+<style>
+:root{--bg:#f9fafb;--card:#fff;--ink:#111827;--ink2:#374151;--muted:#6b7280;--line:#e5e7eb;--accent:#d97706;--accent-ink:#1f1300;--teal:#0f766e;--req:#dc2626;--dis:#d1d5db;--dis-ink:#6b7280;--nav:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#171a21;--ink:#f3f4f6;--ink2:#d1d5db;--muted:#9ca3af;--line:#2a2f3a;--dis:#2a2f3a;--dis-ink:#8b93a1;--nav:#171a21}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#171a21;--ink:#f3f4f6;--ink2:#d1d5db;--muted:#9ca3af;--line:#2a2f3a;--dis:#2a2f3a;--dis-ink:#8b93a1;--nav:#171a21}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5}
+header{text-align:left;max-width:860px;margin:48px auto 32px;padding:0 20px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 18px;letter-spacing:-.02em}
+header p{margin:0 0 16px;font-size:clamp(16px,2vw,18px);color:var(--ink2)}
+header h2{margin:28px 0 8px;font-size:clamp(20px,3vw,26px);line-height:1.25;color:var(--ink)}
+.tagline{margin:0 0 12px;font-size:clamp(20px,3.2vw,28px);font-weight:700;color:var(--teal);letter-spacing:-.01em}
+header p strong,header li strong{color:var(--ink)}
+header ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
+header li{position:relative;padding-left:26px;font-size:clamp(15px,1.9vw,17px);color:var(--ink2)}
+header li::before{content:"";position:absolute;left:4px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.note{margin-top:28px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px}
+.note h2{margin-top:0}.note p:last-child{margin-bottom:0}
+.cta{margin-top:28px}.cta h2{margin-top:0}
+form{max-width:820px;margin:0 auto 80px;background:var(--card);border-radius:24px;padding:44px;box-shadow:0 2px 14px rgba(0,0,0,.05);display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
+.f{display:flex;flex-direction:column}.full{grid-column:1/-1}
+label{font-weight:700;font-size:16px;color:var(--ink)}
+label i{color:var(--req);font-style:normal;margin-left:3px}
+.hint{font-size:14px;color:var(--muted);margin:2px 0 0}
+input,select,textarea{margin-top:10px;width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;outline:none}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.2)}
+textarea{min-height:150px;resize:vertical}
+.file{display:flex;align-items:center;gap:16px;margin-top:10px;color:var(--ink2);font-weight:400}
+.file input{display:none}
+.file span.btn{background:var(--teal);color:#fff;font-weight:600;padding:12px 24px;border-radius:999px;cursor:pointer}
+hr{grid-column:1/-1;border:0;border-top:1px solid var(--line);margin:4px 0}
+.actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+button.submit{font:inherit;font-weight:700;font-size:18px;padding:16px 40px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.submit:disabled{background:var(--dis);color:var(--dis-ink);cursor:not-allowed}
+.actions{flex-direction:column;align-items:flex-end}
+.msg{color:var(--req);font-size:14px;font-weight:600;margin-bottom:10px;text-align:right}.msg:empty{display:none}
+.done{grid-column:1/-1;text-align:center;padding:40px 10px}
+.done h2{margin:0 0 8px}
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden}
+input,select,textarea{min-height:52px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:40px}
+@media (max-width:760px){form{grid-template-columns:1fr;gap:22px;padding:24px 18px;border-radius:20px;margin:0 12px 48px}header{margin:36px auto 28px;padding:0 18px}header p{font-size:16px}label{font-size:15px}input,select,textarea{padding:14px 16px}textarea{min-height:120px}.file{flex-wrap:wrap;gap:10px}.file span.btn{padding:12px 22px}#fname{word-break:break-all;font-size:14px}.actions{justify-content:stretch}button.submit{width:100%;min-height:54px;font-size:17px}}
+@media (max-width:380px){form{padding:20px 14px;margin:0 8px 40px}h1{font-size:26px}}
+.file input{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;display:block}
+.file:focus-within .btn{outline:3px solid var(--teal);outline-offset:3px}
+.err{color:var(--req);font-size:13px;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Expression of Interest – Internship (REACT)</h1>
+  <div class="tagline">Learn. Experience. Create Impact.</div>
+  <p>Are you an undergraduate student passionate about education, management, and social impact? Join REACT for an experiential internship where you can work on real-world projects, develop professional skills, and contribute to meaningful initiatives in the education and management sectors.</p>
+  <p><strong>Internship Domains:</strong> Education, Learning &amp; Development, Management, Program Operations, Project Management, Strategic Planning, Event Management, Partnership and Outreach, and Community Engagement.</p>
+
+  <h2>What You Will Gain</h2>
+  <ul>
+    <li><strong>Experiential Learning:</strong> Gain practical exposure by working on real-world projects and initiatives.</li>
+    <li><strong>Professional Skill Development:</strong> Strengthen your communication, teamwork, leadership, problem-solving, and project management skills.</li>
+    <li><strong>Networking Opportunities:</strong> Connect with professionals, mentors, educators, and fellow student innovators.</li>
+    <li><strong>Learning &amp; Development Courses:</strong> Access relevant learning resources and opportunities to enhance your professional competencies.</li>
+    <li><strong>Letter of Recommendation (LOR):</strong> Opportunity to earn a letter of recommendation based on your performance and contributions.</li>
+    <li><strong>REACT Goodies &amp; Recognition:</strong> Receive REACT merchandise and recognition for your contributions, subject to applicable eligibility criteria.</li>
+    <li><strong>Social Impact Experience:</strong> Understand real-world challenges and contribute to initiatives that create meaningful change in society.</li>
+  </ul>
+
+  <div class="note">
+    <h2>Internship Details</h2>
+    <p>This is an unpaid internship designed to prioritise experiential learning, professional development, and social impact over monetary compensation. It is open to undergraduate students from all academic backgrounds, including BSW, BBA, BE, BA, BSc and other disciplines.</p>
+  </div>
+
+  <div class="cta">
+    <h2>Ready to Begin Your Journey?</h2>
+    <p>Submit your Expression of Interest and take the first step towards building your skills, expanding your network, and creating meaningful social impact with REACT.</p>
+  </div>
+</header>
+
+<form id="form" novalidate>
+  <div class="f"><label for="name">Full Name<i>*</i></label><input id="name" required autocomplete="name"></div>
+  <div class="f"><label for="email">Email Address<i>*</i></label><input id="email" type="email" inputmode="email" autocapitalize="none" required autocomplete="email"></div>
+  <div class="f"><label for="phone">Phone Number<i>*</i></label><input id="phone" type="tel" inputmode="tel" required autocomplete="tel"></div>
+  <div class="f"><label for="li">LinkedIn profile<i>*</i></label><span class="hint">Full URL to your public profile</span><input id="li" type="url" inputmode="url" autocapitalize="none" required placeholder="https://www.linkedin.com/in/your-profile"></div>
+
+  <div class="f full"><label for="uni">Name of your university / institution<i>*</i></label><input id="uni" required></div>
+  <div class="f"><label for="prog">UG programme you are pursuing<i>*</i></label>
+    <select id="prog" required><option value="">Select programme</option><option>BE / BTech</option><option>BSc</option><option>BA</option><option>BSW</option><option>BCom</option><option>BBA / BMS</option><option>BCA</option><option>BArch</option><option>BEd</option><option>LLB</option><option>Other</option></select></div>
+  <div class="f"><label for="spec">Specialization / major<i>*</i></label><input id="spec" required placeholder="e.g., Computer Science, Social Work, Economics, Commerce"></div>
+
+  <div class="f full"><label for="year">Current year<i>*</i></label>
+    <select id="year" required><option value="">Select year</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>5th year</option></select></div>
+
+  <div class="f full"><label for="role">Preferred Role / Domain</label><span class="hint">Optional; describe the role or area you are interested in</span><input id="role" placeholder="e.g., Learning & Development, Management, Program Management, Project Management"></div>
+
+  <div class="f full"><label for="cv">Upload Resume (CV)<i>*</i></label><span class="hint">PDF required, maximum 5 MB</span>
+    <label class="file"><span class="btn">Choose File</span><span id="fname">No file chosen</span><input id="cv" type="file" accept=".pdf,application/pdf" required></label></div>
+
+  <div class="f full"><label for="why">Why do you prefer this role?<i>*</i></label><textarea id="why" required></textarea></div>
+  <div class="f full"><label for="exp">Past Relevant Experience</label><textarea id="exp" placeholder="Optional but recommended (internships, projects, volunteering, research, work you feel relevant)"></textarea></div>
+
+  <div class="f full"><label for="avail">Availability / When can you join?<i>*</i></label><input id="avail" required placeholder="e.g., From 10 May 2027 / Available immediately / Within 1 month"></div>
+
+  <hr>
+  <p id="submission-status" class="err full" role="status" aria-live="polite"></p>
+  <div class="actions"><button class="submit" id="go" type="submit">Submit</button></div>
+</form>
+
+<script src="/expression-of-interest-ug.js" defer></script>
+</body>
+</html>
