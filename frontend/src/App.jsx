@@ -50,6 +50,7 @@ import HostelHackathon from './pages/HostelHackathon';
 import TheEngineersFrame from './pages/TheEngineersFrame';
 import IntakeA from './pages/IntakeA';
 import ReactForChange from './pages/ReactForChange';
+import Conference from './pages/Conference';
 
 import GuruPurnima from './pages/GuruPurnima';
 import GuruPurnimaMentors from './pages/GuruPurnimaMentors';
@@ -162,6 +163,7 @@ function AppContent() {
   const isTheEngineersFramePage = location.pathname === '/the-engineers-frame';
   const isIntakeAPage = location.pathname === '/intake/a';
   const isReactForChangePage = /^\/reactforchange\/?$/i.test(location.pathname);
+  const isConferencePage = /^\/conference\/?$/i.test(location.pathname);
   const isPblAttendancePage = location.pathname === '/pblattendance';
   const isExpressionOfInterestPage = /^\/expression-of-interest(?:-ug)?\/?$/i.test(location.pathname);
   const isStudentWorkspacePage = location.pathname.startsWith('/student-workspace') || location.pathname.startsWith('/fellowship-attendance') || location.pathname.startsWith('/fellowshipattendance');
@@ -171,7 +173,7 @@ function AppContent() {
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && <Navbar />}
+      {!isReactForChangePage && !isConferencePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && <Navbar />}
 
       <Routes>
 
@@ -192,6 +194,7 @@ function AppContent() {
         <Route path="/the-engineers-frame" element={<TheEngineersFrame />} />
         <Route path="/intake/a" element={<IntakeA />} />
         <Route path="/reactforchange" element={<ReactForChange />} />
+        <Route path="/conference" element={<Conference />} />
         <Route path="/guru-purnima" element={<GuruPurnima />} />
         <Route path="/guru-purnima26" element={<GuruPurnimaMentors />} />
         <Route path="/ideathon" element={<IdeathonLanding />} />
@@ -356,7 +359,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isReactForChangePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && <Footer />}
+      {!isReactForChangePage && !isConferencePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && <Footer />}
     </>
   );
 }
