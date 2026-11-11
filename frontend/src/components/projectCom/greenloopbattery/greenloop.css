@@ -1,0 +1,54 @@
+/* GREEN LOOP BATTERIES — SCOPED EDITORIAL DESIGN SYSTEM */
+
+.greenloop-page {
+  --gl-deep-forest: #183B2B;
+  --gl-natural-green: #477A55;
+  --gl-muted-sage: #DCE7D9;
+  --gl-warm-ivory: #F7F6F0;
+  --gl-soft-grey: #E8E9E3;
+  --gl-graphite: #272C29;
+  --gl-white: #FFFFFF;
+
+  background-color: var(--gl-warm-ivory);
+  color: var(--gl-graphite);
+  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.greenloop-page .font-editorial {
+  font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+}
+
+.greenloop-page .font-technical {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.greenloop-page ::selection {
+  background: var(--gl-muted-sage);
+  color: var(--gl-deep-forest);
+}
+
+@keyframes glFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.greenloop-page .gl-fade-in {
+  animation: glFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greenloop-page *, .greenloop-page *::before, .greenloop-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
