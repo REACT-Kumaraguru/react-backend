@@ -1,0 +1,82 @@
+/* GREEN LOOP BATTERIES — EDITORIAL DESIGN SYSTEM */
+
+:root {
+  --gl-deep-forest: #183B2B;
+  --gl-natural-green: #477A55;
+  --gl-muted-sage: #DCE7D9;
+  --gl-warm-ivory: #F7F6F0;
+  --gl-soft-grey: #E8E9E3;
+  --gl-graphite: #272C29;
+  --gl-white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--gl-warm-ivory);
+  color: var(--gl-graphite);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--gl-warm-ivory);
+  color: var(--gl-graphite);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+}
+
+.font-technical {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gl-warm-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(24, 59, 43, 0.28);
+  border-radius: 9999px;
+  border: 2px solid var(--gl-warm-ivory);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gl-deep-forest);
+}
+
+::selection {
+  background: var(--gl-muted-sage);
+  color: var(--gl-deep-forest);
+}
+
+@keyframes glFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gl-fade-in {
+  animation: glFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
