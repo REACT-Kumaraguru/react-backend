@@ -3,7 +3,7 @@ import fs from 'fs';
 import multer from 'multer';
 
 /**
- * Public Nilgiri Innovation Challenge interest form (/register-interest).
+ * Public Nilgiri Impact Challenge interest form (/register-interest).
  * Public POST (multipart: fields + `answers` JSON + optional CV PDF); admin list / CV download / delete.
  * CVs live in uploads/resumes, which index.js blocks from the public /uploads static route.
  *

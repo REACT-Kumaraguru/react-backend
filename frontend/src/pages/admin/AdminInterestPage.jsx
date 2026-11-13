@@ -199,7 +199,7 @@ export default function AdminInterestPage() {
   return (
     <div className="p-6">
       <div className="flex flex-wrap items-center gap-3 mb-5">
-        <h1 className="text-xl font-bold text-[#2D334A]">Nilgiri Innovation Challenge – interest</h1>
+        <h1 className="text-xl font-bold text-[#2D334A]">Nilgiri Impact Challenge – interest</h1>
         <span className="bg-blue-100 text-blue-700 text-xs py-0.5 px-2 rounded-full">{rows.length}</span>
         <a href="/register-interest" target="_blank" rel="noreferrer" className="text-sm text-[#0f766e] underline">
           Open public form

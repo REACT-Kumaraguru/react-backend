@@ -276,7 +276,7 @@ export async function runMigrations() {
     CREATE INDEX IF NOT EXISTS idx_interest_submissions_created ON interest_submissions (created_at DESC);
     ALTER TABLE interest_submissions ADD COLUMN IF NOT EXISTS interest_role VARCHAR(40);
   `);
-  // v2: Nilgiri Innovation Challenge form. Branch answers live in `answers`;
+  // v2: Nilgiri Impact Challenge form. Branch answers live in `answers`;
   // the v1 columns (linkedin, affiliation, is_student, interest_role) are kept for old rows.
   await pool.query(`
     ALTER TABLE interest_submissions ALTER COLUMN linkedin DROP NOT NULL;

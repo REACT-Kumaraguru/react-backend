@@ -1,5 +1,5 @@
 /**
- * Questions for the Nilgiri Innovation Challenge interest form (/register-interest).
+ * Questions for the Nilgiri Impact Challenge interest form (/register-interest).
  * Used by the public form and the admin page. Option strings must match
  * backend/src/interestRoutes.js, which validates them.
  *
@@ -8,12 +8,12 @@
  * otherKey (free-text box shown when "Other" is ticked), placeholder, hint.
  */
 
-export const FORM_TITLE = 'Nilgiri Innovation Challenge 2027';
+export const FORM_TITLE = 'Nilgiri Impact Challenge 2027';
 
 /** Intro shown above the form. */
 export const INTRO = {
   eyebrow: 'RIACT · Kumaraguru Institutions',
-  lead: 'Last year we ran the Nilgiri Innovation Challenge. We’re running it again in 2027, and this time we’re starting earlier.',
+  lead: 'Last year we ran the Nilgiri Impact Challenge. We’re running it again in 2027, and this time we’re starting earlier.',
   deadline: '24/11/2026',
   stepsTitle: 'How it works',
   steps: [
@@ -57,7 +57,7 @@ export const INTRO = {
 };
 
 export const CONSENT_TEXT =
-  'I agree to be contacted by RIACT, Kumaraguru Institutions about the Nilgiri Innovation Challenge.';
+  'I agree to be contacted by RIACT, Kumaraguru Institutions about the Nilgiri Impact Challenge.';
 
 export const APPLICANT_TYPES = [
   { value: 'student_volunteer', label: 'Student volunteer' },
