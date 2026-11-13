@@ -260,5 +260,21 @@ export async function runMigrations() {
     CREATE INDEX IF NOT EXISTS idx_team_progress_team ON fellowship_team_progress (team_id);
     CREATE INDEX IF NOT EXISTS idx_team_progress_type ON fellowship_team_progress (progress_type);
   `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS interest_submissions (
+      id SERIAL PRIMARY KEY,
+      name VARCHAR(200) NOT NULL,
+      phone VARCHAR(30) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      linkedin VARCHAR(500) NOT NULL,
+      affiliation VARCHAR(300) NOT NULL,
+      is_student BOOLEAN NOT NULL,
+      resume_file VARCHAR(255),
+      resume_original_name VARCHAR(255),
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_interest_submissions_created ON interest_submissions (created_at DESC);
+    ALTER TABLE interest_submissions ADD COLUMN IF NOT EXISTS interest_role VARCHAR(40);
+  `);
 }
 

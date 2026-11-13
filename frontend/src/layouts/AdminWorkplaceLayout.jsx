@@ -13,6 +13,7 @@ import {
   ShieldAlert,
   GraduationCap,
   UserCog,
+  Inbox,
 } from 'lucide-react';
 import { getSession, logoutAdmin, fetchActiveUsersCount } from '../api/workplaceApi';
 import WorkplaceLogo from '../components/WorkplaceLogo';
@@ -172,6 +173,16 @@ export default function AdminWorkplaceLayout() {
         >
           <FolderKanban className="h-4 w-4 shrink-0" aria-hidden />
           Projects
+        </NavLink>
+
+        <NavLink
+          to="/workplace/admin/interest"
+          className={({ isActive }) =>
+            `${linkBase} mb-2 ${isActive ? 'bg-[#2D334A] text-white' : 'text-[#2D334A]/80 hover:bg-gray-100'}`
+          }
+        >
+          <Inbox className="h-4 w-4 shrink-0" aria-hidden />
+          Interest form
         </NavLink>
 
         <NavLink

@@ -59,6 +59,7 @@ import ArfProgramme from './pages/ArfProgramme';
 import PblAttendance from './pages/PblAttendance';
 import ExpressionOfInterest from './pages/ExpressionOfInterest';
 import ExpressionOfInterestUg from './pages/ExpressionOfInterestUg';
+import RegisterInterest from './pages/RegisterInterest';
 import FellowshipAttendance from './pages/FellowshipAttendance';
 
 
@@ -108,6 +109,7 @@ import AdminUsersLayout from './layouts/AdminUsersLayout';
 import AdminActiveUsersPage from './pages/admin/AdminActiveUsersPage';
 import AdminODPage from './pages/admin/AdminODPage';
 import AdminProjectsPage from './pages/admin/AdminProjectsPage';
+import AdminInterestPage from './pages/admin/AdminInterestPage';
 import AdminProfileRequestsPage from './pages/admin/AdminProfileRequestsPage';
 import AdminProgrammeGuard from './components/programmes/AdminProgrammeGuard';
 import ProgrammeAdmin from './components/programmes/ProgrammeAdmin';
@@ -224,6 +226,7 @@ function AppContent() {
         <Route path="/pblattendance" element={<PblAttendance />} />
         <Route path="/expression-of-interest" element={<ExpressionOfInterest />} />
         <Route path="/expression-of-interest-ug" element={<ExpressionOfInterestUg />} />
+        <Route path="/register-interest" element={<RegisterInterest />} />
         <Route path="/student-workspace" element={<FellowshipAttendance />} />
         <Route path="/fellowship-attendance" element={<Navigate to="/student-workspace" replace />} />
         <Route path="/fellowshipattendance" element={<Navigate to="/student-workspace" replace />} />
@@ -313,6 +316,7 @@ function AppContent() {
           <Route path="manage-admins" element={<AdminAdminsPage />} />
           <Route path="registration-roles" element={<AdminWorkplaceRolesPage />} />
           <Route path="projects" element={<AdminProjectsPage />} />
+          <Route path="interest" element={<AdminInterestPage />} />
           <Route
             path="programmes"
             element={

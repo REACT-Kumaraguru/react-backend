@@ -17,6 +17,7 @@ import { registerProgrammesRoutes } from './programmesRoutes.js';
 import { registerProjectsRoutes } from './projectsRoutes.js';
 import pblAttendanceRoutes from './pblAttendanceRoutes.js';
 import fellowshipRoutes from './fellowshipRoutes.js';
+import { registerInterestRoutes } from './interestRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -137,6 +138,8 @@ const upload = multer({
   },
 });
 
+// Resumes are private: served only through the admin download route.
+app.use('/uploads/resumes', (_req, res) => res.status(404).end());
 app.use('/uploads', express.static(uploadsDir));
 
 function requireAdmin(req, res, next) {
@@ -876,6 +879,7 @@ registerOdRoutes(app, pool);
 registerRiskmRoutes(app, pool);
 registerProgrammesRoutes(app, pool);
 registerProjectsRoutes(app, pool);
+registerInterestRoutes(app, pool, { uploadsDir });
 
 app.use('/api/pbl-attendance', pblAttendanceRoutes);
 app.use('/api/fellowship', fellowshipRoutes);
