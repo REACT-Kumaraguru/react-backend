@@ -170,6 +170,7 @@ function AppContent() {
   const isConferencePage = /^\/conference\/?$/i.test(location.pathname);
   const isPblAttendancePage = location.pathname === '/pblattendance';
   const isExpressionOfInterestPage = /^\/expression-of-interest(?:-ug)?\/?$/i.test(location.pathname);
+  const isRegisterInterestPage = /^\/register-interest\/?$/i.test(location.pathname);
   const isStudentWorkspacePage = location.pathname.startsWith('/student-workspace') || location.pathname.startsWith('/fellowship-attendance') || location.pathname.startsWith('/fellowshipattendance');
 
   return (
@@ -177,7 +178,7 @@ function AppContent() {
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isReactForChangePage && !isConferencePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isGreenLoopPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && <Navbar />}
+      {!isReactForChangePage && !isConferencePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isGreenLoopPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && !isRegisterInterestPage && <Navbar />}
 
       <Routes>
 
