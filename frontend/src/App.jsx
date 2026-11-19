@@ -60,6 +60,7 @@ import PblAttendance from './pages/PblAttendance';
 import ExpressionOfInterest from './pages/ExpressionOfInterest';
 import ExpressionOfInterestUg from './pages/ExpressionOfInterestUg';
 import RegisterInterest from './pages/RegisterInterest';
+import AquabyteConnect from './pages/AquabyteConnect';
 import FellowshipAttendance from './pages/FellowshipAttendance';
 
 
@@ -110,6 +111,7 @@ import AdminActiveUsersPage from './pages/admin/AdminActiveUsersPage';
 import AdminODPage from './pages/admin/AdminODPage';
 import AdminProjectsPage from './pages/admin/AdminProjectsPage';
 import AdminInterestPage from './pages/admin/AdminInterestPage';
+import AdminVisitorsPage from './pages/admin/AdminVisitorsPage';
 import AdminProfileRequestsPage from './pages/admin/AdminProfileRequestsPage';
 import AdminProgrammeGuard from './components/programmes/AdminProgrammeGuard';
 import ProgrammeAdmin from './components/programmes/ProgrammeAdmin';
@@ -171,6 +173,7 @@ function AppContent() {
   const isPblAttendancePage = location.pathname === '/pblattendance';
   const isExpressionOfInterestPage = /^\/expression-of-interest(?:-ug)?\/?$/i.test(location.pathname);
   const isRegisterInterestPage = /^\/register-interest\/?$/i.test(location.pathname);
+  const isAquabyteConnectPage = /^\/aquabyte-connect\/?$/i.test(location.pathname);
   const isStudentWorkspacePage = location.pathname.startsWith('/student-workspace') || location.pathname.startsWith('/fellowship-attendance') || location.pathname.startsWith('/fellowshipattendance');
 
   return (
@@ -178,7 +181,7 @@ function AppContent() {
       <ScrollToTop />
 
       {/* Hide Navbar on standalone project pages and workplace (includes admin sidebar) */}
-      {!isReactForChangePage && !isConferencePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isGreenLoopPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && !isRegisterInterestPage && <Navbar />}
+      {!isReactForChangePage && !isConferencePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isGreenLoopPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && !isRegisterInterestPage && !isAquabyteConnectPage && <Navbar />}
 
       <Routes>
 
@@ -228,6 +231,7 @@ function AppContent() {
         <Route path="/expression-of-interest" element={<ExpressionOfInterest />} />
         <Route path="/expression-of-interest-ug" element={<ExpressionOfInterestUg />} />
         <Route path="/register-interest" element={<RegisterInterest />} />
+        <Route path="/aquabyte-connect" element={<AquabyteConnect />} />
         <Route path="/student-workspace" element={<FellowshipAttendance />} />
         <Route path="/fellowship-attendance" element={<Navigate to="/student-workspace" replace />} />
         <Route path="/fellowshipattendance" element={<Navigate to="/student-workspace" replace />} />
@@ -318,6 +322,7 @@ function AppContent() {
           <Route path="registration-roles" element={<AdminWorkplaceRolesPage />} />
           <Route path="projects" element={<AdminProjectsPage />} />
           <Route path="interest" element={<AdminInterestPage />} />
+          <Route path="visitors" element={<AdminVisitorsPage />} />
           <Route
             path="programmes"
             element={
@@ -368,7 +373,7 @@ function AppContent() {
       </Routes>
 
       {/* Hide Footer on standalone project pages and workplace */}
-      {!isReactForChangePage && !isConferencePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isGreenLoopPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && <Footer />}
+      {!isReactForChangePage && !isConferencePage && !isKhyoraPage && !isShrimpFeederPage && !isCardioGuardPage && !isBioPodPage && !isFlowSyncPage && !isVRSimulatorPage && !isTherbelPage && !isRetinoVRPage && !isGreenLoopPage && !isWorkplace && !isIdeathonPage && !isQuizPage && !isHostelHackathonPage && !isTheEngineersFramePage && !isIntakeAPage && !isPblAttendancePage && !isExpressionOfInterestPage && !isStudentWorkspacePage && !isAquabyteConnectPage && <Footer />}
     </>
   );
 }

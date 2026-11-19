@@ -14,6 +14,7 @@ import {
   GraduationCap,
   UserCog,
   Inbox,
+  Ship,
 } from 'lucide-react';
 import { getSession, logoutAdmin, fetchActiveUsersCount } from '../api/workplaceApi';
 import WorkplaceLogo from '../components/WorkplaceLogo';
@@ -183,6 +184,16 @@ export default function AdminWorkplaceLayout() {
         >
           <Inbox className="h-4 w-4 shrink-0" aria-hidden />
           Interest form
+        </NavLink>
+
+        <NavLink
+          to="/workplace/admin/visitors"
+          className={({ isActive }) =>
+            `${linkBase} mb-2 ${isActive ? 'bg-[#2D334A] text-white' : 'text-[#2D334A]/80 hover:bg-gray-100'}`
+          }
+        >
+          <Ship className="h-4 w-4 shrink-0" aria-hidden />
+          Aquabyte visitors
         </NavLink>
 
         <NavLink

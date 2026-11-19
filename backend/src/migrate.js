@@ -287,5 +287,23 @@ export async function runMigrations() {
     ALTER TABLE interest_submissions ADD COLUMN IF NOT EXISTS answers JSONB NOT NULL DEFAULT '{}';
     ALTER TABLE interest_submissions ADD COLUMN IF NOT EXISTS consent BOOLEAN NOT NULL DEFAULT false;
   `);
+  // Aquabyte booth visitor form (/aquabyte-connect).
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS event_visitors (
+      id SERIAL PRIMARY KEY,
+      name VARCHAR(200) NOT NULL,
+      company VARCHAR(300) NOT NULL,
+      designation VARCHAR(200),
+      email VARCHAR(255),
+      phone VARCHAR(30),
+      connect VARCHAR(60) NOT NULL,
+      interests TEXT[] NOT NULL DEFAULT '{}',
+      note TEXT,
+      event VARCHAR(200) NOT NULL,
+      consent BOOLEAN NOT NULL DEFAULT false,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_event_visitors_created ON event_visitors (created_at DESC);
+  `);
 }
 
