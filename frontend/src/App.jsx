@@ -61,6 +61,7 @@ import ExpressionOfInterest from './pages/ExpressionOfInterest';
 import ExpressionOfInterestUg from './pages/ExpressionOfInterestUg';
 import RegisterInterest from './pages/RegisterInterest';
 import AquabyteConnect from './pages/AquabyteConnect';
+import SocialWorkEoi from './pages/SocialWorkEoi';
 import FellowshipAttendance from './pages/FellowshipAttendance';
 
 
@@ -112,6 +113,7 @@ import AdminODPage from './pages/admin/AdminODPage';
 import AdminProjectsPage from './pages/admin/AdminProjectsPage';
 import AdminInterestPage from './pages/admin/AdminInterestPage';
 import AdminVisitorsPage from './pages/admin/AdminVisitorsPage';
+import AdminSocialEoiPage from './pages/admin/AdminSocialEoiPage';
 import AdminProfileRequestsPage from './pages/admin/AdminProfileRequestsPage';
 import AdminProgrammeGuard from './components/programmes/AdminProgrammeGuard';
 import ProgrammeAdmin from './components/programmes/ProgrammeAdmin';
@@ -232,6 +234,7 @@ function AppContent() {
         <Route path="/expression-of-interest-ug" element={<ExpressionOfInterestUg />} />
         <Route path="/register-interest" element={<RegisterInterest />} />
         <Route path="/aquabyte-connect" element={<AquabyteConnect />} />
+        <Route path="/expression-of-interest-social-work" element={<SocialWorkEoi />} />
         <Route path="/student-workspace" element={<FellowshipAttendance />} />
         <Route path="/fellowship-attendance" element={<Navigate to="/student-workspace" replace />} />
         <Route path="/fellowshipattendance" element={<Navigate to="/student-workspace" replace />} />
@@ -323,6 +326,7 @@ function AppContent() {
           <Route path="projects" element={<AdminProjectsPage />} />
           <Route path="interest" element={<AdminInterestPage />} />
           <Route path="visitors" element={<AdminVisitorsPage />} />
+          <Route path="social-eoi" element={<AdminSocialEoiPage />} />
           <Route
             path="programmes"
             element={

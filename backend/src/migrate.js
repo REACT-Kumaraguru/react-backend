@@ -305,5 +305,28 @@ export async function runMigrations() {
     );
     CREATE INDEX IF NOT EXISTS idx_event_visitors_created ON event_visitors (created_at DESC);
   `);
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS social_eoi_submissions (
+      id SERIAL PRIMARY KEY,
+      full_name VARCHAR(200) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      phone VARCHAR(30) NOT NULL,
+      location VARCHAR(200) NOT NULL,
+      qualification VARCHAR(100) NOT NULL,
+      college VARCHAR(300) NOT NULL,
+      graduation_year VARCHAR(20) NOT NULL,
+      areas TEXT[] NOT NULL DEFAULT '{}',
+      experience TEXT,
+      motivation TEXT NOT NULL,
+      available_from DATE NOT NULL,
+      duration VARCHAR(40) NOT NULL,
+      linkedin VARCHAR(500),
+      declaration BOOLEAN NOT NULL DEFAULT false,
+      resume_file VARCHAR(255),
+      resume_original_name VARCHAR(255),
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_social_eoi_submissions_created ON social_eoi_submissions (created_at DESC);
+  `);
 }
 

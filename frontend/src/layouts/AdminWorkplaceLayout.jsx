@@ -197,6 +197,16 @@ export default function AdminWorkplaceLayout() {
         </NavLink>
 
         <NavLink
+          to="/workplace/admin/social-eoi"
+          className={({ isActive }) =>
+            `${linkBase} mb-2 ${isActive ? 'bg-[#2D334A] text-white' : 'text-[#2D334A]/80 hover:bg-gray-100'}`
+          }
+        >
+          <Inbox className="h-4 w-4 shrink-0" aria-hidden />
+          Social work EOI
+        </NavLink>
+
+        <NavLink
           to="/workplace/admin/programmes"
           className={({ isActive }) =>
             `${linkBase} mb-6 ${isActive ? 'bg-[#2D334A] text-white' : 'text-[#2D334A]/80 hover:bg-gray-100'}`
