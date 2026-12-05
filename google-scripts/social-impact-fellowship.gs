@@ -1,5 +1,5 @@
 /**
- * REACT - Social Impact Fellowship application receiver.
+ * RIACT - Social Impact Fellowship application receiver.
  *
  * Deploy as a Google Apps Script Web app:
  * - Execute as: Me

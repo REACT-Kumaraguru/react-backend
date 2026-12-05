@@ -1,5 +1,5 @@
 /**
- * REACT - Associate REACT Fellow (ARF) registration receiver.
+ * RIACT - Associate RIACT Fellow (ARF) registration receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet (e.g. "ARF Registrations").

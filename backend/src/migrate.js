@@ -47,8 +47,13 @@ export async function runMigrations() {
     ALTER TABLE applications ADD COLUMN IF NOT EXISTS workplace_role_id INT REFERENCES workplace_roles(id);
   `);
   await pool.query(`
+    UPDATE workplace_roles SET name = 'RIACT - FELLOWSHIP'
+    WHERE name = 'REACT - FELLOWSHIP'
+      AND NOT EXISTS (SELECT 1 FROM workplace_roles WHERE name = 'RIACT - FELLOWSHIP');
+  `);
+  await pool.query(`
     INSERT INTO workplace_roles (name, sort_order) VALUES
-      ('REACT - FELLOWSHIP', 1),
+      ('RIACT - FELLOWSHIP', 1),
       ('SOFTWARE TEAM', 2),
       ('MANAGEMENT TEAM', 3),
       ('RESEARCH', 4)

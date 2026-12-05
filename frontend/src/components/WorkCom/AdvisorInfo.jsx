@@ -7,13 +7,13 @@ export const AdvisorInfo = () => {
 
             {/* ================= HERO SECTION ================= */}
             <section className="px-6 py-20 mt-10 text-center max-w-5xl mx-auto">
-                
+
                 <h1 className="text-4xl md:text-5xl font-bold leading-tight mt-4 mb-6 tracking-tight">
                     Global Advisor – <br className="hidden md:block" /> Strategy and Partnerships
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    Serve as a strategic architect for REACT’s 2050 vision. 
+                    Serve as a strategic architect for RIACT’s 2050 vision.
                     Bridge the gap between local field innovation and global institutional impact.
                 </p>
 
@@ -32,9 +32,9 @@ export const AdvisorInfo = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-semibold mb-6">The Vision</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        REACT (Real-world Experience & Application through Collaborative Transformation) is building the foundations for a global, scalable 2050 vision. We aim to become a world reference for experiential engineering and community-driven social innovation.
+                        RIACT (Real-world Experience & Application through Collaborative Transformation) is building the foundations for a global, scalable 2050 vision. We aim to become a world reference for experiential engineering and community-driven social innovation.
                         <br /><br />
-                        <strong>Advisors are not operational managers; they are architects of possibility.</strong> You will serve as a strategic thought partner to REACT’s leadership, contributing to long-term visioning, global engagement, and ecosystem expansion across UN-aligned youth development pipelines.
+                        <strong>Advisors are not operational managers; they are architects of possibility.</strong> You will serve as a strategic thought partner to RIACT’s leadership, contributing to long-term visioning, global engagement, and ecosystem expansion across UN-aligned youth development pipelines.
                     </p>
                 </div>
             </section>
@@ -84,7 +84,7 @@ export const AdvisorInfo = () => {
                         {[
                             {
                                 title: "Global Partnerships",
-                                desc: "Connect REACT with international organizations, UN agencies, and global innovation alliances."
+                                desc: "Connect RIACT with international organizations, UN agencies, and global innovation alliances."
                             },
                             {
                                 title: "Resource Mobilization",
@@ -100,7 +100,7 @@ export const AdvisorInfo = () => {
                             },
                             {
                                 title: "Thought Leadership",
-                                desc: "Position REACT as a world-class experiment in conferences and global summits."
+                                desc: "Position RIACT as a world-class experiment in conferences and global summits."
                             },
                             {
                                 title: "Strategic Operations",
@@ -145,7 +145,7 @@ export const AdvisorInfo = () => {
                     Shape the Next Decade
                 </h2>
                 <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
-                    Distinguished leaders who resonate with the mission of REACT are invited to 
+                    Distinguished leaders who resonate with the mission of RIACT are invited to
                     submit a brief note of interest to begin the conversation.
                 </p>
                 <div className="flex justify-center gap-4">
@@ -157,7 +157,7 @@ export const AdvisorInfo = () => {
                     </Link>
                 </div>
                 <p className="mt-8 text-sm text-gray-400">
-                    Global Inquiries: <a href="mailto:react@kct.ac.in" className="underline hover:text-indigo-400 transition">react@kct.ac.in</a>
+                    Global Inquiries: <a href="mailto:riact@kct.ac.in" className="underline hover:text-indigo-400 transition">riact@kct.ac.in</a>
                 </p>
             </section>
 

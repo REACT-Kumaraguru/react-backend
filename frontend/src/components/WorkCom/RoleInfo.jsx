@@ -43,10 +43,10 @@ export const RoleInfo = ({ role }) => {
         </div>
       </section>
 
-      {/* ================= ABOUT REACT ================= */}
+      {/* ================= ABOUT RIACT ================= */}
       <section className="px-6 py-16">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-semibold mb-6">About REACT</h2>
+          <h2 className="text-3xl font-semibold mb-6">About RIACT</h2>
           <p className="text-gray-700 leading-relaxed text-lg">{ABOUT_REACT}</p>
         </div>
       </section>

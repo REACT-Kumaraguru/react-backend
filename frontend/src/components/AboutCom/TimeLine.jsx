@@ -30,8 +30,8 @@ const timelineData = [
     statusLabel: "Future",
     icon: Sparkles,
     desc: [
-      "Centres for REACT at partner universities.",
-      "REACT GLOBE platform linking fellows, mentors, and institutions globally.",
+      "Centres for RIACT at partner universities.",
+      "RIACT GLOBE platform linking fellows, mentors, and institutions globally.",
       "A global movement for experiential, responsible education.",
     ],
   },
@@ -48,7 +48,7 @@ export const Timeline = () => {
             From Experiment to Movement
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto text-base md:text-lg">
-            The journey of REACT evolving into a global experiential learning movement.
+            The journey of RIACT evolving into a global experiential learning movement.
           </p>
         </div>
 

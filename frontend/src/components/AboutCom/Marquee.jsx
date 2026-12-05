@@ -1,8 +1,8 @@
 import { memo, useEffect, useRef } from 'react';
 
 const BASE = [
-  'Real World', 'Engineering', 'Application', 'Collaborative', 'Transformation',
-  'Domain Intelligence', 'MMD Build', 'CALIBRATE', 'Kumaraguru', 'REACT',
+  'Research', 'Institute', 'Applied', 'Collaborative', 'Transformation',
+  'Domain Intelligence', 'MMD Build', 'CALIBRATE', 'Kumaraguru', 'RIACT',
 ];
 
 /* Two identical copies. The animation moves exactly -50% of the track's

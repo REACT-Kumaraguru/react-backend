@@ -64,7 +64,7 @@ const COMMON_QUESTIONS = [
       'Event coordination', 'Social media', 'Mentoring teams'] },
   { key: 'motivation', label: 'Why they want to be part of this', type: 'text', required: false, max: 1000 },
   { key: 'heardFrom', label: 'How they heard about this', type: 'choice', required: true, otherKey: 'heardFromOther',
-    options: ['WhatsApp', 'Instagram', 'LinkedIn', 'College / faculty', 'Friend or colleague', 'REACT website', 'Other'] },
+    options: ['WhatsApp', 'Instagram', 'LinkedIn', 'College / faculty', 'Friend or colleague', 'RIACT website', 'Other'] },
 ];
 
 function requireAdmin(req, res, next) {

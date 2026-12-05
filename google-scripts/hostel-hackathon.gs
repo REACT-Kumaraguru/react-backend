@@ -1,5 +1,5 @@
 /**
- * REACT - Hostel Hackathon registration form.
+ * RIACT - Hostel Hackathon registration form.
  *
  * Setup:
  * 1. Copy the ID from the destination Google Sheet URL and paste it into

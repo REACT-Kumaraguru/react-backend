@@ -5,7 +5,7 @@ export default function WorkplaceLogo({ className = 'h-7 max-w-[9rem]' }) {
   return (
     <img
       src={logoImg}
-      alt="React"
+      alt="RIACT"
       className={`w-auto object-left object-contain brightness-0 ${className}`}
       width={120}
       height={28}

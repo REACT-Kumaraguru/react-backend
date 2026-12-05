@@ -43,14 +43,14 @@ const programmes = [
     openTo: 'UG and PG students at Kumaraguru Institutions',
     applicationWindow: 'February to August · Once a year',
     summary:
-      'The flagship program. A two-year integrated experience where academic learning and social innovation work happen simultaneously. The degree provides disciplinary depth. REACT provides the architecture to turn knowledge into action. The outcome is a recognised credential and a venture built together, not one or the other.',
+      'The flagship program. A two-year integrated experience where academic learning and social innovation work happen simultaneously. The degree provides disciplinary depth. RIACT provides the architecture to turn knowledge into action. The outcome is a recognised credential and a venture built together, not one or the other.',
     accent: '#E76758',
     gradientFrom: '#E76758',
     gradientTo: '#0F2A44',
     details: [
       {
         heading: 'Who this is for',
-        body: 'UG students from second year onward and PG students at KCT, KCTBS, and KCLAS from any branch or discipline. Current Kumaraguru students can apply directly, while others join REACT through admission to an eligible Kumaraguru degree programme.',
+        body: 'UG students from second year onward and PG students at KCT, KCTBS, and KCLAS from any branch or discipline. Current Kumaraguru students can apply directly, while others join RIACT through admission to an eligible Kumaraguru degree programme.',
       },
       {
         heading: 'Available degree tracks',
@@ -89,7 +89,7 @@ const programmes = [
     openTo: 'Postgraduates and working professionals, anywhere in the world',
     applicationWindow: 'February to August · Once a year',
     summary:
-      'The gap year with a permanent outcome. A one-year, intensive, full-time program that follows the complete REACT methodology from field immersion to venture creation. It offers the opportunity to go deep on a real problem, build a solution with lasting impact, and begin the next chapter with meaningful experience.',
+      'The gap year with a permanent outcome. A one-year, intensive, full-time program that follows the complete RIACT methodology from field immersion to venture creation. It offers the opportunity to go deep on a real problem, build a solution with lasting impact, and begin the next chapter with meaningful experience.',
     accent: '#0F2A44',
     gradientFrom: '#0F2A44',
     gradientTo: '#1e4a6e',
@@ -167,7 +167,7 @@ const programmes = [
     openTo: 'Students and early-career professionals',
     applicationWindow: 'Rolling intake · Write to us',
     summary:
-      'An immersive, short-term placement within live REACT program work. Integrated into active fellow projects and field partner collaborations, the experience is built around meaningful responsibilities and tangible deliverables.',
+      'An immersive, short-term placement within live RIACT program work. Integrated into active fellow projects and field partner collaborations, the experience is built around meaningful responsibilities and tangible deliverables.',
     accent: '#374151',
     gradientFrom: '#374151',
     gradientTo: '#101827',
@@ -187,13 +187,13 @@ const programmes = [
       },
       {
         heading: 'How to apply',
-        body: 'Write directly to info.react@kumaraguru.in with your background, availability, and which area you want to work in. Positions confirmed on a rolling basis.',
+        body: 'Write directly to info.riact@kct.ac.in with your background, availability, and which area you want to work in. Positions confirmed on a rolling basis.',
       },
     ],
     applyLabel: 'Enquire About Field Internships',
     learnLabel: 'Learn more about field internships',
     learnHref: '/fellowship/field-internship',
-    applyHref: 'mailto:info.react@kumaraguru.in',
+    applyHref: 'mailto:info.riact@kct.ac.in',
   },
 ];
 
@@ -276,9 +276,8 @@ function SectionWatermark({ text, light = false }) {
       aria-hidden="true"
     >
       <span
-        className={`text-[clamp(2.5rem,10vw,10rem)] font-black uppercase leading-none tracking-[0.04em] whitespace-nowrap ${
-          light ? 'text-white/[0.07]' : 'text-slate-900/[0.06]'
-        }`}
+        className={`text-[clamp(2.5rem,10vw,10rem)] font-black uppercase leading-none tracking-[0.04em] whitespace-nowrap ${light ? 'text-white/[0.07]' : 'text-slate-900/[0.06]'
+          }`}
       >
         {text}
       </span>
@@ -591,42 +590,42 @@ function ProgrammeModal({ programme, onClose }) {
 // ─────────────────────────────────────────────────────────────
 const STAGE_STYLES = [
   {
-    cardBg:          'linear-gradient(145deg, #FFF7F5 0%, #FFEAE4 55%, #FFF0EE 100%)',
-    topBar:          'linear-gradient(90deg, #E76758 0%, #FF9E80 100%)',
-    iconBg:          'linear-gradient(135deg, #E76758 0%, #FF9E80 100%)',
-    border:          'rgba(231, 103, 88, 0.22)',
-    glow:            'rgba(231, 103, 88, 0.14)',
+    cardBg: 'linear-gradient(145deg, #FFF7F5 0%, #FFEAE4 55%, #FFF0EE 100%)',
+    topBar: 'linear-gradient(90deg, #E76758 0%, #FF9E80 100%)',
+    iconBg: 'linear-gradient(135deg, #E76758 0%, #FF9E80 100%)',
+    border: 'rgba(231, 103, 88, 0.22)',
+    glow: 'rgba(231, 103, 88, 0.14)',
     overlayGradient: 'radial-gradient(ellipse at 50% 28%, rgba(231,103,88,0.18) 0%, transparent 72%)',
   },
   {
-    cardBg:          'linear-gradient(145deg, #F2F6FF 0%, #DDEAFB 55%, #EEF4FB 100%)',
-    topBar:          'linear-gradient(90deg, #0F2A44 0%, #2D70C8 100%)',
-    iconBg:          'linear-gradient(135deg, #0F2A44 0%, #2D70C8 100%)',
-    border:          'rgba(15, 42, 68, 0.15)',
-    glow:            'rgba(15, 42, 68, 0.10)',
+    cardBg: 'linear-gradient(145deg, #F2F6FF 0%, #DDEAFB 55%, #EEF4FB 100%)',
+    topBar: 'linear-gradient(90deg, #0F2A44 0%, #2D70C8 100%)',
+    iconBg: 'linear-gradient(135deg, #0F2A44 0%, #2D70C8 100%)',
+    border: 'rgba(15, 42, 68, 0.15)',
+    glow: 'rgba(15, 42, 68, 0.10)',
     overlayGradient: 'radial-gradient(ellipse at 50% 28%, rgba(15,42,68,0.14) 0%, transparent 72%)',
   },
   {
-    cardBg:          'linear-gradient(145deg, #FFF8F0 0%, #FFE3C0 55%, #FDF4EE 100%)',
-    topBar:          'linear-gradient(90deg, #C06840 0%, #E8944A 100%)',
-    iconBg:          'linear-gradient(135deg, #C06840 0%, #E8944A 100%)',
-    border:          'rgba(192, 104, 64, 0.20)',
-    glow:            'rgba(192, 104, 64, 0.12)',
+    cardBg: 'linear-gradient(145deg, #FFF8F0 0%, #FFE3C0 55%, #FDF4EE 100%)',
+    topBar: 'linear-gradient(90deg, #C06840 0%, #E8944A 100%)',
+    iconBg: 'linear-gradient(135deg, #C06840 0%, #E8944A 100%)',
+    border: 'rgba(192, 104, 64, 0.20)',
+    glow: 'rgba(192, 104, 64, 0.12)',
     overlayGradient: 'radial-gradient(ellipse at 50% 28%, rgba(192,104,64,0.16) 0%, transparent 72%)',
   },
 ];
 
 function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, overlayRef }) {
-  const st           = STAGE_STYLES[index] ?? STAGE_STYLES[0];
+  const st = STAGE_STYLES[index] ?? STAGE_STYLES[0];
   const shouldReduce = useReducedMotion();
 
-  const localArtRef  = useRef(null);
-  const frontRef     = useRef(null);
-  const backRef      = useRef(null);
-  const bgNumRef     = useRef(null);
-  const beamRef      = useRef(null);
-  const wmRef        = useRef(null);
-  const tlRef        = useRef(null);
+  const localArtRef = useRef(null);
+  const frontRef = useRef(null);
+  const backRef = useRef(null);
+  const bgNumRef = useRef(null);
+  const beamRef = useRef(null);
+  const wmRef = useRef(null);
+  const tlRef = useRef(null);
 
   // Merge external ref (energy animation) with local ref
   function setArticleRef(el) {
@@ -637,16 +636,16 @@ function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, 
   useEffect(() => {
     if (shouldReduce) return;
 
-    const art   = localArtRef.current;
+    const art = localArtRef.current;
     const front = frontRef.current;
-    const back  = backRef.current;
+    const back = backRef.current;
     const bgNum = bgNumRef.current;
-    const wm    = wmRef.current;
+    const wm = wmRef.current;
 
     if (!art || !front || !back || !bgNum || !wm) return;
 
     // Establish initial hidden states for hover layers
-    gsap.set(back,  { yPercent: 106 });
+    gsap.set(back, { yPercent: 106 });
     gsap.set(bgNum, { opacity: 0 });
 
     // Single timeline — play() on enter, reverse() on leave
@@ -656,11 +655,11 @@ function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, 
     // Phase 1 — front panel lifted mechanically upward
     // -130% ensures the front layer's bottom clears the article's top padding
     // zone (28px) before overflow:hidden clips it, regardless of content height.
-    tl.to(front, { yPercent: -130, duration: 0.27 },            0);
-    tl.to(wm,    { opacity: 0,     duration: 0.18 },            0);
+    tl.to(front, { yPercent: -130, duration: 0.27 }, 0);
+    tl.to(wm, { opacity: 0, duration: 0.18 }, 0);
 
     // Phase 2 — back layer rises like an elevator platform
-    tl.to(back,  { yPercent: 0, duration: 0.36, ease: 'power3.out' }, 0.13);
+    tl.to(back, { yPercent: 0, duration: 0.36, ease: 'power3.out' }, 0.13);
 
     // Phase 3 — architectural number breathes into existence
     tl.to(bgNum, { opacity: 0.045, duration: 0.34, ease: 'power1.out' }, 0.27);
@@ -674,7 +673,7 @@ function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, 
     tlRef.current?.play();
 
     // Scan beam — born at the top accent bar, travels to the bottom
-    const art  = localArtRef.current;
+    const art = localArtRef.current;
     const beam = beamRef.current;
     if (!art || !beam) return;
 
@@ -706,8 +705,8 @@ function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, 
         className="relative h-full overflow-hidden rounded-2xl p-7"
         style={{
           background: st.cardBg,
-          border:     `1px solid ${st.border}`,
-          boxShadow:  `0 4px 24px ${st.glow}, 0 1px 4px rgba(0,0,0,0.04)`,
+          border: `1px solid ${st.border}`,
+          boxShadow: `0 4px 24px ${st.glow}, 0 1px 4px rgba(0,0,0,0.04)`,
         }}
         onMouseEnter={onEnter}
         onMouseLeave={onLeave}
@@ -743,10 +742,10 @@ function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, 
         >
           <span
             style={{
-              fontSize:      '10rem',
-              fontWeight:    900,
-              lineHeight:    1,
-              color:         stage.color,
+              fontSize: '10rem',
+              fontWeight: 900,
+              lineHeight: 1,
+              color: stage.color,
               letterSpacing: '-0.05em',
             }}
           >
@@ -804,7 +803,7 @@ function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, 
             className="w-16 h-16 rounded-2xl flex items-center justify-center mb-5 shrink-0"
             style={{
               background: st.iconBg,
-              boxShadow:  `0 0 0 8px ${stage.color}14`,
+              boxShadow: `0 0 0 8px ${stage.color}14`,
             }}
           >
             <stage.Icon className="h-7 w-7 text-white" aria-hidden="true" />
@@ -904,23 +903,23 @@ function WhoBelongsHereSection() {
 // the viewport via IntersectionObserver.
 // ─────────────────────────────────────────────────────────────
 function SelectionSection() {
-  const sectionRef   = useRef(null);
+  const sectionRef = useRef(null);
   const watermarkRef = useRef(null);
-  const artRefs      = useRef([null, null, null]);
-  const iconRefs     = useRef([null, null, null]);
-  const ovRefs       = useRef([null, null, null]);
-  const tlRef        = useRef(null);
-  const observerRef  = useRef(null);
+  const artRefs = useRef([null, null, null]);
+  const iconRefs = useRef([null, null, null]);
+  const ovRefs = useRef([null, null, null]);
+  const tlRef = useRef(null);
+  const observerRef = useRef(null);
   const shouldReduce = useReducedMotion();
 
   useEffect(() => {
     if (shouldReduce) return;
 
-    const section   = sectionRef.current;
+    const section = sectionRef.current;
     const watermark = watermarkRef.current;
-    const arts      = artRefs.current;
-    const icons     = iconRefs.current;
-    const ovs       = ovRefs.current;
+    const arts = artRefs.current;
+    const icons = iconRefs.current;
+    const ovs = ovRefs.current;
 
     if (
       !section || !watermark ||
@@ -928,44 +927,44 @@ function SelectionSection() {
     ) return;
 
     // Establish clean initial states so GSAP can interpolate correctly
-    gsap.set(ovs,       { opacity: 0 });
-    gsap.set(icons,     { filter: 'brightness(1)' });
-    gsap.set(arts,      { filter: 'brightness(1)' });
+    gsap.set(ovs, { opacity: 0 });
+    gsap.set(icons, { filter: 'brightness(1)' });
+    gsap.set(arts, { filter: 'brightness(1)' });
     gsap.set(watermark, { skewX: 0, filter: 'blur(0px)' });
 
     // ── Timing constants (seconds) ──────────────────────────────
-    const RISE    = 0.72;   // activation rise
-    const HOLD    = 1.55;   // sustain at full activation
-    const FALL    = 0.92;   // graceful release
+    const RISE = 0.72;   // activation rise
+    const HOLD = 1.55;   // sustain at full activation
+    const FALL = 0.92;   // graceful release
     const TRANSIT = 1.08;   // silence between card-N fall-start and card-(N+1) rise-start
-    const REST    = 3.20;   // pause after Stage 03 before loop
+    const REST = 3.20;   // pause after Stage 03 before loop
 
     // Each inter-stage gap = RISE + HOLD + TRANSIT
-    const slot      = RISE + HOLD + TRANSIT;            // 3.35 s
-    const starts    = [0, slot, slot * 2];              // [0, 3.35, 6.70]
-    const cycleEnd  = starts[2] + RISE + HOLD + FALL + REST;  // ≈ 13.09 s
+    const slot = RISE + HOLD + TRANSIT;            // 3.35 s
+    const starts = [0, slot, slot * 2];              // [0, 3.35, 6.70]
+    const cycleEnd = starts[2] + RISE + HOLD + FALL + REST;  // ≈ 13.09 s
 
     const tl = gsap.timeline({ repeat: -1, defaults: { ease: 'power2.inOut' } });
 
     selectionStages.forEach((_, i) => {
-      const t     = starts[i];
+      const t = starts[i];
       const fallT = t + RISE + HOLD;
 
       // Card activates — overlay illuminates, icon brightens, card gains subtle luminosity
-      tl.to(ovs[i],   { opacity: 1,                  duration: RISE        }, t);
-      tl.to(icons[i], { filter: 'brightness(1.38)',   duration: RISE * 0.88 }, t);
-      tl.to(arts[i],  { filter: 'brightness(1.018)',  duration: RISE        }, t);
+      tl.to(ovs[i], { opacity: 1, duration: RISE }, t);
+      tl.to(icons[i], { filter: 'brightness(1.38)', duration: RISE * 0.88 }, t);
+      tl.to(arts[i], { filter: 'brightness(1.018)', duration: RISE }, t);
 
       // Card releases — everything eases back to rest
-      tl.to(ovs[i],   { opacity: 0,                 duration: FALL }, fallT);
-      tl.to(icons[i], { filter: 'brightness(1)',    duration: FALL }, fallT);
-      tl.to(arts[i],  { filter: 'brightness(1)',    duration: FALL }, fallT);
+      tl.to(ovs[i], { opacity: 0, duration: FALL }, fallT);
+      tl.to(icons[i], { filter: 'brightness(1)', duration: FALL }, fallT);
+      tl.to(arts[i], { filter: 'brightness(1)', duration: FALL }, fallT);
 
       // Watermark wave passes while pulse is in transit to the next card
       if (i < 2) {
         const waveT = fallT + 0.28;
-        tl.to(watermark, { skewX: 0.55,  filter: 'blur(0.45px)', duration: 0.45, ease: 'sine.inOut' }, waveT);
-        tl.to(watermark, { skewX: 0,     filter: 'blur(0px)',    duration: 0.65, ease: 'sine.inOut' }, waveT + 0.46);
+        tl.to(watermark, { skewX: 0.55, filter: 'blur(0.45px)', duration: 0.45, ease: 'sine.inOut' }, waveT);
+        tl.to(watermark, { skewX: 0, filter: 'blur(0px)', duration: 0.65, ease: 'sine.inOut' }, waveT + 0.46);
       }
     });
 
@@ -1025,9 +1024,9 @@ function SelectionSection() {
               key={stage.stage}
               stage={stage}
               index={i}
-              articleRef={el  => { artRefs.current[i]  = el; }}
+              articleRef={el => { artRefs.current[i] = el; }}
               iconWrapRef={el => { iconRefs.current[i] = el; }}
-              overlayRef={el  => { ovRefs.current[i]   = el; }}
+              overlayRef={el => { ovRefs.current[i] = el; }}
             />
           ))}
         </div>
@@ -1107,26 +1106,26 @@ function CohortLink({ item }) {
 // ─────────────────────────────────────────────────────────────
 
 const FAN_OFFSETS = [
-  { dx:   0, dy:  -5, rotation:   5, depth: 1.00 },
-  { dx: -68, dy:   8, rotation: -15, depth: 0.75 },
-  { dx:  62, dy:  18, rotation:  11, depth: 0.58 },
-  { dx: -18, dy:  38, rotation:  -6, depth: 0.42 },
+  { dx: 0, dy: -5, rotation: 5, depth: 1.00 },
+  { dx: -68, dy: 8, rotation: -15, depth: 0.75 },
+  { dx: 62, dy: 18, rotation: 11, depth: 0.58 },
+  { dx: -18, dy: 38, rotation: -6, depth: 0.42 },
 ];
 
 function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
   const sectionRef = useRef(null);
-  const textRef    = useRef(null);
+  const textRef = useRef(null);
   const headingRef = useRef(null);
-  const gridRef    = useRef(null);
-  const cardRefs   = useRef([]);
-  const ctxRef     = useRef(null);
+  const gridRef = useRef(null);
+  const cardRefs = useRef([]);
+  const ctxRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const textEl  = textRef.current;
+    const textEl = textRef.current;
     const heading = headingRef.current;
-    const grid    = gridRef.current;
-    const cards   = cardRefs.current.filter(Boolean);
+    const grid = gridRef.current;
+    const cards = cardRefs.current.filter(Boolean);
 
     if (!section || !textEl || !heading || !grid || cards.length < 4) return;
     if (window.innerWidth < 1024) return;
@@ -1153,17 +1152,17 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
 
       cards.forEach((card, i) => {
         const fan = FAN_OFFSETS[i];
-        const cR  = card.getBoundingClientRect();
+        const cR = card.getBoundingClientRect();
         gsap.set(card, {
-          x:                    stackCX - (cR.left + cR.width  / 2) + fan.dx,
-          y:                    stackCY - (cR.top  + cR.height / 2) + fan.dy,
-          rotation:             fan.rotation,
-          scale:                0.6,
-          z:                    110 * fan.depth,
-          zIndex:               Math.round(fan.depth * 10),
+          x: stackCX - (cR.left + cR.width / 2) + fan.dx,
+          y: stackCY - (cR.top + cR.height / 2) + fan.dy,
+          rotation: fan.rotation,
+          scale: 0.6,
+          z: 110 * fan.depth,
+          zIndex: Math.round(fan.depth * 10),
           transformPerspective: 1200,
-          transformOrigin:      '50% 50%',
-          filter:               `drop-shadow(${fan.dx * 0.1}px ${fan.dy * 0.1}px 16px rgba(0,0,0,0.22))`,
+          transformOrigin: '50% 50%',
+          filter: `drop-shadow(${fan.dx * 0.1}px ${fan.dy * 0.1}px 16px rgba(0,0,0,0.22))`,
         });
       });
 
@@ -1181,14 +1180,14 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
 
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger:             section,
-          start:               'top top',
-          end:                 '+=240%',
-          pin:                 true,
-          pinSpacing:          true,
-          scrub:               0.15,
+          trigger: section,
+          start: 'top top',
+          end: '+=240%',
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.15,
           invalidateOnRefresh: true,
-          onRefresh:           setInitialCardState,
+          onRefresh: setInitialCardState,
         },
       });
 
@@ -1197,15 +1196,15 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
 
       // Phase 2: cards animate from stacked fan → natural 2×2 grid positions
       tl.to(cards, {
-        x:        0,
-        y:        0,
-        z:        0,
+        x: 0,
+        y: 0,
+        z: 0,
         rotation: 0,
-        scale:    1,
-        filter:   'drop-shadow(0px 0px 0px rgba(0,0,0,0))',
-        zIndex:   1,
-        ease:     'power2.out',
-        stagger:  0.04,
+        scale: 1,
+        filter: 'drop-shadow(0px 0px 0px rgba(0,0,0,0))',
+        zIndex: 1,
+        ease: 'power2.out',
+        stagger: 0.04,
         duration: 1,
       }, 0);
 
@@ -1316,7 +1315,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
           ref={headingRef}
           className="mt-4 text-4xl font-semibold tracking-tight text-slate-950 xl:text-5xl"
         >
-          Four programs. Every one built on REACT.
+          Four programs. Every one built on RIACT.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
           Whether beginning the journey or building on existing experience, each program offers a practical pathway to learn, contribute, and grow.
@@ -1331,7 +1330,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
             The Programs
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
-            Four programs. Every one built on REACT.
+            Four programs. Every one built on RIACT.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
             Whether beginning the journey or building on existing experience, each program offers a practical pathway to learn, contribute, and grow.
@@ -1395,8 +1394,8 @@ export const Programmes = () => {
   const shouldReduce = useReducedMotion();
 
   const { scrollY } = useScroll();
-  const orb1Y       = useTransform(scrollY, [0, 600], [0, -100]);
-  const orb2Y       = useTransform(scrollY, [0, 600], [0, -60]);
+  const orb1Y = useTransform(scrollY, [0, 600], [0, -100]);
+  const orb2Y = useTransform(scrollY, [0, 600], [0, -60]);
   const floatCardsY = useTransform(scrollY, [0, 400], [0, -44]);
 
   function scrollToCards() {
@@ -1459,8 +1458,8 @@ export const Programmes = () => {
                     i === 2
                       ? 'rgba(231,103,88,0.22)'
                       : i === 1
-                      ? 'linear-gradient(135deg, rgba(15,42,68,0.14), rgba(231,103,88,0.14))'
-                      : 'linear-gradient(135deg, rgba(15,42,68,0.10), rgba(231,103,88,0.10))',
+                        ? 'linear-gradient(135deg, rgba(15,42,68,0.14), rgba(231,103,88,0.14))'
+                        : 'linear-gradient(135deg, rgba(15,42,68,0.10), rgba(231,103,88,0.10))',
                   backdropFilter: 'blur(3px)',
                   transform: `rotateX(52deg) rotateZ(-14deg) translateZ(${i * 30}px)`,
                   boxShadow: '0 24px 56px rgba(15,42,68,0.16), 0 4px 12px rgba(0,0,0,0.07)',
@@ -1482,7 +1481,7 @@ export const Programmes = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Centre for REACT
+            Centre for RIACT
           </motion.p>
 
           <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
@@ -1510,7 +1509,7 @@ export const Programmes = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.78, delay: 0.66, ease: [0.22, 1, 0.36, 1] }}
           >
-            The REACT methodology is the same across every program, from field immersion and structured
+            The RIACT methodology is the same across every program, from field immersion and structured
             frameworks to real-world outcomes. What changes is the entry point, the duration, and the
             credential fellow carry out. The standard never changes, so choose the one that fits where
             you stand today.

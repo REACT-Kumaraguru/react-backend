@@ -72,7 +72,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxS-rHggkdgORTTlVgM
     const errors = validate();
     if (errors.length) { document.getElementById(errors[0]).focus(); return; }
     if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(WEB_APP_URL)) {
-      status.textContent = 'Submissions are not configured yet. Please contact the REACT team.';
+      status.textContent = 'Submissions are not configured yet. Please contact the RIACT team.';
       return;
     }
     busy = true;
@@ -102,7 +102,7 @@ const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxS-rHggkdgORTTlVgM
       if (!response.ok) throw new Error('The submission service is unavailable. Please retry.');
       const result = await response.json();
       if (result.status !== 'success' || result.submissionId !== submissionId) throw new Error(result.message || 'The server did not confirm your submission. Please retry.');
-      form.innerHTML = '<div class="done"><h2>Thank you for your interest in REACT</h2><p class="hint">Your expression of interest and résumé have been saved. The team will reach out if there is a fit.</p></div>';
+      form.innerHTML = '<div class="done"><h2>Thank you for your interest in RIACT</h2><p class="hint">Your expression of interest and résumé have been saved. The team will reach out if there is a fit.</p></div>';
     } catch (error) {
       status.textContent = error.name === 'AbortError' || error instanceof TypeError || error instanceof SyntaxError
         ? 'We could not confirm your submission. Check your connection and retry; the same submission will not be saved twice.'

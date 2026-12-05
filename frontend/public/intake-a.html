@@ -1,568 +1,901 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REACT — Lead Something</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#FAFAF7;
-    --card:#FFFFFF;
-    --ink:#141310;
-    --ink-soft:#6b6a63;
-    --line:#141310;
-    --lime:#E7FF52;
-    --lime-deep:#c7dd2e;
-    --lav:#DCD3FF;
-    --pink:#FFD3E6;
-    --font-display:'Space Grotesk', sans-serif;
-    --font-body:'Inter', sans-serif;
-    --radius:18px;
-    --radius-pill:999px;
-  }
-  :root:not([data-theme="light"]),
-  :root[data-theme="dark"]{
-    --bg:#FAFAF7; --card:#FFFFFF; --ink:#141310; --ink-soft:#6b6a63; --line:#141310;
-  }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]){ --bg:#FAFAF7; --card:#FFFFFF; --ink:#141310; --ink-soft:#6b6a63; --line:#141310; }
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIACT — Lead Something</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF7;
+      --card: #FFFFFF;
+      --ink: #141310;
+      --ink-soft: #6b6a63;
+      --line: #141310;
+      --lime: #E7FF52;
+      --lime-deep: #c7dd2e;
+      --lav: #DCD3FF;
+      --pink: #FFD3E6;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius: 18px;
+      --radius-pill: 999px;
+    }
 
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--font-body);
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;}
-  ::selection{background:var(--lime);color:var(--ink);}
+    :root:not([data-theme="light"]),
+    :root[data-theme="dark"] {
+      --bg: #FAFAF7;
+      --card: #FFFFFF;
+      --ink: #141310;
+      --ink-soft: #6b6a63;
+      --line: #141310;
+    }
 
-  .wrap{max-width:720px;margin:0 auto;padding:0 22px;}
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #FAFAF7;
+        --card: #FFFFFF;
+        --ink: #141310;
+        --ink-soft: #6b6a63;
+        --line: #141310;
+      }
+    }
 
-  /* ---------- hero ---------- */
-  .hero{padding:56px 0 20px;}
-  .pill{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--lav);border:2px solid var(--line);border-radius:var(--radius-pill);
-    padding:7px 16px;font-size:13.5px;font-weight:600;margin-bottom:26px;
-  }
-  .pill .dot{width:7px;height:7px;background:var(--ink);border-radius:50%;}
+    * {
+      box-sizing: border-box;
+    }
 
-  .hero h1{
-    font-family:var(--font-display);
-    font-weight:700;
-    font-size:clamp(2.4rem, 9vw, 4rem);
-    line-height:1.03;
-    letter-spacing:-0.015em;
-    margin:0 0 24px;
-  }
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
 
-  .hero p.lede{
-    font-size:1.15rem;color:var(--ink-soft);max-width:52ch;margin:0 0 26px;
-  }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  .brief p{margin:0 0 16px;max-width:58ch;font-size:1rem;}
-  .brief p.callout{
-    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
-    padding:18px 20px;font-weight:600;font-size:1.02rem;
-    box-shadow:6px 6px 0 var(--line);
-    margin:24px 0;
-    max-width:56ch;
-  }
+    a {
+      color: inherit;
+    }
 
-  /* ---------- tracks ---------- */
-  .tracks{margin:40px 0 8px;}
-  .tracks .label{font-size:14px;color:var(--ink-soft);margin-bottom:14px;}
-  .track-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
-  .track{
-    background:var(--card);border:2px solid var(--line);border-radius:16px;
-    padding:16px 14px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;
-    box-shadow:4px 4px 0 var(--line);
-    transition:transform .12s ease, box-shadow .12s ease;
-  }
-  .track:nth-child(2n){transform:rotate(-0.6deg);}
-  .track:nth-child(3n){transform:rotate(0.6deg);}
-  .track .emo{font-size:22px;line-height:1;}
-  .track .t{font-weight:600;font-size:13.5px;margin-top:10px;}
-  @media (max-width:560px){ .track-grid{grid-template-columns:repeat(2,1fr);} }
+    ::selection {
+      background: var(--lime);
+      color: var(--ink);
+    }
 
-  /* ---------- divider ---------- */
-  .divider{max-width:720px;margin:56px auto 0;padding:0 22px;display:flex;align-items:center;gap:14px;}
-  .divider span{font-family:var(--font-display);font-weight:700;font-size:1.1rem;white-space:nowrap;}
-  .divider .ln{flex:1;height:2px;background:var(--line);opacity:.15;}
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
 
-  /* ---------- form ---------- */
-  .formsheet{max-width:720px;margin:0 auto;padding:30px 0 100px;}
-  .formsheet .intro{margin-bottom:6px;}
-  .formsheet .intro p{color:var(--ink-soft);margin:0 0 34px;font-size:.98rem;}
+    /* ---------- hero ---------- */
+    .hero {
+      padding: 56px 0 20px;
+    }
 
-  .field{
-    background:var(--card);border:2px solid var(--line);border-radius:var(--radius);
-    padding:20px 22px;margin-bottom:16px;
-  }
-  .field .row{display:flex;align-items:flex-start;gap:14px;}
-  .num{
-    flex:none;width:30px;height:30px;border-radius:50%;background:var(--lime);
-    border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
-    font-family:var(--font-display);font-weight:700;font-size:13px;margin-top:1px;
-  }
-  .field .q{font-weight:700;font-size:15.5px;margin:0 0 3px;}
-  .field .hint{font-size:13px;color:var(--ink-soft);margin:0 0 12px;}
-  .field .opt{font-size:12px;font-weight:500;color:var(--ink-soft);margin-left:6px;}
-  .field .content{flex:1;min-width:0;}
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--lav);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 7px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 26px;
+    }
 
-  input[type=text], input[type=email], input[type=tel], textarea, select{
-    width:100%;background:var(--bg);border:2px solid var(--line);border-radius:12px;
-    color:var(--ink);font-family:var(--font-body);font-size:15px;padding:12px 14px;
-    outline:none;transition:box-shadow .12s ease, transform .12s ease;
-    -webkit-appearance:none;appearance:none;
-  }
-  select{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23141310' stroke-width='1.6' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 14px center;padding-right:34px;
-  }
-  input::placeholder, textarea::placeholder{color:#a6a49a;}
-  input:focus, textarea:focus, select:focus{box-shadow:3px 3px 0 var(--line);transform:translate(-3px,-3px);}
-  textarea{resize:vertical;min-height:46px;line-height:1.5;}
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--ink);
+      border-radius: 50%;
+    }
 
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  @media (max-width:480px){ .row2{grid-template-columns:1fr;} }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 9vw, 4rem);
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      margin: 0 0 24px;
+    }
 
-  .chipset{display:flex;flex-wrap:wrap;gap:9px;}
-  .chip{
-    font-size:13.5px;font-weight:600;padding:10px 15px;border:2px solid var(--line);cursor:pointer;
-    border-radius:var(--radius-pill);user-select:none;transition:all .12s ease;background:var(--bg);
-  }
-  .chip:hover{transform:translateY(-1px);}
-  .chip.active{background:var(--lime);}
+    .hero p.lede {
+      font-size: 1.15rem;
+      color: var(--ink-soft);
+      max-width: 52ch;
+      margin: 0 0 26px;
+    }
 
-  .segset{display:flex;gap:9px;flex-wrap:wrap;}
-  .segset .seg{
-    padding:10px 16px;font-size:13.5px;font-weight:600;cursor:pointer;border:2px solid var(--line);
-    border-radius:var(--radius-pill);background:var(--bg);white-space:nowrap;
-  }
-  .segset .seg.active{background:var(--lime);}
+    .brief p {
+      margin: 0 0 16px;
+      max-width: 58ch;
+      font-size: 1rem;
+    }
 
-  .err{color:#d1004b;font-size:12.5px;margin-top:8px;display:none;font-weight:600;}
-  .field.invalid{border-color:#d1004b;}
-  .field.invalid .err{display:block;}
+    .brief p.callout {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-weight: 600;
+      font-size: 1.02rem;
+      box-shadow: 6px 6px 0 var(--line);
+      margin: 24px 0;
+      max-width: 56ch;
+    }
 
-  /* ---------- submit ---------- */
-  .submit-block{padding-top:20px;}
-  .btn{
-    font-family:var(--font-body);font-weight:700;font-size:16px;
-    padding:16px 26px;border:2px solid var(--line);border-radius:var(--radius-pill);cursor:pointer;
-    display:inline-flex;align-items:center;gap:10px;
-    box-shadow:5px 5px 0 var(--line);
-    transition:transform .1s ease, box-shadow .1s ease;
-  }
-  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line);}
-  .btn-primary{background:var(--lime);color:var(--ink);}
-  .btn-ghost{background:var(--card);color:var(--ink);margin-top:14px;box-shadow:3px 3px 0 var(--line);}
-  .submit-note{font-size:13px;color:var(--ink-soft);margin-top:16px;max-width:48ch;}
+    /* ---------- tracks ---------- */
+    .tracks {
+      margin: 40px 0 8px;
+    }
 
-  .receipt{display:none;border:2px dashed var(--line);border-radius:var(--radius);padding:22px;margin-top:24px;background:var(--card);}
-  .receipt.show{display:block;}
-  .receipt .rtitle{font-family:var(--font-display);font-weight:700;font-size:15px;margin-bottom:14px;}
-  .receipt pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font-body);font-size:13px;margin:0 0 16px;line-height:1.65;color:var(--ink);}
-  .receipt .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
-  .copied-msg{font-size:12.5px;font-weight:700;color:#1a9c53;display:none;}
+    .tracks .label {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
 
-  .footer{max-width:720px;margin:0 auto;padding:10px 22px 60px;color:var(--ink-soft);font-size:13.5px;}
-</style>
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .track {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 14px;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 4px 4px 0 var(--line);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+
+    .track:nth-child(2n) {
+      transform: rotate(-0.6deg);
+    }
+
+    .track:nth-child(3n) {
+      transform: rotate(0.6deg);
+    }
+
+    .track .emo {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .track .t {
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    @media (max-width:560px) {
+      .track-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ---------- divider ---------- */
+    .divider {
+      max-width: 720px;
+      margin: 56px auto 0;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .divider span {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      white-space: nowrap;
+    }
+
+    .divider .ln {
+      flex: 1;
+      height: 2px;
+      background: var(--line);
+      opacity: .15;
+    }
+
+    /* ---------- form ---------- */
+    .formsheet {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 30px 0 100px;
+    }
+
+    .formsheet .intro {
+      margin-bottom: 6px;
+    }
+
+    .formsheet .intro p {
+      color: var(--ink-soft);
+      margin: 0 0 34px;
+      font-size: .98rem;
+    }
+
+    .field {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .field .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .num {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--lime);
+      border: 2px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 1px;
+    }
+
+    .field .q {
+      font-weight: 700;
+      font-size: 15.5px;
+      margin: 0 0 3px;
+    }
+
+    .field .hint {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin: 0 0 12px;
+    }
+
+    .field .opt {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-left: 6px;
+    }
+
+    .field .content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    input[type=text],
+    input[type=email],
+    input[type=tel],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--bg);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      padding: 12px 14px;
+      outline: none;
+      transition: box-shadow .12s ease, transform .12s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23141310' stroke-width='1.6' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 34px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #a6a49a;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      box-shadow: 3px 3px 0 var(--line);
+      transform: translate(-3px, -3px);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 46px;
+      line-height: 1.5;
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width:480px) {
+      .row2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chipset {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .chip {
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 15px;
+      border: 2px solid var(--line);
+      cursor: pointer;
+      border-radius: var(--radius-pill);
+      user-select: none;
+      transition: all .12s ease;
+      background: var(--bg);
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: var(--lime);
+    }
+
+    .segset {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .segset .seg {
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      white-space: nowrap;
+    }
+
+    .segset .seg.active {
+      background: var(--lime);
+    }
+
+    .err {
+      color: #d1004b;
+      font-size: 12.5px;
+      margin-top: 8px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .field.invalid {
+      border-color: #d1004b;
+    }
+
+    .field.invalid .err {
+      display: block;
+    }
+
+    /* ---------- submit ---------- */
+    .submit-block {
+      padding-top: 20px;
+    }
+
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 26px;
+      border: 2px solid var(--line);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 5px 5px 0 var(--line);
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--line);
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      background: var(--card);
+      color: var(--ink);
+      margin-top: 14px;
+      box-shadow: 3px 3px 0 var(--line);
+    }
+
+    .submit-note {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 16px;
+      max-width: 48ch;
+    }
+
+    .receipt {
+      display: none;
+      border: 2px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-top: 24px;
+      background: var(--card);
+    }
+
+    .receipt.show {
+      display: block;
+    }
+
+    .receipt .rtitle {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .receipt pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-body);
+      font-size: 13px;
+      margin: 0 0 16px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .receipt .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .copied-msg {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1a9c53;
+      display: none;
+    }
+
+    .footer {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 22px 60px;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="wrap">
-  <div class="hero">
-    <div class="pill"><span class="dot"></span>Open call · KCT &amp; KCLAS</div>
-    <h1>Lead something.<br>Own it end to end.</h1>
-    <p class="lede">REACT is looking for people who want to build and own something end to end — a project, a startup, an event, a team, or a wild idea with no name yet.</p>
+  <div class="wrap">
+    <div class="hero">
+      <div class="pill"><span class="dot"></span>Open call · KCT &amp; KCLAS</div>
+      <h1>Lead something.<br>Own it end to end.</h1>
+      <p class="lede">RIACT is looking for people who want to build and own something end to end — a project, a startup,
+        an event, a team, or a wild idea with no name yet.</p>
 
-    <div class="brief">
-      <p>Got an idea? Bring it. Want to take something that already exists and run it end-to-end? We'll hand you the responsibility. Don't have an idea yet but know you want to lead something? Come talk to us — we'll figure it out together.</p>
-      <p class="callout">This isn't about filling a role. It's about starting something that's actually yours.</p>
-    </div>
-
-  </div>
-</div>
-
-<div class="divider"><span>Fill this in</span><span class="ln"></span></div>
-
-<form class="formsheet" id="reactForm" novalidate>
-  <div class="wrap" style="padding:0;">
-  <div class="intro">
-    <p>Every required field needs an answer before this can be sent. Takes about three minutes.</p>
-  </div>
-
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">1</div>
-      <div class="content">
-        <p class="q">Name</p>
-        <input type="text" id="f_name" autocomplete="name" placeholder="Full name">
-        <div class="err">Enter your name.</div>
+      <div class="brief">
+        <p>Got an idea? Bring it. Want to take something that already exists and run it end-to-end? We'll hand you the
+          responsibility. Don't have an idea yet but know you want to lead something? Come talk to us — we'll figure it
+          out together.</p>
+        <p class="callout">This isn't about filling a role. It's about starting something that's actually yours.</p>
       </div>
+
     </div>
   </div>
 
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">2</div>
-      <div class="content">
-        <p class="q">Roll number / Reg. no.</p>
-        <input type="text" id="f_roll" placeholder="e.g. 21CS045">
-        <div class="err">Enter your roll or registration number.</div>
+  <div class="divider"><span>Fill this in</span><span class="ln"></span></div>
+
+  <form class="formsheet" id="reactForm" novalidate>
+    <div class="wrap" style="padding:0;">
+      <div class="intro">
+        <p>Every required field needs an answer before this can be sent. Takes about three minutes.</p>
       </div>
-    </div>
-  </div>
 
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">3</div>
-      <div class="content">
-        <p class="q">Institution</p>
-        <select id="f_institution">
-          <option value="" disabled selected>Select one</option>
-          <option value="KCT">KCT</option>
-          <option value="KCLAS">KCLAS</option>
-        </select>
-        <div class="err">Select your institution.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">4</div>
-      <div class="content">
-        <p class="q">Department &amp; year</p>
-        <div class="row2">
-          <input type="text" id="f_dept" placeholder="Department, e.g. Mechanical">
-          <select id="f_year">
-            <option value="" disabled selected>Year</option>
-            <option>1st year</option>
-            <option>2nd year</option>
-            <option>3rd year</option>
-            <option>4th year</option>
-          </select>
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">1</div>
+          <div class="content">
+            <p class="q">Name</p>
+            <input type="text" id="f_name" autocomplete="name" placeholder="Full name">
+            <div class="err">Enter your name.</div>
+          </div>
         </div>
-        <div class="err">Enter your department and select your year.</div>
       </div>
-    </div>
-  </div>
 
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">5</div>
-      <div class="content">
-        <p class="q">Phone &amp; email</p>
-        <div class="row2">
-          <input type="tel" id="f_phone" autocomplete="tel" placeholder="Phone number">
-          <input type="email" id="f_email" autocomplete="email" placeholder="Email address">
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">2</div>
+          <div class="content">
+            <p class="q">Roll number / Reg. no.</p>
+            <input type="text" id="f_roll" placeholder="e.g. 21CS045">
+            <div class="err">Enter your roll or registration number.</div>
+          </div>
         </div>
-        <div class="err">Enter a valid phone number and email.</div>
       </div>
-    </div>
-  </div>
 
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">6</div>
-      <div class="content">
-        <p class="q">What do you want to lead?<span class="opt">Pick all that apply</span></p>
-        <div class="chipset" id="f_lead">
-          <div class="chip" data-val="A new project idea (not yet started)">A new project idea</div>
-          <div class="chip" data-val="An existing REACT project — take it over">An existing REACT project</div>
-          <div class="chip" data-val="A startup / venture idea">A startup / venture idea</div>
-          <div class="chip" data-val="An event or hackathon">An event or hackathon</div>
-          <div class="chip" data-val="A team (general leadership)">A team</div>
-          <div class="chip" data-val="Not sure yet — want to discuss">Not sure yet</div>
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">3</div>
+          <div class="content">
+            <p class="q">Institution</p>
+            <select id="f_institution">
+              <option value="" disabled selected>Select one</option>
+              <option value="KCT">KCT</option>
+              <option value="KCLAS">KCLAS</option>
+            </select>
+            <div class="err">Select your institution.</div>
+          </div>
         </div>
-        <div class="err">Pick at least one.</div>
       </div>
-    </div>
-  </div>
 
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">7</div>
-      <div class="content">
-        <p class="q">Area of interest</p>
-        <p class="hint">Drawn from REACT's current portfolio, so you can see where you'd fit.</p>
-        <select id="f_area">
-          <option value="" disabled selected>Select one</option>
-          <option>Sustainability / clean energy — wave energy, biogas, waste-to-value</option>
-          <option>Healthcare / medtech — VR training, patient-flow systems</option>
-          <option>Agriculture / aquaculture</option>
-          <option>Circular economy / recycling — EV battery recovery, materials</option>
-          <option>Hardware / IoT / robotics</option>
-          <option>Social impact / community projects</option>
-          <option>Business / entrepreneurship</option>
-          <option value="__other">Something else</option>
-        </select>
-        <input type="text" id="f_area_other" placeholder="Tell us what" style="display:none;margin-top:10px;">
-        <div class="err">Select an area of interest.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">8</div>
-      <div class="content">
-        <p class="q">One-line pitch</p>
-        <p class="hint">If you have an idea, describe it in 1–2 lines. If not, just write "no idea yet."</p>
-        <textarea id="f_pitch" rows="2" placeholder="In a sentence or two…"></textarea>
-        <div class="err">Write a line here — "no idea yet" is a fine answer.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="field">
-    <div class="row">
-      <div class="num">9</div>
-      <div class="content">
-        <p class="q">Prior experience<span class="opt">Optional</span></p>
-        <p class="hint">Any past project, club, or leadership experience.</p>
-        <textarea id="f_experience" rows="2" placeholder="Optional"></textarea>
-      </div>
-    </div>
-  </div>
-
-  <div class="field" data-required="true">
-    <div class="row">
-      <div class="num">10</div>
-      <div class="content">
-        <p class="q">Time commitment you can offer</p>
-        <div class="segset" id="f_time">
-          <div class="seg" data-val="Less than 5 hrs/week">&lt;5 hrs/wk</div>
-          <div class="seg" data-val="5–10 hrs/week">5–10 hrs/wk</div>
-          <div class="seg" data-val="10+ hrs/week">10+ hrs/wk</div>
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">4</div>
+          <div class="content">
+            <p class="q">Department &amp; year</p>
+            <div class="row2">
+              <input type="text" id="f_dept" placeholder="Department, e.g. Mechanical">
+              <select id="f_year">
+                <option value="" disabled selected>Year</option>
+                <option>1st year</option>
+                <option>2nd year</option>
+                <option>3rd year</option>
+                <option>4th year</option>
+              </select>
+            </div>
+            <div class="err">Enter your department and select your year.</div>
+          </div>
         </div>
-        <div class="err">Pick a time commitment.</div>
+      </div>
+
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">5</div>
+          <div class="content">
+            <p class="q">Phone &amp; email</p>
+            <div class="row2">
+              <input type="tel" id="f_phone" autocomplete="tel" placeholder="Phone number">
+              <input type="email" id="f_email" autocomplete="email" placeholder="Email address">
+            </div>
+            <div class="err">Enter a valid phone number and email.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">6</div>
+          <div class="content">
+            <p class="q">What do you want to lead?<span class="opt">Pick all that apply</span></p>
+            <div class="chipset" id="f_lead">
+              <div class="chip" data-val="A new project idea (not yet started)">A new project idea</div>
+              <div class="chip" data-val="An existing RIACT project — take it over">An existing RIACT project</div>
+              <div class="chip" data-val="A startup / venture idea">A startup / venture idea</div>
+              <div class="chip" data-val="An event or hackathon">An event or hackathon</div>
+              <div class="chip" data-val="A team (general leadership)">A team</div>
+              <div class="chip" data-val="Not sure yet — want to discuss">Not sure yet</div>
+            </div>
+            <div class="err">Pick at least one.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">7</div>
+          <div class="content">
+            <p class="q">Area of interest</p>
+            <p class="hint">Drawn from RIACT's current portfolio, so you can see where you'd fit.</p>
+            <select id="f_area">
+              <option value="" disabled selected>Select one</option>
+              <option>Sustainability / clean energy — wave energy, biogas, waste-to-value</option>
+              <option>Healthcare / medtech — VR training, patient-flow systems</option>
+              <option>Agriculture / aquaculture</option>
+              <option>Circular economy / recycling — EV battery recovery, materials</option>
+              <option>Hardware / IoT / robotics</option>
+              <option>Social impact / community projects</option>
+              <option>Business / entrepreneurship</option>
+              <option value="__other">Something else</option>
+            </select>
+            <input type="text" id="f_area_other" placeholder="Tell us what" style="display:none;margin-top:10px;">
+            <div class="err">Select an area of interest.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">8</div>
+          <div class="content">
+            <p class="q">One-line pitch</p>
+            <p class="hint">If you have an idea, describe it in 1–2 lines. If not, just write "no idea yet."</p>
+            <textarea id="f_pitch" rows="2" placeholder="In a sentence or two…"></textarea>
+            <div class="err">Write a line here — "no idea yet" is a fine answer.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div class="num">9</div>
+          <div class="content">
+            <p class="q">Prior experience<span class="opt">Optional</span></p>
+            <p class="hint">Any past project, club, or leadership experience.</p>
+            <textarea id="f_experience" rows="2" placeholder="Optional"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-required="true">
+        <div class="row">
+          <div class="num">10</div>
+          <div class="content">
+            <p class="q">Time commitment you can offer</p>
+            <div class="segset" id="f_time">
+              <div class="seg" data-val="Less than 5 hrs/week">&lt;5 hrs/wk</div>
+              <div class="seg" data-val="5–10 hrs/week">5–10 hrs/wk</div>
+              <div class="seg" data-val="10+ hrs/week">10+ hrs/wk</div>
+            </div>
+            <div class="err">Pick a time commitment.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div class="num">11</div>
+          <div class="content">
+            <p class="q">How did you hear about this?<span class="opt">Optional</span></p>
+            <select id="f_source">
+              <option value="" selected>Prefer not to say</option>
+              <option>WhatsApp</option>
+              <option>Instagram</option>
+              <option>A friend</option>
+              <option>Poster / notice board</option>
+              <option>Faculty / department</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit-block">
+        <button type="submit" class="btn btn-primary" id="submitBtn">Send my details →</button>
+
+        <div class="receipt" id="receipt">
+          <div class="rtitle">✓ Your email app should now be open</div>
+          <pre id="receiptText"></pre>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="copyBtn">Copy details instead</button>
+            <span class="copied-msg" id="copiedMsg">Copied ✓</span>
+          </div>
+          <div class="submit-note" style="margin-top:16px;">If your email app didn't open, copy the details above and
+            send them to <b style="color:var(--ink)">riact@kct.ac.in</b>.</div>
+          <div class="submit-note" id="sheetStatus" style="margin-top:10px;display:none;"></div>
+        </div>
       </div>
     </div>
-  </div>
+  </form>
 
-  <div class="field">
-    <div class="row">
-      <div class="num">11</div>
-      <div class="content">
-        <p class="q">How did you hear about this?<span class="opt">Optional</span></p>
-        <select id="f_source">
-          <option value="" selected>Prefer not to say</option>
-          <option>WhatsApp</option>
-          <option>Instagram</option>
-          <option>A friend</option>
-          <option>Poster / notice board</option>
-          <option>Faculty / department</option>
-          <option>Other</option>
-        </select>
-      </div>
-    </div>
-  </div>
+  <div class="footer">RIACT · KCT &amp; KCLAS · riact@kct.ac.in</div>
 
-  <div class="submit-block">
-    <button type="submit" class="btn btn-primary" id="submitBtn">Send my details →</button>
+  <script>
+    (function () {
+      const DEST_EMAIL = "riact@kct.ac.in";
+      const form = document.getElementById('reactForm');
+      const leadChips = document.querySelectorAll('#f_lead .chip');
+      const timeSegs = document.querySelectorAll('#f_time .seg');
+      const areaSelect = document.getElementById('f_area');
+      const areaOther = document.getElementById('f_area_other');
+      const DRAFT_KEY = 'react_intake_draft_v1';
 
-    <div class="receipt" id="receipt">
-      <div class="rtitle">✓ Your email app should now be open</div>
-      <pre id="receiptText"></pre>
-      <div class="actions">
-        <button type="button" class="btn btn-ghost" id="copyBtn">Copy details instead</button>
-        <span class="copied-msg" id="copiedMsg">Copied ✓</span>
-      </div>
-      <div class="submit-note" style="margin-top:16px;">If your email app didn't open, copy the details above and send them to <b style="color:var(--ink)">react@kct.ac.in</b>.</div>
-      <div class="submit-note" id="sheetStatus" style="margin-top:10px;display:none;"></div>
-    </div>
-  </div>
-  </div>
-</form>
+      leadChips.forEach(c => c.addEventListener('click', () => { c.classList.toggle('active'); saveDraft(); }));
+      timeSegs.forEach(s => s.addEventListener('click', () => {
+        timeSegs.forEach(o => o.classList.remove('active'));
+        s.classList.add('active');
+        saveDraft();
+      }));
+      areaSelect.addEventListener('change', () => {
+        areaOther.style.display = areaSelect.value === '__other' ? 'block' : 'none';
+        saveDraft();
+      });
 
-<div class="footer">REACT · KCT &amp; KCLAS · react@kct.ac.in</div>
+      function val(id) { return document.getElementById(id).value.trim(); }
 
-<script>
-(function(){
-  const DEST_EMAIL = "react@kct.ac.in";
-  const form = document.getElementById('reactForm');
-  const leadChips = document.querySelectorAll('#f_lead .chip');
-  const timeSegs = document.querySelectorAll('#f_time .seg');
-  const areaSelect = document.getElementById('f_area');
-  const areaOther = document.getElementById('f_area_other');
-  const DRAFT_KEY = 'react_intake_draft_v1';
-
-  leadChips.forEach(c => c.addEventListener('click', () => { c.classList.toggle('active'); saveDraft(); }));
-  timeSegs.forEach(s => s.addEventListener('click', () => {
-    timeSegs.forEach(o => o.classList.remove('active'));
-    s.classList.add('active');
-    saveDraft();
-  }));
-  areaSelect.addEventListener('change', () => {
-    areaOther.style.display = areaSelect.value === '__other' ? 'block' : 'none';
-    saveDraft();
-  });
-
-  function val(id){ return document.getElementById(id).value.trim(); }
-
-  function collectDraft(){
-    return {
-      name: val('f_name'), roll: val('f_roll'), inst: val('f_institution'),
-      dept: val('f_dept'), year: val('f_year'), phone: val('f_phone'), email: val('f_email'),
-      lead: [...leadChips].filter(c=>c.classList.contains('active')).map(c=>c.dataset.val),
-      area: areaSelect.value, areaOther: val('f_area_other'),
-      pitch: val('f_pitch'), experience: val('f_experience'),
-      time: document.querySelector('#f_time .seg.active') ? document.querySelector('#f_time .seg.active').dataset.val : '',
-      source: val('f_source')
-    };
-  }
-
-  function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(collectDraft())); }catch(e){} }
-  function loadDraft(){
-    try{
-      const raw = localStorage.getItem(DRAFT_KEY);
-      if(!raw) return;
-      const d = JSON.parse(raw);
-      document.getElementById('f_name').value = d.name||'';
-      document.getElementById('f_roll').value = d.roll||'';
-      document.getElementById('f_institution').value = d.inst||'';
-      document.getElementById('f_dept').value = d.dept||'';
-      document.getElementById('f_year').value = d.year||'';
-      document.getElementById('f_phone').value = d.phone||'';
-      document.getElementById('f_email').value = d.email||'';
-      document.getElementById('f_pitch').value = d.pitch||'';
-      document.getElementById('f_experience').value = d.experience||'';
-      document.getElementById('f_source').value = d.source||'';
-      if(d.area){ areaSelect.value = d.area; if(d.area==='__other'){ areaOther.style.display='block'; areaOther.value = d.areaOther||''; } }
-      if(Array.isArray(d.lead)){ leadChips.forEach(c=>{ if(d.lead.includes(c.dataset.val)) c.classList.add('active'); }); }
-      if(d.time){ timeSegs.forEach(s=>{ if(s.dataset.val===d.time) s.classList.add('active'); }); }
-    }catch(e){}
-  }
-  loadDraft();
-  form.addEventListener('input', saveDraft);
-  form.addEventListener('change', saveDraft);
-
-  function setInvalid(field, invalid){ field.classList.toggle('invalid', invalid); }
-
-  function validate(){
-    let ok = true;
-    const fields = form.querySelectorAll('.field[data-required="true"]');
-    const checks = {
-      0: ()=> val('f_name').length>0,
-      1: ()=> val('f_roll').length>0,
-      2: ()=> document.getElementById('f_institution').value.length>0,
-      3: ()=> val('f_dept').length>0 && document.getElementById('f_year').value.length>0,
-      4: ()=> val('f_phone').length>=7 && /\S+@\S+\.\S+/.test(val('f_email')),
-      5: ()=> [...leadChips].some(c=>c.classList.contains('active')),
-      6: ()=> areaSelect.value.length>0 && (areaSelect.value!=='__other' || val('f_area_other').length>0),
-      7: ()=> val('f_pitch').length>0,
-      8: ()=> !!document.querySelector('#f_time .seg.active')
-    };
-    fields.forEach((field, i) => {
-      const pass = checks[i] ? checks[i]() : true;
-      setInvalid(field, !pass);
-      if(!pass) ok = false;
-    });
-    return ok;
-  }
-
-  function buildSummary(){
-    const d = collectDraft();
-    const areaLine = d.area === '__other' ? ('Something else — ' + d.areaOther) : d.area;
-    return [
-      'REACT — Leadership Interest Form','',
-      'Name: ' + d.name,
-      'Roll / Reg. no.: ' + d.roll,
-      'Institution: ' + d.inst,
-      'Department: ' + d.dept + '  (' + d.year + ')',
-      'Phone: ' + d.phone,
-      'Email: ' + d.email,
-      'Wants to lead: ' + (d.lead.join('; ') || '—'),
-      'Area of interest: ' + (areaLine || '—'),
-      'One-line pitch: ' + d.pitch,
-      'Prior experience: ' + (d.experience || '—'),
-      'Time commitment: ' + (d.time || '—'),
-      'Heard about this via: ' + (d.source || '—')
-    ].join('\n');
-  }
-
-  // Paste the Google Apps Script Web App /exec URL below (see
-  // google-scripts/intake-a.gs for the receiving script and setup steps).
-  // The mailto: below stays the guaranteed path — it works even if this
-  // request fails or isn't configured yet — this is a best-effort backup
-  // record in a Sheet, submitted alongside it, not instead of it.
-  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbys2mgwo9Ad09IDJ7BLAsFub9bSVhBijeR-9Tkn0kDOQqZBv9zRRzthyLPv2SdBYrPS/exec";
-
-  function submitToSheet(d){
-    const statusEl = document.getElementById('sheetStatus');
-    if(!WEB_APP_URL || WEB_APP_URL.indexOf('PASTE_') === 0){
-      return; // not configured yet — mailto: is still the record of this submission
-    }
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 15000);
-    fetch(WEB_APP_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(d),
-      signal: controller.signal
-    }).then(response => response.json().then(result => {
-      if(!response.ok || result.status !== 'success'){
-        throw new Error(result.message || 'Sheet save failed.');
+      function collectDraft() {
+        return {
+          name: val('f_name'), roll: val('f_roll'), inst: val('f_institution'),
+          dept: val('f_dept'), year: val('f_year'), phone: val('f_phone'), email: val('f_email'),
+          lead: [...leadChips].filter(c => c.classList.contains('active')).map(c => c.dataset.val),
+          area: areaSelect.value, areaOther: val('f_area_other'),
+          pitch: val('f_pitch'), experience: val('f_experience'),
+          time: document.querySelector('#f_time .seg.active') ? document.querySelector('#f_time .seg.active').dataset.val : '',
+          source: val('f_source')
+        };
       }
-    })).catch(error => {
-      statusEl.textContent = 'Note: this also failed to auto-save to our records (' + ((error && error.message) || 'connection issue') + ') — the email above is what we\'ll go by, please make sure it sends.';
-      statusEl.style.display = 'block';
-    }).finally(() => clearTimeout(timeoutId));
-  }
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(!validate()){
-      const firstInvalid = form.querySelector('.field.invalid');
-      if(firstInvalid) firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
-      return;
-    }
-    const draft = collectDraft();
-    const summary = buildSummary();
-    const nameVal = val('f_name') || 'Someone';
-    const subject = encodeURIComponent('REACT Leadership Interest — ' + nameVal);
-    const body = encodeURIComponent(summary);
-    const mailto = 'mailto:' + DEST_EMAIL + '?subject=' + subject + '&body=' + body;
+      function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collectDraft())); } catch (e) { } }
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (!raw) return;
+          const d = JSON.parse(raw);
+          document.getElementById('f_name').value = d.name || '';
+          document.getElementById('f_roll').value = d.roll || '';
+          document.getElementById('f_institution').value = d.inst || '';
+          document.getElementById('f_dept').value = d.dept || '';
+          document.getElementById('f_year').value = d.year || '';
+          document.getElementById('f_phone').value = d.phone || '';
+          document.getElementById('f_email').value = d.email || '';
+          document.getElementById('f_pitch').value = d.pitch || '';
+          document.getElementById('f_experience').value = d.experience || '';
+          document.getElementById('f_source').value = d.source || '';
+          if (d.area) { areaSelect.value = d.area; if (d.area === '__other') { areaOther.style.display = 'block'; areaOther.value = d.areaOther || ''; } }
+          if (Array.isArray(d.lead)) { leadChips.forEach(c => { if (d.lead.includes(c.dataset.val)) c.classList.add('active'); }); }
+          if (d.time) { timeSegs.forEach(s => { if (s.dataset.val === d.time) s.classList.add('active'); }); }
+        } catch (e) { }
+      }
+      loadDraft();
+      form.addEventListener('input', saveDraft);
+      form.addEventListener('change', saveDraft);
 
-    const a = document.createElement('a');
-    a.href = mailto;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+      function setInvalid(field, invalid) { field.classList.toggle('invalid', invalid); }
 
-    submitToSheet(draft);
+      function validate() {
+        let ok = true;
+        const fields = form.querySelectorAll('.field[data-required="true"]');
+        const checks = {
+          0: () => val('f_name').length > 0,
+          1: () => val('f_roll').length > 0,
+          2: () => document.getElementById('f_institution').value.length > 0,
+          3: () => val('f_dept').length > 0 && document.getElementById('f_year').value.length > 0,
+          4: () => val('f_phone').length >= 7 && /\S+@\S+\.\S+/.test(val('f_email')),
+          5: () => [...leadChips].some(c => c.classList.contains('active')),
+          6: () => areaSelect.value.length > 0 && (areaSelect.value !== '__other' || val('f_area_other').length > 0),
+          7: () => val('f_pitch').length > 0,
+          8: () => !!document.querySelector('#f_time .seg.active')
+        };
+        fields.forEach((field, i) => {
+          const pass = checks[i] ? checks[i]() : true;
+          setInvalid(field, !pass);
+          if (!pass) ok = false;
+        });
+        return ok;
+      }
 
-    document.getElementById('receiptText').textContent = summary;
-    document.getElementById('receipt').classList.add('show');
-    document.getElementById('receipt').scrollIntoView({behavior:'smooth', block:'start'});
-    try{ localStorage.removeItem(DRAFT_KEY); }catch(err){}
-  });
+      function buildSummary() {
+        const d = collectDraft();
+        const areaLine = d.area === '__other' ? ('Something else — ' + d.areaOther) : d.area;
+        return [
+          'RIACT — Leadership Interest Form', '',
+          'Name: ' + d.name,
+          'Roll / Reg. no.: ' + d.roll,
+          'Institution: ' + d.inst,
+          'Department: ' + d.dept + '  (' + d.year + ')',
+          'Phone: ' + d.phone,
+          'Email: ' + d.email,
+          'Wants to lead: ' + (d.lead.join('; ') || '—'),
+          'Area of interest: ' + (areaLine || '—'),
+          'One-line pitch: ' + d.pitch,
+          'Prior experience: ' + (d.experience || '—'),
+          'Time commitment: ' + (d.time || '—'),
+          'Heard about this via: ' + (d.source || '—')
+        ].join('\n');
+      }
 
-  document.getElementById('copyBtn').addEventListener('click', async function(){
-    const text = document.getElementById('receiptText').textContent;
-    const msg = document.getElementById('copiedMsg');
-    try{
-      await navigator.clipboard.writeText(text);
-      msg.style.display = 'inline';
-      setTimeout(()=>{ msg.style.display='none'; }, 2200);
-    }catch(e){
-      msg.textContent = 'Select the text above and copy it manually.';
-      msg.style.display = 'inline';
-    }
-  });
-})();
-</script>
+      // Paste the Google Apps Script Web App /exec URL below (see
+      // google-scripts/intake-a.gs for the receiving script and setup steps).
+      // The mailto: below stays the guaranteed path — it works even if this
+      // request fails or isn't configured yet — this is a best-effort backup
+      // record in a Sheet, submitted alongside it, not instead of it.
+      const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbys2mgwo9Ad09IDJ7BLAsFub9bSVhBijeR-9Tkn0kDOQqZBv9zRRzthyLPv2SdBYrPS/exec";
+
+      function submitToSheet(d) {
+        const statusEl = document.getElementById('sheetStatus');
+        if (!WEB_APP_URL || WEB_APP_URL.indexOf('PASTE_') === 0) {
+          return; // not configured yet — mailto: is still the record of this submission
+        }
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        fetch(WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(d),
+          signal: controller.signal
+        }).then(response => response.json().then(result => {
+          if (!response.ok || result.status !== 'success') {
+            throw new Error(result.message || 'Sheet save failed.');
+          }
+        })).catch(error => {
+          statusEl.textContent = 'Note: this also failed to auto-save to our records (' + ((error && error.message) || 'connection issue') + ') — the email above is what we\'ll go by, please make sure it sends.';
+          statusEl.style.display = 'block';
+        }).finally(() => clearTimeout(timeoutId));
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validate()) {
+          const firstInvalid = form.querySelector('.field.invalid');
+          if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+        const draft = collectDraft();
+        const summary = buildSummary();
+        const nameVal = val('f_name') || 'Someone';
+        const subject = encodeURIComponent('RIACT Leadership Interest — ' + nameVal);
+        const body = encodeURIComponent(summary);
+        const mailto = 'mailto:' + DEST_EMAIL + '?subject=' + subject + '&body=' + body;
+
+        const a = document.createElement('a');
+        a.href = mailto;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        submitToSheet(draft);
+
+        document.getElementById('receiptText').textContent = summary;
+        document.getElementById('receipt').classList.add('show');
+        document.getElementById('receipt').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try { localStorage.removeItem(DRAFT_KEY); } catch (err) { }
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', async function () {
+        const text = document.getElementById('receiptText').textContent;
+        const msg = document.getElementById('copiedMsg');
+        try {
+          await navigator.clipboard.writeText(text);
+          msg.style.display = 'inline';
+          setTimeout(() => { msg.style.display = 'none'; }, 2200);
+        } catch (e) {
+          msg.textContent = 'Select the text above and copy it manually.';
+          msg.style.display = 'inline';
+        }
+      });
+    })();
+  </script>
 
 </body>
+
 </html>

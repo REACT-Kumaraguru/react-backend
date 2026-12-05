@@ -56,10 +56,10 @@ export const AdviForm = () => {
     }
     if (step === 2) {
       if (!formData.primaryContribution) errors.push("Please select a primary area of contribution");
-      if (!formData.strategicVision || formData.strategicVision.length < 50) errors.push("Please share your strategic thoughts for REACT");
+      if (!formData.strategicVision || formData.strategicVision.length < 50) errors.push("Please share your strategic thoughts for RIACT");
     }
     if (step === 3) {
-      if (!formData.whyReactAdvisor) errors.push("Please explain your resonance with the REACT mission");
+      if (!formData.whyReactAdvisor) errors.push("Please explain your resonance with the RIACT mission");
       if (!formData.timeCommitment) errors.push("Please select a preferred engagement model");
     }
     if (step === 4) {
@@ -212,12 +212,12 @@ export const AdviForm = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Strategic Vision for REACT *</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">Strategic Vision for RIACT *</label>
                 <textarea 
                   name="strategicVision" 
                   onChange={handleChange} 
                   value={formData.strategicVision} 
-                  placeholder="How do you see REACT evolving into a global ecosystem by 2050?"
+                  placeholder="How do you see RIACT evolving into a global ecosystem by 2050?"
                   className={`w-full border p-4 rounded-xl h-48 outline-none ${showErrors && !formData.strategicVision ? "border-red-300" : "border-gray-200"}`} 
                 />
               </div>
@@ -228,7 +228,7 @@ export const AdviForm = () => {
           {step === 3 && (
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Why do you resonate with the REACT mission? *</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">Why do you resonate with the RIACT mission? *</label>
                 <textarea name="whyReactAdvisor" onChange={handleChange} value={formData.whyReactAdvisor} className={`w-full border p-4 rounded-xl h-40 outline-none ${showErrors && !formData.whyReactAdvisor ? "border-red-300" : "border-gray-200"}`} />
               </div>
               <div>
@@ -249,7 +249,7 @@ export const AdviForm = () => {
             <div className="space-y-6">
               <div className="bg-indigo-50 p-6 rounded-2xl border border-indigo-100 text-center">
                 <p className="text-indigo-900 text-sm italic mb-4">
-                  "Advisors are the architects of possibility, helping REACT evolve into a global innovation ecosystem."
+                  "Advisors are the architects of possibility, helping RIACT evolve into a global innovation ecosystem."
                 </p>
                 <label className="block text-sm font-bold text-[#4f46e5] mb-2 uppercase tracking-widest">
                     Upload Professional Profile / CV (PDF) *
@@ -258,7 +258,7 @@ export const AdviForm = () => {
                 {resumeFile && <p className="text-center text-xs text-green-600 mt-2 font-bold">✓ Profile Attached: {resumeFile.name}</p>}
               </div>
               <p className="text-xs text-gray-500 text-center leading-relaxed px-4">
-                By submitting this form, you express your preliminary interest in joining the REACT Global Advisory Council. 
+                By submitting this form, you express your preliminary interest in joining the RIACT Global Advisory Council. 
                 Our leadership team will review your profile and reach out for an introductory conversation.
               </p>
             </div>

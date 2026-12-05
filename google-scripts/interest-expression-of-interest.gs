@@ -1,5 +1,5 @@
   /**
-  * REACT - Expression of Interest (Work With Us)
+  * RIACT - Expression of Interest (Work With Us)
   *
   * Deploy as Web app: Execute as "Me", Who has access: "Anyone"
   * Paste the Web App URL into `InterestForm.jsx` (SCRIPT_URL).

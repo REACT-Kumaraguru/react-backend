@@ -1,5 +1,5 @@
 /**
- * REACT - Careers: Computer Science Engineer application receiver.
+ * RIACT - Careers: Computer Science Engineer application receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet for Computer Science Engineer applications.

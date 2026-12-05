@@ -48,7 +48,7 @@ export default function WorkplaceLogin() {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <h1 className="font-serif text-3xl md:text-4xl font-bold text-[#2D334A] tracking-tight">
-            Welcome to React Workplace - Login
+            Welcome to RIACT Workplace - Login
           </h1>
           <p className="mt-2 text-sm text-[#9CA3AF]">Please enter your details</p>
         </div>

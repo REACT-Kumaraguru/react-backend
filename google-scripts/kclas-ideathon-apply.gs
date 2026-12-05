@@ -1,5 +1,5 @@
 // ============================================================
-// Google Apps Script — REACT × KCLAS Ideathon Application Form Handler
+// Google Apps Script — RIACT × KCLAS Ideathon Application Form Handler
 // ============================================================
 // SETUP STEPS:
 // 1. Open your Google Sheet → Extensions → Apps Script

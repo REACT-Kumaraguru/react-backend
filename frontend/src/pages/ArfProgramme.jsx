@@ -23,7 +23,7 @@ function Reveal({ children, delay = 0, as: Tag = motion.section, className = "",
 
 const howItWorks = [
   ["Core Activities", "Compete in ideathons, hackathons, and innovation challenges at regional, national, and international levels."],
-  ["Optional", "Undertake REACT projects in your domain of interest to gain hands-on experience with mentorship and resources."],
+  ["Optional", "Undertake RIACT projects in your domain of interest to gain hands-on experience with mentorship and resources."],
   ["Duration", "One full year of immersive learning, competition, and growth."],
 ];
 
@@ -53,7 +53,7 @@ const projectFeatures = [
   "Get hands-on mentorship",
   "Work on real problems",
   "Develop prototypes",
-  "Collaborate with REACT team",
+  "Collaborate with RIACT team",
   "Access resources & tools",
   "Document & showcase",
 ];
@@ -143,7 +143,7 @@ export default function ArfProgramme() {
     setErrors({});
 
     if (!WEBAPP_URL) {
-      setSubmitError("This form isn't connected to a submission sheet yet. Please contact REACT to finish setup.");
+      setSubmitError("This form isn't connected to a submission sheet yet. Please contact RIACT to finish setup.");
       return;
     }
 
@@ -156,7 +156,7 @@ export default function ArfProgramme() {
         mode: "no-cors",
         headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({
-          formType: "Associate REACT Fellow (ARF) Registration",
+          formType: "Associate RIACT Fellow (ARF) Registration",
           submittedAt: new Date().toISOString(),
           ...form,
         }),
@@ -192,8 +192,8 @@ export default function ArfProgramme() {
           transition={{ duration: 0.7, ease: "easeOut" }}
           className="relative mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center px-6 pb-16 pt-24"
         >
-          <p className="text-[11px] tracking-[0.22em] text-white/60">REACT Programme</p>
-          <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-5xl md:text-6xl">Associate REACT Fellow</h1>
+          <p className="text-[11px] tracking-[0.22em] text-white/60">RIACT Programme</p>
+          <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-5xl md:text-6xl">Associate RIACT Fellow</h1>
           <p className="mt-3 text-base font-sans font-normal text-white/75 sm:text-lg">One-Year Programme to Compete, Learn &amp; Innovate</p>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             Participate in national and international competitions. Build your portfolio. Network with innovators. Launch your engineering career.
@@ -223,12 +223,12 @@ export default function ArfProgramme() {
               What is ARF?
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-700">
-              The Associate REACT Fellow is a one-year intensive programme designed for engineering students who want to compete, innovate, and gain
+              The Associate RIACT Fellow is a one-year intensive programme designed for engineering students who want to compete, innovate, and gain
               real-world experience.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-700">
               Your primary focus: participate in competitions and innovation challenges. If interested, you can also take on optional projects at
-              REACT to deepen your learning and tackle real-world challenges.
+              RIACT to deepen your learning and tackle real-world challenges.
             </p>
           </div>
           <div>
@@ -304,11 +304,11 @@ export default function ArfProgramme() {
 
         <Reveal aria-labelledby="projects-heading" className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 id="projects-heading" className="font-serif text-2xl font-semibold text-slate-900 sm:text-3xl">
-            Optional: REACT Projects
+            Optional: RIACT Projects
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-700">
             While competitions are your main focus, if you&apos;re passionate about a specific domain challenge, you can opt-in to undertake a
-            REACT project. These are real-world projects where you&apos;ll:
+            RIACT project. These are real-world projects where you&apos;ll:
           </p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {projectFeatures.map((feature) => (
@@ -319,7 +319,7 @@ export default function ArfProgramme() {
             ))}
           </ul>
           <p className="mt-6 border-t border-slate-200 pt-5 text-sm text-slate-500">
-            <strong className="text-slate-700">Note:</strong> REACT projects are optional and in addition to your competition participation. You
+            <strong className="text-slate-700">Note:</strong> RIACT projects are optional and in addition to your competition participation. You
             choose whether to take them on based on your interests and capacity.
           </p>
         </Reveal>

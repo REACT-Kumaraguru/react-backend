@@ -267,7 +267,7 @@ export default function WorkplaceRegister() {
                     )}
                   </select>
                   <p className="mt-1 text-xs text-[#9CA3AF]">
-                    REACT workplace team (options are set by the React admin).
+                    RIACT workplace team (options are set by the RIACT admin).
                   </p>
                 </div>
                 <div>

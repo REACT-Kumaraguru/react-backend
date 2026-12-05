@@ -24,7 +24,7 @@ export const MissionVideo = () => {
           {/* Mission */}
           <h3 className="text-xl font-semibold text-[#8fd1c3] mb-2">Mission</h3>
           <p className="text-white leading-relaxed mb-6">
-            REACT exists to bring truth back into learning. It creates graduates
+            RIACT exists to bring truth back into learning. It creates graduates
             who don’t wait for opportunities but design them — by integrating
             academic depth, field immersion, and enterprise development into one
             living framework.
@@ -33,7 +33,7 @@ export const MissionVideo = () => {
           {/* Subtext */}
           <div className="space-y-3 text-white">
             <p>
-              Instead of studying problems from a distance, REACT sends Fellows
+              Instead of studying problems from a distance, RIACT sends Fellows
               to live within them.
             </p>
             <p>
@@ -44,7 +44,7 @@ export const MissionVideo = () => {
               The result: solutions that communities ask for, not just accept.
             </p>
             <p className="font-semibold text-[#8fd1c3]">
-              REACT turns observation into empathy, and empathy into enterprise.
+              RIACT turns observation into empathy, and empathy into enterprise.
             </p>
           </div>
         </div>
@@ -82,14 +82,14 @@ export const MissionVideo = () => {
           {/* 🔽 BOTTOM CAPTION BAR */}
           <div className="absolute bottom-0 left-0 right-0 bg-[#20385F]/95 text-white px-6 py-4">
             <h4 className="text-lg font-semibold text-[#8fd1c3] mb-1">
-              Meet the Architect of REACT
+              Meet the Architect of RIACT
             </h4>
             <p className="text-sm">
               Brathikan Vijayamohan Mankayarkarasi, Principal Architect at the
-              Centre for REACT, Kumaraguru Institutions.
+              Centre for RIACT, Kumaraguru Institutions.
             </p>
             <p className="text-sm italic text-[#8fd1c3] mt-1">
-              “REACT turned my curiosity into a company.” – 2025 Fellow
+              “RIACT turned my curiosity into a company.” – 2025 Fellow
             </p>
           </div>
         </div>

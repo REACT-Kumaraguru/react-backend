@@ -73,7 +73,7 @@ export default function MechanicalSystems() {
           <g id="nodes-ms" ref={nodesRef} fill="#D9A441"></g>
         </svg>
         <div className="ms-wrap ms-hero-inner">
-          <div className="ms-eyebrow">REACT × Idea Lab present</div>
+          <div className="ms-eyebrow">RIACT × Idea Lab present</div>
           <h1>Solve what<br />only you <em>see</em></h1>
           <p className="ms-sub">A five-day product development ideathon for 2nd and 3rd year UG students of Mechanical and Mechatronics at KCT. Four tracks. Real mentors. And a path that doesn't end when the pitching does.</p>
           <div className="ms-hero-ctas">
@@ -98,14 +98,14 @@ export default function MechanicalSystems() {
             <div className="ms-eyebrow">Why this, why now</div>
             <h2 style={{ color: "var(--indigo)", fontSize: "clamp(28px,4vw,40px)", marginBottom: "20px" }}>Some problems only you can see</h2>
             <p>A mechanical engineer notices where a machine loses efficiency that no spec sheet accounts for. A mechatronics student sees the exact point where mechanics and control fail to talk to each other. Nobody else in the room sees it quite the way you do &mdash; that's the whole point of studying what you study.</p>
-            <p>This ideathon exists to turn that eye into a product. It follows REACT's own way of working: go into the field, find the real problem behind the obvious one, and build something that actually solves it &mdash; not a slide deck, a working idea with a future.</p>
+            <p>This ideathon exists to turn that eye into a product. It follows RIACT's own way of working: go into the field, find the real problem behind the obvious one, and build something that actually solves it &mdash; not a slide deck, a working idea with a future.</p>
             <div className="ms-thread-divider"></div>
             <p style={{ fontSize: "15px", color: "rgba(32,29,26,0.6)" }}>Open exclusively to 2nd and 3rd year UG students of Mechanical and Mechatronics at KCT.</p>
           </div>
           <div className="ms-why-list">
             <div className="ms-why-item"><div className="ms-tag">Eligibility</div><p>2nd and 3rd year UG students of Mechanical and Mechatronics, KCT only.</p></div>
             <div className="ms-why-item"><div className="ms-tag">Format</div><p>Five days on campus, 8:30 AM &ndash; 4:30 PM, with mentoring rounds and a live final pitch.</p></div>
-            <div className="ms-why-item"><div className="ms-tag">Backing</div><p>Run in association with REACT and the Idea Lab.</p></div>
+            <div className="ms-why-item"><div className="ms-tag">Backing</div><p>Run in association with RIACT and the Idea Lab.</p></div>
           </div>
         </div>
       </section>
@@ -155,7 +155,7 @@ export default function MechanicalSystems() {
             <div className="ms-flow-item"><div className="ms-fnum">03</div><div><h4>Days 2&ndash;4 &ndash; Build</h4><p>Prototype, test and refine your idea on campus, mentored throughout.</p><span className="ms-fdate">8:30 AM &ndash; 4:30 PM daily</span></div></div>
             <div className="ms-flow-item"><div className="ms-fnum">04</div><div><h4>Day 5 &ndash; Final Pitch</h4><p>Present live to the judging panel and take questions.</p><span className="ms-fdate">8:30 AM &ndash; 4:30 PM</span></div></div>
             <div className="ms-flow-item"><div className="ms-fnum">05</div><div><h4>Results &amp; Prizes</h4><p>Winning teams announced across all four tracks.</p></div></div>
-            <div className="ms-flow-item"><div className="ms-fnum">06</div><div><h4>The Path Forward</h4><p>Selected teams move on to product development with REACT.</p></div></div>
+            <div className="ms-flow-item"><div className="ms-fnum">06</div><div><h4>The Path Forward</h4><p>Selected teams move on to product development with RIACT.</p></div></div>
           </div>
         </div>
       </section>
@@ -180,12 +180,12 @@ export default function MechanicalSystems() {
           <div className="ms-section-head">
             <div className="ms-eyebrow">For teams who go further</div>
             <h2>The prize is the start, not the finish</h2>
-            <p>Selected teams don't have to stop at results day. If your idea has legs, REACT is where it keeps walking.</p>
+            <p>Selected teams don't have to stop at results day. If your idea has legs, RIACT is where it keeps walking.</p>
           </div>
           <div className="ms-perks-grid ms-beyond-grid">
             <div className="ms-perk ms-beyond-perk">
               <span className="ms-num ms-beyond-num">01</span>
-              <h4>Product Development with REACT</h4>
+              <h4>Product Development with RIACT</h4>
               <p>Take your prototype further with hands-on support to turn it into a real product.</p>
             </div>
             <div className="ms-perk ms-beyond-perk">
@@ -211,7 +211,7 @@ export default function MechanicalSystems() {
         <div className="ms-wrap">
           <div className="ms-eyebrow">In association with</div>
           <div className="ms-org-row">
-            <div className="ms-org-pill">REACT</div>
+            <div className="ms-org-pill">RIACT</div>
             <div className="ms-org-pill">Idea Lab</div>
           </div>
         </div>

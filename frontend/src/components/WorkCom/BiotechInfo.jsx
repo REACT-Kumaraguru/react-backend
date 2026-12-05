@@ -12,7 +12,7 @@ export const BiotechInfo = () => {
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    Lead biotechnology research and product innovation at REACT. Develop sustainable
+                    Lead biotechnology research and product innovation at RIACT. Develop sustainable
                     biological solutions, collaborate across disciplines, and empower the next generation of innovators through hands-on research.
                 </p>
 
@@ -31,7 +31,7 @@ export const BiotechInfo = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-semibold mb-6">Role Overview</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        <strong>REACT</strong> is building an interdisciplinary innovation ecosystem where biotechnology, engineering, and sustainability converge to solve real-world challenges.
+                        <strong>RIACT</strong> is building an interdisciplinary innovation ecosystem where biotechnology, engineering, and sustainability converge to solve real-world challenges.
                         <br /><br />
                         As the Biotechnology Engineer, you will lead research initiatives, develop biological prototypes, establish laboratory workflows, mentor student researchers, and collaborate with multidisciplinary teams to translate scientific discoveries into impactful technologies.
                     </p>

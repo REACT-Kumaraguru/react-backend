@@ -279,7 +279,7 @@ export const COMMON_SECTION = {
       type: 'choice',
       required: true,
       otherKey: 'heardFromOther',
-      options: ['WhatsApp', 'Instagram', 'LinkedIn', 'College / faculty', 'Friend or colleague', 'REACT website', 'Other'],
+      options: ['WhatsApp', 'Instagram', 'LinkedIn', 'College / faculty', 'Friend or colleague', 'RIACT website', 'Other'],
     },
   ],
 };

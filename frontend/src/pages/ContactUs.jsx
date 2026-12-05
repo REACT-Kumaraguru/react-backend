@@ -143,14 +143,14 @@ const ContactUs = () => {
                 className="mt-6 rounded-2xl border border-gray-200 bg-white shadow-sm p-6 max-w-md"
               >
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                  Connect with REACT
+                  Connect with RIACT
                 </h3>
 
                 <div className="space-y-3 text-sm text-gray-700">
                   <div className="flex items-center gap-3">
                     <Mail size={18} className="text-gray-900" />
-                    <a href="mailto:react@kct.ac.in" className="hover:underline">
-                      react@kct.ac.in
+                    <a href="mailto:riact@kct.ac.in" className="hover:underline">
+                      riact@kct.ac.in
                     </a>
                   </div>
 
@@ -274,7 +274,7 @@ const ContactUs = () => {
                     <option value="Fellowship">Fellowship</option>
                     <option value="Partnership">Partnership</option>
                     <option value="Media">Media</option>
-<option value="work">Work with Us</option>
+                    <option value="work">Work with Us</option>
                     <option value="Other">Other</option>
                   </select>
                   {errors.topic && (

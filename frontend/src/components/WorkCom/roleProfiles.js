@@ -9,7 +9,7 @@
 // connected yet" message instead of failing silently.
 
 export const ABOUT_REACT =
-  "REACT, Real World Engineering And Application through Collaborative Transformation, is Kumaraguru Institutions' initiative to move students and young professionals out of the classroom and into the field, producing real ventures, patents, and research. REACT works on the belief that the problem a community first presents is only a signal, and the real, solvable problem reveals itself through sustained field immersion. Building begins once that understanding is established.";
+  "RIACT, Research Institute for Applied Collaborative Transformation, is Kumaraguru Institutions' initiative to move students and young professionals out of the classroom and into the field, producing real ventures, patents, and research. RIACT works on the belief that the problem a community first presents is only a signal, and the real, solvable problem reveals itself through sustained field immersion. Building begins once that understanding is established.";
 
 export const ROLE_PROFILES = {
   reactMsw: {
@@ -17,24 +17,24 @@ export const ROLE_PROFILES = {
     accent: "#e11d48",
     accentSoft: "#fff1f2",
     badge: "Full-Time Faculty Role",
-    title: "Assistant Professor, Social Work (REACT MSW)",
+    title: "Assistant Professor, Social Work (RIACT MSW)",
     tagline: "A full faculty role, with a national field programme built into it",
     meta: {
       "Based at": "KCLAS, Coimbatore, with regular field visits",
-      "Reports to": "Head, REACT, and Head of Department, Social Work",
+      "Reports to": "Head, RIACT, and Head of Department, Social Work",
       "Level": "Assistant Professor level, PhD or UGC NET required",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
-      "This is a regular Social Work faculty position at KCLAS, carrying the full teaching, mentoring, and academic responsibilities of the department. REACT MSW sits alongside that core faculty role, bringing REACT's field-first discipline into it, where every intervention begins from the real, root problem in a community, understood well beyond the one it first presents.",
-      "Two practitioners are joining to build this arm from the ground up, with the chance to define, in practice, what REACT MSW looks like for every student and every community it touches from here on."
+      "This is a regular Social Work faculty position at KCLAS, carrying the full teaching, mentoring, and academic responsibilities of the department. RIACT MSW sits alongside that core faculty role, bringing RIACT's field-first discipline into it, where every intervention begins from the real, root problem in a community, understood well beyond the one it first presents.",
+      "Two practitioners are joining to build this arm from the ground up, with the chance to define, in practice, what RIACT MSW looks like for every student and every community it touches from here on."
     ],
     whatYouWillDo: [
       "Teach core Social Work papers and carry the regular academic responsibilities of a Social Work faculty member.",
-      "Lead field engagements with communities and REACT's partner organisations, applying root-cause thinking to every intervention.",
-      "Coordinate MSW student placements and field immersion, holding the depth of engagement REACT expects.",
+      "Lead field engagements with communities and RIACT's partner organisations, applying root-cause thinking to every intervention.",
+      "Coordinate MSW student placements and field immersion, holding the depth of engagement RIACT expects.",
       "Build and sustain relationships with community and field partners that continue well beyond any single project.",
-      "Document field learnings in a way that strengthens REACT's wider methodology."
+      "Document field learnings in a way that strengthens RIACT's wider methodology."
     ],
     whoWeAreLookingFor: [
       "A Master's in Social Work, with a PhD or UGC NET qualification, meeting standard faculty eligibility.",
@@ -44,7 +44,7 @@ export const ROLE_PROFILES = {
     whyThisRole: [
       "A regular faculty career with a national field programme built into it from day one.",
       "Shape a new arm of a growing national programme in its first year, working inside a methodology built for depth over a single visit.",
-      "Direct visibility with REACT's leadership as the arm takes its final shape."
+      "Direct visibility with RIACT's leadership as the arm takes its final shape."
     ],
     compensation: "Compensation follows standard faculty scale for the qualification and experience of the hire, with room to grow as the MSW arm expands.",
     resumeLabel: "Resume (PDF)",
@@ -60,7 +60,7 @@ export const ROLE_PROFILES = {
     tagline: "Turn a classroom subject into things that actually get built",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore",
-      "Reports to": "Head, REACT",
+      "Reports to": "Head, RIACT",
       "Level": "Early to mid career",
       "Nature of engagement": "Full time"
     },
@@ -69,10 +69,10 @@ export const ROLE_PROFILES = {
       "Over time, the person who does this well becomes far more than a subject expert, holding project quality together across teams working well beyond chemistry."
     ],
     whatYouWillDo: [
-      "Take chemistry sessions for REACT cohorts, grounded in application alongside theory.",
+      "Take chemistry sessions for RIACT cohorts, grounded in application alongside theory.",
       "Guide student teams turning chemistry-based ideas into real products and working prototypes.",
       "Take ownership of the quality and progress of the projects you are assigned, end to end.",
-      "Work closely with REACT's project team to keep multiple teams moving toward real outcomes."
+      "Work closely with RIACT's project team to keep multiple teams moving toward real outcomes."
     ],
     whoWeAreLookingFor: [
       "A strong academic background in chemistry, with a genuine interest in application.",
@@ -80,8 +80,8 @@ export const ROLE_PROFILES = {
       "Someone who takes ownership without being asked twice."
     ],
     whyThisRole: [
-      "The scope of this role grows with the person in it, extending well beyond chemistry into shaping how REACT's projects get built.",
-      "Work directly inside REACT's product development pipeline from day one.",
+      "The scope of this role grows with the person in it, extending well beyond chemistry into shaping how RIACT's projects get built.",
+      "Work directly inside RIACT's product development pipeline from day one.",
       "Visible ownership, fast, for someone who takes it."
     ],
     compensation: "Compensation is structured for the level of the hire and open to discussion based on experience, with a clear path to growth as ownership expands.",
@@ -98,20 +98,20 @@ export const ROLE_PROFILES = {
     tagline: "Build at the intersection of mechanical, electronics, and everything between",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore",
-      "Reports to": "Head, REACT",
+      "Reports to": "Head, RIACT",
       "Level": "Early to mid career",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
       "Robotics sits across disciplines, and so will this role. You will work on robotics projects that draw equally from mechanical design and electronics, and take ownership of the teams building them.",
-      "Done well, this role becomes the anchor for how REACT's most technically complex projects get finished."
+      "Done well, this role becomes the anchor for how RIACT's most technically complex projects get finished."
     ],
     whatYouWillDo: [
       "Take robotics projects from concept through working prototype, across mechanical and electronic systems.",
       "Guide student teams through the demanding middle stretch of product development.",
       "Take ownership of project quality and progress for the teams you are assigned.",
-      "Work with REACT's project and Idea Lab resources to keep builds moving.",
-      "Take teaching sessions for REACT cohorts within your area of expertise."
+      "Work with RIACT's project and Idea Lab resources to keep builds moving.",
+      "Take teaching sessions for RIACT cohorts within your area of expertise."
     ],
     whoWeAreLookingFor: [
       "A background in robotics, mechatronics, or a closely related discipline.",
@@ -119,9 +119,9 @@ export const ROLE_PROFILES = {
       "Someone who enjoys the detailed middle of a project as much as the demo at the end."
     ],
     whyThisRole: [
-      "This role is built to grow, with the right person shaping how every technical project at REACT gets built, well beyond robotics.",
+      "This role is built to grow, with the right person shaping how every technical project at RIACT gets built, well beyond robotics.",
       "Hands-on ownership of real builds from day one.",
-      "A direct line to REACT's leadership as the role's scope expands."
+      "A direct line to RIACT's leadership as the role's scope expands."
     ],
     compensation: "Compensation is structured for the level of the hire and open to discussion based on experience, with a clear path to growth as ownership expands.",
     resumeLabel: "Resume (PDF)",
@@ -137,20 +137,20 @@ export const ROLE_PROFILES = {
     tagline: "Be the person who turns an idea into something you can hold",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore",
-      "Reports to": "Head, REACT",
+      "Reports to": "Head, RIACT",
       "Level": "Early to mid career",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
-      "Every REACT project eventually needs someone who can take a sketch and a rough idea and make it physical. This role runs the machines, keeps them in working order, and supports project teams that depend on them.",
-      "The right person in this role becomes the backbone of REACT's fabrication and build capability."
+      "Every RIACT project eventually needs someone who can take a sketch and a rough idea and make it physical. This role runs the machines, keeps them in working order, and supports project teams that depend on them.",
+      "The right person in this role becomes the backbone of RIACT's fabrication and build capability."
     ],
     whatYouWillDo: [
-      "Take on mechanical-engineering projects across REACT's cohorts.",
+      "Take on mechanical-engineering projects across RIACT's cohorts.",
       "Operate and maintain machines that student teams depend on to build.",
       "Support other project teams by turning their designs into working parts and prototypes.",
       "Keep the build space running the way a growing programme needs it to.",
-      "Take teaching sessions for REACT cohorts within your area of expertise."
+      "Take teaching sessions for RIACT cohorts within your area of expertise."
     ],
     whoWeAreLookingFor: [
       "A background in mechanical engineering, with genuine hands-on machine experience.",
@@ -158,8 +158,8 @@ export const ROLE_PROFILES = {
       "Reliability, since teams will depend on this role heavily."
     ],
     whyThisRole: [
-      "This role sits close to where REACT is building out a proper fabrication and build space. Get in early, and you help shape what that becomes.",
-      "Constant exposure to a wide range of projects across every domain REACT touches.",
+      "This role sits close to where RIACT is building out a proper fabrication and build space. Get in early, and you help shape what that becomes.",
+      "Constant exposure to a wide range of projects across every domain RIACT touches.",
       "Ownership of a physical space that student teams will rely on for years."
     ],
     compensation: "Compensation is structured for the level of the hire and open to discussion based on experience, with a clear path to growth as ownership expands.",
@@ -176,20 +176,20 @@ export const ROLE_PROFILES = {
     tagline: "Be the person who makes an idea actually switch on",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore",
-      "Reports to": "Head, REACT",
+      "Reports to": "Head, RIACT",
       "Level": "Early to mid career",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
-      "Every build eventually needs someone who can wire it, power it, and make it work. This role covers that across REACT's project teams, while also running electronics projects of its own.",
-      "The right person here becomes central to REACT's build capability."
+      "Every build eventually needs someone who can wire it, power it, and make it work. This role covers that across RIACT's project teams, while also running electronics projects of its own.",
+      "The right person here becomes central to RIACT's build capability."
     ],
     whatYouWillDo: [
-      "Take on electronics-engineering projects across REACT's cohorts.",
+      "Take on electronics-engineering projects across RIACT's cohorts.",
       "Operate and maintain equipment student teams depend on to build and test.",
       "Support other project teams with the electronics side of their builds.",
       "Keep the build space running the way a growing programme needs it to.",
-      "Take teaching sessions for REACT cohorts within your area of expertise."
+      "Take teaching sessions for RIACT cohorts within your area of expertise."
     ],
     whoWeAreLookingFor: [
       "A background in electronics or a closely related engineering discipline, with real hands-on experience.",
@@ -197,8 +197,8 @@ export const ROLE_PROFILES = {
       "Reliability, since teams will depend on this role heavily."
     ],
     whyThisRole: [
-      "This role sits close to where REACT is building out a proper fabrication and build space. Get in early, and you help shape what that becomes.",
-      "Constant exposure to a wide range of projects across every domain REACT touches.",
+      "This role sits close to where RIACT is building out a proper fabrication and build space. Get in early, and you help shape what that becomes.",
+      "Constant exposure to a wide range of projects across every domain RIACT touches.",
       "Ownership of a physical space that student teams will rely on for years."
     ],
     compensation: "Compensation is structured for the level of the hire and open to discussion based on experience, with a clear path to growth as ownership expands.",
@@ -215,18 +215,18 @@ export const ROLE_PROFILES = {
     tagline: "Put India's textile craft into ventures the world hasn't seen yet",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore",
-      "Reports to": "Head, REACT",
+      "Reports to": "Head, RIACT",
       "Level": "Early to mid career",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
-      "Textile in REACT is a product development discipline, working across student teams to turn textile ideas into ventures that can genuinely stand on their own."
+      "Textile in RIACT is a product development discipline, working across student teams to turn textile ideas into ventures that can genuinely stand on their own."
     ],
     whatYouWillDo: [
-      "Work across REACT teams on textile-based product development.",
+      "Work across RIACT teams on textile-based product development.",
       "Bring technical and material knowledge of textiles into real prototypes and products.",
       "Support project teams wherever textile expertise is the missing piece.",
-      "Take teaching sessions for REACT cohorts within your area of expertise."
+      "Take teaching sessions for RIACT cohorts within your area of expertise."
     ],
     whoWeAreLookingFor: [
       "A background in textile technology, design, or a closely related field.",
@@ -251,18 +251,18 @@ export const ROLE_PROFILES = {
     tagline: "Turn lab science into things that work in the real world",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore",
-      "Reports to": "Head, REACT",
+      "Reports to": "Head, RIACT",
       "Level": "Early to mid career",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
-      "Biotech in REACT is a product development discipline that moves beyond the lab bench, working across student teams to turn biotech ideas into ventures that can genuinely stand on their own."
+      "Biotech in RIACT is a product development discipline that moves beyond the lab bench, working across student teams to turn biotech ideas into ventures that can genuinely stand on their own."
     ],
     whatYouWillDo: [
-      "Work across REACT teams on biotech-based product development.",
+      "Work across RIACT teams on biotech-based product development.",
       "Bring technical depth in biotechnology into real prototypes and products.",
       "Support project teams wherever biotech expertise is the missing piece.",
-      "Take teaching sessions for REACT cohorts within your area of expertise."
+      "Take teaching sessions for RIACT cohorts within your area of expertise."
     ],
     whoWeAreLookingFor: [
       "A background in biotechnology or a closely related life sciences field.",
@@ -287,19 +287,19 @@ export const ROLE_PROFILES = {
     tagline: "Help found a discipline that does not fully exist yet",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore",
-      "Reports to": "Head, REACT",
+      "Reports to": "Head, RIACT",
       "Level": "Early to mid career",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
-      "REACT is building a new design practice from the ground up, centred on design as a lever for social impact. You will help shape its playbook from the ground up.",
-      "This role sits at the design end of product development, working alongside REACT's project teams to shape ideas into things people would actually want to use."
+      "RIACT is building a new design practice from the ground up, centred on design as a lever for social impact. You will help shape its playbook from the ground up.",
+      "This role sits at the design end of product development, working alongside RIACT's project teams to shape ideas into things people would actually want to use."
     ],
     whatYouWillDo: [
       "Work directly with student teams on the design side of product development, from concept to prototype.",
       "Help build, from scratch, a design practice oriented around social impact rather than commercial design alone.",
-      "Bring design thinking into projects across every domain REACT touches.",
-      "Take teaching sessions for REACT cohorts within your area of expertise."
+      "Bring design thinking into projects across every domain RIACT touches.",
+      "Take teaching sessions for RIACT cohorts within your area of expertise."
     ],
     whoWeAreLookingFor: [
       "A background in product design, industrial design, or a closely related field.",
@@ -308,7 +308,7 @@ export const ROLE_PROFILES = {
     ],
     whyThisRole: [
       "A rare chance to co-create a discipline inside a national programme, rather than join one already defined.",
-      "Direct collaboration with REACT's leadership in shaping what this becomes."
+      "Direct collaboration with RIACT's leadership in shaping what this becomes."
     ],
     compensation: "Compensation is structured for the level of the hire and open to discussion based on experience, with a clear path to growth as ownership expands.",
     resumeLabel: "Resume / Portfolio (PDF)",
@@ -320,22 +320,22 @@ export const ROLE_PROFILES = {
     accent: "#a21caf",
     accentSoft: "#fdf4ff",
     badge: "Full-Time Role",
-    title: "Graphic Designer, REACT",
+    title: "Graphic Designer, RIACT",
     tagline: "Give a growing movement the face it deserves",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore",
-      "Reports to": "Head, REACT",
+      "Reports to": "Head, RIACT",
       "Level": "Early career",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
-      "REACT is telling stories across India, publishing new work regularly, and building a visual identity to match the scale of what it is doing. This role sits at the centre of that: giving shape, colour, and clarity to everything REACT puts out.",
-      "You will also work closely with REACT's editorial and storytelling efforts, giving visual form to stories that reach a national audience."
+      "RIACT is telling stories across India, publishing new work regularly, and building a visual identity to match the scale of what it is doing. This role sits at the centre of that: giving shape, colour, and clarity to everything RIACT puts out.",
+      "You will also work closely with RIACT's editorial and storytelling efforts, giving visual form to stories that reach a national audience."
     ],
     whatYouWillDo: [
-      "Design REACT's visual identity across publications, digital platforms, and field materials.",
-      "Support REACT's editorial and storytelling projects with layout, illustration, and visual design.",
-      "Help build, from scratch, a design practice inside REACT oriented around social impact."
+      "Design RIACT's visual identity across publications, digital platforms, and field materials.",
+      "Support RIACT's editorial and storytelling projects with layout, illustration, and visual design.",
+      "Help build, from scratch, a design practice inside RIACT oriented around social impact."
     ],
     whoWeAreLookingFor: [
       "A background in graphic design or visual communication, with a strong portfolio.",
@@ -343,7 +343,7 @@ export const ROLE_PROFILES = {
       "Interest in storytelling and social impact, alongside strong visual craft."
     ],
     whyThisRole: [
-      "Your work will be seen by a national audience through REACT's growing publishing efforts.",
+      "Your work will be seen by a national audience through RIACT's growing publishing efforts.",
       "A founding seat in a design practice being built from the ground up."
     ],
     compensation: "Compensation is structured for the level of the hire and open to discussion based on experience, with a clear path to growth as ownership expands.",
@@ -360,21 +360,21 @@ export const ROLE_PROFILES = {
     tagline: "Find the stories India has not heard yet",
     meta: {
       "Based at": "Kumaraguru Institutions, Coimbatore, with regular travel across India",
-      "Reports to": "Head, REACT, with mentorship from a veteran national editor",
+      "Reports to": "Head, RIACT, with mentorship from a veteran national editor",
       "Level": "Early career, 0 to 2 years",
       "Nature of engagement": "Full time"
     },
     aboutRole: [
       "Somewhere in India right now, a farmer, a weaver, a young founder, or a quiet community worker is solving a problem no one has noticed yet. Most of them will never be written about. This role exists to find them first.",
       "This role is built across four functions that are usually split across four people: investigation, authorship, authentication, and engagement. You will go into the field to find social innovations across India that are genuinely solving problems, verify that what is claimed is what is real, write the story with craft and accuracy, and stay connected to the community and the reader long after the story runs.",
-      "You will build two things at once: a national platform that puts a spotlight on young changemakers, working alongside a mentor with decades in India's biggest newsrooms, and a new REACT-owned editorial record of social innovation across India, built from nothing, with your name on its founding chapter."
+      "You will build two things at once: a national platform that puts a spotlight on young changemakers, working alongside a mentor with decades in India's biggest newsrooms, and a new RIACT-owned editorial record of social innovation across India, built from nothing, with your name on its founding chapter."
     ],
     whatYouWillDo: [
       "Identify social innovations, ventures, and changemakers across India worth covering, going beyond press releases and self-reported claims.",
       "Travel to the field to see the work directly, verify claims against more than one source, and trace each story to its root rather than its surface.",
-      "Write features and profiles for REACT's national storytelling platforms, in a voice that is precise, human, and free of hype.",
+      "Write features and profiles for RIACT's national storytelling platforms, in a voice that is precise, human, and free of hype.",
       "Stay in touch with subjects and communities after a story runs, and build a working network of contributors across India.",
-      "Take teaching sessions for REACT cohorts on storytelling and communication within your area of expertise."
+      "Take teaching sessions for RIACT cohorts on storytelling and communication within your area of expertise."
     ],
     whoWeAreLookingFor: [
       "A degree or early training in journalism, mass communication, or a closely related field, or a strong portfolio that demonstrates equivalent ability.",
@@ -385,7 +385,7 @@ export const ROLE_PROFILES = {
     whyThisRole: [
       "Learn directly from a mentor with decades of experience in one of India's largest newsrooms, on a national platform built to celebrate young changemakers.",
       "Be there at the founding of a new editorial project, trusted to help shape what it becomes rather than joining something already built.",
-      "Report directly to the Head of REACT, with a front-row seat to a national movement building real ventures, patents, and research out of field work.",
+      "Report directly to the Head of RIACT, with a front-row seat to a national movement building real ventures, patents, and research out of field work.",
       "Walk away, within a year, with a body of published, verifiable work that most journalists take five years to build."
     ],
     compensation: "Compensation is structured for an early-career hire and is open to discussion based on the candidate's experience and portfolio, with a clear path to revision as your ownership of the work grows.",

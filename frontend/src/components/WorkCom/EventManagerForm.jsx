@@ -69,7 +69,7 @@ export const EventManagerForm = () => {
       if (!formData.problemSolving || formData.problemSolving.length < 50) errors.push("Share examples of problem-solving in event contexts");
     }
     if (step === 4) {
-      if (!formData.visionForReact || formData.visionForReact.length < 50) errors.push("Please share your vision for events at REACT");
+      if (!formData.visionForReact || formData.visionForReact.length < 50) errors.push("Please share your vision for events at RIACT");
       if (!formData.availability) errors.push("Availability confirmation is required");
       if (!formData.joiningTime) errors.push("Joining time is required");
       if (!resumeFile) errors.push("Resume & Portfolio PDF is required");
@@ -397,17 +397,17 @@ export const EventManagerForm = () => {
           {step === 4 && (
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Why do you want to be an Event Manager at REACT? *</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">Why do you want to be an Event Manager at RIACT? *</label>
                 <textarea 
                   name="visionForReact" 
                   onChange={handleChange} 
                   value={formData.visionForReact} 
-                  placeholder="Share your motivation and what you hope to contribute to REACT events. How do you want to create impact as a student event manager? (150-200 words)..."
+                  placeholder="Share your motivation and what you hope to contribute to RIACT events. How do you want to create impact as a student event manager? (150-200 words)..."
                   className={`w-full border p-4 rounded-xl h-32 outline-none transition-all ${showErrors && (!formData.visionForReact || formData.visionForReact.length < 50) ? "border-red-300 bg-red-50" : "border-gray-200 focus:ring-2 focus:ring-purple-500"}`} 
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Can you commit to REACT alongside your studies? *</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">Can you commit to RIACT alongside your studies? *</label>
                 <select name="availability" onChange={handleChange} value={formData.availability} className={`w-full border p-3 rounded-lg bg-white outline-none border-gray-200 ${showErrors && !formData.availability ? "border-red-300 bg-red-50" : ""}`}>
                   <option value="">Select</option>
                   <option value="Yes">Yes, I can commit</option>

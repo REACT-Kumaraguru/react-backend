@@ -5,17 +5,17 @@ const Events = () => {
   const events = [
     {
       id: 1,
-      title: "REACT Fellowship Orientation",
+      title: "RIACT Fellowship Orientation",
       date: "November 1, 2025",
     },
     {
       id: 2,
-      title: "REACT Problem to Idea Mapping",
+      title: "RIACT Problem to Idea Mapping",
       date: "October 21, 2025",
     },
     {
       id: 3,
-      title: "REACT Fellows Meet",
+      title: "RIACT Fellows Meet",
       date: "November 3, 2025",
     },
   ];

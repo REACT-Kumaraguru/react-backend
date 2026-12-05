@@ -1,5 +1,5 @@
 /**
- * REACT - Product Development Engineer, Biotechnology application receiver.
+ * RIACT - Product Development Engineer, Biotechnology application receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet for these applications.

@@ -23,7 +23,7 @@ const T = {
 /* ─── 4 Logos (real images, in order) ─── */
 const logos = [
     { src: kiLogo, alt: 'Kumaraguru Institutions' },
-    { src: reactLogo, alt: 'REACT' },
+    { src: reactLogo, alt: 'RIACT' },
     { src: ideaLab, alt: 'AICTE IdeaLab' },
     { src: needMission, alt: 'Need Mission' },
 ];
@@ -177,7 +177,7 @@ export default function IdeathonLanding() {
 
                         {/* Eyebrow */}
                         <div style={{ fontFamily: '"Space Mono",monospace', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: T.turmeric, opacity: 0.9, marginBottom: 18 }}>
-                            REACT × Kumaraguru Institutions · Five‑Day Ideathon
+                            RIACT × Kumaraguru Institutions · Five‑Day Ideathon
                         </div>
 
                         {/* Headline */}

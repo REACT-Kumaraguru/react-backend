@@ -250,13 +250,13 @@ export const InternshipForm = () => {
                 <ErrorMsg field="preferredRole" />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Why do you want to join REACT? *</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-1">Why do you want to join RIACT? *</label>
                 <p className="text-[10px] text-gray-500 mb-2">(Minimum 50 characters required)</p>
                 <textarea
                   name="roleInterest"
                   onChange={handleChange}
                   value={formData.roleInterest}
-                  placeholder="Tell us what excites you about REACT..."
+                  placeholder="Tell us what excites you about RIACT..."
                   className={`w-full border p-3 rounded-lg h-32 outline-none ${showErrors && currentErrors.roleInterest ? "border-red-500 bg-red-50" : "border-gray-300 focus:ring-2 focus:ring-blue-500"}`}
                 />
                 <ErrorMsg field="roleInterest" />
@@ -344,7 +344,7 @@ export const InternshipForm = () => {
                   <option value="college-portal">College Portal</option>
                   <option value="social-media">Social Media</option>
                   <option value="friend">Friend Referral</option>
-                  <option value="website">REACT Website</option>
+                  <option value="website">RIACT Website</option>
                   <option value="linkedin">LinkedIn</option>
                   <option value="event">Event/Seminar</option>
                   <option value="other">Other</option>

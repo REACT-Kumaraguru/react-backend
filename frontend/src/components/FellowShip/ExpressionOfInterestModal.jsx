@@ -139,7 +139,7 @@ export default function ExpressionOfInterestModal({ open, onClose }) {
             </div>
             <h2 className="text-2xl font-bold text-gray-900">Interest submitted</h2>
             <p className="mt-2.5 max-w-sm text-[14.5px] leading-relaxed text-gray-500">
-              Thanks for reaching out to REACT. Our team will review your details and follow up shortly.
+              Thanks for reaching out to RIACT. Our team will review your details and follow up shortly.
             </p>
             <button
               type="button"
@@ -359,7 +359,7 @@ export default function ExpressionOfInterestModal({ open, onClose }) {
             {/* Heard from */}
             <div className="mt-8 border-t border-gray-100 pt-8">
               <label className="mb-1.5 block text-[13px] font-semibold text-gray-700">
-                How did you hear about REACT? <span className="text-[#E76758]">*</span>
+                How did you hear about RIACT? <span className="text-[#E76758]">*</span>
               </label>
               <select
                 value={form.heardFrom}

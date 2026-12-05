@@ -58,7 +58,7 @@ export default function Kclas() {
           <g id="nodes-kl" ref={nodesRef} fill="#D9A441"></g>
         </svg>
         <div className="wrap hero-inner">
-          <div className="eyebrow">Center for REACT &ndash; Social Innovation Cell presents</div>
+          <div className="eyebrow">Center for RIACT &ndash; Social Innovation Cell presents</div>
           <h1>Turn your ideas<br /><em>into impact</em></h1>
           <p className="sub">A five-day ideathon for I and II year students across all four clusters of KCLAS &mdash; Commerce, Science, Arts and Data Science. Real social problems. Real mentors. A portfolio that outlasts the week.</p>
           <div className="hero-ctas">
@@ -81,16 +81,16 @@ export default function Kclas() {
         <div className="wrap why-grid">
           <div className="why-copy">
             <div className="eyebrow">Why this, why now</div>
-            <h2 style={{ color: "var(--indigo)", fontSize: "clamp(28px,4vw,40px)", marginBottom: "20px" }}>What is REACT?</h2>
-            <p>REACT is Kumaraguru Institutions' Social Innovation Cell. We help students turn real, hands-on projects into credentials that stand out &mdash; working on real social-impact problems instead of textbook case studies, mentored by real-world practitioners and subject matter experts from inside and outside the Kumaraguru ecosystem.</p>
-            <p>An ideathon is a high-energy, five-day sprint where student teams identify a real social problem, design a solution, build a working prototype, and pitch it to a judging panel &mdash; think hackathon, but for ideas that create social change. Already active at KCT, REACT is now expanding to KCLAS for the very first time.</p>
+            <h2 style={{ color: "var(--indigo)", fontSize: "clamp(28px,4vw,40px)", marginBottom: "20px" }}>What is RIACT?</h2>
+            <p>RIACT is Kumaraguru Institutions' Social Innovation Cell. We help students turn real, hands-on projects into credentials that stand out &mdash; working on real social-impact problems instead of textbook case studies, mentored by real-world practitioners and subject matter experts from inside and outside the Kumaraguru ecosystem.</p>
+            <p>An ideathon is a high-energy, five-day sprint where student teams identify a real social problem, design a solution, build a working prototype, and pitch it to a judging panel &mdash; think hackathon, but for ideas that create social change. Already active at KCT, RIACT is now expanding to KCLAS for the very first time.</p>
             <div className="thread-divider"></div>
             <p style={{ fontSize: "15px", color: "rgba(32,29,26,0.6)" }}>Open exclusively to I and II year students across all four clusters of KCLAS.</p>
           </div>
           <div className="why-list">
             <div className="why-item"><div className="tag">Eligibility</div><p>I and II year KCLAS students &mdash; Commerce, Science, Arts and Data Science.</p></div>
             <div className="why-item"><div className="tag">Format</div><p>Five days on campus, with mentor check-ins built into every day and a live final pitch.</p></div>
-            <div className="why-item"><div className="tag">Backing</div><p>Run by the Center for REACT &ndash; Social Innovation Cell, in association with KCLAS.</p></div>
+            <div className="why-item"><div className="tag">Backing</div><p>Run by the Center for RIACT &ndash; Social Innovation Cell, in association with KCLAS.</p></div>
           </div>
         </div>
       </section>
@@ -119,7 +119,7 @@ export default function Kclas() {
           </div>
           <div className="flow-list">
             <div className="flow-item"><div className="fnum">01</div><div><h4>Applications Close</h4><p>Form your team, mix your clusters, and get your application in.</p><span className="fdate">Before slots fill &mdash; sign-ups open this week</span></div></div>
-            <div className="flow-item"><div className="fnum">02</div><div><h4>Day 1 &ndash; Orient &amp; Ignite</h4><p>Get oriented to REACT's way of working and meet your mentors.</p><span className="fdate">10 August</span></div></div>
+            <div className="flow-item"><div className="fnum">02</div><div><h4>Day 1 &ndash; Orient &amp; Ignite</h4><p>Get oriented to RIACT's way of working and meet your mentors.</p><span className="fdate">10 August</span></div></div>
             <div className="flow-item"><div className="fnum">03</div><div><h4>Day 2 &ndash; Empathize &amp; Define</h4><p>Ground your idea in real stakeholder research, not guesswork.</p><span className="fdate">11 August</span></div></div>
             <div className="flow-item"><div className="fnum">04</div><div><h4>Day 3 &ndash; Ideate &amp; Design</h4><p>Turn the validated problem into a solution worth building.</p><span className="fdate">12 August</span></div></div>
             <div className="flow-item"><div className="fnum">05</div><div><h4>Day 4 &ndash; Build &amp; Package</h4><p>Build your prototype and package it into a polished pitch.</p><span className="fdate">13 August</span></div></div>
@@ -138,7 +138,7 @@ export default function Kclas() {
             <div className="perk"><span className="num">01</span><h4>A Validated Problem Statement</h4><p>Backed by real stakeholder research, not guesswork.</p></div>
             <div className="perk"><span className="num">02</span><h4>A Working Prototype</h4><p>A tangible model, plan, or proof-of-concept for your idea.</p></div>
             <div className="perk"><span className="num">03</span><h4>A Polished Pitch Deck</h4><p>Presentation-ready, refined with mentor feedback across the week.</p></div>
-            <div className="perk"><span className="num">04</span><h4>A REACT Portfolio Document</h4><p>The single artifact you'll cite in every future PG or job application.</p></div>
+            <div className="perk"><span className="num">04</span><h4>A RIACT Portfolio Document</h4><p>The single artifact you'll cite in every future PG or job application.</p></div>
           </div>
         </div>
       </section>
@@ -162,7 +162,7 @@ export default function Kclas() {
         <div className="wrap">
           <div className="eyebrow">In association with</div>
           <div className="org-row">
-            <div className="org-pill">REACT</div>
+            <div className="org-pill">RIACT</div>
             <div className="org-pill">KCLAS</div>
           </div>
         </div>

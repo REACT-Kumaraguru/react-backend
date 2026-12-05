@@ -165,7 +165,7 @@ const handleSubmit = async (e) => {
     <main className="min-h-screen bg-white px-8 pb-8 pt-28 max-w-2xl mx-auto text-black">
 
       <h1 className="text-3xl font-bold mb-6 text-center">
-        Apply to REACT Fellowship
+        Apply to RIACT Fellowship
       </h1>
 
       {/* ================= STEPPER ================= */}
@@ -231,8 +231,8 @@ const handleSubmit = async (e) => {
         {/* ================= STEP 4 ================= */}
         {step === 4 && (
           <section>
-            <h2 className="text-xl font-semibold mb-4">Your REACT Story</h2>
-            <Textarea label="Why do you want to join REACT?" name="reason" value={form.reason} onChange={handleChange} error={errors.reason} />
+            <h2 className="text-xl font-semibold mb-4">Your RIACT Story</h2>
+            <Textarea label="Why do you want to join RIACT?" name="reason" value={form.reason} onChange={handleChange} error={errors.reason} />
             <Textarea label="What do you hope to learn or contribute?" name="contribution" value={form.contribution} onChange={handleChange} error={errors.contribution} />
           </section>
         )}

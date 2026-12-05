@@ -92,7 +92,7 @@ export default function AdminWorkplaceRolesPage() {
       <div className="py-8 px-4 md:pl-8 md:pr-8">
         <h1 className="font-serif text-2xl font-bold text-[#2D334A]">Registration roles</h1>
         <p className="mt-4 text-sm text-[#9CA3AF]">
-          Only the primary React admin account can manage registration roles.
+          Only the primary RIACT admin account can manage registration roles.
         </p>
       </div>
     );

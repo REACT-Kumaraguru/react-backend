@@ -15,7 +15,7 @@ export const MarketInfo = () => {
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
                     Bridge the gap between deep research and institutional impact. 
                     Build the credibility, partnerships, and sustainability that allow 
-                    REACT to solve real-world problems.
+                    RIACT to solve real-world problems.
                 </p>
 
                 <div className="flex justify-center gap-4">
@@ -33,9 +33,9 @@ export const MarketInfo = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-semibold mb-6">The Purpose of the Role</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        This role is central to REACT’s growth, credibility, and long-term sustainability. You are not a support function; you are a <strong>steward</strong> who connects research, partnerships, funding, and execution. 
+                        This role is central to RIACT’s growth, credibility, and long-term sustainability. You are not a support function; you are a <strong>steward</strong> who connects research, partnerships, funding, and execution. 
                         <br /><br />
-                        You will translate REACT’s vision into tangible outcomes across academic, industry, CSR, and public ecosystems. It requires someone who can hold <strong>research rigor</strong> and <strong>external engagement</strong> together.
+                        You will translate RIACT’s vision into tangible outcomes across academic, industry, CSR, and public ecosystems. It requires someone who can hold <strong>research rigor</strong> and <strong>external engagement</strong> together.
                     </p>
                 </div>
             </section>
@@ -56,7 +56,7 @@ export const MarketInfo = () => {
                             <h3 className="text-[#be185d] font-bold uppercase tracking-wider text-sm mb-4">Experience Range</h3>
                             <p className="text-xl font-bold text-gray-800 mb-2">Freshers to 2 Years</p>
                             <p className="text-gray-600 leading-relaxed">
-                                Strong field exposure and alignment with REACT’s grounded way of working are mandatory.
+                                Strong field exposure and alignment with RIACT’s grounded way of working are mandatory.
                             </p>
                         </div>
                     </div>
@@ -75,7 +75,7 @@ export const MarketInfo = () => {
                             },
                             {
                                 title: "Strategic Positioning",
-                                desc: "Own the articulation of REACT's value proposition for diverse external stakeholder groups."
+                                desc: "Own the articulation of RIACT's value proposition for diverse external stakeholder groups."
                             },
                             {
                                 title: "Grant & CSR Funding",
@@ -83,11 +83,11 @@ export const MarketInfo = () => {
                             },
                             {
                                 title: "Knowledge Creation",
-                                desc: "Support development of white papers and case studies to strengthen REACT's credibility."
+                                desc: "Support development of white papers and case studies to strengthen RIACT's credibility."
                             },
                             {
                                 title: "External Representation",
-                                desc: "Act as a primary representative of REACT in workshops, dialogues, and collaborative forums."
+                                desc: "Act as a primary representative of RIACT in workshops, dialogues, and collaborative forums."
                             },
                             {
                                 title: "Strategic Operations",
@@ -112,7 +112,7 @@ export const MarketInfo = () => {
                     <div className="bg-pink-50 border-l-4 border-[#be185d] p-8 md:p-12">
                         <h2 className="text-2xl font-bold text-[#9d174d] mb-4 uppercase tracking-tight">Non-Negotiable Expectations</h2>
                         <p className="text-gray-700 text-lg mb-6 leading-relaxed">
-                            REACT values evidence over opinion and long-term relevance over short-term visibility. 
+                            RIACT values evidence over opinion and long-term relevance over short-term visibility. 
                             This role is meant for someone who can hold <strong>rigor and representation</strong> together.
                         </p>
                         <div className="grid md:grid-cols-2 gap-4">
@@ -144,7 +144,7 @@ export const MarketInfo = () => {
                 </h2>
                 <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
                     If you are a strategic thinker with high initiative and institutional commitment, 
-                    we invite you to help build the future of REACT.
+                    we invite you to help build the future of RIACT.
                 </p>
                 <div className="flex justify-center gap-4">
                     <Link
@@ -155,7 +155,7 @@ export const MarketInfo = () => {
                     </Link>
                 </div>
                 <p className="mt-8 text-xs text-gray-500 tracking-widest uppercase">
-                    react.kct.ac.in
+                    riact.in
                 </p>
             </section>
 

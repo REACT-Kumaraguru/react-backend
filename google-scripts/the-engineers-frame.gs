@@ -1,5 +1,5 @@
 /**
- * REACT - The Engineer's Frame '26 photography contest receiver.
+ * RIACT - The Engineer's Frame '26 photography contest receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet (e.g. "The Engineer's Frame '26 — Responses").

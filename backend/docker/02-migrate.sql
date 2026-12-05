@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS workplace_roles (
 );
 
 INSERT INTO workplace_roles (name, sort_order) VALUES
-  ('REACT - FELLOWSHIP', 1),
+  ('RIACT - FELLOWSHIP', 1),
   ('SOFTWARE TEAM', 2),
   ('MANAGEMENT TEAM', 3),
   ('RESEARCH', 4)

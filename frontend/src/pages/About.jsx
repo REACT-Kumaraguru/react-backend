@@ -16,24 +16,24 @@ gsap.registerPlugin(ScrollTrigger);
 /* ── Data (unchanged) ── */
 const methodologyItems = [
   {
-    label: 'Real World',
-    body: 'The field is the classroom. The process begins by understanding problems from within the communities where they exist, engaging directly with real-world challenges and the people who experience them.',
+    label: 'Research',
+    body: 'The field is the classroom. The process begins with research that understands problems from within the communities where they exist, engaging directly with real-world challenges and the people who experience them.',
   },
   {
-    label: 'Engineering',
-    body: 'In the fullest sense, engineering is the disciplined application of knowledge to build something that functions. A social worker who builds an NGO that endures is engineering institutions. A manager who creates a model that sustains a community cooperative is engineering systems. At REACT, this way of thinking belongs to every discipline.',
+    label: 'Institute',
+    body: 'RIACT is an institute in the fullest sense: a lasting home for the disciplined application of knowledge to build something that functions. A social worker who builds an NGO that endures is building institutions. A manager who creates a model that sustains a community cooperative is engineering systems. At RIACT, this way of thinking belongs to every discipline.',
   },
   {
-    label: 'Application',
-    body: 'Knowledge that cannot act on a real problem remains incomplete. Every framework, learning experience, mentorship interaction, and research effort at REACT exists in service of creating solutions that are built, tested, and refined in the field.',
+    label: 'Applied',
+    body: 'Knowledge that cannot act on a real problem remains incomplete. Every framework, learning experience, mentorship interaction, and research effort at RIACT exists in service of creating solutions that are built, tested, and refined in the field.',
   },
   {
     label: 'Collaborative',
-    body: 'The communities who experience challenges are co-creators in shaping solutions. REACT brings together diverse disciplines, expertise, and perspectives to build solutions through collective intelligence and shared ownership.',
+    body: 'The communities who experience challenges are co-creators in shaping solutions. RIACT brings together diverse disciplines, expertise, and perspectives to build solutions through collective intelligence and shared ownership.',
   },
   {
     label: 'Transformation',
-    body: 'The measure of REACT’s work is whether it creates meaningful change for the people and communities it serves. Everything else is a process towards that outcome.',
+    body: 'The measure of RIACT’s work is whether it creates meaningful change for the people and communities it serves. Everything else is a process towards that outcome.',
   },
 ];
 
@@ -75,7 +75,7 @@ const CtaRow = ({ dark = false }) => (
       }`}
       style={{ willChange: 'transform' }}
     >
-      Join REACT
+      Join RIACT
       <ArrowRight className="about-arrow-icon h-5 w-5" aria-hidden="true" />
     </Link>
     
@@ -143,7 +143,7 @@ const MethodologyStack = () => {
         <div className="mb-12 lg:mb-0 lg:sticky lg:top-28">
           <SectionLabel>The Methodology</SectionLabel>
           <h2 className="mt-5 text-4xl font-semibold leading-tight text-slate-950 sm:text-5xl">
-            Every word in REACT is a commitment.
+            Every word in RIACT is a commitment.
           </h2>
           <p className="mt-5 text-xl leading-relaxed text-slate-600">
             Real World. Engineering. Application. Collaborative. Transformation.
@@ -356,7 +356,7 @@ export const About = () => {
         <div className="relative z-10 mx-auto max-w-6xl">
           <div ref={heroTextRef} style={{ willChange: 'transform' }}>
             <div className="about-hero-el">
-              <SectionLabel>Centre for REACT</SectionLabel>
+              <SectionLabel>Centre for RIACT</SectionLabel>
             </div>
 
             <h1 className="about-hero-el mt-6 max-w-5xl text-[clamp(1.75rem,7vw,3rem)] font-semibold leading-[1.08] tracking-tight text-[#0F2A44] sm:text-6xl sm:leading-[1.02] lg:text-7xl">
@@ -370,7 +370,7 @@ export const About = () => {
             </h1>
 
             <p className="about-hero-el mt-8 max-w-3xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-              REACT is the Centre where people, purpose, and innovation come together to create lasting impact.
+              RIACT is the Centre where people, purpose, and innovation come together to create lasting impact.
             </p>
 
             <div className="about-hero-el">
@@ -404,7 +404,7 @@ export const About = () => {
               <div className="mt-10 space-y-2.5 text-justify text-sm leading-snug text-white/75 sm:text-[18px]">
                 <p className="relative transition-all duration-300 hover:translate-x-1 hover:text-white">
                   <span className="absolute -left-3 top-0 -translate-y-1/4 font-serif text-4xl font-bold text-[#E76758] sm:-left-8 sm:text-5xl">&ldquo;</span>
-                  REACT stands for social innovation, practised through entrepreneurship, genuine competence, and
+                  RIACT stands for social innovation, practised through entrepreneurship, genuine competence, and
                   the discipline of making good work visible to those who need to find it.
                 </p>
                 <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
@@ -413,9 +413,9 @@ export const About = () => {
                   they build.
                 </p>
                 <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
-                  This conviction runs through three arms. REACT Academics gives it a credentialed home, guiding
-                  fellows from field understanding to research, invention, and venture. REACT Circle gives it an
-                  open home, welcoming anyone who brings real rigour to a real problem. REACT Fellowship extends
+                  This conviction runs through three arms. RIACT Academics gives it a credentialed home, guiding
+                  fellows from field understanding to research, invention, and venture. RIACT Circle gives it an
+                  open home, welcoming anyone who brings real rigour to a real problem. RIACT Fellowship extends
                   it further, recognising social innovation already proving itself across India and the world.
                 </p>
                 <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
@@ -424,7 +424,7 @@ export const About = () => {
                 </p>
                 <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
                   I studied mechanical engineering at KCT, and later, as a Chevening Scholar, systems thinking at
-                  Edinburgh. REACT is where both have found their purpose.
+                  Edinburgh. RIACT is where both have found their purpose.
                 </p>
                 <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
                   If you already carry this understanding, I would like to meet you.
@@ -443,7 +443,7 @@ export const About = () => {
               />
               <div className="absolute -bottom-10 left-1/2 z-10 w-max -translate-x-1/2 text-center">
                 <p className="text-lg font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Brathikan V M</p>
-                <p className="text-sm font-medium text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Co-Founder, REACT</p>
+                <p className="text-sm font-medium text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Co-Founder, RIACT</p>
               </div>
             </div>
           </FadeUp>
@@ -479,7 +479,7 @@ export const About = () => {
             </FadeUp>
             <FadeUp delay={0.24}>
               <p className="about-belief-p">
-                At REACT, we believe that many of India's most pressing challenges can be solved through innovations that are both socially impactful and economically sustainable. Rather than depending solely on grants, we focus on solutions that create value, sustain themselves, and continue to serve communities long after they are introduced.
+                At RIACT, we believe that many of India's most pressing challenges can be solved through innovations that are both socially impactful and economically sustainable. Rather than depending solely on grants, we focus on solutions that create value, sustain themselves, and continue to serve communities long after they are introduced.
               </p>
             </FadeUp>
             <FadeUp delay={0.32}>
@@ -510,7 +510,7 @@ export const About = () => {
             </SpringHeading>
             <FadeUp delay={0.1}>
               <p className="mt-3 text-base leading-relaxed text-slate-700">
-                The REACT methodology is not a philosophy. It is a set of tools that give every fellow a repeatable,
+                The RIACT methodology is not a philosophy. It is a set of tools that give every fellow a repeatable,
                 disciplined process regardless of domain, background, or prior field experience.
               </p>
             </FadeUp>
@@ -555,7 +555,7 @@ export const About = () => {
           <div className="space-y-6 text-lg leading-relaxed text-slate-700">
             <FadeUp delay={0}>
               <p className="about-institution-p">
-                The Centre for REACT operates within Kumaraguru Institutions, based in Coimbatore, Tamil Nadu. The centre
+                The Centre for RIACT operates within Kumaraguru Institutions, based in Coimbatore, Tamil Nadu. The centre
                 draws on its laboratories, fabrication facilities, academic mentors, and decades of industry and civil
                 society relationships built across the region and beyond.
               </p>
@@ -563,7 +563,7 @@ export const About = () => {
             <FadeUp delay={0.08}>
               <p className="about-institution-p">
                 Kumaraguru Institutions has held one position consistently: the purpose of education is not merely
-                employment. The REACT methodology is the most direct expression of that position: a structured system that
+                employment. The RIACT methodology is the most direct expression of that position: a structured system that
                 places students inside real problems and expects them to contribute meaningfully to their solution.
               </p>
             </FadeUp>

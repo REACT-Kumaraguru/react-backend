@@ -6,20 +6,20 @@ const router = express.Router();
 const APP_PIN = process.env.PBL_ADMIN_PIN || 'React@PBL';
 const ALLOWED_EMAILS = [
   'brathikan@kct.ac.in',
-  'krisnan.k.react@kct.ac.in',
-  'suganya.r.react@kct.ac.in',
+  'krisnan.k.riact@kct.ac.in',
+  'suganya.r.riact@kct.ac.in',
   'mohanraj.sg.sci@kct.ac.in',
   'mahalakshmi.r.sci@kct.ac.in',
   'rathina.k.sci@kct.ac.in',
   'anitha.n.sci@kct.ac.in',
-  'react@kct.ac.in',
+  'riact@kct.ac.in',
   'sivakumar.s.auto@kct.ac.in'
 ];
 
 const SUPER_ADMINS = [
   'brathikan@kct.ac.in',
-  'krisnan.k.react@kct.ac.in',
-  'suganya.r.react@kct.ac.in'
+  'krisnan.k.riact@kct.ac.in',
+  'suganya.r.riact@kct.ac.in'
 ];
 function formatDateIndian(dateString) {
   if (!dateString) return '';

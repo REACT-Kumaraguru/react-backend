@@ -13,7 +13,7 @@ const fellowships = [
     tag: '2 YEARS · DEGREE-EMBEDDED',
     title: 'Diploma in Social Innovation',
     summary:
-      'The flagship program. A two-year integrated experience where academic learning and social innovation work happen simultaneously. The degree provides disciplinary depth. REACT provides the architecture to turn knowledge into action. The outcome is a recognised credential and a venture built together, not one or the other.',
+      'The flagship program. A two-year integrated experience where academic learning and social innovation work happen simultaneously. The degree provides disciplinary depth. RIACT provides the architecture to turn knowledge into action. The outcome is a recognised credential and a venture built together, not one or the other.',
     credential: 'Diploma in Social Innovation + Partner Degree',
     openTo: 'UG and PG students at Kumaraguru Institutions',
     applicationWindow: 'February to August · Once a year',
@@ -36,7 +36,7 @@ const fellowships = [
     tag: '1 YEAR · IMMERSIVE',
     title: 'Diploma in Social Entrepreneurship',
     summary:
-      'The gap year with a permanent outcome. A one-year, intensive, full-time program that follows the complete REACT methodology from field immersion to venture creation. It offers the opportunity to go deep on a real problem, build a solution with lasting impact, and begin the next chapter with meaningful experience.',
+      'The gap year with a permanent outcome. A one-year, intensive, full-time program that follows the complete RIACT methodology from field immersion to venture creation. It offers the opportunity to go deep on a real problem, build a solution with lasting impact, and begin the next chapter with meaningful experience.',
     credential: 'Diploma in Social Entrepreneurship',
     openTo: 'Postgraduates and working professionals, anywhere in the world',
     applicationWindow: 'February to August · Once a year',
@@ -474,7 +474,7 @@ export default function FellowshipApplyPage() {
             className="text-[10px] font-black uppercase tracking-[0.32em] mb-4"
             style={{ color: '#E76758' }}
           >
-            REACT Centre · Apply
+            RIACT Centre · Apply
           </p>
           <h1
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-[1.08]"

@@ -1,5 +1,5 @@
 /**
- * REACT - Correspondent, Social Innovation application receiver.
+ * RIACT - Correspondent, Social Innovation application receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet for these applications.

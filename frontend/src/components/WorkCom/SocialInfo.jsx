@@ -31,7 +31,7 @@ export const SocialInfo = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-semibold mb-6">The Purpose of the Role</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        This role is the starting point of all REACT interventions. You will identify real social problems, 
+                        This role is the starting point of all RIACT interventions. You will identify real social problems, 
                         validate them on the ground, and determine whether solutions lie in policy reform, STEM intervention, 
                         implementation gaps, or systemic failures. You should possess a strong analytical approach and a problem-solving mindset along with a go-getter attitude to social development, we want to meet you !
                         <br /><br />
@@ -117,7 +117,7 @@ export const SocialInfo = () => {
                             },
                             {
                                 title: "Leadership",
-                                desc: "Oversee social sensitivity and ethical standards across all REACT community initiatives."
+                                desc: "Oversee social sensitivity and ethical standards across all RIACT community initiatives."
                             }
                         ].map((item, idx) => (
                             <div key={idx} className="bg-gray-800 p-6 rounded-2xl hover:bg-teal-900/30 transition-all border border-gray-700">
@@ -129,13 +129,13 @@ export const SocialInfo = () => {
                 </div>
             </section>
 
-            {/* ================= THE REACT PHILOSOPHY ================= */}
+            {/* ================= THE RIACT PHILOSOPHY ================= */}
             <section className="px-6 py-20">
                 <div className="max-w-4xl mx-auto text-center">
                     <h2 className="text-3xl font-semibold mb-8 text-gray-800">Is This the Right Fit for You?</h2>
                     <div className="bg-teal-50 p-8 md:p-12 rounded-3xl border border-teal-100">
                         <p className="text-teal-900 text-lg md:text-xl italic font-medium mb-6">
-                            "REACT works on real, unresolved social problems, not ideas invented in classrooms or offices. 
+                            "RIACT works on real, unresolved social problems, not ideas invented in classrooms or offices. 
                             We do not start with solutions. We start by questioning why problems still exist."
                         </p>
                         <ul className="text-left space-y-4 inline-block mx-auto">
@@ -171,7 +171,7 @@ export const SocialInfo = () => {
                     </Link>
                 </div>
                 <p className="mt-8 text-sm text-gray-500">
-                    Visit <a href="https://react.kct.ac.in" target="_blank" rel="noreferrer" className="underline hover:text-teal-500 transition">react.kct.ac.in</a> for further information.
+                    Visit <a href="https://riact.in" target="_blank" rel="noreferrer" className="underline hover:text-teal-500 transition">riact.in</a> for further information.
                 </p>
             </section>
 

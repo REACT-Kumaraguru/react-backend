@@ -73,7 +73,7 @@ export default function CivilEngineering() {
           <g id="nodes-ce" ref={nodesRef} fill="#D9A441"></g>
         </svg>
         <div className="ce-wrap ce-hero-inner">
-          <div className="ce-eyebrow">REACT × Idea Lab present</div>
+          <div className="ce-eyebrow">RIACT × Idea Lab present</div>
           <h1>Solve what<br />only you <em>see</em></h1>
           <p className="ce-sub">A five-day product development ideathon for 2nd and 3rd year UG students of Civil Engineering at KCT. Four tracks. Real mentors. And a path that doesn't end when the pitching does.</p>
           <div className="ce-hero-ctas">
@@ -98,14 +98,14 @@ export default function CivilEngineering() {
             <div className="ce-eyebrow">Why this, why now</div>
             <h2 style={{ color: "var(--indigo)", fontSize: "clamp(28px,4vw,40px)", marginBottom: "20px" }}>Some problems only you can see</h2>
             <p>A civil engineer notices where a drainage plan will fail before the first monsoon tests it, where a building's design won't hold up to the load it's actually built for, and where a city's infrastructure is one bad decision away from a crisis. Nobody else in the room sees it quite the way you do &mdash; that's the whole point of studying what you study.</p>
-            <p>This ideathon exists to turn that eye into a product. It follows REACT's own way of working: go into the field, find the real problem behind the obvious one, and build something that actually solves it &mdash; not a slide deck, a working idea with a future.</p>
+            <p>This ideathon exists to turn that eye into a product. It follows RIACT's own way of working: go into the field, find the real problem behind the obvious one, and build something that actually solves it &mdash; not a slide deck, a working idea with a future.</p>
             <div className="ce-thread-divider"></div>
             <p style={{ fontSize: "15px", color: "rgba(32,29,26,0.6)" }}>Open exclusively to 2nd and 3rd year UG students of Civil Engineering at KCT.</p>
           </div>
           <div className="ce-why-list">
             <div className="ce-why-item"><div className="ce-tag">Eligibility</div><p>2nd and 3rd year UG students of Civil Engineering, KCT only.</p></div>
             <div className="ce-why-item"><div className="ce-tag">Format</div><p>Five days on campus, 8:30 AM &ndash; 4:30 PM, with mentoring rounds and a live final pitch.</p></div>
-            <div className="ce-why-item"><div className="ce-tag">Backing</div><p>Run in association with REACT and the Idea Lab.</p></div>
+            <div className="ce-why-item"><div className="ce-tag">Backing</div><p>Run in association with RIACT and the Idea Lab.</p></div>
           </div>
         </div>
       </section>
@@ -155,7 +155,7 @@ export default function CivilEngineering() {
             <div className="ce-flow-item"><div className="ce-fnum">03</div><div><h4>Days 2&ndash;4 &ndash; Build</h4><p>Prototype, test and refine your idea on campus, mentored throughout.</p><span className="ce-fdate">8:30 AM &ndash; 4:30 PM daily</span></div></div>
             <div className="ce-flow-item"><div className="ce-fnum">04</div><div><h4>Day 5 &ndash; Final Pitch</h4><p>Present live to the judging panel and take questions.</p><span className="ce-fdate">8:30 AM &ndash; 4:30 PM</span></div></div>
             <div className="ce-flow-item"><div className="ce-fnum">05</div><div><h4>Results &amp; Prizes</h4><p>Winning teams announced across all four tracks.</p></div></div>
-            <div className="ce-flow-item"><div className="ce-fnum">06</div><div><h4>The Path Forward</h4><p>Selected teams move on to product development with REACT.</p></div></div>
+            <div className="ce-flow-item"><div className="ce-fnum">06</div><div><h4>The Path Forward</h4><p>Selected teams move on to product development with RIACT.</p></div></div>
           </div>
         </div>
       </section>
@@ -180,12 +180,12 @@ export default function CivilEngineering() {
           <div className="ce-section-head">
             <div className="ce-eyebrow">For teams who go further</div>
             <h2>The prize is the start, not the finish</h2>
-            <p>Selected teams don't have to stop at results day. If your idea has legs, REACT is where it keeps walking.</p>
+            <p>Selected teams don't have to stop at results day. If your idea has legs, RIACT is where it keeps walking.</p>
           </div>
           <div className="ce-perks-grid ce-beyond-grid">
             <div className="ce-perk ce-beyond-perk">
               <span className="ce-num ce-beyond-num">01</span>
-              <h4>Product Development with REACT</h4>
+              <h4>Product Development with RIACT</h4>
               <p>Take your prototype further with hands-on support to turn it into a real product.</p>
             </div>
             <div className="ce-perk ce-beyond-perk">
@@ -211,7 +211,7 @@ export default function CivilEngineering() {
         <div className="ce-wrap">
           <div className="ce-eyebrow">In association with</div>
           <div className="ce-org-row">
-            <div className="ce-org-pill">REACT</div>
+            <div className="ce-org-pill">RIACT</div>
             <div className="ce-org-pill">Idea Lab</div>
           </div>
         </div>

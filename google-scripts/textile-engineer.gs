@@ -1,5 +1,5 @@
 /**
- * REACT - Careers: Textile Engineer application receiver.
+ * RIACT - Careers: Textile Engineer application receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet for Textile Engineer applications.

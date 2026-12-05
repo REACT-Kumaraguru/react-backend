@@ -31,7 +31,7 @@ export const TextileInfo = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-semibold mb-6">Role Overview</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        <strong>REACT</strong> is expanding research in advanced materials, technical textiles, and sustainable product innovation.
+                        <strong>RIACT</strong> is expanding research in advanced materials, technical textiles, and sustainable product innovation.
                         <br /><br />
                         As the Textile Engineer, you will develop next-generation textile solutions, evaluate novel materials, prototype innovative products, and collaborate with engineers across multiple disciplines to create impactful technologies.
                     </p>

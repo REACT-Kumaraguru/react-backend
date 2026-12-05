@@ -1,265 +1,728 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>REACT for Change | A collaborative platform for change</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F4F6F3;--surface:#FFFFFF;--ink:#10282C;--muted:#4D6266;--line:#D5DDD9;--teal:#0F5C63;--saffron:#E3A02B;--on-teal:#FFFFFF;--soft:#E4EEEB;--err:#B3261E;
---head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1B1E;--surface:#13292D;--ink:#EAF1EE;--muted:#9FB5B2;--line:#264045;--teal:#5FC3C9;--on-teal:#0C1B1E;--soft:#17333A;--err:#FF8A80}}
-:root[data-theme="dark"]{--bg:#0C1B1E;--surface:#13292D;--ink:#EAF1EE;--muted:#9FB5B2;--line:#264045;--teal:#5FC3C9;--on-teal:#0C1B1E;--soft:#17333A;--err:#FF8A80}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
-h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.02em}
-a{color:var(--teal)}
-:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-.bar{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.brand{font:700 1.25rem var(--head);color:var(--ink);text-decoration:none}
-.brand span{color:var(--teal)}
-.btn{display:inline-block;background:var(--teal);color:var(--on-teal);font:600 1rem var(--body);padding:13px 24px;border-radius:999px;border:0;text-decoration:none;cursor:pointer}
-.btn:hover{filter:brightness(1.1)}
-.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal);padding:11px 22px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:36px 0 64px}
-.hero h1{font-size:clamp(2.2rem,5.4vw,3.9rem);font-weight:700}
-.sub{font:500 1.15rem var(--head);color:var(--teal);margin:0 0 14px}
-.hero p.lead{color:var(--muted);font-size:1.15rem;max-width:34em;margin:20px 0 28px}
-.rings{width:100%;height:auto;max-width:400px;justify-self:center}
-.rings circle{fill:none;stroke-width:2.5}
-section{padding:56px 0;border-top:1px solid var(--line)}
-section h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin-bottom:18px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
-.cols p{margin:0 0 14px;max-width:34em}
-.who{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
-.who li{background:var(--soft);padding:8px 16px;border-radius:999px;font-weight:500}
-.circles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0;margin:26px 0 0;list-style:none}
-.circles li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--teal);padding:16px 18px;border-radius:10px;font:600 1.05rem var(--head)}
-.circles li:nth-child(even){border-left-color:var(--saffron)}
-.circles li.more{border-style:dashed;border-left-style:dashed;color:var(--muted);font-weight:500}
-.formbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,40px);margin-top:26px}
-fieldset{border:0;padding:0;margin:0 0 30px}
-legend{font:700 1.3rem var(--head);padding:0;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.full{grid-column:1/-1}
-label,.lbl{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
-.req{color:var(--err)}
-input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px}
-textarea{min-height:110px;resize:vertical}
-.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
-.checks label:has(input:checked){border-color:var(--teal);background:var(--soft)}
-.checks input,.consent input{margin-top:5px;accent-color:var(--teal)}
-.consent label{display:flex;gap:10px;font-weight:400;margin-bottom:10px}
-.hint{color:var(--muted);font-size:.9rem;margin:0 0 10px}
-.err{color:var(--err);font-size:.9rem;margin-top:4px;min-height:1px}
-.bad{border-color:var(--err)!important}
-.hidden{display:none}
-#done{background:var(--soft);border-radius:14px;padding:26px;margin-top:20px}
-#done h3{font-size:1.5rem;margin-bottom:8px}
-#sum{margin-top:10px;min-height:150px;font-size:.9rem}
-footer{background:#000;color:#B8C0C4;padding:48px 0 56px;margin-top:20px}footer .logos{display:block;width:100%;max-width:360px;height:auto;margin-bottom:26px}footer .tag{font:400 1.2rem/1.5 var(--body);color:#9AA3A8;max-width:30em;margin:0 0 26px}footer .tag strong{color:#fff;font-weight:500;display:block;font-family:var(--head);letter-spacing:.01em}footer p.c{margin:0 0 4px}footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}footer .k{color:#8FA0B8}
-@media (max-width:760px){.hero,.cols,.grid{grid-template-columns:1fr}.rings{max-width:280px;order:-1}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>RIACT for Change | A collaborative platform for change</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F4F6F3;
+            --surface: #FFFFFF;
+            --ink: #10282C;
+            --muted: #4D6266;
+            --line: #D5DDD9;
+            --teal: #0F5C63;
+            --saffron: #E3A02B;
+            --on-teal: #FFFFFF;
+            --soft: #E4EEEB;
+            --err: #B3261E;
+            --head: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+            --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0C1B1E;
+                --surface: #13292D;
+                --ink: #EAF1EE;
+                --muted: #9FB5B2;
+                --line: #264045;
+                --teal: #5FC3C9;
+                --on-teal: #0C1B1E;
+                --soft: #17333A;
+                --err: #FF8A80
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #0C1B1E;
+            --surface: #13292D;
+            --ink: #EAF1EE;
+            --muted: #9FB5B2;
+            --line: #264045;
+            --teal: #5FC3C9;
+            --on-teal: #0C1B1E;
+            --soft: #17333A;
+            --err: #FF8A80
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+            scroll-behavior: smooth
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: inherit
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 1.0625rem/1.65 var(--body)
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--head);
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: -.02em
+        }
+
+        a {
+            color: var(--teal)
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--saffron);
+            outline-offset: 2px
+        }
+
+        .wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 22px
+        }
+
+        .bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0
+        }
+
+        .brand {
+            font: 700 1.25rem var(--head);
+            color: var(--ink);
+            text-decoration: none
+        }
+
+        .brand span {
+            color: var(--teal)
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--teal);
+            color: var(--on-teal);
+            font: 600 1rem var(--body);
+            padding: 13px 24px;
+            border-radius: 999px;
+            border: 0;
+            text-decoration: none;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            filter: brightness(1.1)
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--teal);
+            border: 2px solid var(--teal);
+            padding: 11px 22px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 36px;
+            align-items: center;
+            padding: 36px 0 64px
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5.4vw, 3.9rem);
+            font-weight: 700
+        }
+
+        .sub {
+            font: 500 1.15rem var(--head);
+            color: var(--teal);
+            margin: 0 0 14px
+        }
+
+        .hero p.lead {
+            color: var(--muted);
+            font-size: 1.15rem;
+            max-width: 34em;
+            margin: 20px 0 28px
+        }
+
+        .rings {
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            justify-self: center
+        }
+
+        .rings circle {
+            fill: none;
+            stroke-width: 2.5
+        }
+
+        section {
+            padding: 56px 0;
+            border-top: 1px solid var(--line)
+        }
+
+        section h2 {
+            font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+            margin-bottom: 18px
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px
+        }
+
+        .cols p {
+            margin: 0 0 14px;
+            max-width: 34em
+        }
+
+        .who {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 22px 0 0;
+            padding: 0;
+            list-style: none
+        }
+
+        .who li {
+            background: var(--soft);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 500
+        }
+
+        .circles {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 14px;
+            padding: 0;
+            margin: 26px 0 0;
+            list-style: none
+        }
+
+        .circles li {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--teal);
+            padding: 16px 18px;
+            border-radius: 10px;
+            font: 600 1.05rem var(--head)
+        }
+
+        .circles li:nth-child(even) {
+            border-left-color: var(--saffron)
+        }
+
+        .circles li.more {
+            border-style: dashed;
+            border-left-style: dashed;
+            color: var(--muted);
+            font-weight: 500
+        }
+
+        .formbox {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: clamp(20px, 4vw, 40px);
+            margin-top: 26px
+        }
+
+        fieldset {
+            border: 0;
+            padding: 0;
+            margin: 0 0 30px
+        }
+
+        legend {
+            font: 700 1.3rem var(--head);
+            padding: 0;
+            margin-bottom: 14px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        label,
+        .lbl {
+            display: block;
+            font-weight: 600;
+            font-size: .95rem;
+            margin-bottom: 6px
+        }
+
+        .req {
+            color: var(--err)
+        }
+
+        input[type=text],
+        input[type=email],
+        input[type=tel],
+        input[type=url],
+        select,
+        textarea {
+            width: 100%;
+            font: inherit;
+            color: var(--ink);
+            background: var(--bg);
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            padding: 11px 13px
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical
+        }
+
+        .checks {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 8px
+        }
+
+        .checks label {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-weight: 400;
+            margin: 0;
+            padding: 9px 12px;
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            cursor: pointer
+        }
+
+        .checks label:has(input:checked) {
+            border-color: var(--teal);
+            background: var(--soft)
+        }
+
+        .checks input,
+        .consent input {
+            margin-top: 5px;
+            accent-color: var(--teal)
+        }
+
+        .consent label {
+            display: flex;
+            gap: 10px;
+            font-weight: 400;
+            margin-bottom: 10px
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: .9rem;
+            margin: 0 0 10px
+        }
+
+        .err {
+            color: var(--err);
+            font-size: .9rem;
+            margin-top: 4px;
+            min-height: 1px
+        }
+
+        .bad {
+            border-color: var(--err) !important
+        }
+
+        .hidden {
+            display: none
+        }
+
+        #done {
+            background: var(--soft);
+            border-radius: 14px;
+            padding: 26px;
+            margin-top: 20px
+        }
+
+        #done h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px
+        }
+
+        #sum {
+            margin-top: 10px;
+            min-height: 150px;
+            font-size: .9rem
+        }
+
+        footer {
+            background: #000;
+            color: #B8C0C4;
+            padding: 48px 0 56px;
+            margin-top: 20px
+        }
+
+        footer .logos {
+            display: block;
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            margin-bottom: 26px
+        }
+
+        footer .tag {
+            font: 400 1.2rem/1.5 var(--body);
+            color: #9AA3A8;
+            max-width: 30em;
+            margin: 0 0 26px
+        }
+
+        footer .tag strong {
+            color: #fff;
+            font-weight: 500;
+            display: block;
+            font-family: var(--head);
+            letter-spacing: .01em
+        }
+
+        footer p.c {
+            margin: 0 0 4px
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none
+        }
+
+        footer a:hover {
+            text-decoration: underline
+        }
+
+        footer .k {
+            color: #8FA0B8
+        }
+
+        @media (max-width:760px) {
+
+            .hero,
+            .cols,
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .rings {
+                max-width: 280px;
+                order: -1
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
 </head>
+
 <body>
-<div class="wrap">
-<header class="bar">
-<a class="brand" href="#top">REACT <span>for Change</span></a>
-<a class="btn ghost" href="#join">Join us</a>
-</header>
+    <div class="wrap">
+        <header class="bar">
+            <a class="brand" href="#top">RIACT <span>for Change</span></a>
+            <a class="btn ghost" href="#join">Join us</a>
+        </header>
 
-<main id="top">
-<div class="hero">
-<div>
-<p class="sub">A collaborative platform for change</p>
-<h1>Big problems are never solved by one person or one organisation.</h1>
-<p class="lead">They are solved when the right people come together. If you work on social impact, there is a seat at the table for you.</p>
-<a class="btn" href="#join">Express your interest</a>
-</div>
-<svg class="rings" viewBox="0 0 400 400" role="img" aria-label="Seven overlapping circles representing REACT for Change circles">
-<g>
-<circle cx="200" cy="120" r="82" stroke="var(--teal)"/>
-<circle cx="270" cy="160" r="82" stroke="var(--saffron)"/>
-<circle cx="285" cy="240" r="82" stroke="var(--teal)"/>
-<circle cx="230" cy="300" r="82" stroke="var(--saffron)"/>
-<circle cx="150" cy="295" r="82" stroke="var(--teal)"/>
-<circle cx="115" cy="225" r="82" stroke="var(--saffron)"/>
-<circle cx="130" cy="150" r="82" stroke="var(--teal)"/>
-<circle cx="200" cy="210" r="14" fill="var(--teal)" stroke="none"/>
-</g>
-</svg>
-</div>
+        <main id="top">
+            <div class="hero">
+                <div>
+                    <p class="sub">A collaborative platform for change</p>
+                    <h1>Big problems are never solved by one person or one organisation.</h1>
+                    <p class="lead">They are solved when the right people come together. If you work on social impact,
+                        there is a seat at the table for you.</p>
+                    <a class="btn" href="#join">Express your interest</a>
+                </div>
+                <svg class="rings" viewBox="0 0 400 400" role="img"
+                    aria-label="Seven overlapping circles representing RIACT for Change circles">
+                    <g>
+                        <circle cx="200" cy="120" r="82" stroke="var(--teal)" />
+                        <circle cx="270" cy="160" r="82" stroke="var(--saffron)" />
+                        <circle cx="285" cy="240" r="82" stroke="var(--teal)" />
+                        <circle cx="230" cy="300" r="82" stroke="var(--saffron)" />
+                        <circle cx="150" cy="295" r="82" stroke="var(--teal)" />
+                        <circle cx="115" cy="225" r="82" stroke="var(--saffron)" />
+                        <circle cx="130" cy="150" r="82" stroke="var(--teal)" />
+                        <circle cx="200" cy="210" r="14" fill="var(--teal)" stroke="none" />
+                    </g>
+                </svg>
+            </div>
 
-<section id="about">
-<h2>Who it is for</h2>
-<div class="cols">
-<div>
-<p>REACT for Change is a platform that brings together the people needed to create social impact. Individuals, organisations, and institutions collaborate on challenges worth solving, from shaping policy and building infrastructure to strengthening communities and developing innovative solutions for real societal needs.</p>
-</div>
-<div>
-<p>The most important challenges rarely fit within a single discipline. That is why REACT for Change brings students, practitioners, researchers, professionals, organisations, communities, and government bodies together to exchange perspectives, co-create solutions, and drive lasting change.</p>
-</div>
-</div>
-<ul class="who" aria-label="Who can join">
-<li>NGOs</li><li>Companies</li><li>Social organisations</li><li>Government bodies</li><li>Individuals</li>
-</ul>
-</section>
+            <section id="about">
+                <h2>Who it is for</h2>
+                <div class="cols">
+                    <div>
+                        <p>RIACT for Change is a platform that brings together the people needed to create social
+                            impact. Individuals, organisations, and institutions collaborate on challenges worth
+                            solving, from shaping policy and building infrastructure to strengthening communities and
+                            developing innovative solutions for real societal needs.</p>
+                    </div>
+                    <div>
+                        <p>The most important challenges rarely fit within a single discipline. That is why RIACT for
+                            Change brings students, practitioners, researchers, professionals, organisations,
+                            communities, and government bodies together to exchange perspectives, co-create solutions,
+                            and drive lasting change.</p>
+                    </div>
+                </div>
+                <ul class="who" aria-label="Who can join">
+                    <li>NGOs</li>
+                    <li>Companies</li>
+                    <li>Social organisations</li>
+                    <li>Government bodies</li>
+                    <li>Individuals</li>
+                </ul>
+            </section>
 
-<section id="circles">
-<h2>Current active circles</h2>
-<p class="hint" style="max-width:36em">Join an existing circle, or bring a problem that needs a new one. Our circles are not restricted to these areas.</p>
-<ul class="circles">
-<li>Public Development</li>
-<li>Policy for AI</li>
-<li>Social Designers</li>
-<li>Health</li>
-<li>Policy for Sustainable Energy</li>
-<li>Waste Management</li>
-<li>STEM</li>
-</ul>
-</section>
+            <section id="circles">
+                <h2>Current active circles</h2>
+                <p class="hint" style="max-width:36em">Join an existing circle, or bring a problem that needs a new one.
+                    Our circles are not restricted to these areas.</p>
+                <ul class="circles">
+                    <li>Public Development</li>
+                    <li>Policy for AI</li>
+                    <li>Social Designers</li>
+                    <li>Health</li>
+                    <li>Policy for Sustainable Energy</li>
+                    <li>Waste Management</li>
+                    <li>STEM</li>
+                </ul>
+            </section>
 
-<section id="join">
-<h2>Join REACT for Change</h2>
-<p style="max-width:38em;margin:0">Have a problem worth solving, or the expertise to help solve one? Tell us about yourself and where you would like to contribute. Our team will reach out to explore how we can work together.</p>
+            <section id="join">
+                <h2>Join RIACT for Change</h2>
+                <p style="max-width:38em;margin:0">Have a problem worth solving, or the expertise to help solve one?
+                    Tell us about yourself and where you would like to contribute. Our team will reach out to explore
+                    how we can work together.</p>
 
-<div class="formbox">
-<form id="f" novalidate>
-<fieldset>
-<legend>About you</legend>
-<div class="grid">
-<div class="full"><label for="name">Full name <span class="req">*</span></label><input type="text" id="name" autocomplete="name"><div class="err" data-for="name"></div></div>
-<div><label for="mobile">Mobile number, with country code <span class="req">*</span></label><input type="tel" id="mobile" autocomplete="tel"><div class="err" data-for="mobile"></div></div>
-<div><label for="email">Email address <span class="req">*</span></label><input type="email" id="email" autocomplete="email"><div class="err" data-for="email"></div></div>
-<div><label for="country">Country <span class="req">*</span></label><input type="text" id="country" value="India" autocomplete="country-name"><div class="err" data-for="country"></div></div>
-<div><label for="city">City / State</label><input type="text" id="city"></div>
-</div>
-</fieldset>
+                <div class="formbox">
+                    <form id="f" novalidate>
+                        <fieldset>
+                            <legend>About you</legend>
+                            <div class="grid">
+                                <div class="full"><label for="name">Full name <span class="req">*</span></label><input
+                                        type="text" id="name" autocomplete="name">
+                                    <div class="err" data-for="name"></div>
+                                </div>
+                                <div><label for="mobile">Mobile number, with country code <span
+                                            class="req">*</span></label><input type="tel" id="mobile"
+                                        autocomplete="tel">
+                                    <div class="err" data-for="mobile"></div>
+                                </div>
+                                <div><label for="email">Email address <span class="req">*</span></label><input
+                                        type="email" id="email" autocomplete="email">
+                                    <div class="err" data-for="email"></div>
+                                </div>
+                                <div><label for="country">Country <span class="req">*</span></label><input type="text"
+                                        id="country" value="India" autocomplete="country-name">
+                                    <div class="err" data-for="country"></div>
+                                </div>
+                                <div><label for="city">City / State</label><input type="text" id="city"></div>
+                            </div>
+                        </fieldset>
 
-<fieldset>
-<legend>Your organisation</legend>
-<div class="grid">
-<div><label for="otype">Organisation type <span class="req">*</span></label>
-<select id="otype"><option value="">Select one</option><option>NGO / Non-profit</option><option>Social organisation / Community group</option><option>Government body / Public agency</option><option>Company / Corporate (CSR or industry)</option><option>Educational institution</option><option>Research organisation</option><option>Startup / Social enterprise</option><option>Individual / Independent changemaker</option><option>Other</option></select><div class="err" data-for="otype"></div></div>
-<div id="oother" class="hidden"><label for="otherText">Please specify</label><input type="text" id="otherText"></div>
-<div><label for="oname">Organisation name <span class="req">*</span></label><input type="text" id="oname" autocomplete="organization"><div class="err" data-for="oname"></div></div>
-<div><label for="desig">Your designation <span class="req">*</span></label><input type="text" id="desig" autocomplete="organization-title"><div class="err" data-for="desig"></div></div>
-<div class="full"><label for="web">Organisation website or LinkedIn</label><input type="url" id="web" placeholder="https://"></div>
-</div>
-</fieldset>
+                        <fieldset>
+                            <legend>Your organisation</legend>
+                            <div class="grid">
+                                <div><label for="otype">Organisation type <span class="req">*</span></label>
+                                    <select id="otype">
+                                        <option value="">Select one</option>
+                                        <option>NGO / Non-profit</option>
+                                        <option>Social organisation / Community group</option>
+                                        <option>Government body / Public agency</option>
+                                        <option>Company / Corporate (CSR or industry)</option>
+                                        <option>Educational institution</option>
+                                        <option>Research organisation</option>
+                                        <option>Startup / Social enterprise</option>
+                                        <option>Individual / Independent changemaker</option>
+                                        <option>Other</option>
+                                    </select>
+                                    <div class="err" data-for="otype"></div>
+                                </div>
+                                <div id="oother" class="hidden"><label for="otherText">Please specify</label><input
+                                        type="text" id="otherText"></div>
+                                <div><label for="oname">Organisation name <span class="req">*</span></label><input
+                                        type="text" id="oname" autocomplete="organization">
+                                    <div class="err" data-for="oname"></div>
+                                </div>
+                                <div><label for="desig">Your designation <span class="req">*</span></label><input
+                                        type="text" id="desig" autocomplete="organization-title">
+                                    <div class="err" data-for="desig"></div>
+                                </div>
+                                <div class="full"><label for="web">Organisation website or LinkedIn</label><input
+                                        type="url" id="web" placeholder="https://"></div>
+                            </div>
+                        </fieldset>
 
-<fieldset>
-<legend>Where would you like to collaborate?</legend>
-<div class="lbl">Circles that interest you <span class="req">*</span></div>
-<p class="hint">Select all that apply.</p>
-<div class="checks" id="circ">
-<label><input type="checkbox" name="circle" value="Public Development">Public Development</label>
-<label><input type="checkbox" name="circle" value="Policy for AI">Policy for AI</label>
-<label><input type="checkbox" name="circle" value="Social Designers">Social Designers</label>
-<label><input type="checkbox" name="circle" value="Health">Health</label>
-<label><input type="checkbox" name="circle" value="Policy for Sustainable Energy">Policy for Sustainable Energy</label>
-<label><input type="checkbox" name="circle" value="Waste Management">Waste Management</label>
-<label><input type="checkbox" name="circle" value="STEM">STEM</label>
-<label><input type="checkbox" name="circle" value="New circle" id="newc">I would like to propose a new circle</label>
-</div>
-<div class="err" data-for="circ"></div>
-<div id="newbox" class="hidden" style="margin-top:12px"><label for="newtext">Tell us the problem area for the new circle</label><input type="text" id="newtext"></div>
+                        <fieldset>
+                            <legend>Where would you like to collaborate?</legend>
+                            <div class="lbl">Circles that interest you <span class="req">*</span></div>
+                            <p class="hint">Select all that apply.</p>
+                            <div class="checks" id="circ">
+                                <label><input type="checkbox" name="circle" value="Public Development">Public
+                                    Development</label>
+                                <label><input type="checkbox" name="circle" value="Policy for AI">Policy for AI</label>
+                                <label><input type="checkbox" name="circle" value="Social Designers">Social
+                                    Designers</label>
+                                <label><input type="checkbox" name="circle" value="Health">Health</label>
+                                <label><input type="checkbox" name="circle" value="Policy for Sustainable Energy">Policy
+                                    for Sustainable Energy</label>
+                                <label><input type="checkbox" name="circle" value="Waste Management">Waste
+                                    Management</label>
+                                <label><input type="checkbox" name="circle" value="STEM">STEM</label>
+                                <label><input type="checkbox" name="circle" value="New circle" id="newc">I would like to
+                                    propose a new circle</label>
+                            </div>
+                            <div class="err" data-for="circ"></div>
+                            <div id="newbox" class="hidden" style="margin-top:12px"><label for="newtext">Tell us the
+                                    problem area for the new circle</label><input type="text" id="newtext"></div>
 
-<div class="lbl" style="margin-top:24px">How would you like to collaborate?</div>
-<p class="hint">Select all that apply.</p>
-<div class="checks">
-<label><input type="checkbox" name="collab" value="Bring a problem to solve">Bring a problem for the community to solve</label>
-<label><input type="checkbox" name="collab" value="Join an existing circle">Join an existing circle as a member</label>
-<label><input type="checkbox" name="collab" value="Contribute expertise or mentorship">Contribute expertise or mentorship</label>
-<label><input type="checkbox" name="collab" value="Offer resources or funding">Offer resources or funding support</label>
-<label><input type="checkbox" name="collab" value="Co-create a project or pilot">Co-create a project or pilot together</label>
-<label><input type="checkbox" name="collab" value="Start a new circle together">Start a new circle together</label>
-<label><input type="checkbox" name="collab" value="Provide field or community access">Provide field or community access</label>
-<label><input type="checkbox" name="collab" value="Not sure yet">Not sure yet, I would like to explore</label>
-</div>
-</fieldset>
+                            <div class="lbl" style="margin-top:24px">How would you like to collaborate?</div>
+                            <p class="hint">Select all that apply.</p>
+                            <div class="checks">
+                                <label><input type="checkbox" name="collab" value="Bring a problem to solve">Bring a
+                                    problem for the community to solve</label>
+                                <label><input type="checkbox" name="collab" value="Join an existing circle">Join an
+                                    existing circle as a member</label>
+                                <label><input type="checkbox" name="collab"
+                                        value="Contribute expertise or mentorship">Contribute expertise or
+                                    mentorship</label>
+                                <label><input type="checkbox" name="collab" value="Offer resources or funding">Offer
+                                    resources or funding support</label>
+                                <label><input type="checkbox" name="collab"
+                                        value="Co-create a project or pilot">Co-create a project or pilot
+                                    together</label>
+                                <label><input type="checkbox" name="collab" value="Start a new circle together">Start a
+                                    new circle together</label>
+                                <label><input type="checkbox" name="collab"
+                                        value="Provide field or community access">Provide field or community
+                                    access</label>
+                                <label><input type="checkbox" name="collab" value="Not sure yet">Not sure yet, I would
+                                    like to explore</label>
+                            </div>
+                        </fieldset>
 
-<fieldset>
-<legend>Tell us more</legend>
-<div class="grid">
-<div class="full"><label for="prob">Briefly describe the problem or idea you want to work on</label><textarea id="prob" maxlength="900"></textarea></div>
-<div class="full"><label for="qs">Do you have any questions for REACT?</label><textarea id="qs"></textarea></div>
-<div class="full"><label for="src">How did you hear about REACT?</label>
-<select id="src"><option value="">Select one</option><option>Brochure</option><option>Website</option><option>LinkedIn</option><option>Social media</option><option>Event or workshop</option><option>Referral</option><option>Other</option></select></div>
-</div>
-</fieldset>
+                        <fieldset>
+                            <legend>Tell us more</legend>
+                            <div class="grid">
+                                <div class="full"><label for="prob">Briefly describe the problem or idea you want to
+                                        work on</label><textarea id="prob" maxlength="900"></textarea></div>
+                                <div class="full"><label for="qs">Do you have any questions for RIACT?</label><textarea
+                                        id="qs"></textarea></div>
+                                <div class="full"><label for="src">How did you hear about RIACT?</label>
+                                    <select id="src">
+                                        <option value="">Select one</option>
+                                        <option>Brochure</option>
+                                        <option>Website</option>
+                                        <option>LinkedIn</option>
+                                        <option>Social media</option>
+                                        <option>Event or workshop</option>
+                                        <option>Referral</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </fieldset>
 
-<div class="consent">
-<label><input type="checkbox" id="c1"><span>I agree to be contacted by the REACT team about my interest in REACT for Change. <span class="req">*</span></span></label>
-<div class="err" data-for="c1"></div>
-<label><input type="checkbox" id="c2"><span>Keep me updated on REACT events and opportunities.</span></label>
-</div>
-<button type="submit" class="btn" style="margin-top:14px">Send my interest</button>
-</form>
+                        <div class="consent">
+                            <label><input type="checkbox" id="c1"><span>I agree to be contacted by the RIACT team about
+                                    my interest in RIACT for Change. <span class="req">*</span></span></label>
+                            <div class="err" data-for="c1"></div>
+                            <label><input type="checkbox" id="c2"><span>Keep me updated on RIACT events and
+                                    opportunities.</span></label>
+                        </div>
+                        <button type="submit" class="btn" style="margin-top:14px">Send my interest</button>
+                    </form>
 
-<div id="done" class="hidden" role="status" tabindex="-1">
-<h3>Thank you for stepping forward.</h3>
-<p style="margin:0">We are looking forward to connecting with you.</p>
-<p id="devnote" class="hint hidden" style="margin:16px 0 0;border-top:1px dashed var(--line);padding-top:12px">Preview only: this form is not yet connected to a spreadsheet, so submissions are not being saved.</p>
-</div>
-</div>
-</section>
-</main>
-</div>
+                    <div id="done" class="hidden" role="status" tabindex="-1">
+                        <h3>Thank you for stepping forward.</h3>
+                        <p style="margin:0">We are looking forward to connecting with you.</p>
+                        <p id="devnote" class="hint hidden"
+                            style="margin:16px 0 0;border-top:1px dashed var(--line);padding-top:12px">Preview only:
+                            this form is not yet connected to a spreadsheet, so submissions are not being saved.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
 
-<footer>
-<div class="wrap">
-<img class="logos" alt="Kumaraguru Institutions and REACT" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAABMCAIAAAAUWtJxAAAvX0lEQVR42u1deZgU1bU/51ZVLzM9+wwwzLAvsso2IA6IIBGCo6iI0fjFuGKiCIrJU8EYDcbAi8+YBIk+QH2YfIBbjCiuICDbuKBsMg6yr8Mw+9pL3XveH7e7pqmuHnoWZIT6ff1Bz61bt2/drv7Vueee+zsANmzYsGHDhg0bNmzYsGHDhg0bNmzYsGHDhg0bNmzYsGHDhg0bNmxcKEB7CGw0CS6Xa9y4cf37909JSZEl5eXl27dvz8/Pr66utsfHho0fAbkPGzZsyZIllofGjBkT/kseMGDAP//5z8hqXq/3hhtuOH78uPxzxYoVF110UWS1FStW/Pd//3d4yWeffZaQkBBZ8+677966davx5zXXXDN37txGLkEIMWzYMMtDQ4cOfemllxofnWnTpn311VeNVHjsscemTp3ayNH333+/kdNffvnlIUOGNN6H6urq2traQCCwe/fu9evXf/DBB036gt99993s7GzLQ16vNy8vr6ysLJZ24uLinnzyyby8vH79+kWrU1BQ8NFHH82dO7e8vNyywrhx4/7yl79Elu/YseO2224LL/n9739//fXXR9bcvHnz9OnTjT+vv/763//+94333O/3l5WVcc6Lioo+++yz999/v6SkJFrlxYsX5+TknPEWdbvdq1evjouLi6w5a9asdevW/fC/ZHmfh/86bNiIissvv5yiIDk5Obzmn//8Z8tqGzZs0DTNqPbNN99YVluwYIHpo8vLyy1rXn755eHVbrvtNjoTrr76asure+qpp8547tixYxsfog0bNjRy+tKlS1tyuiWKi4vvu+8+S1qxZORAIBCtKc553759Y2lnzJgxNTU1sfdwypQpjLHIdq677jrLU7Zs2WKquWTJEsuapmfbXXfd1dQBrKmpWbBgQWpqquWVrl27NpZb1OPxVFdXW9a89tprz8mvddiwYdHsGBsXJljLm0hISAg3psKt5hkzZgQCgXN7hdHIPVp5E2Y9iAMGDGikwqhRo1r9cjIyMhYuXPjuu+8qihLLtauqGvW7Z+yaa645YyOjR49ev359fHx87D186623rrrqqrZ5x8fHx99///2lpaU9e/a0f/82bHJvDDNnzrQ0JDdt2rRt27ZzfoWTJ0+2NGlNk49mICcnp/FGevTo0blz57NxUVdcccWKFSsQz7BkcsMNN7SwgvQdNaOHy5cv79GjR1u+9T/++OPExESbAmzY5B4Vlr5RAHjhhRfawhUmJSV16NDBVOjxeKJNzGPH+PHjYzF7z9J15eXldezYsZEKDocjNze38UZGjBjROMH99re/7dWrVzO65/F4nnjiibZ863fr1m3GjBk2Bdiwyd0aI0eOtPT07dq1a/ny5W3hCjVNa9eunamwffv2LbfaYvE8nHG9tNlwu92mVWgTUlJSPB7PGdtpxO3ucrl+9atfWR4KBAI7duxYt27dF198UVdXZ1lnzJgxbfzuv+OOO2wKsHG+Qm3Rk4GxV1991fLQI4880lauUFWzs7N37NgRXmiKzWgGHA5H5ITg2LFjWVlZ4SWNO+WjYdWqVTt37gSALl26XHfddW6327LazTfffMcdd0Rb1UhNTTU5yisrK5OSkkzV+vTp8/nnn0eb9LRv397y0D333POvf/1L13XG2OTJk99+++3IOp07d87Ozj569Og5+d7nz58vH4G33nprtFla9+7dExIS7AhOG7blbjGx7dq1a2R5bW3tZ599dq4uyWRIIuKECRNMdSZNmmQq8fv9TSX3SOKLNKWb59N48803Z8+ePXv27FtuuSUzM/O1116zrKYoSiN+7VGjRoWHKgFAYWHhd999Z6o2fPjwaC1kZWVZ2v4lJSXLly/XdR0AhBCrVq06cOBAZDVEjBznHwxyAB988MG0tLRZs2ZZ1kHEG2+80WYBGza5m/HAAw+Y6EP+2u+8886amppzdUmR/GWKaExKSooM1v7222+b9Ck9evQwOXbKy8s/+eSTyGppaWktuZzKysoHH3zQ5/NF85xEOzFyJfngwYMbN240FTbiOOrVq5flmu3evXvD+xMIBKKtnLfw2lsLf/3rXwsLCy0PRU6/bNi40Mm9Q4cOlutR+/bte/3118/hJUX6AQYNGhTOMpExcF999dXJkyeb9Cm33357JHWWl5dHzvEtw3WahPr6+mh+7WgOB8swx3379m3fvt1UmJubGy1c0nJaFu0JZFl+8cUXt5Ebff369W28hzZstC6a73P/5S9/aVn+j3/849xekt/v37lz58CBA8ML+/Tps2nTJsOaNp2yYcOGGLfzGLjpppsinRV+v7+urs60t/bqq69+5ZVXWnJFPp8vmuXucDgsyy0v58CBA5b+k7Fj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">
-<p class="tag"><strong>REACT</strong>Institute for Real-world Engineering and Application through Collaborative Transformation</p>
-<p class="c"><span class="k">Email :</span> <a href="mailto:react@kct.ac.in">react@kct.ac.in</a></p>
-<p class="c"><span class="k">Ph no :</span> <a href="tel:+919025772257">+91 9025772257</a></p>
-</div>
-</footer>
+    <footer>
+        <div class="wrap">
+            <img class="logos" alt="Kumaraguru Institutions and RIACT"
+                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAABMCAIAAAAUWtJxAAAvX0lEQVR42u1deZgU1bU/51ZVLzM9+wwwzLAvsso2IA6IIBGCo6iI0fjFuGKiCIrJU8EYDcbAi8+YBIk+QH2YfIBbjCiuICDbuKBsMg6yr8Mw+9pL3XveH7e7pqmuHnoWZIT6ff1Bz61bt2/drv7Vueee+zsANmzYsGHDhg0bNmzYsGHDhg0bNmzYsGHDhg0bNmzYsGHDhg0bNmxcKEB7CGw0CS6Xa9y4cf37909JSZEl5eXl27dvz8/Pr66utsfHho0fAbkPGzZsyZIllofGjBkT/kseMGDAP//5z8hqXq/3hhtuOH78uPxzxYoVF110UWS1FStW/Pd//3d4yWeffZaQkBBZ8+677966davx5zXXXDN37txGLkEIMWzYMMtDQ4cOfemllxofnWnTpn311VeNVHjsscemTp3ayNH333+/kdNffvnlIUOGNN6H6urq2traQCCwe/fu9evXf/DBB036gt99993s7GzLQ16vNy8vr6ysLJZ24uLinnzyyby8vH79+kWrU1BQ8NFHH82dO7e8vNyywrhx4/7yl79Elu/YseO2224LL/n9739//fXXR9bcvHnz9OnTjT+vv/763//+94333O/3l5WVcc6Lioo+++yz999/v6SkJFrlxYsX5+TknPEWdbvdq1evjouLi6w5a9asdevW/fC/ZHmfh/86bNiIissvv5yiIDk5Obzmn//8Z8tqGzZs0DTNqPbNN99YVluwYIHpo8vLyy1rXn755eHVbrvtNjoTrr76asure+qpp8547tixYxsfog0bNjRy+tKlS1tyuiWKi4vvu+8+S1qxZORAIBCtKc553759Y2lnzJgxNTU1sfdwypQpjLHIdq677jrLU7Zs2WKquWTJEsuapmfbXXfd1dQBrKmpWbBgQWpqquWVrl27NpZb1OPxVFdXW9a89tprz8mvddiwYdHsGBsXJljLm0hISAg3psKt5hkzZgQCgXN7hdHIPVp5E2Y9iAMGDGikwqhRo1r9cjIyMhYuXPjuu+8qihLLtauqGvW7Z+yaa645YyOjR49ev359fHx87D186623rrrqqrZ5x8fHx99///2lpaU9e/a0f/82bHJvDDNnzrQ0JDdt2rRt27ZzfoWTJ0+2NGlNk49mICcnp/FGevTo0blz57NxUVdcccWKFSsQz7BkcsMNN7SwgvQdNaOHy5cv79GjR1u+9T/++OPExESbAmzY5B4Vlr5RAHjhhRfawhUmJSV16NDBVOjxeKJNzGPH+PHjYzF7z9J15eXldezYsZEKDocjNze38UZGjBjROMH99re/7dWrVzO65/F4nnjiibZ863fr1m3GjBk2Bdiwyd0aI0eOtPT07dq1a/ny5W3hCjVNa9eunamwffv2LbfaYvE8nHG9tNlwu92mVWgTUlJSPB7PGdtpxO3ucrl+9atfWR4KBAI7duxYt27dF198UVdXZ1lnzJgxbfzuv+OOO2wKsHG+Qm3Rk4GxV1991fLQI4880lauUFWzs7N37NgRXmiKzWgGHA5H5ITg2LFjWVlZ4SWNO+WjYdWqVTt37gSALl26XHfddW6327LazTfffMcdd0Rb1UhNTTU5yisrK5OSkkzV+vTp8/nnn0eb9LRv397y0D333POvf/1L13XG2OTJk99+++3IOp07d87Ozj569Og5+d7nz58vH4G33nprtFla9+7dExIS7AhOG7blbjGx7dq1a2R5bW3tZ599dq4uyWRIIuKECRNMdSZNmmQq8fv9TSX3SOKLNKWb59N48803Z8+ePXv27FtuuSUzM/O1116zrKYoSiN+7VGjRoWHKgFAYWHhd999Z6o2fPjwaC1kZWVZ2v4lJSXLly/XdR0AhBCrVq06cOBAZDVEjBznHwxyAB988MG0tLRZs2ZZ1kHEG2+80WYBGza5m/HAAw+Y6EP+2u+8886amppzdUmR/GWKaExKSooM1v7222+b9Ck9evQwOXbKy8s/+eSTyGppaWktuZzKysoHH3zQ5/NF85xEOzFyJfngwYMbN240FTbiOOrVq5flmu3evXvD+xMIBKKtnLfw2lsLf/3rXwsLCy0PRU6/bNi40Mm9Q4cOlutR+/bte/3118/hJUX6AQYNGhTOMpExcF999dXJkyeb9Cm33357JHWWl5dHzvEtw3WahPr6+mh+7WgOB8swx3379m3fvt1UmJubGy1c0nJaFu0JZFl+8cUXt5Ebff369W28hzZstC6a73P/5S9/aVn+j3/849xekt/v37lz58CBA8ML+/Tps2nTJsOaNp2yYcOGGLfzGLjpppsinRV+v7+urs60t/bqq69+5ZVXWnJFPp8vmuXucDgsyy0v58CBA5b+k7Fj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">
+            <p class="tag"><strong>RIACT</strong>Research Institute for Applied Collaborative Transformation</p>
+            <p class="c"><span class="k">Email :</span> <a href="mailto:riact@kct.ac.in">riact@kct.ac.in</a></p>
+            <p class="c"><span class="k">Ph no :</span> <a href="tel:+919025772257">+91 9025772257</a></p>
+        </div>
+    </footer>
 
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)};
-var ENDPOINT="https://script.google.com/macros/s/AKfycbwO1tg2bMWDr9cO4R4O5rLVd9CnGYDkt5Htp4d2EqU17JsfCm-WPg86OTcPNTuCwwV4ZA/exec"; // paste the Google Apps Script web app URL here
-$("f").addEventListener("input",function(e){e.target.classList.remove("bad")});
-$("otype").addEventListener("change",function(){$("oother").classList.toggle("hidden",this.value!=="Other")});
-$("newc").addEventListener("change",function(){$("newbox").classList.toggle("hidden",!this.checked)});
-function vals(n){return Array.prototype.map.call(document.querySelectorAll('input[name="'+n+'"]:checked'),function(x){return x.value})}
-function setErr(k,m){var e=document.querySelector('[data-for="'+k+'"]');if(e)e.textContent=m||""}
-$("f").addEventListener("submit",function(ev){
-ev.preventDefault();
-var ok=true,first=null;
-function need(id,msg,bad){var el=$(id);setErr(id,"");if(el&&el.tagName!=="DIV"&&el.type!=="checkbox")el.classList.toggle("bad",!!bad);if(bad){setErr(id,msg);ok=false;if(!first)first=(id==="circ"?el.querySelector("input"):el)}}
-need("name","Enter your full name.",!$("name").value.trim());
-need("mobile","Enter a mobile number with country code.",$("mobile").value.replace(/\D/g,"").length<8);
-need("email","Enter a valid email address.",!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim()));
-need("country","Enter your country.",!$("country").value.trim());
-need("otype","Select your organisation type.",!$("otype").value);
-need("oname","Enter your organisation name.",!$("oname").value.trim());
-need("desig","Enter your designation.",!$("desig").value.trim());
-need("circ","Select at least one circle.",vals("circle").length===0);
-need("c1","Please agree to be contacted so we can respond.",!$("c1").checked);
-if(!ok){var t=first,box=t.closest(".grid > div, .checks, .consent")||t;box.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{t.focus({preventScroll:true})}catch(x){}},400);return}
-var circ=vals("circle").map(function(c){return c==="New circle"?"New circle: "+($("newtext").value.trim()||"to be discussed"):c});
-var ot=$("otype").value==="Other"?"Other: "+$("otherText").value.trim():$("otype").value;
-var data={name:$("name").value.trim(),mobile:$("mobile").value.trim(),email:$("email").value.trim(),country:$("country").value.trim(),city:$("city").value.trim(),orgType:ot,orgName:$("oname").value.trim(),designation:$("desig").value.trim(),website:$("web").value.trim(),circles:circ.join("; "),collaboration:vals("collab").join("; "),problem:$("prob").value.trim(),questions:$("qs").value.trim(),heardVia:$("src").value,updates:$("c2").checked?"Yes":"No"};
-data.contactConsent=$("c1").checked?"Yes":"No";
-var btn=document.querySelector('#f button[type=submit]');
-function finish(){$("f").classList.add("hidden");var d=$("done");d.classList.remove("hidden");if(!ENDPOINT)$("devnote").classList.remove("hidden");d.focus()}
-if(!ENDPOINT){setErr("c1","Submissions are not open yet. Please contact react@kct.ac.in to express your interest.");return}
-btn.disabled=true;btn.textContent="Sending...";
-fetch(ENDPOINT,{method:"POST",credentials:"omit",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
-.then(function(response){if(!response.ok)throw new Error("The submission service is unavailable.");return response.json()})
-.then(function(result){if(result.status!=="success")throw new Error(result.message||"Unable to save your response.");finish()})
-.catch(function(error){btn.disabled=false;btn.textContent="Send my interest";setErr("c1",error instanceof TypeError?"We could not confirm your submission. Please contact react@kct.ac.in before retrying.":error.message)});
-});
-})();
-</script>
+    <script>
+        (function () {
+            var $ = function (i) { return document.getElementById(i) };
+            var ENDPOINT = "https://script.google.com/macros/s/AKfycbwO1tg2bMWDr9cO4R4O5rLVd9CnGYDkt5Htp4d2EqU17JsfCm-WPg86OTcPNTuCwwV4ZA/exec"; // paste the Google Apps Script web app URL here
+            $("f").addEventListener("input", function (e) { e.target.classList.remove("bad") });
+            $("otype").addEventListener("change", function () { $("oother").classList.toggle("hidden", this.value !== "Other") });
+            $("newc").addEventListener("change", function () { $("newbox").classList.toggle("hidden", !this.checked) });
+            function vals(n) { return Array.prototype.map.call(document.querySelectorAll('input[name="' + n + '"]:checked'), function (x) { return x.value }) }
+            function setErr(k, m) { var e = document.querySelector('[data-for="' + k + '"]'); if (e) e.textContent = m || "" }
+            $("f").addEventListener("submit", function (ev) {
+                ev.preventDefault();
+                var ok = true, first = null;
+                function need(id, msg, bad) { var el = $(id); setErr(id, ""); if (el && el.tagName !== "DIV" && el.type !== "checkbox") el.classList.toggle("bad", !!bad); if (bad) { setErr(id, msg); ok = false; if (!first) first = (id === "circ" ? el.querySelector("input") : el) } }
+                need("name", "Enter your full name.", !$("name").value.trim());
+                need("mobile", "Enter a mobile number with country code.", $("mobile").value.replace(/\D/g, "").length < 8);
+                need("email", "Enter a valid email address.", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim()));
+                need("country", "Enter your country.", !$("country").value.trim());
+                need("otype", "Select your organisation type.", !$("otype").value);
+                need("oname", "Enter your organisation name.", !$("oname").value.trim());
+                need("desig", "Enter your designation.", !$("desig").value.trim());
+                need("circ", "Select at least one circle.", vals("circle").length === 0);
+                need("c1", "Please agree to be contacted so we can respond.", !$("c1").checked);
+                if (!ok) { var t = first, box = t.closest(".grid > div, .checks, .consent") || t; box.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(function () { try { t.focus({ preventScroll: true }) } catch (x) { } }, 400); return }
+                var circ = vals("circle").map(function (c) { return c === "New circle" ? "New circle: " + ($("newtext").value.trim() || "to be discussed") : c });
+                var ot = $("otype").value === "Other" ? "Other: " + $("otherText").value.trim() : $("otype").value;
+                var data = { name: $("name").value.trim(), mobile: $("mobile").value.trim(), email: $("email").value.trim(), country: $("country").value.trim(), city: $("city").value.trim(), orgType: ot, orgName: $("oname").value.trim(), designation: $("desig").value.trim(), website: $("web").value.trim(), circles: circ.join("; "), collaboration: vals("collab").join("; "), problem: $("prob").value.trim(), questions: $("qs").value.trim(), heardVia: $("src").value, updates: $("c2").checked ? "Yes" : "No" };
+                data.contactConsent = $("c1").checked ? "Yes" : "No";
+                var btn = document.querySelector('#f button[type=submit]');
+                function finish() { $("f").classList.add("hidden"); var d = $("done"); d.classList.remove("hidden"); if (!ENDPOINT) $("devnote").classList.remove("hidden"); d.focus() }
+                if (!ENDPOINT) { setErr("c1", "Submissions are not open yet. Please contact riact@kct.ac.in to express your interest."); return }
+                btn.disabled = true; btn.textContent = "Sending...";
+                fetch(ENDPOINT, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
+                    .then(function (response) { if (!response.ok) throw new Error("The submission service is unavailable."); return response.json() })
+                    .then(function (result) { if (result.status !== "success") throw new Error(result.message || "Unable to save your response."); finish() })
+                    .catch(function (error) { btn.disabled = false; btn.textContent = "Send my interest"; setErr("c1", error instanceof TypeError ? "We could not confirm your submission. Please contact riact@kct.ac.in before retrying." : error.message) });
+            });
+        })();
+    </script>
 </body>
+
 </html>

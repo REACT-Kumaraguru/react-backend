@@ -15,7 +15,7 @@ export const WebDeveloperInfo = () => {
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    If you're interested in Web Development, Join the REACT team! 
+                    If you're interested in Web Development, Join the RIACT team! 
                     We're looking for passionate developers who want to build impactful web solutions 
                     and grow their skills through hands-on projects.
                 </p>
@@ -33,9 +33,9 @@ export const WebDeveloperInfo = () => {
             {/* ================= ROLE PURPOSE ================= */}
             <section className="px-6 py-16 bg-gray-50 border-y border-gray-100">
                 <div className="max-w-5xl mx-auto">
-                    <h2 className="text-3xl font-semibold mb-6">Why Join REACT as a Web Developer?</h2>
+                    <h2 className="text-3xl font-semibold mb-6">Why Join RIACT as a Web Developer?</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        As a Web Developer at REACT, you will build and maintain web applications that serve 
+                        As a Web Developer at RIACT, you will build and maintain web applications that serve 
                         our institutional needs. This role offers <strong>hands-on learning, real-world projects, 
                         and opportunities to grow</strong> your technical skills while contributing to meaningful 
                         digital solutions.
@@ -111,7 +111,7 @@ export const WebDeveloperInfo = () => {
                                     <span className="text-yellow-600 font-bold">Last Date:</span> 25th Feb 2026
                                 </p>
                                 <p className="text-md font-semibold text-gray-700">
-                                    <span className="text-yellow-600 font-bold">Portal:</span> react.kct.ac.in
+                                    <span className="text-yellow-600 font-bold">Portal:</span> riact.in
                                 </p>
                             </div>
                             <div className="space-y-4">
@@ -119,7 +119,7 @@ export const WebDeveloperInfo = () => {
                                     <span className="text-yellow-600 font-bold">Contact:</span> 9385695977
                                 </p>
                                 <p className="text-md font-semibold text-gray-700">
-                                    <span className="text-yellow-600 font-bold">Website:</span> react.kct.ac.in
+                                    <span className="text-yellow-600 font-bold">Website:</span> riact.in
                                 </p>
                             </div>
                         </div>
@@ -133,7 +133,7 @@ export const WebDeveloperInfo = () => {
                     Build the Future of Web
                 </h2>
                 <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                    Ready to code? Apply now to join the REACT team as a Web Developer 
+                    Ready to code? Apply now to join the RIACT team as a Web Developer 
                     and turn your passion into impactful projects.
                 </p>
                 <div className="flex justify-center gap-4">

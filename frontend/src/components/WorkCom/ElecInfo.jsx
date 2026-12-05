@@ -12,7 +12,7 @@ export const ElecInfo = () => {
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    Power the intelligence of REACT. Lead embedded development, IoT innovation, 
+                    Power the intelligence of RIACT. Lead embedded development, IoT innovation, 
                     and automation to turn student concepts into functional mechatronic prototypes.
                 </p>
 
@@ -137,7 +137,7 @@ export const ElecInfo = () => {
                     Spark the Next Innovation
                 </h2>
                 <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                    Join the REACT team and help students bridge the gap between 
+                    Join the RIACT team and help students bridge the gap between 
                     complex electronics and real-world application.
                 </p>
                 <div className="flex justify-center gap-4">

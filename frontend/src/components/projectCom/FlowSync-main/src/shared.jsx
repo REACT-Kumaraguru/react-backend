@@ -631,7 +631,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>Copyright 2026 FlowSync. All rights reserved.</span>
-          <span>react@kct.ac.in</span>
+          <span>riact@kct.ac.in</span>
         </div>
       </div>
     </footer>

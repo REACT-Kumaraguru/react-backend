@@ -323,7 +323,7 @@ export default function MechanicalSystemsApply() {
                         <div className="msa-field" id="field-photoConsent">
                             <label>
                                 Is it okay to photograph / film your team during the event? <span className="msa-req">*</span>
-                                <span className="msa-hint">Used only for event documentation and REACT / department promotion.</span>
+                                <span className="msa-hint">Used only for event documentation and RIACT / department promotion.</span>
                             </label>
                             <div className="msa-radio-group">
                                 <label className={`msa-radio-option${form.photoConsent === "yes" ? " checked" : ""}`}>

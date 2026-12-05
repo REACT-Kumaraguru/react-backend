@@ -3,15 +3,15 @@ import { Link } from "react-router-dom";
 /* ✅ DATA MUST BE HERE — ABOVE THE COMPONENT */
 const announcements = [
   {
-    title: "REACT Citizen Fellow — Opening Soon",
+    title: "RIACT Citizen Fellow — Opening Soon",
     description: "A 2-month online leadership cohort open to all.",
   },
   {
-    title: "REACT Student Fellow 2025 Cohort Application closed",
+    title: "RIACT Student Fellow 2025 Cohort Application closed",
     description: "UG and Master’s students — applications are now closed.",
   },
   {
-    title: "REACT GLOBE Fellowship — Ongoing (Closes in 10 Days)",
+    title: "RIACT GLOBE Fellowship — Ongoing (Closes in 10 Days)",
     description: "Round 1: 31st October | Round 2: 10th November.",
   },
 ];

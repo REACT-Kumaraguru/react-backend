@@ -78,7 +78,7 @@ export default function EngineeringComputingRegulations() {
                     <div className="ecr-rule-list">
                         <div className="ecr-rule"><div className="ecr-rnum">01</div><p>Ideas must be your team's <strong>original work</strong>, developed during or specifically for this ideathon. Prior coursework or existing ventures should be disclosed to the organising team upfront.</p></div>
                         <div className="ecr-rule"><div className="ecr-rnum">02</div><p>Any existing materials, data, or third-party assets used must be <strong>credited clearly</strong> in your submission.</p></div>
-                        <div className="ecr-rule"><div className="ecr-rnum">03</div><p>Ownership of ideas developed during the event stays with the participating team. Teams that go on to work with REACT for product development will separately agree on IP and support terms at that stage.</p></div>
+                        <div className="ecr-rule"><div className="ecr-rnum">03</div><p>Ownership of ideas developed during the event stays with the participating team. Teams that go on to work with RIACT for product development will separately agree on IP and support terms at that stage.</p></div>
                     </div>
                 </section>
 
@@ -104,7 +104,7 @@ export default function EngineeringComputingRegulations() {
                     <h2>Safety &amp; Consent</h2>
                     <div className="ecr-rule-list">
                         <div className="ecr-rule"><div className="ecr-rnum">01</div><p>Participants are expected to follow all standard campus safety and conduct norms for the full duration of the event.</p></div>
-                        <div className="ecr-rule"><div className="ecr-rnum">02</div><p>Photographs and videos may be taken during the event for documentation and REACT / department promotion. Your consent for this is collected in the application form.</p></div>
+                        <div className="ecr-rule"><div className="ecr-rnum">02</div><p>Photographs and videos may be taken during the event for documentation and RIACT / department promotion. Your consent for this is collected in the application form.</p></div>
                         <div className="ecr-rule"><div className="ecr-rnum">03</div><p>Contact details submitted may be used to add participants to event communication groups, based on the consent given in the application form.</p></div>
                     </div>
                     <div className="ecr-note-block">

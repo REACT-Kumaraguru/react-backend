@@ -80,7 +80,7 @@ const GuruPurnima = () => {
 
     if (!WEBAPP_URL) {
       setSubmitError(
-        "This form isn't connected to a submission sheet yet. Please contact REACT to finish setup."
+        "This form isn't connected to a submission sheet yet. Please contact RIACT to finish setup."
       );
       return;
     }
@@ -138,7 +138,7 @@ const GuruPurnima = () => {
             communities they serve.
           </motion.p>
           <motion.p variants={heroItem} className="text-gray-600 leading-relaxed mt-4">
-            This Guru Purnima, REACT invites organisations across the social impact
+            This Guru Purnima, RIACT invites organisations across the social impact
             ecosystem to share <strong className="text-gray-900">one thought that has
             inspired or guided their journey</strong>.
           </motion.p>
@@ -268,7 +268,7 @@ const GuruPurnima = () => {
                       className="mt-0.5 w-4 h-4 accent-[#E76758]"
                     />
                     <span className="text-sm text-gray-700">
-                      I consent to REACT sharing my response, along with my name and
+                      I consent to RIACT sharing my response, along with my name and
                       organisation, as part of{" "}
                       <strong>A Thought to Inspire – Guru Purnima 2026</strong>.
                     </span>

@@ -15,8 +15,8 @@ export const EventManagerInfo = () => {
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    Join REACT and create impact. We are looking for individuals who demonstrate 
-                    leadership potential, responsibility, and effective communication skills to 
+                    Join RIACT and create impact. We are looking for individuals who demonstrate
+                    leadership potential, responsibility, and effective communication skills to
                     manage high-impact institutional events.
                 </p>
 
@@ -33,11 +33,11 @@ export const EventManagerInfo = () => {
             {/* ================= ROLE PURPOSE ================= */}
             <section className="px-6 py-16 bg-gray-50 border-y border-gray-100">
                 <div className="max-w-5xl mx-auto">
-                    <h2 className="text-3xl font-semibold mb-6">Why Join REACT?</h2>
+                    <h2 className="text-3xl font-semibold mb-6">Why Join RIACT?</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        As an Event Manager, you will lead and execute high-impact institutional events[cite: 11]. 
-                        This role is designed for those ready to gain hands-on experience in <strong>planning, 
-                        coordination, and operations</strong> within a transformative engineering environment[cite: 12].
+                        As an Event Manager, you will lead and execute high-impact institutional events[cite: 11].
+                        This role is designed for those ready to gain hands-on experience in <strong>planning,
+                            coordination, and operations</strong> within a transformative engineering environment[cite: 12].
                     </p>
                 </div>
             </section>
@@ -51,8 +51,8 @@ export const EventManagerInfo = () => {
                             <h3 className="text-[#7c3aed] font-bold uppercase tracking-wider text-sm mb-4">Candidate Profile</h3>
                             <p className="text-xl font-bold text-gray-800 mb-4">Leadership & Communication</p>
                             <p className="text-gray-600 leading-relaxed">
-                                We are looking for individuals who demonstrate leadership potential, 
-                                strong sense of responsibility, and effective communication skills[cite: 9]. 
+                                We are looking for individuals who demonstrate leadership potential,
+                                strong sense of responsibility, and effective communication skills[cite: 9].
                                 You should be capable of building networks and managing complex logistics.
                             </p>
                         </div>
@@ -99,18 +99,18 @@ export const EventManagerInfo = () => {
                         <div className="grid md:grid-cols-2 gap-8">
                             <div className="space-y-4">
                                 <p className="text-md font-semibold text-gray-700">
-                                    <span className="text-purple-600 font-bold">Last Date:</span> 25-02-2026 
+                                    <span className="text-purple-600 font-bold">Last Date:</span> 25-02-2026
                                 </p>
                                 <p className="text-md font-semibold text-gray-700">
-                                    <span className="text-purple-600 font-bold">Portal:</span> react.kct.ac.in 
+                                    <span className="text-purple-600 font-bold">Portal:</span> riact.in
                                 </p>
                             </div>
                             <div className="space-y-4">
                                 <p className="text-md font-semibold text-gray-700">
-                                    <span className="text-purple-600 font-bold">Contact:</span> +91 9025656329 
+                                    <span className="text-purple-600 font-bold">Contact:</span> +91 9025656329
                                 </p>
                                 <p className="text-md font-semibold text-gray-700">
-                                    <span className="text-purple-600 font-bold">Email:</span> react@kct.ac.in 
+                                    <span className="text-purple-600 font-bold">Email:</span> riact@kct.ac.in
                                 </p>
                             </div>
                         </div>
@@ -124,7 +124,7 @@ export const EventManagerInfo = () => {
                     Create Lasting Impact
                 </h2>
                 <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                    Ready to take the lead? Apply now to join the REACT team as an Event Manager 
+                    Ready to take the lead? Apply now to join the RIACT team as an Event Manager
                     and build the future of institutional transformation.
                 </p>
                 <div className="flex justify-center gap-4">

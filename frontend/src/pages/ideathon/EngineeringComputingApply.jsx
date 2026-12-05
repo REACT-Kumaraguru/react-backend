@@ -323,7 +323,7 @@ export default function EngineeringComputingApply() {
                         <div className="eca-field" id="field-photoConsent">
                             <label>
                                 Is it okay to photograph / film your team during the event? <span className="eca-req">*</span>
-                                <span className="eca-hint">Used only for event documentation and REACT / department promotion.</span>
+                                <span className="eca-hint">Used only for event documentation and RIACT / department promotion.</span>
                             </label>
                             <div className="eca-radio-group">
                                 <label className={`eca-radio-option${form.photoConsent === "yes" ? " checked" : ""}`}>

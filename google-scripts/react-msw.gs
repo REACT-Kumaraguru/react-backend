@@ -1,8 +1,8 @@
 /**
- * REACT - Assistant Professor, Social Work (REACT MSW) application receiver.
+ * RIACT - Assistant Professor, Social Work (RIACT MSW) application receiver.
  *
  * Setup:
- * 1. Create a new Google Sheet for REACT MSW applications.
+ * 1. Create a new Google Sheet for RIACT MSW applications.
  * 2. Open it → Extensions → Apps Script, paste this whole file in, save.
  * 3. Deploy → New deployment → Web app:
  *      - Execute as: Me
@@ -22,7 +22,7 @@
 
 const SHEET_NAME = "Sheet1";
 const DRIVE_FOLDER_ID = "PASTE_YOUR_DRIVE_FOLDER_ID_HERE";
-const DRIVE_FOLDER_NAME = "REACT MSW Resumes";
+const DRIVE_FOLDER_NAME = "RIACT MSW Resumes";
 
 const HEADERS = [
   "Submitted At", "Full Name", "Email", "Phone", "Location", "LinkedIn", "Gender",

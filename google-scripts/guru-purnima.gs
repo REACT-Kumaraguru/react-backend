@@ -1,5 +1,5 @@
 /**
- * REACT - Guru Purnima 2026 "A Thought to Inspire" receiver.
+ * RIACT - Guru Purnima 2026 "A Thought to Inspire" receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet (e.g. "Guru Purnima 2026 Responses").

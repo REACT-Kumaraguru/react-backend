@@ -1,5 +1,5 @@
 /**
- * REACT internship expressions of interest (/expression-of-interest).
+ * RIACT internship expressions of interest (/expression-of-interest).
  * Use a NEW spreadsheet and its bound script (Extensions > Apps Script).
  * Paste this entire file, run setupSheet() once, and authorize Sheets/Drive.
  * Deploy > New deployment > Web app: Execute as Me; access Anyone.
@@ -32,7 +32,7 @@ function setupSheet() {
     DriveApp.getFolderById(RESUME_FOLDER_ID.trim()).getUrl();
     props.setProperty('EOI_RESUME_FOLDER_ID', RESUME_FOLDER_ID.trim());
   } else if (!props.getProperty('EOI_RESUME_FOLDER_ID')) {
-    const folder = DriveApp.createFolder('REACT Internship Resumes');
+    const folder = DriveApp.createFolder('RIACT Internship Resumes');
     props.setProperty('EOI_RESUME_FOLDER_ID', folder.getId());
   }
   console.log('Ready. Resume folder: ' + DriveApp.getFolderById(props.getProperty('EOI_RESUME_FOLDER_ID')).getUrl());

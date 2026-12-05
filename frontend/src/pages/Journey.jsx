@@ -166,7 +166,7 @@ const phases = [
     designation: 'Civic Fellow',
     subtitle: 'Community Immersion',
     paragraphs: [
-      'Every REACT journey begins in the field. Before research, frameworks, or solution development, fellows spend fourteen days immersed in the communities they will eventually build with and for.',
+      'Every RIACT journey begins in the field. Before research, frameworks, or solution development, fellows spend fourteen days immersed in the communities they will eventually build with and for.',
       'Through structured engagement across five reality tracks in the Coimbatore region, they observe, listen, and develop a first-hand understanding of the people, systems, and challenges that shape everyday life.',
       'The five reality tracks are smallholder agriculture, water and sanitation infrastructure, government school systems, primary health access, and informal labour.',
       'The purpose of this phase is to replace assumptions with lived understanding. By engaging directly with communities, fellows identify meaningful problems and build the foundation for every stage that follows.',
@@ -309,7 +309,7 @@ const phases = [
     subtitle: 'Venture Registration',
     paragraphs: [
       'The solution becomes a venture. Fellows develop the business model, prepare an investor-ready pitch, and present their work at Demo Day before investors, industry leaders, faculty, partners, and community representatives.',
-      'The venture is formally registered during the final semester as a company, LLP, or NGO, built around the REACT project and the community it was created to serve. Registration marks the transition from a project to a venture, while the Social Impact Report verifies the change created for the community.',
+      'The venture is formally registered during the final semester as a company, LLP, or NGO, built around the RIACT project and the community it was created to serve. Registration marks the transition from a project to a venture, while the Social Impact Report verifies the change created for the community.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
@@ -332,7 +332,7 @@ const phases = [
     gateLabel: 'Gate outputs',
     gates: [
       'Investor Pitch Deck - A ten-slide pitch presented at the public Demo Day and reviewed by the cohort and external experts.',
-      'Registered Venture - A company, LLP, or NGO formally registered and submitted to the REACT Programme Office during the final semester.',
+      'Registered Venture - A company, LLP, or NGO formally registered and submitted to the RIACT Programme Office during the final semester.',
       'Social Impact Report - A 2,000-3,000-word report with verified evidence of measurable impact, validated by the partner community or organisation.',
     ],
   },
@@ -442,7 +442,7 @@ const cohortTypes = [
   {
     label: 'Freshly directed',
     description:
-      'Graduates who arrive with clear intent. They know what they want to build. REACT provides the structure, the field access, and the institutional backing to make that intent real. Their ambition drives the cohort forward.',
+      'Graduates who arrive with clear intent. They know what they want to build. RIACT provides the structure, the field access, and the institutional backing to make that intent real. Their ambition drives the cohort forward.',
   },
   {
     label: 'Field-experienced',
@@ -453,7 +453,7 @@ const cohortTypes = [
 
 const domainKeywords = [
   'Three Frameworks', 'The Identity Arc', 'The Five Phases in Full', 'Three Venture Types', 'The Gate System',
-  'Weekly Rhythm', 'The REACT Portfolio', 'The Cohort', 
+  'Weekly Rhythm', 'The RIACT Portfolio', 'The Cohort',
 ];
 
 /* ─────────────────────────────────────────────
@@ -902,78 +902,78 @@ function VentureCard({ vt, delay = 0, noFade = false }) {
   const [hovered, setHovered] = useState(false);
 
   const card = (
-      <motion.div
-        onHoverStart={() => setHovered(true)}
-        onHoverEnd={() => setHovered(false)}
-        whileHover={{ y: -10, scale: 1.03 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-        className="venture-card rounded-2xl p-8 flex flex-col cursor-pointer h-full"
-        style={{
-          background: hovered ? '#1a2c4e' : '#fff',
-          border: hovered ? '1px solid #1a2c4e' : '1px solid rgba(0,0,0,0.08)',
-          boxShadow: hovered
-            ? '0 24px 56px rgba(26,44,78,0.28), 0 4px 12px rgba(0,0,0,0.10)'
-            : '0 2px 8px rgba(0,0,0,0.04)',
-          transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease',
-          backfaceVisibility: 'hidden',
-          WebkitBackfaceVisibility: 'hidden',
-        }}
-      >
-        {/* z-index: 1 keeps content above the ::before / ::after corner elements */}
-        <div className="flex flex-col flex-1" style={{ position: 'relative', zIndex: 1 }}>
-          <h3
-            className="text-xl font-bold mb-4"
-            style={{ color: hovered ? '#fff' : '#1a2c4e', transition: 'color 0.35s ease' }}
-          >
-            {vt.name}
-          </h3>
-          <p
-            className="text-sm leading-relaxed mb-6 flex-1"
-            style={{
-              color: hovered ? 'rgba(255,255,255,0.72)' : 'rgba(26,44,78,0.65)',
-              transition: 'color 0.35s ease',
-            }}
-          >
-            {vt.definition}
-          </p>
-          <div className="space-y-3">
-            <div>
-              <span
-                className="text-[10px] font-bold uppercase tracking-widest text-[#E05C3A]"
-                style={{ fontFamily: 'Arial, sans-serif' }}
-              >
-                Registered as
-              </span>
-              <p
-                className="text-xs mt-0.5"
-                style={{
-                  color: hovered ? 'rgba(255,255,255,0.82)' : 'rgba(26,44,78,0.70)',
-                  transition: 'color 0.35s ease',
-                }}
-              >
-                {vt.registeredAs}
-              </p>
-            </div>
-            <div>
-              <span
-                className="text-[10px] font-bold uppercase tracking-widest text-[#E05C3A]"
-                style={{ fontFamily: 'Arial, sans-serif' }}
-              >
-                Examples
-              </span>
-              <p
-                className="text-xs mt-0.5"
-                style={{
-                  color: hovered ? 'rgba(255,255,255,0.65)' : 'rgba(26,44,78,0.60)',
-                  transition: 'color 0.35s ease',
-                }}
-              >
-                {vt.examples.join(' · ')}
-              </p>
-            </div>
+    <motion.div
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+      whileHover={{ y: -10, scale: 1.03 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+      className="venture-card rounded-2xl p-8 flex flex-col cursor-pointer h-full"
+      style={{
+        background: hovered ? '#1a2c4e' : '#fff',
+        border: hovered ? '1px solid #1a2c4e' : '1px solid rgba(0,0,0,0.08)',
+        boxShadow: hovered
+          ? '0 24px 56px rgba(26,44,78,0.28), 0 4px 12px rgba(0,0,0,0.10)'
+          : '0 2px 8px rgba(0,0,0,0.04)',
+        transition: 'background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease',
+        backfaceVisibility: 'hidden',
+        WebkitBackfaceVisibility: 'hidden',
+      }}
+    >
+      {/* z-index: 1 keeps content above the ::before / ::after corner elements */}
+      <div className="flex flex-col flex-1" style={{ position: 'relative', zIndex: 1 }}>
+        <h3
+          className="text-xl font-bold mb-4"
+          style={{ color: hovered ? '#fff' : '#1a2c4e', transition: 'color 0.35s ease' }}
+        >
+          {vt.name}
+        </h3>
+        <p
+          className="text-sm leading-relaxed mb-6 flex-1"
+          style={{
+            color: hovered ? 'rgba(255,255,255,0.72)' : 'rgba(26,44,78,0.65)',
+            transition: 'color 0.35s ease',
+          }}
+        >
+          {vt.definition}
+        </p>
+        <div className="space-y-3">
+          <div>
+            <span
+              className="text-[10px] font-bold uppercase tracking-widest text-[#E05C3A]"
+              style={{ fontFamily: 'Arial, sans-serif' }}
+            >
+              Registered as
+            </span>
+            <p
+              className="text-xs mt-0.5"
+              style={{
+                color: hovered ? 'rgba(255,255,255,0.82)' : 'rgba(26,44,78,0.70)',
+                transition: 'color 0.35s ease',
+              }}
+            >
+              {vt.registeredAs}
+            </p>
+          </div>
+          <div>
+            <span
+              className="text-[10px] font-bold uppercase tracking-widest text-[#E05C3A]"
+              style={{ fontFamily: 'Arial, sans-serif' }}
+            >
+              Examples
+            </span>
+            <p
+              className="text-xs mt-0.5"
+              style={{
+                color: hovered ? 'rgba(255,255,255,0.65)' : 'rgba(26,44,78,0.60)',
+                transition: 'color 0.35s ease',
+              }}
+            >
+              {vt.examples.join(' · ')}
+            </p>
           </div>
         </div>
-      </motion.div>
+      </div>
+    </motion.div>
   );
 
   if (noFade) return card;
@@ -985,13 +985,13 @@ function VentureCard({ vt, delay = 0, noFade = false }) {
    Cards start fanned from center and unfold to grid.
 ───────────────────────────────────────────── */
 const FAN_INIT = [
-  { rotate: -13, x: 30,  y: 18, scale: 0.87, opacity: 0 },
-  { rotate:   0, x:  0,  y: 50, scale: 0.90, opacity: 0 },
-  { rotate:  13, x: -30, y: 18, scale: 0.87, opacity: 0 },
+  { rotate: -13, x: 30, y: 18, scale: 0.87, opacity: 0 },
+  { rotate: 0, x: 0, y: 50, scale: 0.90, opacity: 0 },
+  { rotate: 13, x: -30, y: 18, scale: 0.87, opacity: 0 },
 ];
 
 const VentureCardsGrid = React.memo(function VentureCardsGrid({ ventureTypes }) {
-  const ref    = useRef(null);
+  const ref = useRef(null);
   const inView = useInView(ref, { once: false, amount: 0.25 });
 
   return (
@@ -1027,12 +1027,12 @@ const VentureCardsGrid = React.memo(function VentureCardsGrid({ ventureTypes }) 
    Both cards start merged at center and tear apart.
 ───────────────────────────────────────────── */
 const SPLIT_INIT = [
-  { x: '52%',  scale: 0.92, opacity: 0 },
+  { x: '52%', scale: 0.92, opacity: 0 },
   { x: '-52%', scale: 0.92, opacity: 0 },
 ];
 
 const CohortCardsGrid = React.memo(function CohortCardsGrid({ cohortTypes }) {
-  const ref    = useRef(null);
+  const ref = useRef(null);
   const inView = useInView(ref, { once: false, amount: 0.25 });
 
   return (
@@ -1096,11 +1096,11 @@ const contactItems = [
     action: 'link',
   },
   {
-    label: 'info.react@kumaraguru.in',
-    href: 'mailto:info.react@kumaraguru.in',
+    label: 'info.riact@kct.ac.in',
+    href: 'mailto:info.riact@kct.ac.in',
     Icon: Mail,
     action: 'copy',
-    copyText: 'info.react@kumaraguru.in',
+    copyText: 'info.riact@kct.ac.in',
   },
 ];
 
@@ -1221,9 +1221,9 @@ const WeeklyRhythmCards = React.memo(function WeeklyRhythmCards({ anchors }) {
    Hoisted to module scope so it's a stable array shared across renders
    instead of a new array literal being allocated on every render. */
 const PHASE_ARC_STACKED = [
-  { x: '214%',  scale: 0.88, opacity: 0.50, zIndex: 1 },
-  { x: '107%',  scale: 0.93, opacity: 0.72, zIndex: 2 },
-  { x: '0%',    scale: 1.00, opacity: 1.00, zIndex: 5 },
+  { x: '214%', scale: 0.88, opacity: 0.50, zIndex: 1 },
+  { x: '107%', scale: 0.93, opacity: 0.72, zIndex: 2 },
+  { x: '0%', scale: 1.00, opacity: 1.00, zIndex: 5 },
   { x: '-107%', scale: 0.93, opacity: 0.72, zIndex: 2 },
   { x: '-214%', scale: 0.88, opacity: 0.50, zIndex: 1 },
 ];
@@ -1234,13 +1234,13 @@ const PHASE_ARC_ELEVATIONS = ['lg:mt-6', 'lg:mt-3', 'lg:mt-0', 'lg:mt-3', 'lg:mt
 ───────────────────────────────────────────── */
 const PhaseArcCards = React.memo(function PhaseArcCards({ cards, activePhaseCard, setActivePhaseCard }) {
   const gridRef = useRef(null);
-  const inView  = useInView(gridRef, { once: false, amount: 0.35 });
+  const inView = useInView(gridRef, { once: false, amount: 0.35 });
 
   const [isLg, setIsLg] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches
   );
   useEffect(() => {
-    const mq      = window.matchMedia('(min-width: 1024px)');
+    const mq = window.matchMedia('(min-width: 1024px)');
     const handler = (e) => setIsLg(e.matches);
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
@@ -1249,7 +1249,7 @@ const PhaseArcCards = React.memo(function PhaseArcCards({ cards, activePhaseCard
   return (
     <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
       {cards.map((card, i) => {
-        const isActive       = activePhaseCard === i;
+        const isActive = activePhaseCard === i;
         const distFromCenter = Math.abs(i - 2);
 
         return (
@@ -1277,14 +1277,14 @@ const PhaseArcCards = React.memo(function PhaseArcCards({ cards, activePhaseCard
             transition={
               isLg
                 ? {
-                    type: 'spring',
-                    stiffness: 60,
-                    damping: 18,
-                    /* expand: centre first then outward; collapse: outer first */
-                    delay: inView
-                      ? distFromCenter * 0.09
-                      : (2 - distFromCenter) * 0.05,
-                  }
+                  type: 'spring',
+                  stiffness: 60,
+                  damping: 18,
+                  /* expand: centre first then outward; collapse: outer first */
+                  delay: inView
+                    ? distFromCenter * 0.09
+                    : (2 - distFromCenter) * 0.05,
+                }
                 : { type: 'spring', stiffness: 150, damping: 24, mass: 0.9, delay: i * 0.07 }
             }
             whileHover={{ y: -6, scale: 1.03, boxShadow: '0 20px 40px rgba(26,44,78,0.22)' }}
@@ -1349,8 +1349,8 @@ const FW_HOVER_SHADOWS = [
    Cards 0 & 2 are offset ≈ 1 col-width toward the centre card.
    107 % ≈ col-width + gap relative to the card itself.             */
 const FW_STACKED = [
-  { x: '107%',  scale: 0.90, opacity: 0.55, zIndex: 1 },
-  { x: '0%',    scale: 1.00, opacity: 1.00, zIndex: 3 },
+  { x: '107%', scale: 0.90, opacity: 0.55, zIndex: 1 },
+  { x: '0%', scale: 1.00, opacity: 1.00, zIndex: 3 },
   { x: '-107%', scale: 0.90, opacity: 0.55, zIndex: 1 },
 ];
 
@@ -1383,13 +1383,13 @@ function DomainCard({ d, i }) {
 
 const FrameworkCardsGrid = React.memo(function FrameworkCardsGrid({ frameworks }) {
   const gridRef = useRef(null);
-  const inView  = useInView(gridRef, { once: false, amount: 0.3 });
+  const inView = useInView(gridRef, { once: false, amount: 0.3 });
 
   const [isMd, setIsMd] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches
   );
   useEffect(() => {
-    const mq      = window.matchMedia('(min-width: 768px)');
+    const mq = window.matchMedia('(min-width: 768px)');
     const handler = (e) => setIsMd(e.matches);
     mq.addEventListener('change', handler);
     return () => mq.removeEventListener('change', handler);
@@ -1424,13 +1424,13 @@ const FrameworkCardsGrid = React.memo(function FrameworkCardsGrid({ frameworks }
             transition={
               isMd
                 ? {
-                    type: 'spring',
-                    stiffness: 60,
-                    damping: 18,
-                    /* expand:   centre card first, sides follow */
-                    /* converge: sides retract first, centre last */
-                    delay: inView ? dist * 0.10 : (1 - dist) * 0.06,
-                  }
+                  type: 'spring',
+                  stiffness: 60,
+                  damping: 18,
+                  /* expand:   centre card first, sides follow */
+                  /* converge: sides retract first, centre last */
+                  delay: inView ? dist * 0.10 : (1 - dist) * 0.06,
+                }
                 : { type: 'spring', stiffness: 150, damping: 24, mass: 0.9, delay: i * 0.08 }
             }
           >
@@ -1482,7 +1482,7 @@ const GATE_CLIP_FROM = [
 ];
 
 const GateColumnsGrid = React.memo(function GateColumnsGrid({ gateColumns }) {
-  const ref    = useRef(null);
+  const ref = useRef(null);
   const inView = useInView(ref, { once: false, amount: 0.15 });
 
   return (
@@ -1530,11 +1530,11 @@ const GateColumnsGrid = React.memo(function GateColumnsGrid({ gateColumns }) {
 export function Journey() {
   const [activePhaseCard, setActivePhaseCard] = useState(null);
 
-  const heroRef     = useRef(null);
+  const heroRef = useRef(null);
   const heroTextRef = useRef(null);
-  const heroH1Ref    = useRef(null);
-  const heroSubRef   = useRef(null);
-  const heroCtaRef   = useRef(null);
+  const heroH1Ref = useRef(null);
+  const heroSubRef = useRef(null);
+  const heroCtaRef = useRef(null);
   const closingHeadingRef = useRef(null);
 
   /* ── Lenis smooth scrolling ── */
@@ -1765,7 +1765,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="Three Frameworks"
           title={<>Three frameworks.<br />The methodology made operational.</>}
-          subtitle="The REACT methodology is built on three proprietary frameworks that run through the program from the first day of field immersion to the final venture registration. Every fellow uses all three. They are what separates a REACT-trained problem solver from everyone else."
+          subtitle="The RIACT methodology is built on three proprietary frameworks that run through the program from the first day of field immersion to the final venture registration. Every fellow uses all three. They are what separates a RIACT-trained problem solver from everyone else."
         />
 
         <FrameworkCardsGrid frameworks={frameworks} />
@@ -1857,13 +1857,13 @@ export function Journey() {
       </Section>
 
       {/* ═══════════════════════════════════
-          SECTION 07  ·  REACT PORTFOLIO
+          SECTION 07  ·  RIACT PORTFOLIO
       ═══════════════════════════════════ */}
       <Section id="section-07" className="bg-white">
         <SectionHeading
-          eyebrow="The REACT Portfolio"
+          eyebrow="The RIACT Portfolio"
           title={<>The portfolio grows with the fellow.<br className="hidden md:block" /> It does not stop at graduation.</>}
-          subtitle="Every fellow builds a REACT Portfolio across the full program, a structured, verified, living record of what the fellow produced, what the field taught them, and what they went on to do. Presented as a bound physical document at graduation and as a verified digital record with a permanent URL."
+          subtitle="Every fellow builds a RIACT Portfolio across the full program, a structured, verified, living record of what the fellow produced, what the field taught them, and what they went on to do. Presented as a bound physical document at graduation and as a verified digital record with a permanent URL."
         />
 
         <div className="space-y-px">

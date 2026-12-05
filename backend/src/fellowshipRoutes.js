@@ -15,8 +15,8 @@ const STUDENT_PIN = 'Student@Fellowship';
 
 const SUPER_ADMINS = [
   'brathikan@kct.ac.in',
-  'krisnan.k.react@kct.ac.in',
-  'suganya.r.react@kct.ac.in'
+  'krisnan.k.riact@kct.ac.in',
+  'suganya.r.riact@kct.ac.in'
 ];
 
 const ALLOWED_STAFF_EMAILS = [
@@ -115,7 +115,7 @@ async function cleanupLegacyReportRows() {
     await pool.query(
       "DELETE FROM fellowship_attendance_logs WHERE period = 'End of Day Report' OR status = 'REPORT SUBMITTED'"
     );
-  } catch (_) {}
+  } catch (_) { }
 
   // In-memory cleanup
   const dummyLogs = inMemoryStore.logs.filter(l => l.period === 'End of Day Report' || l.status === 'REPORT SUBMITTED');
@@ -745,13 +745,13 @@ router.post('/attendance', authenticate, async (req, res) => {
         if (cleanRoll === 'N/A' && stuRes.rows[0].roll_number) cleanRoll = stuRes.rows[0].roll_number;
         if (cleanName === studentEmail.split('@')[0] && stuRes.rows[0].name) cleanName = stuRes.rows[0].name;
       }
-    } catch (_) {}
+    } catch (_) { }
   }
   if (resolvedTeamId && resolvedTeamName === 'Individual') {
     try {
       const teamRes = await pool.query('SELECT team_name FROM fellowship_teams WHERE id = $1', [resolvedTeamId]);
       if (teamRes.rows.length > 0) resolvedTeamName = teamRes.rows[0].team_name;
-    } catch (_) {}
+    } catch (_) { }
   }
 
   if (isDailyReport) {
@@ -922,7 +922,7 @@ router.post('/attendance', authenticate, async (req, res) => {
       if (checkRes.rows.length > 0 && checkRes.rows[0].work_summary) {
         existingSummary = checkRes.rows[0].work_summary;
       }
-    } catch (_) {}
+    } catch (_) { }
 
     const upsertQuery = `
       INSERT INTO fellowship_attendance_logs 
@@ -967,8 +967,8 @@ router.post('/attendance', authenticate, async (req, res) => {
       team_name: resolvedTeamName,
       status: finalStatus,
       late_minutes: lateMinutes,
-      work_summary: (existingIndex >= 0 && inMemoryStore.logs[existingIndex].work_summary && !inMemoryStore.logs[existingIndex].work_summary.startsWith('Marked ')) 
-        ? inMemoryStore.logs[existingIndex].work_summary 
+      work_summary: (existingIndex >= 0 && inMemoryStore.logs[existingIndex].work_summary && !inMemoryStore.logs[existingIndex].work_summary.startsWith('Marked '))
+        ? inMemoryStore.logs[existingIndex].work_summary
         : summaryToUse,
       submitted_at: new Date().toISOString()
     };
@@ -1033,7 +1033,7 @@ router.post('/students/custom-slots/save', authenticate, async (req, res) => {
     try {
       const dbStu = await pool.query('SELECT * FROM fellowship_students WHERE lower(email) = lower($1)', [studentEmail]);
       if (dbStu.rows.length > 0) student = { ...student, ...dbStu.rows[0] };
-    } catch (_) {}
+    } catch (_) { }
 
     let currentSlots = normalizeCustomSlots(student);
     const existingIndex = slotId ? currentSlots.findIndex(s => s.id === slotId) : -1;
@@ -1125,7 +1125,7 @@ router.post('/students/custom-slots/delete', authenticate, async (req, res) => {
     try {
       const dbStu = await pool.query('SELECT * FROM fellowship_students WHERE lower(email) = lower($1)', [studentEmail]);
       if (dbStu.rows.length > 0) student = { ...student, ...dbStu.rows[0] };
-    } catch (_) {}
+    } catch (_) { }
 
     let currentSlots = normalizeCustomSlots(student);
     currentSlots = currentSlots.filter(s => s.id !== slotId);
@@ -1198,7 +1198,7 @@ router.post('/students/regularize-schedule', authenticate, async (req, res) => {
     try {
       const dbStu = await pool.query('SELECT * FROM fellowship_students WHERE lower(email) = lower($1)', [studentEmail]);
       if (dbStu.rows.length > 0) student = { ...student, ...dbStu.rows[0] };
-    } catch (_) {}
+    } catch (_) { }
 
     let currentSlots = normalizeCustomSlots(student);
     const existingIndex = slotId ? currentSlots.findIndex(s => s.id === slotId) : -1;
@@ -1291,7 +1291,7 @@ router.post('/students/reset-regularize', authenticate, async (req, res) => {
          WHERE lower(email) = lower($1)`,
         [studentEmail]
       );
-    } catch (_) {}
+    } catch (_) { }
 
     const memStu = inMemoryStore.students.find(s => s.email.toLowerCase() === studentEmail.toLowerCase());
     if (memStu) {
@@ -1332,7 +1332,7 @@ router.post('/attendance/mark-regularized', authenticate, async (req, res) => {
       if (dbRes.rows.length > 0) {
         student = { ...student, ...dbRes.rows[0] };
       }
-    } catch (_) {}
+    } catch (_) { }
 
     const rollNumber = student?.roll_number || studentEmail.split('@')[0];
     const name = student?.name || studentEmail.split('@')[0];
@@ -1501,9 +1501,9 @@ router.get('/admin/reports', authenticate, async (req, res) => {
     if (status) filtered = filtered.filter(l => l.status === status);
     if (student) {
       const s = student.toLowerCase();
-      filtered = filtered.filter(l => 
-        (l.name || '').toLowerCase().includes(s) || 
-        (l.roll_number || '').toLowerCase().includes(s) || 
+      filtered = filtered.filter(l =>
+        (l.name || '').toLowerCase().includes(s) ||
+        (l.roll_number || '').toLowerCase().includes(s) ||
         (l.student_email || '').toLowerCase().includes(s) ||
         (l.work_summary || '').toLowerCase().includes(s) ||
         (l.team_name || '').toLowerCase().includes(s)

@@ -1,5 +1,5 @@
 /**
- * REACT — Nilgiri Impact Challenge interest form (/register-interest) → Google Sheet
+ * RIACT — Nilgiri Impact Challenge interest form (/register-interest) → Google Sheet
  * The website backend saves every submission to Postgres first, then POSTs a copy here.
  * This script appends a row to the sheet and saves any CV PDF to a Drive folder.
  *

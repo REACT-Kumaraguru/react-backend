@@ -102,7 +102,7 @@ export default function AdminAdminsPage() {
       <div className="py-8 px-4 md:pl-8 md:pr-8">
         <h1 className="font-serif text-2xl font-bold text-[#2D334A]">Admin accounts</h1>
         <p className="mt-4 text-sm text-[#9CA3AF]">
-          Only the primary React admin account (react@kct.ac.in) can add or remove other admin logins.
+          Only the primary RIACT admin account (riact@kct.ac.in) can add or remove other admin logins.
           Secondary admins cannot open this page.
         </p>
       </div>
@@ -187,7 +187,7 @@ export default function AdminAdminsPage() {
         <div className="border-b border-gray-100 bg-gray-50/80 px-4 py-3">
           <h2 className="text-sm font-semibold text-[#2D334A]">Secondary admins</h2>
           <p className="text-xs text-[#9CA3AF]">
-            The primary admin (react@kct.ac.in) is not listed here — it uses server credentials.
+            The primary admin (riact@kct.ac.in) is not listed here — it uses server credentials.
           </p>
         </div>
         <ul className="max-h-[min(50vh,24rem)] divide-y divide-gray-100 overflow-y-auto">

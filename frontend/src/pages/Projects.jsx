@@ -477,7 +477,7 @@ function BentoGrid() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-[10.5px] font-bold uppercase tracking-[0.32em] text-[#E76758]"
           >
-            Centre for REACT · Field Innovation
+            Centre for RIACT · Field Innovation
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 22 }}
@@ -670,7 +670,7 @@ function MobileGrid() {
             transition={{ duration: 0.6 }}
             className="text-[10.5px] font-bold uppercase tracking-[0.3em] text-[#E76758]"
           >
-            Centre for REACT · Field Innovation
+            Centre for RIACT · Field Innovation
           </motion.p>
           <motion.h2
             initial={{ opacity: 0, y: 18 }}
@@ -721,7 +721,7 @@ function CtaSection() {
           Every project starts with a real problem.
         </h2>
         <p className="mb-8 text-base leading-relaxed text-gray-500">
-          Explore how REACT fellows research, build, and deploy social innovations
+          Explore how RIACT fellows research, build, and deploy social innovations
           in collaboration with real communities.
         </p>
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">

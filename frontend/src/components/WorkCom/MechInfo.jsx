@@ -12,7 +12,7 @@ export const MechInfo = () => {
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    Lead the technical core of the KCT REACT. Guide interdisciplinary innovation, 
+                    Lead the technical core of the KCT RIACT. Guide interdisciplinary innovation, 
                     master rapid prototyping, and empower the next generation of hands-on engineers.
                 </p>
 
@@ -31,7 +31,7 @@ export const MechInfo = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-semibold mb-6">Role Overview</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        KCT is establishing an <strong>REACT</strong> to enable interdisciplinary innovation, product development, and hands-on engineering capability. 
+                        KCT is establishing an <strong>RIACT</strong> to enable interdisciplinary innovation, product development, and hands-on engineering capability. 
                         <br /><br />
                         As the Mechanical Engineer, you will serve as a core technical leader responsible for guiding projects, operating high-end machinery, and enabling high-quality fabrication support for student teams and faculty researchers.
                     </p>

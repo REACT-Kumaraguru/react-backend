@@ -7,7 +7,7 @@ const testimonials = [
     name: "Sangeetha",
     title: "Professor",
     quote:
-      "For years, I’ve watched students struggle to connect theory with the reality outside. REACT filled that gap in the most profound way.",
+      "For years, I’ve watched students struggle to connect theory with the reality outside. RIACT filled that gap in the most profound way.",
     img: "Sangeetha.jpg",
     linkedin: "https://www.linkedin.com/in/dr-sangeetha-n-ab397258/",
   },
@@ -15,7 +15,7 @@ const testimonials = [
     name: "Aparna",
     title: "Student",
     quote:
-      "I had never walked through a village and asked, 'How can I help?' REACT changed how I see engineering forever.",
+      "I had never walked through a village and asked, 'How can I help?' RIACT changed how I see engineering forever.",
     img: "Aparna.jpg",
     linkedin: "https://www.linkedin.com/in/aparnarm2904/",
   },
@@ -31,7 +31,7 @@ const testimonials = [
     name: "Jana",
     title: "Young Innovator (Tamil Nadu State Planning Commission)",
     quote:
-      "REACT is the first program I’ve seen that truly embodies field-based education.",
+      "RIACT is the first program I’ve seen that truly embodies field-based education.",
     img: "Jana.jpg",
     linkedin: "https://www.linkedin.com/in/connectwithjana/",
   },
@@ -39,7 +39,7 @@ const testimonials = [
     name: "Sivakeerthana",
     title: "R & D Engineer (Zoho Corp)",
     quote:
-      "REACT connects students to the real world meaningfully. It’s a shift.",
+      "RIACT connects students to the real world meaningfully. It’s a shift.",
     img: "Sivakeerthana.jpg",
     linkedin: "https://www.linkedin.com/in/sivakeerthana/",
   },
@@ -54,7 +54,7 @@ export default function Sample() {
       <div className="max-w-7xl mx-auto px-6">
         {/* ✅ CENTERED HEADING */}
         <h2 className="text-3xl font-bold text-center mb-12">
-          REACT Through Expert Eyes
+          RIACT Through Expert Eyes
         </h2>
 
         {/* ✅ HORIZONTAL SCROLL AREA */}

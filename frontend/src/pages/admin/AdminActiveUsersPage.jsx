@@ -119,7 +119,7 @@ export default function AdminActiveUsersPage() {
       <div className="mb-6">
         <h1 className="font-serif text-3xl font-bold text-[#2D334A]">Active users</h1>
         <p className="mt-1 text-sm text-[#9CA3AF]">
-          Approved accounts. Deactivating requires the React admin password; deactivated users cannot sign in.
+          Approved accounts. Deactivating requires the RIACT admin password; deactivated users cannot sign in.
         </p>
       </div>
 
@@ -314,7 +314,7 @@ export default function AdminActiveUsersPage() {
             </h2>
             <p className="mt-2 text-sm text-[#9CA3AF]">
               {modal.active ? 'Re-enable login for' : 'Disable login for'}{' '}
-              <strong className="text-[#2D334A]">{modal.name}</strong>. Enter the React admin password to confirm.
+              <strong className="text-[#2D334A]">{modal.name}</strong>. Enter the RIACT admin password to confirm.
             </p>
             <input
               type="password"

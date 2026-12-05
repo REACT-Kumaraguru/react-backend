@@ -31,11 +31,11 @@ export const LeadInfo = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-semibold mb-6">The Purpose of the Role</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        This role will design and institutionalize the full academic and digital framework of REACT. 
+                        This role will design and institutionalize the full academic and digital framework of RIACT. 
                         You will convert live humanitarian problem solving, interdisciplinary collaboration, and startup 
                         establishment into a coherent curriculum architecture, structured exploration systems, digitally 
                         deliverable course modules, and defined certification pathways. You hold domain authority over 
-                        pedagogy, exploration design, certification systems, and digital learning architecture within REACT.
+                        pedagogy, exploration design, certification systems, and digital learning architecture within RIACT.
                         <br /><br />
                     </p>
                 </div>
@@ -71,7 +71,7 @@ export const LeadInfo = () => {
                             <ul className="list-disc pl-5 text-gray-700 space-y-2">
                                 <li><strong>Type : </strong>Full Time | Founding Leadership Role</li>
                                 <li><strong>Location : </strong>In-Person, Coimbatore, Tamil Nadu</li>
-                                <li><strong>Reports to : </strong>Head, REACT</li>
+                                <li><strong>Reports to : </strong>Head, RIACT</li>
                             </ul>
                         </div>
                     </div>
@@ -106,7 +106,7 @@ export const LeadInfo = () => {
                             },
                             {
                                 title: "Scalability",
-                                desc: "Develop structured toolkits for partner institutions, design train-the-trainer frameworks, and contribute to REACT positioning."
+                                desc: "Develop structured toolkits for partner institutions, design train-the-trainer frameworks, and contribute to RIACT positioning."
                             }
                         ].map((item, idx) => (
                             <div key={idx} className="bg-gray-800 p-6 rounded-2xl hover:bg-purple-900/30 transition-all border border-gray-700">
@@ -124,7 +124,7 @@ export const LeadInfo = () => {
                     <h2 className="text-3xl font-semibold mb-8 text-center text-gray-800">Strategic Objectives</h2>
                     <div className="bg-purple-50 p-8 md:p-12 rounded-3xl border border-purple-100">
                         <p className="text-gray-700 text-lg mb-6">
-                            Build REACT as a rigorous, scalable education to enterprise pipeline:
+                            Build RIACT as a rigorous, scalable education to enterprise pipeline:
                         </p>
                         <ul className="space-y-4 text-gray-700">
                             <li className="flex items-start gap-3">
@@ -174,14 +174,14 @@ export const LeadInfo = () => {
                 </div>
             </section>
 
-            {/* ================= THE REACT PHILOSOPHY ================= */}
+            {/* ================= THE RIACT PHILOSOPHY ================= */}
             <section className="px-6 py-20">
                 <div className="max-w-4xl mx-auto text-center">
                     <h2 className="text-3xl font-semibold mb-8 text-gray-800">Is This the Right Fit for You?</h2>
                     <div className="bg-purple-50 p-8 md:p-12 rounded-3xl border border-purple-100">
                         <p className="text-purple-900 text-lg md:text-xl italic font-medium mb-6">
                             "This is a founding leadership role with domain authority over pedagogy, exploration design, 
-                            certification systems, and digital learning architecture within REACT."
+                            certification systems, and digital learning architecture within RIACT."
                         </p>
                         <ul className="text-left space-y-4 inline-block mx-auto">
                             <li className="flex items-start gap-3 text-gray-700">
@@ -216,7 +216,7 @@ export const LeadInfo = () => {
                     </Link>
                 </div>
                 <p className="mt-8 text-sm text-gray-500">
-                    Visit <a href="https://react.kct.ac.in" target="_blank" rel="noreferrer" className="underline hover:text-purple-500 transition">react.kct.ac.in</a> for further information.
+                    Visit <a href="https://riact.in" target="_blank" rel="noreferrer" className="underline hover:text-purple-500 transition">riact.in</a> for further information.
                 </p>
             </section>
 

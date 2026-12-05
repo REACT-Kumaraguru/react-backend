@@ -189,7 +189,7 @@ export const LeadForm = () => {
           {step === 2 && (
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">REACT operates through Living, Skilling, Solving, and Implementing phases. How would you approach designing a curriculum architecture that integrates social validation, STEM intervention, and business establishment into a coherent educational framework? *</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-1">RIACT operates through Living, Skilling, Solving, and Implementing phases. How would you approach designing a curriculum architecture that integrates social validation, STEM intervention, and business establishment into a coherent educational framework? *</label>
                 <textarea name="educationFramework" onChange={handleChange} value={formData.educationFramework} className="w-full border p-3 rounded-lg h-32 outline-none border-gray-300 focus:ring-2 focus:ring-purple-500" />
                 <ErrorMsg field="educationFramework" />
               </div>
@@ -237,7 +237,7 @@ export const LeadForm = () => {
           {step === 4 && (
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Why REACT specifically? *</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-1">Why RIACT specifically? *</label>
                 <textarea name="whyReact" onChange={handleChange} value={formData.whyReact} className="w-full border p-3 rounded-lg h-32 outline-none border-gray-300 focus:ring-2 focus:ring-purple-500" />
                 <ErrorMsg field="whyReact" />
               </div>

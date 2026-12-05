@@ -79,14 +79,14 @@ export default function KclasRegulations() {
                     <div className="klr-rule-list">
                         <div className="klr-rule"><div className="klr-rnum">01</div><p>Ideas must be your team's <strong>original work</strong>, developed during or specifically for this ideathon. Prior coursework or existing ventures should be disclosed to the organising team upfront.</p></div>
                         <div className="klr-rule"><div className="klr-rnum">02</div><p>Any existing materials, data, or third-party assets used must be <strong>credited clearly</strong> in your submission.</p></div>
-                        <div className="klr-rule"><div className="klr-rnum">03</div><p>Ownership of ideas developed during the event stays with the participating team. Teams that go on to work with REACT for product development will separately agree on IP and support terms at that stage.</p></div>
+                        <div className="klr-rule"><div className="klr-rnum">03</div><p>Ownership of ideas developed during the event stays with the participating team. Teams that go on to work with RIACT for product development will separately agree on IP and support terms at that stage.</p></div>
                     </div>
                 </section>
 
                 <section className="klr-reg" id="judging">
                     <h2>Judging &amp; Evaluation</h2>
                     <div className="klr-rule-list">
-                        <div className="klr-rule"><div className="klr-rnum">01</div><p>Teams pitch live on <strong>Day 5 (14 August)</strong> to a panel of KCLAS faculty and external REACT / KCT mentors.</p></div>
+                        <div className="klr-rule"><div className="klr-rnum">01</div><p>Teams pitch live on <strong>Day 5 (14 August)</strong> to a panel of KCLAS faculty and external RIACT / KCT mentors.</p></div>
                         <div className="klr-rule"><div className="klr-rnum">02</div><p>Judging is split evenly across five criteria, each weighted at <strong>20%</strong>: Problem Relevance &amp; Depth, Innovation &amp; Originality, Feasibility &amp; Execution, Social Impact Potential, and Presentation &amp; Portfolio.</p></div>
                         <div className="klr-rule"><div className="klr-rnum">03</div><p>The judging panel's decision is <strong>final</strong> and will not be contested individually after results are announced.</p></div>
                     </div>
@@ -105,7 +105,7 @@ export default function KclasRegulations() {
                     <h2>Safety &amp; Consent</h2>
                     <div className="klr-rule-list">
                         <div className="klr-rule"><div className="klr-rnum">01</div><p>Participants are expected to follow all standard campus safety and conduct norms for the full duration of the event.</p></div>
-                        <div className="klr-rule"><div className="klr-rnum">02</div><p>Photographs and videos may be taken during the event for documentation and REACT / KCLAS promotion. Your consent for this is collected in the application form.</p></div>
+                        <div className="klr-rule"><div className="klr-rnum">02</div><p>Photographs and videos may be taken during the event for documentation and RIACT / KCLAS promotion. Your consent for this is collected in the application form.</p></div>
                         <div className="klr-rule"><div className="klr-rnum">03</div><p>Contact details submitted may be used to add participants to event communication groups, based on the consent given in the application form.</p></div>
                         <div className="klr-rule"><div className="klr-rnum">04</div><p>All decisions taken by the organising team and judging panel &mdash; including on eligibility, judging, and disqualification &mdash; are <strong>final</strong>, and every team must accept and adhere to them without dispute.</p></div>
                     </div>
@@ -114,7 +114,7 @@ export default function KclasRegulations() {
             </main>
 
             <footer className="klr-footer">
-                <p>REACT Ideathon · KCLAS · 10–14 August 2026</p>
+                <p>RIACT Ideathon · KCLAS · 10–14 August 2026</p>
                 <p style={{ marginTop: "8px", fontSize: "15px", fontWeight: 700, color: "var(--turmeric)" }}>
                     <a href="tel:+919976450087" style={{ color: "inherit", textDecoration: "none" }}>&#128222; 91235 60342</a>
                 </p>

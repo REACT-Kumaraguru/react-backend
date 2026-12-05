@@ -1,5 +1,5 @@
 /**
- * REACT - Product Development Engineer, Robotics application receiver.
+ * RIACT - Product Development Engineer, Robotics application receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet for these applications.

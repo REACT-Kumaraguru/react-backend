@@ -1,5 +1,5 @@
 /**
- * REACT - Fellowship Apply Page: Expression of Interest.
+ * RIACT - Fellowship Apply Page: Expression of Interest.
  *
  * Deploy as a Google Apps Script Web app:
  * - Execute as: Me

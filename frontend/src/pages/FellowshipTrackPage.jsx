@@ -93,7 +93,7 @@ export default function FellowshipTrackPage() {
             aria-hidden
           />
           <div className="relative mx-auto max-w-4xl px-6 pb-14 pt-28 sm:pt-32 md:pt-36">
-            <p className="text-[11px] tracking-[0.22em] text-white/60">REACT Program</p>
+            <p className="text-[11px] tracking-[0.22em] text-white/60">RIACT Program</p>
             <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-5xl md:text-6xl">
               {apiProgramme.title}
             </h1>

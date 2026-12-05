@@ -1,5 +1,5 @@
 /**
- * REACT - "Lead Something" intake form (/intake/a) receiver.
+ * RIACT - "Lead Something" intake form (/intake/a) receiver.
  *
  * This form already has a working mailto: fallback built into the page —
  * this script is a best-effort backup record in a Sheet, submitted
@@ -7,7 +7,7 @@
  * submission fails to reach it, the mailto: is still what gets sent.
  *
  * Setup:
- * 1. Create a new Google Sheet (e.g. "REACT Lead Something — Responses").
+ * 1. Create a new Google Sheet (e.g. "RIACT Lead Something — Responses").
  * 2. Open it → Extensions → Apps Script, delete any starter code and paste
  *    this whole file in, save.
  * 3. Deploy → New deployment → Web app:

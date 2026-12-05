@@ -89,11 +89,11 @@ export default function NewLanding() {
       meta: [
         { label: "Duration", value: "2 Years" },
         { label: "Degree", value: "MSW (BU)" },
-        { label: "Track", value: "MSW-REACT" },
+        { label: "Track", value: "MSW-RIACT" },
         { label: "Next Intake", value: "2026 Batch" },
       ],
       detail:
-        "MSW-REACT blends community development practice with venture-building methodology. You graduate with social work depth and startup execution.",
+        "MSW-RIACT blends community development practice with venture-building methodology. You graduate with social work depth and startup execution.",
       bullets: [
         "Research paper to publication standard",
         "Working proof of concept + MVP",
@@ -123,7 +123,7 @@ export default function NewLanding() {
         "Documented research project",
         "Working prototype",
         "International university portfolio",
-        "REACT Young Builders Certificate",
+        "RIACT Young Builders Certificate",
       ],
       footnote: "Open to Grade 7-12 students on IB or Cambridge",
       ctaLabel: "Explore the Programme →",
@@ -234,7 +234,7 @@ export default function NewLanding() {
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col gap-3 sm:gap-4">
               <p className="text-[11px] sm:text-xs tracking-[0.25em] uppercase text-white/70">
-                REACT Programmes · Find Your Path
+                RIACT Programmes · Find Your Path
               </p>
 
               <h1 className="text-4xl sm:text-6xl md:text-7xl font-semibold leading-[1.05] tracking-tight font-serif">
@@ -246,7 +246,7 @@ export default function NewLanding() {
 
               <p className="max-w-3xl pt-1 text-sm sm:text-base text-white/70 leading-relaxed">
                 Whether you are in school, in college, in a career, or between
-                two — REACT has a structured path that meets you where you are
+                two — RIACT has a structured path that meets you where you are
                 and takes you somewhere worth going.
                 <br />
                 <br />
@@ -312,7 +312,7 @@ export default function NewLanding() {
               />
             </div>
             <p className="mx-auto max-w-3xl text-base sm:text-lg md:text-xl text-slate-700 leading-relaxed">
-              REACT is India&apos;s first multi-track experiential learning
+              RIACT is India&apos;s first multi-track experiential learning
               fellowship that turns real-world challenges into prototypes.
             </p>
           </div>
@@ -333,7 +333,7 @@ export default function NewLanding() {
                 The{" "}
                 <span className="inline-block">
                   <ShinyText
-                    text="REACT"
+                    text="RIACT"
                     speed={3}
                     color="#FF6B5C"
                     shineColor="#ffffff"
@@ -511,7 +511,7 @@ export default function NewLanding() {
         </motion.div>
       </section>
 
-      {/* Why REACT Works — dark split + grid (after Find your path) */}
+      {/* Why RIACT Works — dark split + grid (after Find your path) */}
       <motion.section
         {...reveal(0.12)}
         style={{ transformStyle: "preserve-3d" }}
@@ -521,7 +521,7 @@ export default function NewLanding() {
           <div className="grid gap-0 lg:grid-cols-12 lg:items-stretch">
             <div className="border-b border-white/15 pb-12 lg:col-span-5 lg:border-b-0 lg:border-r lg:border-white/15 lg:pb-0 lg:pr-10 xl:pr-14">
               <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#FF6B5C]">
-                Why REACT Works
+                Why RIACT Works
               </p>
               <h3 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl md:text-[2.6rem] md:leading-[1.15]">
                 Built differently. For a reason.
@@ -630,7 +630,7 @@ export default function NewLanding() {
               Do not take our word for it.
             </h3>
             <p className="mt-3 text-base text-slate-600 sm:text-lg">
-              Hear from the people building inside REACT right now.
+              Hear from the people building inside RIACT right now.
             </p>
           </div>
         </div>

@@ -52,7 +52,7 @@ export const WorkForm = () => {
       if (!formData.problemWorked.trim()) errors.problemWorked = "Please describe a problem you worked on";
     }
     if (step === 2) {
-      if (!formData.reactMeaning.trim()) errors.reactMeaning = "Please explain your understanding of REACT";
+      if (!formData.reactMeaning.trim()) errors.reactMeaning = "Please explain your understanding of RIACT";
       if (formData.socialProblem.length < 150) errors.socialProblem = "Please provide a deeper analysis (min 150 chars)";
       if (!formData.nonIntervention.trim()) errors.nonIntervention = "This critical field is required";
     }
@@ -215,7 +215,7 @@ export const WorkForm = () => {
                 <ErrorMsg field="socialProblem" />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">REACT believes in the intersection of Research, Technology, and Social Change. If you had an unlimited budget to bring ONE piece of modern technology to a rural or urban community in Tamil Nadu, which one would you pick and why? *</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-1">RIACT believes in the intersection of Research, Technology, and Social Change. If you had an unlimited budget to bring ONE piece of modern technology to a rural or urban community in Tamil Nadu, which one would you pick and why? *</label>
                 <textarea name="nonIntervention" onChange={handleChange} value={formData.nonIntervention} className={`w-full border p-3 rounded-lg h-28 outline-none ${showErrors && currentErrors.nonIntervention ? "border-red-500" : "border-gray-300"}`} />
                 <ErrorMsg field="nonIntervention" />
               </div>
@@ -244,7 +244,7 @@ export const WorkForm = () => {
           {step === 4 && (
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1">Why specifically REACT and not any other institution? *</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-1">Why specifically RIACT and not any other institution? *</label>
                 <textarea name="whyReact" onChange={handleChange} value={formData.whyReact} className={`w-full border p-3 rounded-lg h-28 outline-none ${showErrors && currentErrors.whyReact ? "border-red-500" : "border-gray-300"}`} />
                 <ErrorMsg field="whyReact" />
               </div>

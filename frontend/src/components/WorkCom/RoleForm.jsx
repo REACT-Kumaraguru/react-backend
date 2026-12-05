@@ -90,7 +90,7 @@ export const RoleForm = ({ role }) => {
       console.error(`${role.title} application submission failed:`, err);
       alert(
         isNetworkFailure
-          ? "Submission failed to reach the server. This usually means the form isn't deployed correctly yet — please let REACT know so it can be fixed, and try again shortly."
+          ? "Submission failed to reach the server. This usually means the form isn't deployed correctly yet — please let RIACT know so it can be fixed, and try again shortly."
           : (err.message || "Submission failed. Please try again.")
       );
     } finally {

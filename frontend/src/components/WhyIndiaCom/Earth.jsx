@@ -169,7 +169,7 @@ export default function Earth() {
                 work, and life through rural innovation, sustainability programs, and global collaborations.
               </p>
               <p className="mt-6 text-gray-800 text-lg font-medium">
-                REACT is the next evolution—embedding experiential learning 
+                RIACT is the next evolution—embedding experiential learning 
                 at the heart of the academic fabric.
               </p>
             </motion.div>

@@ -1,5 +1,5 @@
 /**
- * REACT for Change interest form receiver.
+ * RIACT for Change interest form receiver.
  *
  * SETUP
  * 1. Create a Google Sheet and open Extensions > Apps Script.
@@ -12,12 +12,12 @@
  * When updating an existing deployment: Deploy > Manage deployments > Edit
  * > Version: New version > Deploy. Saving the editor alone does not update /exec.
  * Open the /exec URL to check spreadsheet access. Responses are written to the
- * "REACT for Change" tab, not necessarily the spreadsheet's first tab.
+ * "RIACT for Change" tab, not necessarily the spreadsheet's first tab.
  */
 // Optional for standalone scripts: paste the destination spreadsheet ID here.
 // Otherwise run setup() from Extensions > Apps Script inside your Google Sheet.
 const SPREADSHEET_ID = '';
-const SHEET_NAME = 'REACT for Change';
+const SHEET_NAME = 'RIACT for Change';
 const FIELDS = [
   'name', 'mobile', 'email', 'country', 'city', 'orgType', 'orgName',
   'designation', 'website', 'circles', 'collaboration', 'problem',

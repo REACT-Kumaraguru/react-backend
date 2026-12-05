@@ -31,7 +31,7 @@ export const CSInfo = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-3xl font-semibold mb-6">Role Overview</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        <strong>REACT</strong> develops cutting-edge technologies where software engineering, artificial intelligence, embedded systems, and engineering research come together to solve real-world problems.
+                        <strong>RIACT</strong> develops cutting-edge technologies where software engineering, artificial intelligence, embedded systems, and engineering research come together to solve real-world problems.
                         <br /><br />
                         As the Computer Science Engineer, you will design scalable software platforms, develop AI-enabled applications, integrate embedded systems, and mentor student developers working on innovative technologies.
                     </p>

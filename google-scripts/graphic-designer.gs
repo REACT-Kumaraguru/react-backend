@@ -1,5 +1,5 @@
 /**
- * REACT - Graphic Designer, REACT application receiver.
+ * RIACT - Graphic Designer, RIACT application receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet for these applications.

@@ -76,7 +76,7 @@ const DesignTextile = () => {
           <g id="nodes" fill="#D9A441"></g>
         </svg>
         <div className="wrap hero-inner">
-          <div className="eyebrow">REACT × FT &amp; Textile Department Association × Idea Lab present</div>
+          <div className="eyebrow">RIACT × FT &amp; Textile Department Association × Idea Lab present</div>
           <h1>Solve what<br />only you <em>see</em></h1>
           <p className="sub">A five-day ideathon for 2nd and 3rd year UG students of Fashion Technology and Textile Technology at KCT. Eight tracks. Real mentors. And a path that doesn't end when the pitching does.</p>
           <div className="hero-ctas">
@@ -101,14 +101,14 @@ const DesignTextile = () => {
             <div className="eyebrow">Why this, why now</div>
             <h2 style={{ color: "var(--indigo)", fontSize: "clamp(28px,4vw,40px)", marginBottom: "20px" }}>Some problems only you can see</h2>
             <p>Every fabric, garment and factory floor is carrying a problem that most people walk straight past &mdash; because most people don't know how to look. You do. Four years into fibre, finish and fit, you can see what a supply chain wastes, what a garment gets wrong, and what a machine could do better, in ways no outsider ever will.</p>
-            <p>This ideathon exists to turn that eye into a product. It follows REACT's own way of working: go into the field, find the real problem behind the obvious one, and build something that actually solves it &mdash; not a slide deck, a working idea with a future.</p>
+            <p>This ideathon exists to turn that eye into a product. It follows RIACT's own way of working: go into the field, find the real problem behind the obvious one, and build something that actually solves it &mdash; not a slide deck, a working idea with a future.</p>
             <div className="thread-divider"></div>
             <p style={{ fontSize: "15px", color: "rgba(32,29,26,0.6)" }}>Open exclusively to 2nd and 3rd year UG students of Fashion Technology and Textile Technology at KCT.</p>
           </div>
           <div className="why-list">
             <div className="why-item"><div className="tag">Eligibility</div><p>2nd and 3rd year UG students of FT and TXT, KCT only.</p></div>
             <div className="why-item"><div className="tag">Format</div><p>Five days on campus, 8:30 AM &ndash; 4:30 PM, with mentoring rounds and a live final pitch.</p></div>
-            <div className="why-item"><div className="tag">Backing</div><p>Run in association with REACT, the FT &amp; Textile Department Association, and the Idea Lab.</p></div>
+            <div className="why-item"><div className="tag">Backing</div><p>Run in association with RIACT, the FT &amp; Textile Department Association, and the Idea Lab.</p></div>
           </div>
         </div>
       </section>
@@ -146,7 +146,7 @@ const DesignTextile = () => {
             <div className="flow-item"><div className="fnum">03</div><div><h4>Days 2&ndash;4 &ndash; Build</h4><p>Prototype, test and refine your idea on campus, mentored throughout.</p><span className="fdate">4&ndash;6 August, 8:30 AM &ndash; 4:30 PM</span></div></div>
             <div className="flow-item"><div className="fnum">04</div><div><h4>Day 5 &ndash; Final Pitch</h4><p>Present live to the judging panel and take questions.</p><span className="fdate">7 August, 8:30 AM &ndash; 4:30 PM</span></div></div>
             <div className="flow-item"><div className="fnum">05</div><div><h4>Results &amp; Prizes</h4><p>Winning teams announced across all eight tracks.</p></div></div>
-            <div className="flow-item"><div className="fnum">06</div><div><h4>The Path Forward</h4><p>Selected teams move on to product development with REACT.</p></div></div>
+            <div className="flow-item"><div className="fnum">06</div><div><h4>The Path Forward</h4><p>Selected teams move on to product development with RIACT.</p></div></div>
           </div>
         </div>
       </section>
@@ -171,12 +171,12 @@ const DesignTextile = () => {
           <div className="section-head">
             <div className="eyebrow">For teams who go further</div>
             <h2>The prize is the start, not the finish</h2>
-            <p>Selected teams don't have to stop at results day. If your idea has legs, REACT is where it keeps walking.</p>
+            <p>Selected teams don't have to stop at results day. If your idea has legs, RIACT is where it keeps walking.</p>
           </div>
           <div className="perks-grid" style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
             <div className="perk" style={{ background: "transparent", borderColor: "rgba(246,241,231,0.18)" }}>
               <span className="num" style={{ color: "var(--turmeric)" }}>01</span>
-              <h4 style={{ color: "var(--ivory)" }}>Product Development with REACT</h4>
+              <h4 style={{ color: "var(--ivory)" }}>Product Development with RIACT</h4>
               <p style={{ color: "rgba(246,241,231,0.72)" }}>Take your prototype further with hands-on support to turn it into a real product.</p>
             </div>
             <div className="perk" style={{ background: "transparent", borderColor: "rgba(246,241,231,0.18)" }}>
@@ -202,7 +202,7 @@ const DesignTextile = () => {
         <div className="wrap">
           <div className="eyebrow">In association with</div>
           <div className="org-row">
-            <div className="org-pill">REACT</div>
+            <div className="org-pill">RIACT</div>
             <div className="org-pill">FT &amp; Textile Dept. Association</div>
             <div className="org-pill">Idea Lab</div>
           </div>

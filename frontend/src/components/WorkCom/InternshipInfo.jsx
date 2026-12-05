@@ -15,7 +15,7 @@ export const InternshipInfo = () => {
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
-                    Join REACT's innovation ecosystem and gain real-world exposure in operations, marketing, and business development. We are looking for motivated students to help drive our mission forward.
+                    Join RIACT's innovation ecosystem and gain real-world exposure in operations, marketing, and business development. We are looking for motivated students to help drive our mission forward.
                 </p>
 
                 <div className="flex justify-center gap-4">
@@ -31,9 +31,9 @@ export const InternshipInfo = () => {
             {/* ================= ROLE PURPOSE ================= */}
             <section className="px-6 py-16 bg-gray-50 border-y border-gray-100">
                 <div className="max-w-5xl mx-auto">
-                    <h2 className="text-3xl font-semibold mb-6">Why Join REACT?</h2>
+                    <h2 className="text-3xl font-semibold mb-6">Why Join RIACT?</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        Transform your experience with opportunities that matter. Work on actual projects that drive REACT's mission and impact. Gain interdisciplinary exposure across operations, marketing, and business development while connecting with industry leaders, mentors, and peers.
+                        Transform your experience with opportunities that matter. Work on actual projects that drive RIACT's mission and impact. Gain interdisciplinary exposure across operations, marketing, and business development while connecting with industry leaders, mentors, and peers.
                         <br /><br />
                         Our internship program is designed to bridge the gap between theory and practical implementation in a fast-paced startup ecosystem.
                     </p>
@@ -52,7 +52,7 @@ export const InternshipInfo = () => {
                             </div>
                             <h3 className="text-xl font-bold mb-4">Operations</h3>
                             <p className="text-gray-600 text-sm mb-6">
-                                Support internal coordination, workflow management, documentation systems, and execution tracking across REACT initiatives.
+                                Support internal coordination, workflow management, documentation systems, and execution tracking across RIACT initiatives.
                             </p>
                             <ul className="text-sm text-gray-500 space-y-2">
                                 <li className="flex items-center gap-2">
@@ -133,7 +133,7 @@ export const InternshipInfo = () => {
                                     <li>Strong communication and interpersonal skills</li>
                                     <li>Proactive and self-motivated attitude</li>
                                     <li>Eagerness to learn and adapt in a dynamic environment</li>
-                                    <li>Commitment to REACT's mission of social innovation</li>
+                                    <li>Commitment to RIACT's mission of social innovation</li>
                                 </ul>
                             </div>
                             <div>

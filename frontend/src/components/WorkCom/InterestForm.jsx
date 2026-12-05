@@ -160,10 +160,10 @@ export const InterestForm = () => {
       <div className="w-full max-w-3xl">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
-            Expression of Interest – Work With Us (REACT)
+            Expression of Interest – Work With Us (RIACT)
           </h2>
           <p className="text-base md:text-lg text-gray-600 mt-4 leading-relaxed">
-            Interested in working with REACT? Submit your expression of interest to collaborate, intern, or join our team. We are looking for passionate individuals across multiple domains.
+            Interested in working with RIACT? Submit your expression of interest to collaborate, intern, or join our team. We are looking for passionate individuals across multiple domains.
           </p>
         </div>
 

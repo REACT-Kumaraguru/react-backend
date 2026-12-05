@@ -104,7 +104,7 @@ export default function MechanicalSystemsRegulations() {
                         </div>
                         <div className="msr-rule">
                             <div className="msr-rnum">03</div>
-                            <p>Ownership of ideas developed during the event stays with the participating team. Teams that go on to work with REACT for product development will separately agree on IP and support terms at that stage.</p>
+                            <p>Ownership of ideas developed during the event stays with the participating team. Teams that go on to work with RIACT for product development will separately agree on IP and support terms at that stage.</p>
                         </div>
                     </div>
                 </section>
@@ -154,7 +154,7 @@ export default function MechanicalSystemsRegulations() {
                         </div>
                         <div className="msr-rule">
                             <div className="msr-rnum">02</div>
-                            <p>Photographs and videos may be taken during the event for documentation and REACT / department promotion. Your consent for this is collected in the application form.</p>
+                            <p>Photographs and videos may be taken during the event for documentation and RIACT / department promotion. Your consent for this is collected in the application form.</p>
                         </div>
                         <div className="msr-rule">
                             <div className="msr-rnum">03</div>

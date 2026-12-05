@@ -322,7 +322,7 @@ export default function DesignTextileApply() {
                         <div className="dta-field" id="field-photoConsent">
                             <label>
                                 Is it okay to photograph / film your team during the event? <span className="dta-req">*</span>
-                                <span className="dta-hint">Used only for event documentation and REACT / department promotion.</span>
+                                <span className="dta-hint">Used only for event documentation and RIACT / department promotion.</span>
                             </label>
                             <div className="dta-radio-group">
                                 <label className={`dta-radio-option${form.photoConsent === "yes" ? " checked" : ""}`}>

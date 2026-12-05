@@ -30,12 +30,12 @@ const Footer = () => {
 
 
               <div className="h-10 w-[1px] bg-white/20" /> {/* Vertical Divider */}
-              <img src={Logo} alt="React Logo" className="h-10 w-22 object-contain" />
+              <img src={Logo} alt="RIACT Logo" className="h-10 w-22 object-contain" />
             </div>
 
             <div className="max-w-md">
               <ShinyText
-                text="Real-world Engineering & Application for Collaborative Transformation."
+                text="Research Institute for Applied Collaborative Transformation."
                 speed={2}
                 color="#b5b5b5"
                 shineColor="#ffffff"
@@ -44,7 +44,7 @@ const Footer = () => {
             </div>
 
             <div className="text-gray-400 text-sm space-y-1">
-              <p>Email: <span className="text-white">info.react@kumaraguru.in</span></p>
+              <p>Email: <span className="text-white">info.riact@kct.ac.in</span></p>
               <p>Phone: <span className="text-white">+91 90257 72257</span></p>
             </div>
           </div>
@@ -101,7 +101,7 @@ const Footer = () => {
 
 
         <div className="text-gray-500 text-xs text-center p-10 ">
-          © 2026 <span className="text-white font-medium  ">REACT</span> Kumaraguru Institutions.
+          © 2026 <span className="text-white font-medium  ">RIACT</span> Kumaraguru Institutions.
           <span className="ml-2">All rights reserved.</span>
         </div>
 

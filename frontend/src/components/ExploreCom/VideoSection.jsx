@@ -2,7 +2,7 @@ import { FaYoutube, FaPlay } from "react-icons/fa";
 
 const videos = [
   {
-    title: "REACT Demo Day 2024 Highlights",
+    title: "RIACT Demo Day 2024 Highlights",
     desc: "Watch as Fellows present their groundbreaking projects and share transformative experiences from the field",
     image: "https://source.unsplash.com/800x600/?conference,presentation",
     duration: "15:42",
@@ -12,7 +12,7 @@ const videos = [
   },
   {
     title: "A Day in the Life: Fellow Journey",
-    desc: "Experience a typical day with REACT Fellows as they navigate challenges and create impact in communities",
+    desc: "Experience a typical day with RIACT Fellows as they navigate challenges and create impact in communities",
     image: "https://source.unsplash.com/800x600/?documentary,village",
     duration: "22:18",
     views: "189K views",

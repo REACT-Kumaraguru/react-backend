@@ -309,7 +309,7 @@ function AppContent() {
           </React.Fragment>
         ))}
 
-        {/* ================= React Workplace (auth + admin) ================= */}
+        {/* ================= RIACT Workplace (auth + admin) ================= */}
         <Route path="/workplace/login" element={<WorkplaceLogin />} />
         <Route path="/workplace/register" element={<WorkplaceRegister />} />
         <Route path="/workplace/admin" element={<AdminWorkplaceLayout />}>

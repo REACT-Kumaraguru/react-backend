@@ -41,7 +41,7 @@ const SocialMedia = () => {
             <div className="w-full rounded-lg overflow-hidden border">
               <img
                 src={LinkedInPreview}
-                alt="REACT LinkedIn Page"
+                alt="RIACT LinkedIn Page"
                 className="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
               />
             </div>

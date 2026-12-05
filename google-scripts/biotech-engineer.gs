@@ -1,5 +1,5 @@
 /**
- * REACT - Careers: Biotechnology Engineer application receiver.
+ * RIACT - Careers: Biotechnology Engineer application receiver.
  *
  * Setup:
  * 1. Create a new Google Sheet for Biotechnology Engineer applications.

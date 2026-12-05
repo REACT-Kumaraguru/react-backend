@@ -151,7 +151,7 @@ function requireAdmin(req, res, next) {
   return next();
 }
 
-/** Only `ADMIN_EMAIL` (e.g. react@kct.ac.in) may manage the registration role list. */
+/** Only `ADMIN_EMAIL` (e.g. riact@kct.ac.in) may manage the registration role list. */
 function requirePrimaryAdmin(req, res, next) {
   if (req.session?.admin !== true) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -159,7 +159,7 @@ function requirePrimaryAdmin(req, res, next) {
   const adminEmail = (req.session.email || '').trim().toLowerCase();
   const allowed = (ADMIN_EMAIL || '').trim().toLowerCase();
   if (adminEmail !== allowed) {
-    return res.status(403).json({ error: 'Only the primary React admin can manage registration roles' });
+    return res.status(403).json({ error: 'Only the primary RIACT admin can manage registration roles' });
   }
   return next();
 }
@@ -647,7 +647,7 @@ app.post('/api/applications', upload.single('profilePic'), async (req, res) => {
     if (err.code === '23505') {
       return res.status(409).json({ error: 'An application with this email already exists' });
     }
-    req.file?.path && fs.unlink(req.file.path, () => {});
+    req.file?.path && fs.unlink(req.file.path, () => { });
     console.error('applications insert error:', err);
     const detail =
       process.env.API_VERBOSE_ERRORS === '1' ? String(err.message || err) : undefined;

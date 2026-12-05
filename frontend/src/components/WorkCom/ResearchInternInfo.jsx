@@ -15,7 +15,7 @@ export const ResearchInternInfo = () => {
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
-                    Passionate about research and innovation? Join the REACT team as a Research Intern! 
+                    Passionate about research and innovation? Join the RIACT team as a Research Intern! 
                     We are looking for curious minds who love exploring ideas, analyzing data, 
                     and contributing to impactful research initiatives.
                 </p>
@@ -33,9 +33,9 @@ export const ResearchInternInfo = () => {
             {/* ================= ROLE PURPOSE ================= */}
             <section className="px-6 py-16 bg-gray-50 border-y border-gray-100">
                 <div className="max-w-5xl mx-auto">
-                    <h2 className="text-3xl font-semibold mb-6">Why Join REACT as a Research Intern?</h2>
+                    <h2 className="text-3xl font-semibold mb-6">Why Join RIACT as a Research Intern?</h2>
                     <p className="text-gray-700 leading-relaxed text-lg">
-                        As a Research Intern at REACT, you will work on innovative projects, 
+                        As a Research Intern at RIACT, you will work on innovative projects, 
                         assist in literature reviews, conduct experiments or surveys, 
                         analyze findings, and contribute to research publications and reports. 
                         This role offers <strong>hands-on research exposure, mentorship, 
@@ -168,7 +168,7 @@ export const ResearchInternInfo = () => {
                                     <span className="text-blue-600 font-bold">Last Date:</span> 25th Feb 2026
                                 </p>
                                 <p className="text-md font-semibold text-gray-700">
-                                    <span className="text-blue-600 font-bold">Portal:</span> react.kct.ac.in
+                                    <span className="text-blue-600 font-bold">Portal:</span> riact.in
                                 </p>
                             </div>
                             <div className="space-y-4">
@@ -176,7 +176,7 @@ export const ResearchInternInfo = () => {
                                     <span className="text-blue-600 font-bold">Contact:</span> 9385695977
                                 </p>
                                 <p className="text-md font-semibold text-gray-700">
-                                    <span className="text-blue-600 font-bold">Website:</span> react.kct.ac.in
+                                    <span className="text-blue-600 font-bold">Website:</span> riact.in
                                 </p>
                             </div>
                         </div>
@@ -190,7 +190,7 @@ export const ResearchInternInfo = () => {
                     Ready to Start Your Research Journey?
                 </h2>
                 <p className="text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                    Apply now to join REACT as a Research Intern and 
+                    Apply now to join RIACT as a Research Intern and 
                     contribute to meaningful research initiatives that create real impact.
                 </p>
                 <div className="flex justify-center gap-4">

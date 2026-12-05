@@ -54,7 +54,7 @@ export const MarketForm = () => {
       if (formData.workedOnResearch === "Yes" && !formData.researchExp) errors.push("Please describe your research experience");
     }
     if (step === 2) {
-      if (!formData.reactMeaning) errors.push("REACT's way of working explanation is required");
+      if (!formData.reactMeaning) errors.push("RIACT's way of working explanation is required");
       if (!formData.successFailureAnalysis) errors.push("Success/Failure analysis is required");
       if (!formData.alignmentDecision) errors.push("Alignment decision explanation is required");
     }
@@ -64,7 +64,7 @@ export const MarketForm = () => {
       if (formData.representedExternal === "Yes" && !formData.representationExp) errors.push("Representation experience detail is required");
     }
     if (step === 4) {
-      if (!formData.whyReactSpecific) errors.push("Please explain why REACT specifically");
+      if (!formData.whyReactSpecific) errors.push("Please explain why RIACT specifically");
       if (!formData.comfortAmbiguity) errors.push("Ambiguity comfort must be selected");
       if (!formData.joiningTime) errors.push("Joining time is required");
       if (!resumeFile) errors.push("Resume PDF is required");
@@ -224,7 +224,7 @@ export const MarketForm = () => {
             <div className="space-y-6">
               <div className="bg-pink-50 p-4 rounded-lg text-xs text-[#be185d] font-bold uppercase mb-4 tracking-widest">Alignment Assessment</div>
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">What does REACT’s way of working mean to you? *</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">What does RIACT’s way of working mean to you? *</label>
                 <textarea name="reactMeaning" onChange={handleChange} value={formData.reactMeaning} className={`w-full border p-4 rounded-xl h-32 outline-none ${showErrors && !formData.reactMeaning ? "border-red-300" : "border-gray-200"}`} />
               </div>
               <div>
@@ -269,7 +269,7 @@ export const MarketForm = () => {
           {step === 4 && (
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Why REACT specifically? *</label>
+                <label className="block text-sm font-bold text-gray-700 mb-2">Why RIACT specifically? *</label>
                 <textarea name="whyReactSpecific" onChange={handleChange} value={formData.whyReactSpecific} className={`w-full border p-4 rounded-xl h-32 outline-none ${showErrors && !formData.whyReactSpecific ? "border-red-300" : "border-gray-200"}`} />
               </div>
               <div>

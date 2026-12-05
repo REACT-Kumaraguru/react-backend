@@ -59,7 +59,7 @@ export function emptyPayload() {
     step1: {
       projectTitle: '',
       teamName: '',
-      department: 'REACT, KCT',
+      department: 'RIACT, KCT',
       location: '',
       startDateTime: '',
       endDateTime: '',

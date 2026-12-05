@@ -92,7 +92,7 @@ export const Work = () => {
         </div>
 
         <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
-          Design the foundational curriculum architecture for REACT. Lead the integration of 
+          Design the foundational curriculum architecture for RIACT. Lead the integration of 
           social validation, STEM intervention, and competency-based certification into 
           a scalable global educational system.
         </p>
@@ -185,7 +185,7 @@ export const Work = () => {
             </div>
           </div>
           <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
-            Core technical leader for the REACT. Responsible for rapid prototyping, 
+            Core technical leader for the RIACT. Responsible for rapid prototyping, 
             operating advanced machinery, and guiding interdisciplinary teams from design to high-quality fabrication.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
@@ -223,7 +223,7 @@ export const Work = () => {
           </div>
           <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
             Drive innovation in advanced textiles, sustainable materials, and wearable technologies.
-            Support research, prototyping, and interdisciplinary product development at REACT.
+            Support research, prototyping, and interdisciplinary product development at RIACT.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
             <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
@@ -259,7 +259,7 @@ export const Work = () => {
             </div>
           </div>
           <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
-            Lead biotechnology research and product innovation at REACT. Develop sustainable
+            Lead biotechnology research and product innovation at RIACT. Develop sustainable
             biological solutions and mentor student researchers through hands-on research.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
@@ -297,7 +297,7 @@ export const Work = () => {
           </div>
           <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
             Build intelligent software systems, AI solutions, and digital platforms that accelerate
-            research, product development, and interdisciplinary innovation at REACT.
+            research, product development, and interdisciplinary innovation at RIACT.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
             <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
@@ -333,7 +333,7 @@ export const Work = () => {
             </div>
           </div>
           <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
-            Lead embedded systems development and automation at REACT. 
+            Lead embedded systems development and automation at RIACT. 
             Help students integrate sensors, PCBs, and control logic into real-world mechatronic prototypes.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
@@ -370,7 +370,7 @@ export const Work = () => {
             </div>
           </div>
           <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
-            Join REACT's innovation ecosystem and gain real-world exposure in operations, marketing, and business development. 
+            Join RIACT's innovation ecosystem and gain real-world exposure in operations, marketing, and business development. 
             Support institutional coordination and branding strategy while building future-ready skills.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
@@ -408,7 +408,7 @@ export const Work = () => {
       </div>
     </div>
     <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
-      Act as a strategic thought partner to REACT’s leadership. Help architect our 2050 vision by guiding 
+      Act as a strategic thought partner to RIACT’s leadership. Help architect our 2050 vision by guiding 
       international partnerships, institutional funding pathways, and global ecosystem expansion.
     </p>
     <div className="flex flex-wrap gap-2 mb-8">
@@ -623,7 +623,7 @@ export const Work = () => {
       {/* Footer Note */}
       <div className="mt-20 text-center pb-10">
         <p className="text-gray-400 text-sm">
-          Don't see a role that fits? Visit <a href="https://react.kct.ac.in" className="underline hover:text-gray-600 transition-colors">our website</a> to learn more about our mission.
+          Don't see a role that fits? Visit <a href="https://riact.in" className="underline hover:text-gray-600 transition-colors">our website</a> to learn more about our mission.
         </p>
       </div>
     </div>

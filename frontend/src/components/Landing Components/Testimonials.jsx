@@ -13,21 +13,21 @@ const testimonials = [
   {
     name: "Janarthanan V",
     title: "Chevening Scholar, Imperial College London",
-    quote: "Working in policy and grassroots innovation, I've always believed in the power of field-based education. REACT is the first program I've seen that truly embodies that vision.",
+    quote: "Working in policy and grassroots innovation, I've always believed in the power of field-based education. RIACT is the first program I've seen that truly embodies that vision.",
     img: Jana,
     linkedin: "https://www.linkedin.com/in/connectwithjana/",
   },
   {
     name: "Sivakeerthana",
     title: "R and D Engineer (Zoho Corp)",
-    quote: "As someone immersed in applied research, I've been waiting to see a program that connects students to the real world meaningfully. REACT does that with clarity and conviction.",
+    quote: "As someone immersed in applied research, I've been waiting to see a program that connects students to the real world meaningfully. RIACT does that with clarity and conviction.",
     img: Sivakeerthana,
     linkedin: "https://www.linkedin.com/in/sivakeerthana/",
   },
   {
     name: "Sangeetha",
     title: "Professor",
-    quote: "For years, I've watched students struggle to connect theory with the reality outside. REACT filled that gap in the most profound way. It brings back meaning to education.",
+    quote: "For years, I've watched students struggle to connect theory with the reality outside. RIACT filled that gap in the most profound way. It brings back meaning to education.",
     img: Sangeetha,
     linkedin: "https://www.linkedin.com/in/dr-sangeetha-n-ab397258/",
   },
@@ -97,7 +97,7 @@ export default function Testimonials() {
     return (
       <section className="relative z-20 bg-white py-12 px-6 overflow-hidden">
         <h2 className="text-2xl font-bold text-center mb-10 text-gray-900">
-          REACT Through Expert Eyes
+          RIACT Through Expert Eyes
         </h2>
         <div className="w-full">
           <div 
@@ -134,7 +134,7 @@ export default function Testimonials() {
   return (
     <section className="relative z-20 bg-white py-20 w-full overflow-hidden">
       <h2 className="text-3xl font-bold text-center mb-16 text-gray-900">
-        REACT Through Expert Eyes
+        RIACT Through Expert Eyes
       </h2>
 
       <div 

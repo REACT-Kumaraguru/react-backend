@@ -10,7 +10,7 @@ import {
   useMotionValue,
   useMotionTemplate,
 } from 'framer-motion';
-import { ArrowRight, Globe, BadgeCheck, Linkedin, Cog, Lightbulb, Users, TrendingUp } from 'lucide-react';
+import { ArrowRight, Globe, BadgeCheck, Linkedin, Cog, Lightbulb, Users, TrendingUp, Microscope, Building2 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -35,7 +35,7 @@ import KeystoneLogo from '../../assets/logos/partners/keystone-foundation.png';
 import ProtoVillageLogo from '../../assets/logos/partners/protovillage.jpeg';
 
 // ── CONFIG ───────────────────────────────────────────────────────────────────
-const CENTRE_NAME = 'Centre for REACT';
+const CENTRE_NAME = 'Centre for RIACT';
 
 // ── SVG DOMAIN ICONS ─────────────────────────────────────────────────────────
 function AgricultureIcon({ className = 'w-8 h-8' }) {
@@ -119,21 +119,21 @@ const testimonials = [
   {
     name: 'Janarthanan V',
     title: 'Chevening Scholar, Imperial College London',
-    quote: "Working in policy and grassroots innovation, I've always believed in the power of field-based education. REACT is the first program I've seen that truly embodies that vision.",
+    quote: "Working in policy and grassroots innovation, I've always believed in the power of field-based education. RIACT is the first program I've seen that truly embodies that vision.",
     img: Jana,
     linkedin: 'https://www.linkedin.com/in/connectwithjana/',
   },
   {
     name: 'Sivakeerthana',
     title: 'R and D Engineer (Zoho Corp)',
-    quote: "As someone immersed in applied research, I've been waiting to see a program that connects students to the real world meaningfully. REACT does that with clarity and conviction.",
+    quote: "As someone immersed in applied research, I've been waiting to see a program that connects students to the real world meaningfully. RIACT does that with clarity and conviction.",
     img: Sivakeerthana,
     linkedin: 'https://www.linkedin.com/in/sivakeerthana/',
   },
   {
     name: 'Sangeetha',
     title: 'Professor',
-    quote: "For years, I've watched students struggle to connect theory with the reality outside. REACT filled that gap in the most profound way. It brings back meaning to education.",
+    quote: "For years, I've watched students struggle to connect theory with the reality outside. RIACT filled that gap in the most profound way. It brings back meaning to education.",
     img: Sangeetha,
     linkedin: 'https://www.linkedin.com/in/dr-sangeetha-n-ab397258/',
   },
@@ -453,7 +453,7 @@ function HeroSection() {
           transition={{ duration: 0.9, delay: 1.3, ease: E }}
           className="max-w-3xl text-base sm:text-lg text-white/70 leading-relaxed mb-12"
         >
-          REACT - Real World Engineering And Application through Collaborative Transformation - is a centre where learning happens through doing, innovation happens through collaboration, and lasting change begins by working alongside the people who live the problem.
+          RIACT - Research Institute for Applied Collaborative Transformation - is a centre where learning happens through doing, innovation happens through collaboration, and lasting change begins by working alongside the people who live the problem.
         </motion.p>
 
         {/* CTA buttons */}
@@ -465,7 +465,7 @@ function HeroSection() {
         >
           <Link to="/about">
             <button className="px-9 py-4 border-2 border-white/50 text-white font-bold text-sm uppercase tracking-widest rounded-full hover:border-amber-500 hover:text-amber-500 transition-all duration-300 hover:-translate-y-1">
-              What is REACT?
+              What is RIACT?
             </button>
           </Link>
         </motion.div>
@@ -475,23 +475,23 @@ function HeroSection() {
   );
 }
 
-/* ── REACT acronym items ── */
+/* ── RIACT acronym items ── */
 const reactPrinciples = [
   {
     letter: 'R',
-    word: 'eal world',
-    desc: 'Because the most meaningful innovations begin with understanding challenges where they exist in communities, industries, and everyday life.',
-    Icon: Globe,
+    word: 'esearch',
+    desc: 'Because the most meaningful innovations begin with rigorous inquiry into challenges where they exist in communities, industries, and everyday life.',
+    Icon: Microscope,
   },
   {
-    letter: 'E',
-    word: 'ngineering',
-    desc: 'Because solving complex problems requires the disciplined integration of science, technology, design, and systems thinking.',
-    Icon: Cog,
+    letter: 'I',
+    word: 'nstitute',
+    desc: 'Because solving complex problems requires a lasting home for the disciplined integration of science, technology, design, and systems thinking.',
+    Icon: Building2,
   },
   {
     letter: 'A',
-    word: 'pplication',
+    word: 'pplied',
     desc: 'Because knowledge creates value only when it is translated into solutions that improve lives.',
     Icon: Lightbulb,
   },
@@ -596,7 +596,7 @@ function PrincipleCard({ principle, index, isActive, onSelect }) {
   );
 }
 
-/* ── S02: What REACT Is — interactive "principle ledger" + manifesto ──
+/* ── S02: What RIACT Is — interactive "principle ledger" + manifesto ──
    An auto-advancing editorial index: one principle is active at a time,
    its description expanding beneath a hairline rule with a ghost-letter
    watermark and a timed progress bar; pauses on hover or click. Paired
@@ -656,7 +656,7 @@ function WhatReactIsSection() {
           transition={{ duration: 0.6, delay: 0.15, ease: M_EASE }}
           className="mb-14 max-w-2xl text-base leading-relaxed text-gray-500 sm:text-lg"
         >
-          Real World Engineering and Application through Collaborative Transformation. Every word is a principle.
+          Research Institute for Applied Collaborative Transformation. Every word is a principle.
         </motion.p>
 
         {/* Cards — one row on desktop, two rows on tablet, scroll carousel on mobile */}
@@ -686,7 +686,7 @@ function WhatReactIsSection() {
         >
 
           <p className="mb-8 text-[15px] leading-relaxed text-gray-500 sm:text-base">
-            REACT is a centre for real-world innovation that turns social challenges into opportunities for lasting change. By combining field-based learning, interdisciplinary collaboration, research, engineering, and venture creation, the centre builds solutions that are not only technically sound but socially relevant, economically sustainable, and capable of creating measurable impact.
+            RIACT is a centre for real-world innovation that turns social challenges into opportunities for lasting change. By combining field-based learning, interdisciplinary collaboration, research, engineering, and venture creation, the centre builds solutions that are not only technically sound but socially relevant, economically sustainable, and capable of creating measurable impact.
           </p>
 
           <Link to="/about#methodology">
@@ -697,7 +697,7 @@ function WhatReactIsSection() {
               className="group/cta inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-5 py-2.5 text-sm font-bold"
               style={{ color: M_ORANGE, boxShadow: '0 6px 18px rgba(0,0,0,0.06)' }}
             >
-              About the REACT methodology
+              About the RIACT methodology
               <ArrowRight
                 size={16}
                 style={{ color: M_ORANGE }}
@@ -794,10 +794,10 @@ function PartnersSection() {
             className="space-y-3 text-gray-700 text-sm leading-relaxed"
           >
             <p>
-              REACT works with organisations that understand social problems through lived experience and sustained engagement. Communities and field partners are not beneficiaries or project sites, they are equal collaborators in defining problems, validating ideas, testing solutions, and evaluating impact. This collaborative approach ensures that every initiative developed through the centre remains grounded in real-world needs and conditions.
+              RIACT works with organisations that understand social problems through lived experience and sustained engagement. Communities and field partners are not beneficiaries or project sites, they are equal collaborators in defining problems, validating ideas, testing solutions, and evaluating impact. This collaborative approach ensures that every initiative developed through the centre remains grounded in real-world needs and conditions.
             </p>
             <p>
-              The centre partners with NGOs, civil society organisations, community groups, development practitioners, research institutions, and institutional funders working across its focus domains. Beyond its Programs, REACT serves as a platform for collaboration, bringing together diverse stakeholders to advance social innovation through shared knowledge, research, and action.
+              The centre partners with NGOs, civil society organisations, community groups, development practitioners, research institutions, and institutional funders working across its focus domains. Beyond its Programs, RIACT serves as a platform for collaboration, bringing together diverse stakeholders to advance social innovation through shared knowledge, research, and action.
             </p>
           </motion.div>
         </div>
@@ -1028,7 +1028,7 @@ function ProjectsSection() {
           These are projects that became something more.
         </h2>
         <p className="text-gray-600 text-sm leading-relaxed mb-5">
-          These projects reflect how REACT transforms real-world challenges into practical, scalable solutions. Developed through interdisciplinary collaboration and the REACT methodology, each innovation is grounded in field research, validated with users, and refined for real-world application.
+          These projects reflect how RIACT transforms real-world challenges into practical, scalable solutions. Developed through interdisciplinary collaboration and the RIACT methodology, each innovation is grounded in field research, validated with users, and refined for real-world application.
         </p>
         <Link to="/projects">
           <span
@@ -1066,7 +1066,7 @@ function ProjectsSection() {
               These are projects that became something more.
             </motion.h2>
             <p className="text-gray-600 text-base mb-3 max-w-2xl leading-relaxed">
-              These projects reflect how REACT transforms real-world challenges into practical, scalable solutions. Developed through interdisciplinary collaboration and the REACT methodology, each innovation is grounded in field research, validated with users, and refined for real-world application.
+              These projects reflect how RIACT transforms real-world challenges into practical, scalable solutions. Developed through interdisciplinary collaboration and the RIACT methodology, each innovation is grounded in field research, validated with users, and refined for real-world application.
             </p>
             <Link to="/projects">
               <motion.span
@@ -1237,7 +1237,7 @@ const TESTIMONIAL_SLOTS = [
   { justify: 'flex-start', minHeight: 'clamp(160px, 20vh, 240px)', marginTop: '3vh' },
 ];
 
-const WATERMARK_PHRASE = 'Testimonials — Voices of REACT — ';
+const WATERMARK_PHRASE = 'Testimonials — Voices of RIACT — ';
 
 function ScrollDrivenTestimonials({ testimonials }) {
   const sectionRef = useRef(null);
@@ -1977,10 +1977,10 @@ function ProgrammesSection() {
           className="text-3xl md:text-4xl font-black text-white mb-4"
           style={{ letterSpacing: '-0.02em' }}
         >
-          Four ways to work through REACT.
+          Four ways to work through RIACT.
         </motion.h2>
         <p className="text-gray-400 text-base mb-12 max-w-2xl leading-relaxed">
-          Every Program at this centre is built on the REACT methodology, applying the same field immersion, the same proprietary frameworks, and the same standard of real-world output. What changes is duration, credential, and where you are in your journey.
+          Every Program at this centre is built on the RIACT methodology, applying the same field immersion, the same proprietary frameworks, and the same standard of real-world output. What changes is duration, credential, and where you are in your journey.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -1989,7 +1989,7 @@ function ProgrammesSection() {
           ))}
         </div>
 
-        {/* ── Become Part of REACT — closing card within the same section ── */}
+        {/* ── Become Part of RIACT — closing card within the same section ── */}
         <motion.div
           initial={{ opacity: 0, y: 28, scale: 0.97 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -2022,7 +2022,7 @@ function ProgrammesSection() {
             {/* Main text — full width on mobile */}
             <div className="flex-1 min-w-0">
               <p className="text-gray-300 font-medium leading-relaxed text-sm sm:leading-snug" style={{ fontSize: 'clamp(0.85rem, 1.2vw, 0.98rem)' }}>
-                <span className="hidden sm:inline text-xs tracking-[0.18em] uppercase font-bold mr-5" style={{ color: '#c9a26a' }}>Become Part of REACT</span>
+                <span className="hidden sm:inline text-xs tracking-[0.18em] uppercase font-bold mr-5" style={{ color: '#c9a26a' }}>Become Part of RIACT</span>
                 Every journey begins with the right starting point. Explore the four programmes and discover the pathway that best aligns with your interests, goals, and stage of experience.
               </p>
             </div>

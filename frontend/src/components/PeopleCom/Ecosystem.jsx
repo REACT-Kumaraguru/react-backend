@@ -18,7 +18,7 @@ const Ecosystem = () => {
             The People of{" "}
             <span className="text-blue-600">
               <ShinyText
-                text="React"
+                text="RIACT"
                 speed={3}
                 color="#5227ff"
                 shineColor="#ffffff"
@@ -28,7 +28,7 @@ const Ecosystem = () => {
           </h1>
 
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            The strength of REACT lies in the people who shape it. From governance and strategic guidance to program delivery and daily operations, every team plays a vital role in advancing the centre's mission.
+            The strength of RIACT lies in the people who shape it. From governance and strategic guidance to program delivery and daily operations, every team plays a vital role in advancing the centre's mission.
           </p>
 
           
@@ -40,7 +40,7 @@ const Ecosystem = () => {
           {/* 🔁 Rotating Ecosystem Image */}
           <motion.img
             src={ecosystemImg}
-            alt="REACT Ecosystem"
+            alt="RIACT Ecosystem"
             className="w-full max-w-md object-contain"
             initial={{ rotate: 0 }}       // 🔥 Starts immediately
             animate={{ rotate: 360 }}

@@ -63,7 +63,7 @@ export const Hero = () => {
           />
         </div>
         <p className='max-w-3xl text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed'>
-          REACT is India’s first multi-track experiential learning fellowship that turns real-world challenges into prototypes.
+          RIACT is India’s first multi-track experiential learning fellowship that turns real-world challenges into prototypes.
         </p>
       </div>
 
@@ -93,10 +93,10 @@ export const Hero = () => {
           {/* LEFT SIDE: EXPLANATION */}
           <div className="text-left w-full z-20">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
-              REACT Fellowship Model
+              RIACT Fellowship Model
             </h2>
             <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
-              REACT is an immersive learning program where students work directly with communities,
+              RIACT is an immersive learning program where students work directly with communities,
               experts, and stakeholders to solve real-world challenges.
             </p>
             <ul className="space-y-4 text-gray-700 text-sm md:text-base mb-8">

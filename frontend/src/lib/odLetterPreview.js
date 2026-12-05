@@ -93,7 +93,7 @@ export function buildOdLetterHtml(row, opts = {}) {
   const fromLines =
     opts.fromLines ||
     `Brathikan V M
-Head – REACT
+Head – RIACT
 Kumaraguru College of Technology
 Coimbatore – 641049.`;
   const toLines =
@@ -259,7 +259,7 @@ Coimbatore – 641049.`;
 
   <div class="mentor-block">
     <strong>Brathikan V M</strong><br/>
-    Head – REACT<br/>
+    Head – RIACT<br/>
     Kumaraguru College of Technology
   </div>
 

@@ -104,7 +104,7 @@ export default function WorkplaceUserDashboard() {
   const tickerSegments = useMemo(() => {
     if (!session) return [];
     const inst = session.institution || 'Kumaraguru College of Technology';
-    const core = `Welcome to React Workplace · ${inst} · Stay updated with campus notices`;
+    const core = `Welcome to RIACT Workplace · ${inst} · Stay updated with campus notices`;
     return [core, core, core];
   }, [session]);
 

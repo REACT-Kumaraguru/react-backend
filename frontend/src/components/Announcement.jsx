@@ -3,28 +3,28 @@ import { ChevronDown } from "lucide-react";
 
 const announcements = [
   {
-    title: "REACT Student Fellow 2025 Cohort Application closed",
+    title: "RIACT Student Fellow 2025 Cohort Application closed",
     status: "Closed",
     color: "bg-gray-200 text-gray-700",
     content:
-      "A six-month, credit-aligned fellowship that turns classrooms into real-world labs. Fellows live the problem, apply REACT tools like PULSE and Infinity WHY, and develop validated, impact-ready solutions showcased on Demo Day.",
+      "A six-month, credit-aligned fellowship that turns classrooms into real-world labs. Fellows live the problem, apply RIACT tools like PULSE and Infinity WHY, and develop validated, impact-ready solutions showcased on Demo Day.",
   },
   {
-    title: "REACT GLOBE Fellowship — Ongoing (Closes in 10 Days)",
+    title: "RIACT GLOBE Fellowship — Ongoing (Closes in 10 Days)",
     status: "Open Now",
     color: "bg-green-100 text-green-700",
     content:
       "An immersive 6–12 month leadership fellowship working in India on real-world challenges. Fellows drive systems change, build ecosystems, and create global solutions through masterclasses, field immersion, and mentorship.",
   },
   {
-    title: "REACT Volunteering Fellow — Opening Soon",
+    title: "RIACT Volunteering Fellow — Opening Soon",
     status: "Opening Soon",
     color: "bg-yellow-100 text-yellow-700",
     content:
       "The volunteering fellowship will open shortly. Stay tuned for application details.",
   },
   {
-    title: "REACT Citizen Fellow — Opening Soon",
+    title: "RIACT Citizen Fellow — Opening Soon",
     status: "Opening Soon",
     color: "bg-yellow-100 text-yellow-700",
     content:
@@ -49,7 +49,7 @@ export default function Announcement() {
             Announcements
           </h2>
           <p className="text-gray-600 text-lg">
-            Stay updated with the latest information about the REACT Fellowship Program
+            Stay updated with the latest information about the RIACT Fellowship Program
           </p>
         </div>
 
@@ -76,16 +76,14 @@ export default function Announcement() {
                 </div>
 
                 <ChevronDown
-                  className={`w-6 h-6 text-gray-400 transition-transform duration-300 flex-shrink-0 ${
-                    openIndex === index ? "rotate-180" : ""
-                  }`}
+                  className={`w-6 h-6 text-gray-400 transition-transform duration-300 flex-shrink-0 ${openIndex === index ? "rotate-180" : ""
+                    }`}
                 />
               </button>
 
-              <div 
-                className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                  openIndex === index ? "max-h-40 opacity-100" : "max-h-0 opacity-0"
-                }`}
+              <div
+                className={`transition-all duration-300 ease-in-out overflow-hidden ${openIndex === index ? "max-h-40 opacity-100" : "max-h-0 opacity-0"
+                  }`}
               >
                 <div className="px-6 pb-6 text-gray-700 text-base border-t border-gray-50 pt-4">
                   {item.content}
@@ -114,8 +112,8 @@ export default function Announcement() {
               <span className="text-blue-500 font-bold">•</span>
               <span>
                 For any queries regarding the program, contact{" "}
-                <a href="mailto:react@kct.ac.in" className="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-200 hover:decoration-blue-500 transition-all">
-                  react@kct.ac.in
+                <a href="mailto:riact@kct.ac.in" className="font-semibold text-blue-700 underline underline-offset-4 decoration-blue-200 hover:decoration-blue-500 transition-all">
+                  riact@kct.ac.in
                 </a>
               </span>
             </li>

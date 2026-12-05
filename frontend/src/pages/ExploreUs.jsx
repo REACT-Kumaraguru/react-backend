@@ -17,8 +17,8 @@ const data = [
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=600",
     tag: "Systems Thinking",
     title: "When Problems Refuse to Stay Simple",
-    desc: `At REACT Studio, we don't begin with solutions. We begin with questions. During an immersion at Senjolai, one of our student teams noticed what seemed like a straightforward problem: "Grains spoil because the air is damp." But simple answers rarely tell the whole story. Each answer revealed not one cause, but a system of causes: climate pressures, infrastructure gaps, economic barriers, and local practices all woven together in daily life. Students are trained not to rush toward fixes but to see problems as systems, mapping connections, gathering evidence, and grounding insights in lived realities.`,
-    author: 'REACT',
+    desc: `At RIACT Studio, we don't begin with solutions. We begin with questions. During an immersion at Senjolai, one of our student teams noticed what seemed like a straightforward problem: "Grains spoil because the air is damp." But simple answers rarely tell the whole story. Each answer revealed not one cause, but a system of causes: climate pressures, infrastructure gaps, economic barriers, and local practices all woven together in daily life. Students are trained not to rush toward fixes but to see problems as systems, mapping connections, gathering evidence, and grounding insights in lived realities.`,
+    author: 'RIACT',
     date: "Feb , 2026",
     link: "https://www.linkedin.com/pulse/when-problems-refuse-stay-simple-react-ki-7nhtc"
   },
@@ -28,8 +28,8 @@ const data = [
       "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&q=80&w=600",
     tag: "Ideation",
     title: "When Students Are in the Cloud",
-    desc: `Every REACT cohort reaches this point. The fieldwork is done. The reflections are mapped. The questions are sharp. And yet, the room feels lighter. The students are in the cloud — the phase between clarity and creation, when ideas exist but haven't landed. It's not confusion. It's creation in its rawest form. At REACT, this phase is treated as the necessary turbulence before systems stabilize. Because building a product isn't about locking a concept too early; it's about learning the conditions under which it can sustain itself.`,
-    author: 'REACT',
+    desc: `Every RIACT cohort reaches this point. The fieldwork is done. The reflections are mapped. The questions are sharp. And yet, the room feels lighter. The students are in the cloud — the phase between clarity and creation, when ideas exist but haven't landed. It's not confusion. It's creation in its rawest form. At RIACT, this phase is treated as the necessary turbulence before systems stabilize. Because building a product isn't about locking a concept too early; it's about learning the conditions under which it can sustain itself.`,
+    author: 'RIACT',
     date: "Feb , 2026",
     link: "https://www.linkedin.com/pulse/when-students-cloud-react-ki-jlwuc"
   },
@@ -39,8 +39,8 @@ const data = [
       "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=600",
     tag: "Fellowship",
     title: "From Connection to Creation: Fellows in their Ideation Phase",
-    desc: `In the Solution Ideation phase, every REACT Fellow stands at an in-between space — between what they've understood and what they hope to create. Senjolai, an organic farming and training centre in Sulur, becomes an inspiration. Its economy is not outside the ecology — it grows within it. Compost, seed, and soil form one continuous cycle of production. For Fellows, this becomes both lesson and reassurance: find where your idea belongs — the point where it strengthens, not disrupts, the system it enters.`,
-    author: 'REACT',
+    desc: `In the Solution Ideation phase, every RIACT Fellow stands at an in-between space — between what they've understood and what they hope to create. Senjolai, an organic farming and training centre in Sulur, becomes an inspiration. Its economy is not outside the ecology — it grows within it. Compost, seed, and soil form one continuous cycle of production. For Fellows, this becomes both lesson and reassurance: find where your idea belongs — the point where it strengthens, not disrupts, the system it enters.`,
+    author: 'RIACT',
     date: "Feb , 2026",
     link: "https://www.linkedin.com/pulse/from-connection-creation-fellows-ideation-phase-react-ki-ehgrc"
   },
@@ -50,8 +50,8 @@ const data = [
       "https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&q=80&w=600",
     tag: "Sustainability",
     title: "Nilgiri Tahr Day: Learning from Systems that Sustain",
-    desc: `October in Tamil Nadu marks a quiet but significant moment — Nilgiri Tahr Day. It's a celebration of a species, but also a recognition of how fragile and interconnected mountain ecosystems truly are. At REACT Studio, systems-level understanding is the foundation. Our fellows don't study problems as isolated events. They enter communities, listen, document, and trace how one small change influences a larger web. Nilgiri Tahr Day reminds us that survival is a collaborative act — not just for species, but for systems of learning and innovation.`,
-    author: 'REACT',
+    desc: `October in Tamil Nadu marks a quiet but significant moment — Nilgiri Tahr Day. It's a celebration of a species, but also a recognition of how fragile and interconnected mountain ecosystems truly are. At RIACT Studio, systems-level understanding is the foundation. Our fellows don't study problems as isolated events. They enter communities, listen, document, and trace how one small change influences a larger web. Nilgiri Tahr Day reminds us that survival is a collaborative act — not just for species, but for systems of learning and innovation.`,
+    author: 'RIACT',
     date: "Jan , 2026",
     link: "https://www.linkedin.com/pulse/nilgiri-tahr-day-learning-from-systems-sustain-react-ki-ba8ic"
   },
@@ -60,8 +60,8 @@ const data = [
     image:
       "https://media.licdn.com/dms/image/v2/D5612AQGix88OrqFCMg/article-cover_image-shrink_720_1280/B56Zn4v9_SJYAM-/0/1760814948780?e=1773273600&v=beta&t=hHco3nrSvboDpyG716yDnBuvF9-HRmGbD4TVqgZP_yA",
     tag: "",
-    title: "REACT has begun - and it's already reacting.",
-    desc: `We are thrilled to launch REACT – Real-world Engineering and Application Through Collaborative Transformation, a flagship initiative by Kumaraguru Institutions that empowers students to step beyond traditional classrooms and into the heart of real-world learning. Day 1 saw students reflecting on their expectations, understanding the deeper vision of REACT, and immersing themselves in a journey of meaningful transformation. This is not just a program. It is an invitation — to explore, reflect, co-create, and implement solutions alongside mentors, changemakers, and field partners.`,
+    title: "RIACT has begun - and it's already reacting.",
+    desc: `We are thrilled to launch RIACT – Research Institute for Applied Collaborative Transformation, a flagship initiative by Kumaraguru Institutions that empowers students to step beyond traditional classrooms and into the heart of real-world learning. Day 1 saw students reflecting on their expectations, understanding the deeper vision of RIACT, and immersing themselves in a journey of meaningful transformation. This is not just a program. It is an invitation — to explore, reflect, co-create, and implement solutions alongside mentors, changemakers, and field partners.`,
     author: '',
     date: "Aug , 2025",
   },
@@ -71,7 +71,7 @@ const data = [
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=600",
     tag: "",
     title: "Solution Ideation Phase",
-    desc: `In the Solution Ideation phase, REACT Fellows are navigating a critical space — between understanding a problem deeply and shaping a solution that truly fits. Immersion sites like Senjolai offer powerful lessons. Here, sustainable enterprises grow organically, rooted in ecological balance and community involvement. Our Fellows are learning to approach ideation the same way: not by forcing solutions, but by discovering where their ideas can add real and lasting value.`,
+    desc: `In the Solution Ideation phase, RIACT Fellows are navigating a critical space — between understanding a problem deeply and shaping a solution that truly fits. Immersion sites like Senjolai offer powerful lessons. Here, sustainable enterprises grow organically, rooted in ecological balance and community involvement. Our Fellows are learning to approach ideation the same way: not by forcing solutions, but by discovering where their ideas can add real and lasting value.`,
     author: "",
     date: "Nov , 2025",
   },
@@ -85,7 +85,7 @@ const events = [
     date: "January 12, 2026",
     time: "9:30 AM",
     location: "Sir CV Raman Hall, Kumaraguru Institutions",
-    desc: "Inauguration ceremony of the REACT initiative (Real-world Engineering and Application Through Collaborative Transformation). Topic: Research Essentials and Opportunities. The program focuses on empowering learners to solve real challenges with real impact, featuring Dr. Balasubramanian Venkataraman as the Chief Guest.",
+    desc: "Inauguration ceremony of the RIACT initiative (Research Institute for Applied Collaborative Transformation). Topic: Research Essentials and Opportunities. The program focuses on empowering learners to solve real challenges with real impact, featuring Dr. Balasubramanian Venkataraman as the Chief Guest.",
     status: "past",
   },
   {
@@ -93,7 +93,7 @@ const events = [
     date: "March 9-14, 2026",
     time: "9:30 AM - 10.00 PM",
     location: "Library, Kumaraguru Institutions, Coimbatore",
-    desc: "The hackathon problem compendium is a collection of real-world problems that are relevant to the REACT initiative (Real-world Engineering and Application Through Collaborative Transformation). The program focuses on empowering learners to solve real challenges with real impact, featuring Dr. Balasubramanian Venkataraman as the Chief Guest.",
+    desc: "The hackathon problem compendium is a collection of real-world problems that are relevant to the RIACT initiative (Research Institute for Applied Collaborative Transformation). The program focuses on empowering learners to solve real challenges with real impact, featuring Dr. Balasubramanian Venkataraman as the Chief Guest.",
     status: "upcoming",
   }
 
@@ -113,7 +113,7 @@ const EventsSection = () => {
       {/* Header */}
       <div className="text-center mb-12">
         <h2 className="text-3xl font-bold text-slate-900">
-          REACT Fellowship Events
+          RIACT Fellowship Events
         </h2>
         <p className="text-slate-500 mt-2 max-w-2xl mx-auto">
           Join us for a series of events designed to enhance your understanding of responsible AI in healthcare and maximize your fellowship experience.

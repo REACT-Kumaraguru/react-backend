@@ -31,12 +31,12 @@ export default function Atkct() {
         >
           Solve4Purpose is KCT&apos;s innovation launchpad for student changemakers, powered by{' '}
             <a
-              href="https://react.kct.ac.in"
+              href="https://riact.in"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#2E7D32] font-semibold hover:underline"
             >
-              React
+              RIACT
             </a>
             , driving sustainable, real-world solutions.
         </motion.p>

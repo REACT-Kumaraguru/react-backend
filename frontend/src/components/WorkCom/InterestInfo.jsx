@@ -11,7 +11,7 @@ export const InterestInfo = () => {
         </h1>
 
         <p className="text-base md:text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-          Interested in working with REACT? Submit your expression of interest to collaborate, intern, or join our team. We are looking for passionate individuals across multiple domains.
+          Interested in working with RIACT? Submit your expression of interest to collaborate, intern, or join our team. We are looking for passionate individuals across multiple domains.
         </p>
 
         <div className="flex justify-center gap-4 mt-10">

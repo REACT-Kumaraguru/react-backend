@@ -11,7 +11,7 @@
     </h1>
 
     <p className="text-lg md:text-xl text-gray-600 mb-10">
-        The REACT Fellowship is not about simulations, pitch decks, or surface-level innovation.
+        The RIACT Fellowship is not about simulations, pitch decks, or surface-level innovation.
         It places you inside real communities and public systems — where problems are complex,
         constraints are real, and impact truly matters.
     </p>
@@ -30,15 +30,15 @@
     </section>
 
 
-        {/* ================= WHAT IS REACT ================= */}
+        {/* ================= WHAT IS RIACT ================= */}
         <section className="px-6 py-16 bg-gray-50">
             <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl font-semibold mb-6">What Is the REACT Fellowship?</h2>
+            <h2 className="text-3xl font-semibold mb-6">What Is the RIACT Fellowship?</h2>
             <p className="text-gray-700 leading-relaxed">
-                The REACT Fellowship is a high-commitment, outcome-driven program for students and researchers
+                The RIACT Fellowship is a high-commitment, outcome-driven program for students and researchers
                 who want to work on real social problems — not hypothetical case studies.
                 <br /><br />
-                Unlike conventional internships, clubs, or innovation challenges, REACT embeds fellows inside
+                Unlike conventional internships, clubs, or innovation challenges, RIACT embeds fellows inside
                 real communities, NGOs, public systems, CSR initiatives, and societal contexts.
                 <br /><br />
                 This is where problems are not given. They are discovered, studied, validated, and solved.
@@ -46,10 +46,10 @@
             </div>
         </section>
 
-        {/* ================= WHY REACT IS DIFFERENT ================= */}
+        {/* ================= WHY RIACT IS DIFFERENT ================= */}
         <section className="px-6 py-16">
             <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl font-semibold mb-8">Why the REACT Fellowship Is Different</h2>
+            <h2 className="text-3xl font-semibold mb-8">Why the RIACT Fellowship Is Different</h2>
             <div className="grid md:grid-cols-2 gap-8">
                 <div className="p-6 border rounded-xl shadow-sm">
                 <h3 className="text-xl font-semibold mb-3">Most Programs</h3>
@@ -60,7 +60,7 @@
                 </ul>
                 </div>
                 <div className="p-6 border rounded-xl shadow-sm bg-black text-white">
-                <h3 className="text-xl font-semibold mb-3">REACT Fellowship</h3>
+                <h3 className="text-xl font-semibold mb-3">RIACT Fellowship</h3>
                 <ul className="list-disc pl-5 space-y-2">
                     <li>Starts with reality</li>
                     <li>Works on existing social problems</li>
@@ -97,9 +97,9 @@
         {/* ================= NATURE OF PROBLEMS ================= */}
         <section className="px-6 py-16">
             <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl font-semibold mb-6">Nature of Problems REACT Works On</h2>
+            <h2 className="text-3xl font-semibold mb-6">Nature of Problems RIACT Works On</h2>
             <p className="text-gray-700 leading-relaxed mb-6">
-                REACT does not operate within fixed thematic silos. It follows the problem, not a predefined theme.
+                RIACT does not operate within fixed thematic silos. It follows the problem, not a predefined theme.
                 Problems may emerge from public health, education, climate, livelihoods, governance, or other social systems.
             </p>
             <ul className="list-disc pl-6 space-y-3 text-gray-700">
@@ -151,7 +151,7 @@
             </h2>
             <p className="text-lg max-w-3xl mx-auto mb-10">
             If you want to work on problems that actually exist, build solutions tested in the real world,
-            and create impact that lasts beyond a semester — the REACT Fellowship is where you start.
+            and create impact that lasts beyond a semester — the RIACT Fellowship is where you start.
             </p>
             <div className="flex justify-center gap-4">
         <a

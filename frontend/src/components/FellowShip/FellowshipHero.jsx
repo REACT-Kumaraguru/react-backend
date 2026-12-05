@@ -29,7 +29,7 @@ const FellowshipHero = () => {
           </h1>
 
           <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-10 max-w-md">
-            The REACT Fellowship is a high-commitment, outcome-driven program that embeds fellows
+            The RIACT Fellowship is a high-commitment, outcome-driven program that embeds fellows
             in real communities, NGOs, and public systems — where problems are complex, constraints
             are real, and impact truly matters.
           </p>
@@ -58,7 +58,7 @@ const FellowshipHero = () => {
           <div className="relative z-10 translate-y-10">
             <img
               src={personImg}
-              alt="REACT Fellow"
+              alt="RIACT Fellow"
               className="h-[420px] md:h-[520px] xl:h-[600px] object-contain"
             />
           </div>
@@ -94,7 +94,7 @@ const FellowshipHero = () => {
             <div className="relative">
               <img
                 src={courseImg}
-                alt="REACT Fellowship"
+                alt="RIACT Fellowship"
                 className="w-full h-36 object-cover"
               />
               <span className="absolute top-3 right-3 bg-[#0f766e] text-white text-xs font-semibold px-3 py-1 rounded-full">
