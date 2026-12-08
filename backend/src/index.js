@@ -20,6 +20,7 @@ import fellowshipRoutes from './fellowshipRoutes.js';
 import { registerInterestRoutes } from './interestRoutes.js';
 import { registerVisitorRoutes } from './visitorRoutes.js';
 import { registerSocialEoiRoutes } from './socialEoiRoutes.js';
+import { registerInternshipRoutes } from './internshipRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -884,6 +885,7 @@ registerProjectsRoutes(app, pool);
 registerInterestRoutes(app, pool, { uploadsDir });
 registerVisitorRoutes(app, pool);
 registerSocialEoiRoutes(app, pool, { uploadsDir });
+registerInternshipRoutes(app, pool, { uploadsDir });
 
 app.use('/api/pbl-attendance', pblAttendanceRoutes);
 app.use('/api/fellowship', fellowshipRoutes);

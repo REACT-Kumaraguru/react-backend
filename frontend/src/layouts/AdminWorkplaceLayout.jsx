@@ -15,6 +15,7 @@ import {
   UserCog,
   Inbox,
   Ship,
+  Briefcase,
 } from 'lucide-react';
 import { getSession, logoutAdmin, fetchActiveUsersCount } from '../api/workplaceApi';
 import WorkplaceLogo from '../components/WorkplaceLogo';
@@ -204,6 +205,15 @@ export default function AdminWorkplaceLayout() {
         >
           <Inbox className="h-4 w-4 shrink-0" aria-hidden />
           Social work EOI
+        </NavLink>
+        <NavLink
+          to="/workplace/admin/internship"
+          className={({ isActive }) =>
+            `${linkBase} mb-2 ${isActive ? 'bg-[#2D334A] text-white' : 'text-[#2D334A]/80 hover:bg-gray-100'}`
+          }
+        >
+          <Briefcase className="h-4 w-4 shrink-0" aria-hidden />
+          Internship applications
         </NavLink>
 
         <NavLink
