@@ -305,5 +305,30 @@ export async function runMigrations() {
     );
     CREATE INDEX IF NOT EXISTS idx_event_visitors_created ON event_visitors (created_at DESC);
   `);
+  // RIACT internship expression of interest (/internships-ki).
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS internship_applications (
+      id SERIAL PRIMARY KEY,
+      name VARCHAR(200) NOT NULL,
+      email VARCHAR(255) NOT NULL,
+      phone VARCHAR(30) NOT NULL,
+      level VARCHAR(20) NOT NULL,
+      institution VARCHAR(300) NOT NULL,
+      degree VARCHAR(200) NOT NULL,
+      year_of_study VARCHAR(20) NOT NULL,
+      domain_first VARCHAR(200) NOT NULL,
+      domain_second VARCHAR(200),
+      motivation TEXT NOT NULL,
+      experience TEXT,
+      availability VARCHAR(200) NOT NULL,
+      linkedin VARCHAR(500),
+      portfolio VARCHAR(500),
+      resume_file VARCHAR(255),
+      resume_original_name VARCHAR(255),
+      consent BOOLEAN NOT NULL DEFAULT false,
+      created_at TIMESTAMPTZ DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_internship_applications_created ON internship_applications (created_at DESC);
+  `);
 }
 

@@ -19,6 +19,7 @@ import pblAttendanceRoutes from './pblAttendanceRoutes.js';
 import fellowshipRoutes from './fellowshipRoutes.js';
 import { registerInterestRoutes } from './interestRoutes.js';
 import { registerVisitorRoutes } from './visitorRoutes.js';
+import { registerInternshipRoutes } from './internshipRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.join(__dirname, '..');
@@ -882,6 +883,7 @@ registerProgrammesRoutes(app, pool);
 registerProjectsRoutes(app, pool);
 registerInterestRoutes(app, pool, { uploadsDir });
 registerVisitorRoutes(app, pool);
+registerInternshipRoutes(app, pool, { uploadsDir });
 
 app.use('/api/pbl-attendance', pblAttendanceRoutes);
 app.use('/api/fellowship', fellowshipRoutes);
