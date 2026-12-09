@@ -622,7 +622,12 @@
                     <span>Faculty: <strong id="current-user-email"
                             style="color: var(--text-dark); font-family: var(--font-mono);"></strong></span>
                     <button onclick="logout()" class="signout-btn" title="Sign Out of PBL Attendance">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
                         Sign Out
                     </button>
                 </div>
@@ -820,10 +825,13 @@
         <div class="analytics-controls">
             <div class="control-group" style="flex: 1;">
                 <label>Search Records</label>
-                <input type="text" id="manage-search-input" class="analytics-input" placeholder="Search by Roll No, Name or Date (DD-MM-YYYY)..." oninput="renderManageRecords()">
+                <input type="text" id="manage-search-input" class="analytics-input"
+                    placeholder="Search by Roll No, Name or Date (DD-MM-YYYY)..." oninput="renderManageRecords()">
             </div>
             <div style="display: flex; gap: 8px; align-self: flex-end; margin-top: auto; flex-wrap: wrap;">
-                <button class="btn" style="width: auto; padding: 8px 12px; font-size: 0.82rem; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border);" onclick="loadMonthlyAnalytics(true).then(renderManageRecords)">🔄 Refresh Logs</button>
+                <button class="btn"
+                    style="width: auto; padding: 8px 12px; font-size: 0.82rem; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border);"
+                    onclick="loadMonthlyAnalytics(true).then(renderManageRecords)">🔄 Refresh Logs</button>
             </div>
         </div>
         <div class="table-container">
@@ -852,13 +860,20 @@
     <div id="toast-container"></div>
 
     <!-- Custom In-Page Confirmation Modal -->
-    <div id="custom-confirm-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); justify-content: center; align-items: center; z-index: 3000;">
-        <div style="background: #ffffff; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.05); max-width: 440px; width: 90%; padding: 24px; box-sizing: border-box; text-align: left;">
-            <h3 id="confirm-modal-title" style="margin-top: 0; margin-bottom: 12px; font-size: 1.15rem; color: var(--text-dark); letter-spacing: -0.02em;">Confirm Action</h3>
-            <div id="confirm-modal-message" style="color: #4b5563; font-size: 0.95rem; line-height: 1.5; margin-bottom: 24px;"></div>
+    <div id="custom-confirm-modal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(2px); justify-content: center; align-items: center; z-index: 3000;">
+        <div
+            style="background: #ffffff; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.05); max-width: 440px; width: 90%; padding: 24px; box-sizing: border-box; text-align: left;">
+            <h3 id="confirm-modal-title"
+                style="margin-top: 0; margin-bottom: 12px; font-size: 1.15rem; color: var(--text-dark); letter-spacing: -0.02em;">
+                Confirm Action</h3>
+            <div id="confirm-modal-message"
+                style="color: #4b5563; font-size: 0.95rem; line-height: 1.5; margin-bottom: 24px;"></div>
             <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                <button id="confirm-modal-cancel" class="btn" style="width: auto; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border); padding: 8px 16px; font-weight: 500;">Cancel</button>
-                <button id="confirm-modal-ok" class="btn" style="width: auto; padding: 8px 18px; font-weight: 500;">Confirm</button>
+                <button id="confirm-modal-cancel" class="btn"
+                    style="width: auto; background: #ffffff; color: var(--text-dark); border: 1px solid var(--border); padding: 8px 16px; font-weight: 500;">Cancel</button>
+                <button id="confirm-modal-ok" class="btn"
+                    style="width: auto; padding: 8px 18px; font-weight: 500;">Confirm</button>
             </div>
         </div>
     </div>
@@ -915,7 +930,7 @@
                 '4': ['NONE'],
                 '5': ['ECE'],
                 '6': ['AE', 'AU', 'BT', 'CE', 'CSE', 'IT', 'AI&DS', 'MECH'],
-                '7': ['NONE']
+                '7': ['AE', 'AU', 'BT', 'CE', 'CSE', 'IT', 'AI&DS', 'MECH']
             },
             'Friday': {
                 '1': ['AE', 'EIE', 'CE'],
@@ -1108,7 +1123,7 @@
 
             // Verify Passkey
             let isPasskeyValid = false;
-            
+
             try {
                 // Always verify via backend to prevent exposing the passkey on the frontend
                 const url = `${APPS_SCRIPT_URL}?action=getConfig&email=${encodeURIComponent(cleanEmail)}&pin=${encodeURIComponent(passkeyVal)}`;
@@ -1144,11 +1159,11 @@
             if (emailDisplay) emailDisplay.innerText = currentUserEmail;
             document.getElementById('login-overlay').style.display = 'none';
             document.getElementById('dashboard').style.display = 'block';
-            
+
             const isAdmin = sessionStorage.getItem('pbl_user_is_admin') === 'true';
             if (isAdmin) {
                 const btn = document.getElementById('tab-btn-manage');
-                if(btn) btn.style.display = 'flex';
+                if (btn) btn.style.display = 'flex';
             }
 
             fetchDynamicConfig();
@@ -1178,11 +1193,11 @@
                 if (emailDisplay) emailDisplay.innerText = currentUserEmail;
                 document.getElementById('login-overlay').style.display = 'none';
                 document.getElementById('dashboard').style.display = 'block';
-                
+
                 const isAdmin = sessionStorage.getItem('pbl_user_is_admin') === 'true';
                 if (isAdmin) {
                     const btn = document.getElementById('tab-btn-manage');
-                    if(btn) btn.style.display = 'flex';
+                    if (btn) btn.style.display = 'flex';
                 }
 
                 fetchDynamicConfig();
@@ -1524,11 +1539,11 @@
 
             markerTabBtn.classList.remove('active');
             analyticsTabBtn.classList.remove('active');
-            if(manageTabBtn) manageTabBtn.classList.remove('active');
-            
+            if (manageTabBtn) manageTabBtn.classList.remove('active');
+
             markerView.style.display = 'none';
             analyticsView.style.display = 'none';
-            if(manageView) manageView.style.display = 'none';
+            if (manageView) manageView.style.display = 'none';
 
             if (tab === 'marker') {
                 markerTabBtn.classList.add('active');
@@ -1538,8 +1553,8 @@
                 analyticsView.style.display = 'block';
                 loadMonthlyAnalytics();
             } else if (tab === 'manage') {
-                if(manageTabBtn) manageTabBtn.classList.add('active');
-                if(manageView) manageView.style.display = 'block';
+                if (manageTabBtn) manageTabBtn.classList.add('active');
+                if (manageView) manageView.style.display = 'block';
                 loadMonthlyAnalytics(false).then(renderManageRecords);
             }
         }
@@ -1973,14 +1988,14 @@
             const tbody = document.getElementById('manage-records-body');
             if (!tbody) return;
             tbody.innerHTML = '';
-            
+
             const searchInput = document.getElementById('manage-search-input');
             const searchQ = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
             const rows = (allAttendanceLogs && allAttendanceLogs.length > 1) ? allAttendanceLogs.slice(1) : [];
             const headerRow = (allAttendanceLogs && allAttendanceLogs.length > 0) ? allAttendanceLogs[0] : [];
             const headers = headerRow.map(h => String(h || '').trim().toLowerCase());
-            
+
             const dateIdx = headers.indexOf('date') !== -1 ? headers.indexOf('date') : (headerRow.length === 9 ? 0 : 1);
             const periodIdx = headers.indexOf('period') !== -1 ? headers.indexOf('period') : (headerRow.length === 9 ? 2 : 3);
             const rollIdx = headers.indexOf('roll number') !== -1 ? headers.indexOf('roll number') : (headerRow.length === 9 ? 4 : 5);
@@ -1998,8 +2013,8 @@
                 const statusVal = r[statusIdx] || '';
 
                 if (searchQ) {
-                    if (!dateVal.toLowerCase().includes(searchQ) && 
-                        !rollVal.toLowerCase().includes(searchQ) && 
+                    if (!dateVal.toLowerCase().includes(searchQ) &&
+                        !rollVal.toLowerCase().includes(searchQ) &&
                         !nameVal.toLowerCase().includes(searchQ)) {
                         return;
                     }
@@ -2043,7 +2058,7 @@
                 "Update Status"
             );
             if (!confirmed) return;
-            
+
             try {
                 const overlay = document.getElementById('loading-overlay');
                 overlay.querySelector('h3').innerText = 'Updating Record...';
@@ -2077,7 +2092,7 @@
                 true
             );
             if (!confirmed) return;
-            
+
             try {
                 const overlay = document.getElementById('loading-overlay');
                 overlay.querySelector('h3').innerText = 'Deleting Record...';
