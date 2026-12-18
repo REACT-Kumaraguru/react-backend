@@ -30,12 +30,12 @@ const Footer = () => {
 
 
               <div className="h-10 w-[1px] bg-white/20" /> {/* Vertical Divider */}
-              <img src={Logo} alt="React Logo" className="h-10 w-22 object-contain" />
+              <img src={Logo} alt="RIACT Logo" className="h-10 w-22 object-contain" />
             </div>
 
             <div className="max-w-md">
               <ShinyText
-                text="Real-world Engineering & Application for Collaborative Transformation."
+                text="Research Institute for Applied Collaborative Transformation."
                 speed={2}
                 color="#b5b5b5"
                 shineColor="#ffffff"
@@ -83,12 +83,12 @@ const Footer = () => {
                 <a href="https://www.linkedin.com/company/react-ki/posts/" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
                   <FaLinkedinIn size={18} />
                 </a>
-                <a href="https://www.instagram.com/react.tribe/" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                <a href="https://www.instagram.com/riact.tribe/" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
                   <FaInstagram size={18} />
                 </a>
               </div>
               <p className="text-gray-500 text-xs uppercase tracking-widest">
-                @react.tribe
+                @riact.tribe
               </p>
             </div>
           </div>
@@ -101,7 +101,7 @@ const Footer = () => {
 
 
         <div className="text-gray-500 text-xs text-center p-10 ">
-          © 2026 <span className="text-white font-medium  ">REACT</span> Kumaraguru Institutions.
+          © 2026 <span className="text-white font-medium  ">RIACT</span> Kumaraguru Institutions.
           <span className="ml-2">All rights reserved.</span>
         </div>
 
