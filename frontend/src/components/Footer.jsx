@@ -83,12 +83,12 @@ const Footer = () => {
                 <a href="https://www.linkedin.com/company/react-ki/posts/" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
                   <FaLinkedinIn size={18} />
                 </a>
-                <a href="https://www.instagram.com/react.tribe/" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                <a href="https://www.instagram.com/riact.tribe/" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all">
                   <FaInstagram size={18} />
                 </a>
               </div>
               <p className="text-gray-500 text-xs uppercase tracking-widest">
-                @react.tribe
+                @riact.tribe
               </p>
             </div>
           </div>

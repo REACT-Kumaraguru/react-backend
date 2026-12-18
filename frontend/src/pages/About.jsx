@@ -146,7 +146,7 @@ const MethodologyStack = () => {
             Every word in RIACT is a commitment.
           </h2>
           <p className="mt-5 text-xl leading-relaxed text-slate-600">
-            Real World. Engineering. Application. Collaborative. Transformation.
+            Research. Institute. Applied. Collaborative. Transformation.
           </p>
         </div>
 
@@ -443,7 +443,7 @@ export const About = () => {
               />
               <div className="absolute -bottom-10 left-1/2 z-10 w-max -translate-x-1/2 text-center">
                 <p className="text-lg font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Brathikan V M</p>
-                <p className="text-sm font-medium text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Co-Founder, RIACT</p>
+                <p className="text-sm font-medium text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Founding Head, RIACT</p>
               </div>
             </div>
           </FadeUp>
