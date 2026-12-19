@@ -10,6 +10,7 @@ import { FadeUp } from '../components/AboutCom/FadeUp';
 import { RotatingText } from '../components/AboutCom/RotatingText';
 import '../components/AboutCom/about.css';
 import brathikanImg from '../assets/people/brathikan-vm.png';
+import { usePageMeta } from '../lib/usePageMeta';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,15 +41,15 @@ const methodologyItems = [
 const frameworks = [
   {
     title: 'Domain Intelligence Framework',
-    body: 'Nine structured lenses applied to every problem before anything is built. They surface what most practitioners miss: who benefits from the problem remaining unsolved, why previous solutions failed at scale, exactly where intervention can change things. It enables rigorous problem diagnosis before action begins. The specific lenses are proprietary to the centre and are not disclosed externally.',
+    body: 'Nine structured lenses applied to every problem before anything is built. They surface what most practitioners miss: who benefits from the problem remaining unsolved, why previous solutions failed at scale, exactly where intervention can change things. It enables rigorous problem diagnosis before action begins. The frameworks are being published openly for anyone to use.',
   },
   {
     title: 'CALIBRATE Community Assessment',
-    body: 'Before any intervention begins, every community is assessed through eighteen structured questions covering readiness, trust, infrastructure, governance, and existing interventions. A solution is arrived only when the community is prepared to receive them and the conditions for meaningful collaboration have been established.',
+    body: 'Before any intervention begins, every community is assessed through eighteen structured questions covering readiness, trust, infrastructure, governance, and existing interventions. A solution is designed only when the community is prepared to receive it and the conditions for meaningful collaboration have been established.',
   },
   {
-    title: 'MMD Build Classification',
-    body: 'Every solution built at the centre is classified as Material, Method, or Design. This classification is mapped directly to the Indian Patents Act, ensuring that intellectual property considerations are embedded from the earliest stages of development.',
+    title: 'MMD Classification',
+    body: 'Every solution need is classified as a material gap, a method gap or a design gap. Naming the gap first shows what kind of solution the problem calls for.',
   },
 ];
 
@@ -239,6 +240,12 @@ const FrameworkCard = ({ framework, index }) => {
    Main export
    ══════════════════════════════════════════════════ */
 export const About = () => {
+  usePageMeta({
+    name: 'About',
+    path: '/about',
+    description:
+      'How RIACT works: choosing the right problem before building a solution, the frameworks behind it, and its home at Kumaraguru Institutions, Coimbatore.',
+  });
   const heroRef       = useRef(null);
   const heroTextRef   = useRef(null);
 
@@ -356,7 +363,7 @@ export const About = () => {
         <div className="relative z-10 mx-auto max-w-6xl">
           <div ref={heroTextRef} style={{ willChange: 'transform' }}>
             <div className="about-hero-el">
-              <SectionLabel>Centre for RIACT</SectionLabel>
+              <SectionLabel>RIACT · Kumaraguru Institutions, Coimbatore</SectionLabel>
             </div>
 
             <h1 className="about-hero-el mt-6 max-w-5xl text-[clamp(1.75rem,7vw,3rem)] font-semibold leading-[1.08] tracking-tight text-[#0F2A44] sm:text-6xl sm:leading-[1.02] lg:text-7xl">
@@ -370,7 +377,7 @@ export const About = () => {
             </h1>
 
             <p className="about-hero-el mt-8 max-w-3xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-              RIACT is the Centre where people, purpose, and innovation come together to create lasting impact.
+              RIACT is the institute where people, purpose and innovation come together to create lasting impact.
             </p>
 
             <div className="about-hero-el">
@@ -409,12 +416,12 @@ export const About = () => {
                 </p>
                 <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
                   We began with a simple observation. What a community shows you carries meaning, and that meaning
-                  deepens with time spent in the field. We ask our fellows to earn that understanding fully before
+                  deepens with time spent in the field. We ask our students to earn that understanding fully before
                   they build.
                 </p>
                 <p className="transition-all duration-300 hover:translate-x-1 hover:text-white">
                   This conviction runs through three arms. RIACT Academics gives it a credentialed home, guiding
-                  fellows from field understanding to research, invention, and venture. RIACT Circle gives it an
+                  students from field understanding to research, invention, and venture. RIACT Circle gives it an
                   open home, welcoming anyone who brings real rigour to a real problem. RIACT Fellowship extends
                   it further, recognising social innovation already proving itself across India and the world.
                 </p>
@@ -438,11 +445,11 @@ export const About = () => {
             <div className="group relative mx-auto mt-6 w-full max-w-md lg:mx-0 lg:ml-auto lg:mt-25">
               <img
                 src={brathikanImg}
-                alt="Brathikan V M"
+                alt="Brathikan, Founding Head, RIACT"
                 className="w-full scale-150 translate-y-[43px] transition-transform duration-300 ease-out group-hover:scale-[1.6]"
               />
               <div className="absolute -bottom-10 left-1/2 z-10 w-max -translate-x-1/2 text-center">
-                <p className="text-lg font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Brathikan V M</p>
+                <p className="text-lg font-bold text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Brathikan</p>
                 <p className="text-sm font-medium text-white/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">Founding Head, RIACT</p>
               </div>
             </div>
@@ -510,8 +517,8 @@ export const About = () => {
             </SpringHeading>
             <FadeUp delay={0.1}>
               <p className="mt-3 text-base leading-relaxed text-slate-700">
-                The RIACT methodology is not a philosophy. It is a set of tools that give every fellow a repeatable,
-                disciplined process regardless of domain, background, or prior field experience.
+                The RIACT methodology is a set of tools that give every student a repeatable,
+                disciplined process regardless of domain, background or prior field experience.
               </p>
             </FadeUp>
           </div>
@@ -555,21 +562,21 @@ export const About = () => {
           <div className="space-y-6 text-lg leading-relaxed text-slate-700">
             <FadeUp delay={0}>
               <p className="about-institution-p">
-                The Centre for RIACT operates within Kumaraguru Institutions, based in Coimbatore, Tamil Nadu. The centre
+                RIACT operates within Kumaraguru Institutions, based in Coimbatore, Tamil Nadu. The institute
                 draws on its laboratories, fabrication facilities, academic mentors, and decades of industry and civil
                 society relationships built across the region and beyond.
               </p>
             </FadeUp>
             <FadeUp delay={0.08}>
               <p className="about-institution-p">
-                Kumaraguru Institutions has held one position consistently: the purpose of education is not merely
-                employment. The RIACT methodology is the most direct expression of that position: a structured system that
+                Kumaraguru Institutions has held one position consistently: education prepares students to contribute to
+                society as well as to find employment. The RIACT methodology is the most direct expression of that position: a structured system that
                 places students inside real problems and expects them to contribute meaningfully to their solution.
               </p>
             </FadeUp>
             <FadeUp delay={0.16}>
               <p className="about-institution-p">
-                The programs run at this centre are academically accredited through partner Master&apos;s degrees across
+                The programmes at RIACT are academically accredited through partner Master&apos;s degrees across
                 three academic units within Kumaraguru Institutions.
               </p>
             </FadeUp>

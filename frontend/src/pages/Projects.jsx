@@ -4,8 +4,10 @@ import {
   ArrowUpRight, Leaf, FlaskConical, Sun, Flame, Waves,
   Monitor, Brain, Activity, Microscope, Droplets,
 } from 'lucide-react';
+import { usePageMeta } from '../lib/usePageMeta';
 
 // ─── Project data (UNCHANGED) ────────────────────────────────────────────────
+/** Projects with a page are live; the rest show as in development (docs/website-standards.md, section 5). */
 const PROJECTS = [
   {
     id: 1, number: '01',
@@ -109,6 +111,8 @@ const PROJECTS = [
 const CARD_SPANS = [1, 1, 2, 2, 1, 1, 1, 1, 2, 1, 2];
 
 // ─── Reduced-motion accessibility hook ────────────────────────────────────────
+const LIVE_COUNT = PROJECTS.filter((p) => p.website !== "#").length;
+
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -424,7 +428,7 @@ function BentoCard({ project, span, index }) {
                 className="inline-flex w-fit items-center gap-2 rounded-xl px-5 py-3 text-[13px] font-medium text-gray-400"
                 style={{ background: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.07)' }}
               >
-                Coming Soon
+                In development
               </div>
             )}
 
@@ -477,23 +481,23 @@ function BentoGrid() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-[10.5px] font-bold uppercase tracking-[0.32em] text-[#E76758]"
           >
-            Centre for RIACT · Field Innovation
+            RIACT · Field Innovation
           </motion.p>
-          <motion.h2
+          <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl"
           >
             Our Projects
-          </motion.h2>
+          </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 text-base text-gray-500"
           >
-            Ten social innovations built on real field research
+            {LIVE_COUNT} live social innovations built on real field research, with more in development
           </motion.p>
 
           {/* Decorative underline */}
@@ -633,7 +637,7 @@ function MobileCard({ project, index }) {
             className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-medium text-gray-400"
             style={{ background: 'rgba(0,0,0,0.04)', border: '1px solid rgba(0,0,0,0.07)' }}
           >
-            Coming Soon
+            In development
           </div>
         )}
       </div>
@@ -670,23 +674,23 @@ function MobileGrid() {
             transition={{ duration: 0.6 }}
             className="text-[10.5px] font-bold uppercase tracking-[0.3em] text-[#E76758]"
           >
-            Centre for RIACT · Field Innovation
+            RIACT · Field Innovation
           </motion.p>
-          <motion.h2
+          <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.12 }}
             className="mt-3 text-3xl font-bold tracking-tight text-gray-900"
           >
             Our Projects
-          </motion.h2>
+          </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={headerInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.65, delay: 0.24 }}
             className="mt-2 text-sm text-gray-500"
           >
-            Ten social innovations built on real field research
+            {LIVE_COUNT} live social innovations built on real field research, with more in development
           </motion.p>
         </div>
 
@@ -745,6 +749,12 @@ function CtaSection() {
 
 // ─── Page root (UNCHANGED threshold logic) ────────────────────────────────────
 export const Projects = () => {
+  usePageMeta({
+    name: 'Projects',
+    path: '/projects',
+    description:
+      'Projects built at RIACT, Kumaraguru Institutions: field-researched social innovations in health, agriculture, sanitation, energy and food systems.',
+  });
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {

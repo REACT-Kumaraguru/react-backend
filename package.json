@@ -9,6 +9,7 @@
     "dev:frontend": "npm --prefix frontend run dev",
     "docker:up": "docker compose up --build",
     "docker:up:detached": "docker compose up --build -d",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "check:standards": "node scripts/check-standards.mjs"
   }
 }

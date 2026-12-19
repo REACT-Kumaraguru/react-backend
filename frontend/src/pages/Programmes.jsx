@@ -27,6 +27,7 @@ import {
   Search,
   Waypoints,
 } from 'lucide-react';
+import { usePageMeta } from '../lib/usePageMeta';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -43,7 +44,7 @@ const programmes = [
     openTo: 'UG and PG students at Kumaraguru Institutions',
     applicationWindow: 'February to August · Once a year',
     summary:
-      'The flagship program. A two-year integrated experience where academic learning and social innovation work happen simultaneously. The degree provides disciplinary depth. RIACT provides the architecture to turn knowledge into action. The outcome is a recognised credential and a venture built together, not one or the other.',
+      'The flagship programme. A two-year integrated experience where academic learning and social innovation work happen simultaneously. The degree provides disciplinary depth. RIACT provides the architecture to turn knowledge into action. The outcome is a recognised credential and a venture built together, not one or the other.',
     accent: '#E76758',
     gradientFrom: '#E76758',
     gradientTo: '#0F2A44',
@@ -61,7 +62,7 @@ const programmes = [
         ],
       },
       { heading: 'Credits', body: '40 credits across 4 semesters' },
-      { heading: 'Cohort size', body: '30 fellows per batch' },
+      { heading: 'Batch size', body: '30 students per batch' },
       {
         heading: 'What you produce across two years',
         items: [
@@ -75,10 +76,10 @@ const programmes = [
         ],
       },
     ],
-    applyLabel: 'Apply for the Diploma in Social Innovation',
-    learnLabel: 'Learn more about this program',
+    applyLabel: 'Express interest in the Diploma in Social Innovation',
+    learnLabel: 'Learn more about this programme',
     learnHref: '/programmes/social-innovation-journey',
-    applyHref: 'https://reactfellowship.kumaraguru.in/apply',
+    applyHref: '/apply',
   },
   {
     id: 'social-impact-fellowship',
@@ -89,7 +90,7 @@ const programmes = [
     openTo: 'Postgraduates and working professionals, anywhere in the world',
     applicationWindow: 'February to August · Once a year',
     summary:
-      'The gap year with a permanent outcome. A one-year, intensive, full-time program that follows the complete RIACT methodology from field immersion to venture creation. It offers the opportunity to go deep on a real problem, build a solution with lasting impact, and begin the next chapter with meaningful experience.',
+      'The gap year with a permanent outcome. A one-year, intensive, full-time programme that follows the complete RIACT methodology from field immersion to venture creation. It offers the opportunity to go deep on a real problem, build a solution with lasting impact, and begin the next chapter with meaningful experience.',
     accent: '#0F2A44',
     gradientFrom: '#0F2A44',
     gradientTo: '#1e4a6e',
@@ -112,10 +113,10 @@ const programmes = [
         ],
       },
     ],
-    applyLabel: 'Apply for the Diploma in Social Entrepreneurship',
-    learnLabel: 'Learn more about this program',
+    applyLabel: 'Express interest in the Diploma in Social Entrepreneurship',
+    learnLabel: 'Learn more about this programme',
     learnHref: '/programmes/social-entrepreneurship-journey',
-    applyHref: '/fellowship/social-entrepreneurship/apply',
+    applyHref: '/apply',
   },
   {
     id: 'social-innovation-certification',
@@ -126,7 +127,7 @@ const programmes = [
     openTo: 'Any current student at any institution',
     applicationWindow: 'May to July · December to January · Twice a year',
     summary:
-      'A one-semester program dedicated to developing the foundation of social innovation: understanding a problem deeply before designing its solution. It culminates in a validated problem statement, ready for the next stage of innovation.',
+      'A one-semester programme dedicated to developing the foundation of social innovation: understanding a problem deeply before designing its solution. It culminates in a validated problem statement, ready for the next stage of innovation.',
     accent: '#C06840',
     gradientFrom: '#C06840',
     gradientTo: '#E76758',
@@ -136,27 +137,26 @@ const programmes = [
         body: 'Any current UG, PG, or PhD student at any institution. You return to your own institution after the certification with a validated problem statement, a structured gap analysis, and a documented community understanding. A credential in its own right and the natural entry point for anyone considering the full Diploma.',
       },
       {
-        heading: 'The four gaps you learn to map',
+        heading: 'The three gap types you learn to map',
         items: [
-          'Community Gap — what the community needs that current systems do not provide',
-          'Solution Gap — where existing solutions fall short and why they fail at scale',
-          'Market Gap — the unserved population and the viable economic model to reach them',
-          'User Gap — the distance between what a user says they need and what they will actually adopt and sustain',
+          'Material gap',
+          'Method gap',
+          'Design gap',
         ],
       },
       {
         heading: 'What you produce',
         items: [
           'Validated problem statement',
-          'Structured gap analysis across all four gap types',
+          'Structured gap analysis across the three MMD gap types',
           'Documented community understanding',
         ],
       },
     ],
-    applyLabel: 'Apply for the Social Innovation Certification',
-    learnLabel: 'Learn more about this program',
-    learnHref: '/fellowship/social-innovation-certification',
-    applyHref: '/applyform',
+    applyLabel: 'Express interest in the Social Innovation Certification',
+    learnLabel: 'Learn more about this programme',
+    learnHref: '/programmes/social-innovation-certification',
+    applyHref: '/apply',
   },
   {
     id: 'field-internship',
@@ -165,24 +165,24 @@ const programmes = [
     duration: 'Variable duration',
     credential: 'Internship Certificate ',
     openTo: 'Students and early-career professionals',
-    applicationWindow: 'Rolling intake · Write to us',
+    applicationWindow: 'Rolling intake, write to us',
     summary:
-      'An immersive, short-term placement within live RIACT program work. Integrated into active fellow projects and field partner collaborations, the experience is built around meaningful responsibilities and tangible deliverables.',
+      'An immersive, short-term placement within live RIACT programme work. Integrated into active student projects and field partner collaborations, the experience is built around meaningful responsibilities and tangible deliverables.',
     accent: '#374151',
     gradientFrom: '#374151',
     gradientTo: '#101827',
     details: [
       {
         heading: 'Who this is for',
-        body: 'Any student or early-career professional. Positions are confirmed individually, case by case, based on active program needs.',
+        body: 'Any student or early-career professional. Positions are confirmed individually, case by case, based on active programme needs.',
       },
       {
         heading: 'What you work on',
         items: [
-          'Community gap analysis — working directly with communities to map unmet needs',
-          'Solution gap research — analysing why existing interventions have failed at scale',
-          'Market gap mapping — identifying unserved populations and viable economic models',
-          'Program operations — understanding how a social innovation centre functions in the Indian development context',
+          'Community analysis, working directly with communities to map unmet needs',
+          'Solution research, analysing why existing interventions have failed at scale',
+          'Market mapping, identifying unserved populations and viable economic models',
+          'Programme operations, understanding how a social innovation institute works in the Indian development context',
         ],
       },
       {
@@ -192,7 +192,7 @@ const programmes = [
     ],
     applyLabel: 'Enquire About Field Internships',
     learnLabel: 'Learn more about field internships',
-    learnHref: '/fellowship/field-internship',
+    learnHref: '/programmes/field-internship',
     applyHref: 'mailto:info.riact@kct.ac.in',
   },
 ];
@@ -220,7 +220,7 @@ const selectionStages = [
     stage: '01',
     Icon: FileText,
     title: 'Written Application',
-    body: 'A 500-word personal statement and your initial domain choice.',
+    body: 'A 500-word personal statement and the problem area you want to work on.',
     color: '#E76758',
     bg: '#FFF0EE',
   },
@@ -236,7 +236,7 @@ const selectionStages = [
     stage: '03',
     Icon: Mic,
     title: 'Panel Interview',
-    body: 'A conversation with the Faculty Mentor and Domain Coordinator for your chosen domain.',
+    body: 'A conversation with a Faculty Mentor and a coordinator for your chosen problem area.',
     color: '#C06840',
     bg: '#FDF4EE',
   },
@@ -354,7 +354,7 @@ function ProgrammeModal({ programme, onClose }) {
             <X className="h-4 w-4" />
           </button>
           <span className="block text-[10px] font-bold uppercase tracking-[0.3em] text-white/50 mb-2">
-            Program {programme.number}
+            Programme {programme.number}
           </span>
           <span
             className="inline-block text-[10px] font-bold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full mb-3"
@@ -386,7 +386,7 @@ function ProgrammeModal({ programme, onClose }) {
 
           <div className="relative flex-1 overflow-y-auto min-h-0 px-7 pt-8 pb-4 scroll-modern-light">
             <span className="text-white/50 text-[11px] font-bold uppercase tracking-[0.3em]">
-              Program {programme.number}
+              Programme {programme.number}
             </span>
             <h2 className="mt-3 text-3xl font-bold leading-snug">{programme.title}</h2>
             <p className="mt-4 text-white/80 text-[15px] leading-relaxed">{programme.summary}</p>
@@ -456,7 +456,7 @@ function ProgrammeModal({ programme, onClose }) {
         {/* ── RIGHT PANEL / MOBILE SCROLLABLE BODY ── */}
         <div className="flex-1 flex flex-col overflow-hidden bg-white min-h-0">
           <div className="hidden lg:flex shrink-0 items-center justify-between px-8 pt-6 pb-4 border-b border-slate-100">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-slate-400">Program details</span>
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-slate-400">Programme details</span>
             <button
               onClick={onClose}
               className="p-2 rounded-full hover:bg-slate-100 text-slate-500 transition-colors"
@@ -838,7 +838,7 @@ function StageCard({ stage, index, articleRef: externalArticleRef, iconWrapRef, 
 }
 
 // ─────────────────────────────────────────────────────────────
-// WHO BELONGS HERE — "Three qualities. Every fellow, every time."
+// WHO BELONGS HERE — "Three qualities. Every student, every time."
 // ─────────────────────────────────────────────────────────────
 function QualityCard({ quality }) {
   const { Icon } = quality;
@@ -869,7 +869,7 @@ function WhoBelongsHereSection() {
             Who Belongs Here
           </p>
           <h2 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
-            Three qualities. Every fellow, every time.
+            Three qualities. Every student, every time.
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
             Fellows come from every discipline. What matters is how they engage with a problem they have
@@ -1012,7 +1012,7 @@ function SelectionSection() {
             Three stages, zero compromise.
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
-            The centre selects on quality of thinking and depth of commitment, including problem curiosity,
+            RIACT selects on quality of thinking and depth of commitment, including problem curiosity,
             cross-context adaptability, and collaborative drive, all visible before any
             examination result.
           </p>
@@ -1287,7 +1287,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
                 className="relative z-10 shrink-0 px-5 xl:px-7 py-4 border-t border-slate-100 flex items-center gap-2 text-[15px] font-semibold group-hover:gap-3 transition-all"
                 style={{ color: p.accent }}
               >
-                <span>View Program</span>
+                <span>View programme</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </div>
               {i >= 2 && (
@@ -1309,7 +1309,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
         style={{ width: '44%', willChange: 'transform', zIndex: 20 }}
       >
         <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E76758]">
-          The Programs
+          The Programmes
         </p>
         <h2
           ref={headingRef}
@@ -1318,7 +1318,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
           Four programs. Every one built on RIACT.
         </h2>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          Whether beginning the journey or building on existing experience, each program offers a practical pathway to learn, contribute, and grow.
+          Whether beginning the journey or building on existing experience, each programme offers a practical pathway to learn, contribute, and grow.
         </p>
       </div>
 
@@ -1327,13 +1327,13 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
       <div className="lg:hidden">
         <div className="px-5 py-10 border-b border-slate-200">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E76758]">
-            The Programs
+            The Programmes
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
             Four programs. Every one built on RIACT.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Whether beginning the journey or building on existing experience, each program offers a practical pathway to learn, contribute, and grow.
+            Whether beginning the journey or building on existing experience, each programme offers a practical pathway to learn, contribute, and grow.
           </p>
         </div>
 
@@ -1373,7 +1373,7 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-semibold text-white transition-opacity active:opacity-80"
                   style={{ background: p.accent }}
                 >
-                  View Program
+                  View programme
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
@@ -1389,6 +1389,12 @@ function ProgrammeStackSection({ externalRef, setSelectedProgramme }) {
 // PAGE
 // ─────────────────────────────────────────────────────────────
 export const Programmes = () => {
+  usePageMeta({
+    name: 'Programmes',
+    path: '/programmes',
+    description:
+      'RIACT programmes at Kumaraguru Institutions, from a semester certification to a two-year diploma. The Master of Social Work is open for Express Interest.',
+  });
   const cardsRef = useRef(null);
   const [selectedProgramme, setSelectedProgramme] = useState(null);
   const shouldReduce = useReducedMotion();
@@ -1481,7 +1487,7 @@ export const Programmes = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Centre for RIACT
+            RIACT · Kumaraguru Institutions, Coimbatore
           </motion.p>
 
           <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
@@ -1509,9 +1515,9 @@ export const Programmes = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.78, delay: 0.66, ease: [0.22, 1, 0.36, 1] }}
           >
-            The RIACT methodology is the same across every program, from field immersion and structured
-            frameworks to real-world outcomes. What changes is the entry point, the duration, and the
-            credential fellow carry out. The standard never changes, so choose the one that fits where
+            The RIACT methodology is the same across every programme, from field immersion and structured
+            frameworks to real-world outcomes. What changes is the entry point, the duration and the
+            credential students carry. The standard stays the same, so choose the one that fits where
             you stand today.
           </motion.p>
 
@@ -1526,16 +1532,42 @@ export const Programmes = () => {
               onClick={scrollToCards}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0F2A44] px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#153a5d]"
             >
-              Find Your Program
+              Find your programme
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
             <Link
               to="/apply"
               className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-7 py-3.5 text-base font-semibold text-slate-900 transition-colors hover:bg-slate-50"
             >
-              Apply Now
+              Express interest
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ── OPEN NOW: the MSW (section 4 of docs/website-standards.md; details beyond these are TEAM TO SUPPLY) ── */}
+      <section className="bg-white px-6 pb-4 pt-2" aria-labelledby="msw-heading">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col gap-6 rounded-3xl border border-[#E76758]/25 bg-[#FFF7F5] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+            <div>
+              <span className="inline-block rounded-full bg-[#E76758] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white">
+                Open now
+              </span>
+              <h2 id="msw-heading" className="mt-4 text-2xl font-semibold text-[#0F2A44] sm:text-3xl">
+                Master of Social Work (MSW)
+              </h2>
+              <p className="mt-2 text-base text-slate-600">
+                Kumaraguru College of Liberal Arts and Science (KCLAS). Open for Express Interest.
+              </p>
+            </div>
+            <Link
+              to="/apply"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#0F2A44] px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#153a5d]"
+            >
+              Express interest
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -1561,9 +1593,9 @@ export const Programmes = () => {
       {/* ── THREE STAGES ── */}
       <SelectionSection />
 
-      {/* ── COHORT 2 CTA (unchanged) ── */}
+      {/* ── EXPRESS INTEREST CTA ── */}
       <section className="relative overflow-hidden bg-[#101827] px-6 py-16 text-white sm:py-24">
-        <SectionWatermark text="COHORT" light />
+        <SectionWatermark text="RIACT" light />
 
         <motion.div
           className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full"
@@ -1576,12 +1608,12 @@ export const Programmes = () => {
         <div className="mx-auto max-w-6xl relative z-10">
           <FadeUp>
             <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-              Cohort 2 is forming now.
+              The MSW is open for Express Interest.
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/72">
-              Applications are open. Each program has a fixed number of seats and a fixed window.
-              If you know which program is yours, apply. If you are still deciding, each program
-              page has everything you need to choose.
+              The Master of Social Work at KCLAS is open for Express Interest now. Opening dates for the
+              other programmes will be announced here. If you are still deciding, each programme page has
+              everything you need to choose.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -1589,13 +1621,13 @@ export const Programmes = () => {
                 to="/apply"
                 className="inline-flex items-center justify-center rounded-full bg-[#E76758] px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#d8584a]"
               >
-                Apply Now
+                Express interest
               </Link>
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10"
               >
-                Talk to Us First
+                Talk to us
               </Link>
             </div>
 

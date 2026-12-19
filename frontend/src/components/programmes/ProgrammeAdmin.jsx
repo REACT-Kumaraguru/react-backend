@@ -178,7 +178,7 @@ export default function ProgrammeAdmin() {
                           <td className="px-4 py-3 font-medium text-slate-900">{r.title}</td>
                           <td className="px-4 py-3 font-mono text-xs text-slate-600">
                             {r.slug ? (
-                              <span title={`/fellowship/${r.slug}`}>/fellowship/{r.slug}</span>
+                              <span title={`/programmes/${r.slug}`}>/programmes/{r.slug}</span>
                             ) : (
                               '—'
                             )}

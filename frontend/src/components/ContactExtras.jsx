@@ -3,8 +3,8 @@ import { MapPin, PhoneCall } from "lucide-react";
 
 const keyContacts = [
   { role: "Academic Coordinator", name: "Avanthikaa K A", phone: "+91 91235 60342" },
-  { role: "Program Lead", name: "Narmatha K", phone: "+91 94865 00307" },
-  { role: "Admin Lead", name: "Brathikan V M", phone: "+91 90801 97843" },
+  { role: "Programme Lead", name: "Narmatha K", phone: "+91 94865 00307" },
+  { role: "Founding Head", name: "Brathikan", phone: "+91 90801 97843" },
   { role: "Alumni Coordinator", name: "Krisnan K", phone: "+91 93856 95977" },
 ];
 
@@ -27,10 +27,13 @@ const ContactExtras = () => {
           <div className="rounded-3xl overflow-hidden border border-gray-200 shadow-lg bg-white">
             <div className="p-6 border-b border-gray-200 flex items-center gap-3">
               <MapPin className="text-gray-900" />
-              <h3 className="text-xl font-semibold text-gray-900">Our Location</h3>
+              <div>
+                <h3 className="text-xl font-semibold text-gray-900">Our Location</h3>
+                <p className="text-sm text-gray-600">Kumaraguru Institutions campus, Coimbatore, Tamil Nadu</p>
+              </div>
             </div>
             <iframe
-              title="Kumaraguru Campus Map"
+              title="Map showing RIACT on the Kumaraguru campus, Coimbatore"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3915.46216070981!2d76.98379807476975!3d11.078892253542376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8f7001b198603%3A0x6c79441e2b0d84cf!2sREACT%20KCT!5e0!3m2!1sen!2sin!4v1770668379962!5m2!1sen!2sin"
               className="w-full h-[420px] border-none"
               loading="lazy"

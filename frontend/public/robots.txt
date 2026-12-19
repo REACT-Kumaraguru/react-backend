@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /workplace
+Disallow: /workspace
+Disallow: /student-workspace
+Disallow: /api/
+
+Sitemap: https://riact.in/sitemap.xml

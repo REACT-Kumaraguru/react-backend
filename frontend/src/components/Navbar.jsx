@@ -19,7 +19,8 @@ export const Navbar = () => {
   const navItems = [
     { name: "Home", path: "/" },
     { name: "About", path: "/about" },
-    { name: "Program", path: "/programmes" },
+    { name: "Research", path: "/research" },
+    { name: "Programmes", path: "/programmes" },
     { name: "Projects", path: "/projects" }, // Hidden until reworks are complete
    // { name: "Aquabyte", path: "/aquabyte" },
     { name: "People", path: "/people" },
@@ -57,7 +58,7 @@ export const Navbar = () => {
           >
             <img
               src={Logo}
-              alt="Logo"
+              alt="RIACT home"
               width={isScrolled ? 80 : 72}
               height={isScrolled ? 70 : 56}
               className="object-contain brightness-0"
@@ -83,12 +84,14 @@ export const Navbar = () => {
             text-[13px] font-bold uppercase tracking-widest
             transition-transform duration-300 hover:scale-110"
           >
-            Apply
+            Express interest
           </Link>
 
           {/* Hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
             className="lg:hidden rounded-full border border-black/10 p-2 hover:bg-black hover:text-white transition-all"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
@@ -126,7 +129,7 @@ export const Navbar = () => {
             onClick={() => setIsOpen(false)}
             className="rounded-full bg-black text-white px-5 py-2"
           >
-            Apply
+            Express interest
           </Link>
         </div>
       </div>

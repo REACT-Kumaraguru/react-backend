@@ -497,7 +497,7 @@ export default function NewLanding() {
                   <div className="mt-auto border-t border-slate-200 px-6 py-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <p className="min-h-[44px] text-sm text-slate-500">{card.footnote}</p>
                     <Link
-                      to={`/fellowship/${card.slug}`}
+                      to={`/programmes/${card.slug}`}
                       className="inline-flex min-w-[168px] items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white"
                       style={{ backgroundColor: card.ctaBg }}
                     >

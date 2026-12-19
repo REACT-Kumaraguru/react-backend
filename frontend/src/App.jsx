@@ -12,6 +12,8 @@ import ScrollToTop from "./components/ScrollToTop";
 import { Landing } from './pages/Landing';
 import { About } from './pages/About';
 import { People } from './pages/People';
+const Research = React.lazy(() => import('./pages/Research'));
+const ResearchAgenda = React.lazy(() => import('./pages/ResearchAgenda'));
 import { Programmes } from './pages/Programmes';
 import { Projects } from './pages/Projects';
 import ExploreUS from './pages/ExploreUs';
@@ -26,7 +28,7 @@ import Error404 from './pages/Error';
 import { EntrepreneurIndex } from './pages/EntrepreneurIndex';
 import { Journey } from './pages/Journey';
 import { SocialInnovationJourney } from './pages/SocialInnovationJourney';
-import FellowshipApplyPage from './pages/FellowshipApplyPage';
+import ExpressInterest from './pages/ExpressInterest';
 import IdeathonLanding from './pages/IdeathonLanding';
 import DesignTextile from "./pages/ideathon/DesignTextile";
 import DesignTextileApply from "./pages/ideathon/DesignTextileApply";
@@ -141,9 +143,10 @@ const GreenLoopMain = React.lazy(() => import('./pages/projects/GreenLoopMain'))
 // =====================================================
 // AppContent handles conditional layout rendering
 // =====================================================
-function ProgrammesSlugRedirect() {
+/** Programme pages moved from /fellowship/:slug to /programmes/:slug (docs/website-standards.md, section 5). */
+function FellowshipToProgrammesRedirect() {
   const { slug } = useParams();
-  return <Navigate to={`/fellowship/${encodeURIComponent(String(slug || '').trim())}`} replace />;
+  return <Navigate to={`/programmes/${encodeURIComponent(String(slug || '').trim())}`} replace />;
 }
 
 function FellowshipFormLegacyRedirect() {
@@ -194,10 +197,12 @@ function AppContent() {
         {/* ================= Main Routes ================= */}
         <Route path="/" element={<Landing />} />
         <Route path="/about" element={<About />} />
+        <Route path="/research" element={<React.Suspense fallback={null}><Research /></React.Suspense>} />
+        <Route path="/research/:code" element={<React.Suspense fallback={null}><ResearchAgenda /></React.Suspense>} />
         <Route path="/people" element={<People />} />
         <Route path="/programme" element={<Navigate to="/programmes" replace />} />
         <Route path="/programmes" element={<Programmes />} />
-        <Route path="/programmes/:slug" element={<ProgrammesSlugRedirect />} />
+        <Route path="/programmes/:slug" element={<FellowshipTrackPage />} />
         <Route path="/programme/:slug" element={<Navigate to="/programmes" replace />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/explore-us" element={<ExploreUS />} />
@@ -258,9 +263,9 @@ function AppContent() {
         <Route path="/fellowship/social-entrepreneurship/apply" element={<SocialImpactFellowshipForm />} />
         <Route path="/fellowship/social-impact-fellowship/apply" element={<Navigate to="/fellowship/social-entrepreneurship/apply" replace />} />
         <Route path="/fellowship/social-impact-fellowship" element={<Navigate to="/fellowship/social-entrepreneurship" replace />} />
-        <Route path="/fellowship/:slug" element={<FellowshipTrackPage />} />
+        <Route path="/fellowship/:slug" element={<FellowshipToProgrammesRedirect />} />
         <Route path="/fellowship" element={<FellowShip />} />
-        <Route path="/apply" element={<FellowshipApplyPage />} />
+        <Route path="/apply" element={<ExpressInterest />} />
         <Route path="/applyform" element={<FellowForm />} />
 
         {/* ================= Work Roles ================= */}

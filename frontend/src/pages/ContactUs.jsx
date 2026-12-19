@@ -12,6 +12,10 @@ import {
 } from "lucide-react";
 
 import ContactExtras from "../components/ContactExtras";
+import { usePageMeta } from "../lib/usePageMeta";
+
+const labelClass = "mb-1.5 block text-sm font-semibold text-gray-800";
+const Req = () => <span className="text-red-600" aria-hidden="true"> *</span>;
 
 // Animation Variants
 const containerVariants = {
@@ -42,10 +46,20 @@ const ContactUs = () => {
     phone: "",
     message: "",
     topic: "",
+    website: "",
   });
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // "sent" | "failed" | "" (on-page confirmation, docs/website-standards.md section 9)
+  const [status, setStatus] = useState("");
+
+  usePageMeta({
+    name: "Contact",
+    path: "/contact",
+    description:
+      "Contact RIACT at Kumaraguru Institutions, Coimbatore, about programmes, partnerships, research collaboration, media or careers. Send us a message.",
+  });
 
   const handleInputChange = (e) => {
     setFormState({ ...formState, [e.target.name]: e.target.value });
@@ -75,7 +89,13 @@ const ContactUs = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    setStatus("");
     if (!validateForm()) return;
+    // Spam trap: people never see or fill the hidden "website" field.
+    if (formState.website) {
+      setStatus("sent");
+      return;
+    }
 
     setIsSubmitting(true);
 
@@ -85,7 +105,7 @@ const ContactUs = () => {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formState),
+          body: JSON.stringify((({ website, ...rest }) => rest)(formState)),
           mode: "no-cors",
         }
       );
@@ -93,7 +113,7 @@ const ContactUs = () => {
       // Simulate loading for UX
       setTimeout(() => {
         setIsSubmitting(false);
-        alert("Message sent successfully!");
+        setStatus("sent");
 
         setFormState({
           firstName: "",
@@ -102,12 +122,13 @@ const ContactUs = () => {
           phone: "",
           message: "",
           topic: "",
+          website: "",
         });
       }, 1200);
     } catch (error) {
       console.error(error);
       setIsSubmitting(false);
-      alert("Error submitting form!");
+      setStatus("failed");
     }
   };
 
@@ -132,8 +153,8 @@ const ContactUs = () => {
                   </span>
                 </h1>
                 <p className="text-xl text-gray-600 max-w-lg leading-relaxed">
-                  Got questions about the product, fellowship, or partnerships? Our
-                  team is here to help you leap forward.
+                  Write to us about programmes, partnerships, research collaboration,
+                  media or careers.
                 </p>
               </motion.div>
 
@@ -169,12 +190,12 @@ const ContactUs = () => {
                   <div className="flex items-center gap-3">
                     <Instagram size={18} className="text-gray-900" />
                     <a
-                      href="https://www.instagram.com/react.tribe/"
+                      href="https://www.instagram.com/riact.tribe/"
                       target="_blank"
                       rel="noreferrer"
                       className="hover:underline"
                     >
-                      Instagram / @react.tribe
+                      Instagram / @riact.tribe
                     </a>
                   </div>
                 </div>
@@ -186,14 +207,19 @@ const ContactUs = () => {
               variants={itemVariants}
               className="w-full h-full rounded-3xl bg-white border border-gray-200 shadow-lg p-8"
             >
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                <p className="text-sm text-gray-600">All fields are required.</p>
                 {/* Name */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
+                    <label htmlFor="contact-firstName" className={labelClass}>First name<Req /></label>
                     <input
+                      id="contact-firstName"
+                      required
+                      autoComplete="given-name"
+                      aria-invalid={!!errors.firstName}
                       type="text"
                       name="firstName"
-                      placeholder="First Name"
                       value={formState.firstName}
                       onChange={handleInputChange}
                       className="border p-3 rounded-lg w-full"
@@ -204,10 +230,14 @@ const ContactUs = () => {
                   </div>
 
                   <div>
+                    <label htmlFor="contact-lastName" className={labelClass}>Last name<Req /></label>
                     <input
+                      id="contact-lastName"
+                      required
+                      autoComplete="family-name"
+                      aria-invalid={!!errors.lastName}
                       type="text"
                       name="lastName"
-                      placeholder="Last Name"
                       value={formState.lastName}
                       onChange={handleInputChange}
                       className="border p-3 rounded-lg w-full"
@@ -220,10 +250,14 @@ const ContactUs = () => {
 
                 {/* Email */}
                 <div>
+                  <label htmlFor="contact-email" className={labelClass}>Email<Req /></label>
                   <input
+                    id="contact-email"
+                    required
+                    autoComplete="email"
+                    aria-invalid={!!errors.email}
                     type="email"
                     name="email"
-                    placeholder="Email"
                     value={formState.email}
                     onChange={handleInputChange}
                     className="border p-3 rounded-lg w-full"
@@ -235,10 +269,14 @@ const ContactUs = () => {
 
                 {/* Phone */}
                 <div>
+                  <label htmlFor="contact-phone" className={labelClass}>Phone number<Req /></label>
                   <input
+                    id="contact-phone"
+                    required
+                    autoComplete="tel"
+                    aria-invalid={!!errors.phone}
                     type="tel"
                     name="phone"
-                    placeholder="Phone Number"
                     value={formState.phone}
                     onChange={handleInputChange}
                     className="border p-3 rounded-lg w-full"
@@ -250,9 +288,12 @@ const ContactUs = () => {
 
                 {/* Message */}
                 <div>
+                  <label htmlFor="contact-message" className={labelClass}>Message<Req /></label>
                   <textarea
+                    id="contact-message"
+                    required
+                    aria-invalid={!!errors.message}
                     name="message"
-                    placeholder="Your Message"
                     value={formState.message}
                     onChange={handleInputChange}
                     className="border p-3 rounded-lg w-full h-32"
@@ -264,22 +305,33 @@ const ContactUs = () => {
 
                 {/* Topic */}
                 <div>
+                  <label htmlFor="contact-topic" className={labelClass}>Topic<Req /></label>
                   <select
+                    id="contact-topic"
+                    required
+                    aria-invalid={!!errors.topic}
                     name="topic"
                     value={formState.topic}
                     onChange={handleInputChange}
                     className="border p-3 rounded-lg w-full"
                   >
-                    <option value="">Select Topic</option>
-                    <option value="Fellowship">Fellowship</option>
+                    <option value="">Select a topic</option>
+                    <option value="Programmes">Programmes</option>
                     <option value="Partnership">Partnership</option>
+                    <option value="Research collaboration">Research collaboration</option>
                     <option value="Media">Media</option>
-                    <option value="work">Work with Us</option>
+                    <option value="Careers">Careers</option>
                     <option value="Other">Other</option>
                   </select>
                   {errors.topic && (
                     <p className="text-red-500 text-xs mt-1">{errors.topic}</p>
                   )}
+                </div>
+
+                {/* Spam trap, hidden from people */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={formState.website} onChange={handleInputChange} />
                 </div>
 
                 {/* Submit */}
@@ -294,9 +346,21 @@ const ContactUs = () => {
                       Sending...
                     </>
                   ) : (
-                    "Send Message"
+                    "Send message"
                   )}
                 </button>
+                <div aria-live="polite">
+                  {status === "sent" && (
+                    <p className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+                      Thank you. Your message has been sent.
+                    </p>
+                  )}
+                  {status === "failed" && (
+                    <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                      Your message was not sent. Check your connection and try again.
+                    </p>
+                  )}
+                </div>
               </form>
             </motion.div>
           </motion.div>

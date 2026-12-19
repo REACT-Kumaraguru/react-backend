@@ -35,7 +35,7 @@ import KeystoneLogo from '../../assets/logos/partners/keystone-foundation.png';
 import ProtoVillageLogo from '../../assets/logos/partners/protovillage.jpeg';
 
 // ── CONFIG ───────────────────────────────────────────────────────────────────
-const CENTRE_NAME = 'Centre for RIACT';
+const CENTRE_NAME = 'RIACT';
 
 // ── SVG DOMAIN ICONS ─────────────────────────────────────────────────────────
 function AgricultureIcon({ className = 'w-8 h-8' }) {
@@ -216,8 +216,7 @@ const programmes = [
     credential: "Diploma in Social Innovation + Partner Master's degree from KI",
     eligibility: 'For UG and PG students from Kumaraguru Institutions',
     tag: 'Flagship',
-    link: '/fellowship/social-innovation-fellowship',
-    externalLink: 'https://reactfellowship.kumaraguru.in/',
+    link: '/programmes/social-innovation-fellowship',
     accentColor: '#F59E0B',
     cardBg: '#160e00',
     conicColors: '#f59e0b 0%, #f97316 22%, #fbbf24 50%, #ef4444 75%, #f59e0b 100%',
@@ -228,7 +227,7 @@ const programmes = [
     credential: 'Diploma in Social Entrepreneurship',
     eligibility: 'Postgraduates and working professionals, anywhere in the world',
     tag: null,
-    link: '/fellowship/social-entrepreneurship',
+    link: '/programmes/social-entrepreneurship',
     accentColor: '#38BDF8',
     cardBg: '#001826',
     conicColors: '#38bdf8 0%, #0ea5e9 22%, #7dd3fc 50%, #6366f1 75%, #38bdf8 100%',
@@ -239,7 +238,7 @@ const programmes = [
     credential: 'Certification in Social Innovation',
     eligibility: 'Any current student at any institution.',
     tag: null,
-    link: '/fellowship/social-innovation-certification',
+    link: '/programmes/social-innovation-certification',
     accentColor: '#A78BFA',
     cardBg: '#0c0020',
     conicColors: '#a78bfa 0%, #7c3aed 22%, #c4b5fd 50%, #ec4899 75%, #a78bfa 100%',
@@ -250,7 +249,7 @@ const programmes = [
     credential: 'Internship Certificate ',
     eligibility: 'For students and early-career professionals.',
     tag: 'Rolling',
-    link: '/fellowship/field-internship',
+    link: '/programmes/field-internship',
     accentColor: '#34D399',
     cardBg: '#001a0e',
     conicColors: '#34d399 0%, #10b981 22%, #6ee7b7 50%, #06b6d4 75%, #34d399 100%',
@@ -453,7 +452,7 @@ function HeroSection() {
           transition={{ duration: 0.9, delay: 1.3, ease: E }}
           className="max-w-3xl text-base sm:text-lg text-white/70 leading-relaxed mb-12"
         >
-          RIACT - Research Institute for Applied Collaborative Transformation - is a centre where learning happens through doing, innovation happens through collaboration, and lasting change begins by working alongside the people who live the problem.
+          RIACT, the Research Institute for Applied Collaborative Transformation, is a research institute where learning happens through doing, innovation happens through collaboration, and lasting change begins by working alongside the people who live the problem.
         </motion.p>
 
         {/* CTA buttons */}
@@ -686,7 +685,7 @@ function WhatReactIsSection() {
         >
 
           <p className="mb-8 text-[15px] leading-relaxed text-gray-500 sm:text-base">
-            RIACT is a centre for real-world innovation that turns social challenges into opportunities for lasting change. By combining field-based learning, interdisciplinary collaboration, research, engineering, and venture creation, the centre builds solutions that are not only technically sound but socially relevant, economically sustainable, and capable of creating measurable impact.
+            RIACT is a research institute for real-world innovation that turns social challenges into opportunities for lasting change. By combining field-based learning, interdisciplinary collaboration, research, engineering, and venture creation, the institute builds solutions that are technically sound, socially relevant, economically sustainable and able to create measurable impact.
           </p>
 
           <Link to="/about#methodology">
@@ -764,7 +763,7 @@ function PartnersSection() {
               className="text-2xl md:text-3xl font-black text-gray-950 mb-4 leading-tight"
               style={{ letterSpacing: '-0.02em' }}
             >
-              The centre works with partners who have real problems worth solving.
+              The institute works with partners who have real problems worth solving.
             </motion.h2>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -794,10 +793,10 @@ function PartnersSection() {
             className="space-y-3 text-gray-700 text-sm leading-relaxed"
           >
             <p>
-              RIACT works with organisations that understand social problems through lived experience and sustained engagement. Communities and field partners are not beneficiaries or project sites, they are equal collaborators in defining problems, validating ideas, testing solutions, and evaluating impact. This collaborative approach ensures that every initiative developed through the centre remains grounded in real-world needs and conditions.
+              RIACT works with organisations that understand social problems through lived experience and sustained engagement. Communities and field partners are equal collaborators in defining problems, validating ideas, testing solutions and evaluating impact. This keeps every initiative developed through the institute grounded in real-world needs and conditions.
             </p>
             <p>
-              The centre partners with NGOs, civil society organisations, community groups, development practitioners, research institutions, and institutional funders working across its focus domains. Beyond its Programs, RIACT serves as a platform for collaboration, bringing together diverse stakeholders to advance social innovation through shared knowledge, research, and action.
+              The institute partners with NGOs, civil society organisations, community groups, development practitioners, research institutions, and institutional funders working across its focus domains. Beyond its programmes, RIACT serves as a platform for collaboration, bringing together diverse stakeholders to advance social innovation through shared knowledge, research, and action.
             </p>
           </motion.div>
         </div>
@@ -1022,7 +1021,7 @@ function ProjectsSection() {
       {/* Mobile only: text in normal scroll flow so the card is fully visible when pinning */}
       <div className="sm:hidden px-6 pt-20 pb-8 bg-white relative z-10">
         <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-2">
-          Built Inside the Centre
+          Built Inside RIACT
         </p>
         <h2 className="text-2xl font-black text-gray-950 mb-2" style={{ letterSpacing: '-0.02em' }}>
           These are projects that became something more.
@@ -1053,7 +1052,7 @@ function ProjectsSection() {
           {/* Desktop only: text inside the sticky container */}
           <div className="hidden sm:block">
             <p className="text-xs tracking-[0.2em] uppercase text-gray-400 font-semibold mb-3">
-              Built Inside the Centre
+              Built Inside RIACT
             </p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -1237,7 +1236,7 @@ const TESTIMONIAL_SLOTS = [
   { justify: 'flex-start', minHeight: 'clamp(160px, 20vh, 240px)', marginTop: '3vh' },
 ];
 
-const WATERMARK_PHRASE = 'Testimonials — Voices of RIACT — ';
+const WATERMARK_PHRASE = 'Testimonials · Voices of RIACT · ';
 
 function ScrollDrivenTestimonials({ testimonials }) {
   const sectionRef = useRef(null);
@@ -1476,10 +1475,10 @@ function RecognitionSection() {
             Recognition
           </p>
           <h2 className="text-3xl md:text-4xl font-black text-gray-950 mb-4" style={{ letterSpacing: '-0.02em' }}>
-            Verified beyond the centre.
+            Verified beyond the institute.
           </h2>
           <p className="text-gray-600 text-base max-w-xl mx-auto leading-relaxed">
-            The centre's work doesn't stay within its own walls. It is cited, compiled, and featured by
+            RIACT's work reaches beyond its own walls. It is cited, compiled and featured by
             external bodies working on the same problems.
           </p>
         </motion.div>
@@ -1708,9 +1707,8 @@ function RecognitionSection() {
                   </motion.div>
 
                   <motion.p variants={item} className="text-zinc-300 leading-relaxed text-sm sm:text-base">
-                    The centre's work is featured in
-                    the YOUNGO Youth Project Compilation on Food, Agriculture and Climate Action (Vol. 1, 2025),
-                    published by the official Youth Constituency of the United Nations Framework Convention on Climate Change.
+                    RIACT's work is featured in
+                    the YOUNGO Youth Project Compilation on Food, Agriculture and Climate Action (Vol. 1, 2025).
                   </motion.p>
                 </div>
 
@@ -1730,7 +1728,7 @@ function RecognitionSection() {
 
                 {/* Badges */}
                 <div className="flex items-center gap-2.5 flex-shrink-0 flex-wrap">
-                  {['YOUNGO', 'UNFCCC', '2025'].map((label) => (
+                  {['YOUNGO', '2025'].map((label) => (
                     <motion.span
                       key={label}
                       variants={{
@@ -1980,7 +1978,7 @@ function ProgrammesSection() {
           Four ways to work through RIACT.
         </motion.h2>
         <p className="text-gray-400 text-base mb-12 max-w-2xl leading-relaxed">
-          Every Program at this centre is built on the RIACT methodology, applying the same field immersion, the same proprietary frameworks, and the same standard of real-world output. What changes is duration, credential, and where you are in your journey.
+          Every programme at RIACT is built on the RIACT methodology, applying the same field immersion, the same frameworks and the same standard of real-world output. What changes is duration, credential, and where you are in your journey.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -2014,7 +2012,6 @@ function ProgrammesSection() {
           <div className="relative flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 px-5 sm:px-8 py-5" style={{ zIndex: 2 }}>
             {/* Icon + label — shown as a row on mobile, icon-only on desktop */}
             <div className="flex items-center gap-3 sm:block">
-              <div style={{ fontSize: '1.8rem', lineHeight: 1, flexShrink: 0 }}>🧭</div>
               <span className="sm:hidden text-xs tracking-[0.18em] uppercase font-bold" style={{ color: '#c9a26a' }}>
                 Your Next Step
               </span>
@@ -2033,7 +2030,7 @@ function ProgrammesSection() {
                   className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full text-black transition-colors hover:brightness-110"
                   style={{ background: '#E07B00' }}
                 >
-                  Explore Programs
+                  Explore programmes
                   <ArrowRight size={13} />
                 </button>
               </Link>

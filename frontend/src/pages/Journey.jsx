@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Globe, Mail, Copy, Check, ExternalLink } from 'lucide-react';
+import { ArrowRight, ChevronDown, Mail, Copy, Check, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence, useInView } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { usePageMeta } from '../lib/usePageMeta';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -131,21 +132,21 @@ const frameworks = [
     id: 'dif',
     name: 'Domain Intelligence Framework',
     description:
-      'Nine structured lenses applied to every problem before anything is built. They surface what most practitioners miss, including who benefits from the problem remaining unsolved, why previous solutions failed at scale, where the genuine leverage point lies, and what kind of intervention can realistically change things. A fellow who has worked through all nine lenses can diagnose a problem. The specific lenses are proprietary to the centre and are not disclosed externally.',
+      'Nine structured lenses applied to every problem before anything is built. They surface what most practitioners miss, including who benefits from the problem remaining unsolved, why previous solutions failed at scale, where the genuine leverage point lies, and what kind of intervention can realistically change things. A student who has worked through all nine lenses can diagnose a problem. The frameworks are being published openly for anyone to use.',
     active: 'Phase 0 and Phase 1',
   },
   {
     id: 'mmd',
-    name: 'MMD Build Classification',
+    name: 'MMD Classification',
     description:
-      'Every solution built at the centre is classified as Material, Method, or Design, mapped directly to the Indian Patents Act. Material is a substance, compound, or formulation that is physically distinct and novel. Method is a process, protocol, or sequence that produces a repeatable outcome. Design is a device, system, software, or architecture that integrates components into a functioning whole. This classification is determined before building begins and anchors the entire IP strategy.',
+      'Every solution need is classified as a material gap, a method gap or a design gap. The classification is made before building begins, so the build answers the gap the problem actually has.',
     active: 'Phase 2 onward',
   },
   {
     id: 'calibrate',
     name: 'CALIBRATE Community Assessment',
     description:
-      'Eighteen structured questions are assessed before any fellow enters a community with a proposed solution, covering readiness, trust, infrastructure, governance, and the existing intervention landscape. A solution does not arrive until the community is ready to receive it and the fellow has earned the social permission to work there.',
+      'Eighteen structured questions are assessed before any student enters a community with a proposed solution, covering readiness, trust, infrastructure, governance, and the existing intervention landscape. A solution does not arrive until the community is ready to receive it and the student has earned the social permission to work there.',
     active: 'Phase 1 and Phase 3',
   },
 ];
@@ -166,10 +167,10 @@ const phases = [
     designation: 'Civic Fellow',
     subtitle: 'Community Immersion',
     paragraphs: [
-      'Every RIACT journey begins in the field. Before research, frameworks, or solution development, fellows spend fourteen days immersed in the communities they will eventually build with and for.',
+      'Every RIACT journey begins in the field. Before research, frameworks, or solution development, students spend fourteen days immersed in the communities they will eventually build with and for.',
       'Through structured engagement across five reality tracks in the Coimbatore region, they observe, listen, and develop a first-hand understanding of the people, systems, and challenges that shape everyday life.',
       'The five reality tracks are smallholder agriculture, water and sanitation infrastructure, government school systems, primary health access, and informal labour.',
-      'The purpose of this phase is to replace assumptions with lived understanding. By engaging directly with communities, fellows identify meaningful problems and build the foundation for every stage that follows.',
+      'The purpose of this phase is to replace assumptions with lived understanding. By engaging directly with communities, students identify meaningful problems and build the foundation for every stage that follows.',
     ],
     coursesLabel: 'Course in this phase',
     courses: [
@@ -193,7 +194,7 @@ const phases = [
     designation: 'Researcher',
     subtitle: 'Problem Validation',
     paragraphs: [
-      'The problem identified during Community Immersion is rigorously tested and validated. Fellows examine national data, study existing solutions, and engage directly with the people experiencing the challenge. Using the complete Domain Intelligence Framework and the first application of CALIBRATE, they develop a systemic understanding of the problem before designing any intervention.',
+      'The problem identified during Community Immersion is rigorously tested and validated. Students examine national data, study existing solutions, and engage directly with the people experiencing the challenge. Using the complete Domain Intelligence Framework and the first application of CALIBRATE, they develop a systemic understanding of the problem before designing any intervention.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
@@ -215,7 +216,7 @@ const phases = [
       {
         name: 'Expertise Development I',
         description:
-          "Domain-specific learning that strengthens knowledge within the fellow's chosen impact area and supports deeper problem understanding.",
+          "Domain-specific learning that strengthens knowledge within the student's chosen impact area and supports deeper problem understanding.",
       },
     ],
     gateLabel: 'Gate outputs',
@@ -231,7 +232,7 @@ const phases = [
     designation: 'Engineer',
     subtitle: 'Proof of Concept',
     paragraphs: [
-      'Ideas begin to take shape as working solutions. Fellows use institutional laboratories, workshops, and fabrication facilities to develop and refine their first proof of concept. Every build is informed by field insights, with communities remaining active contributors throughout the development process. Alongside technical development, intellectual property strategies are developed and filings are prepared.',
+      'Ideas begin to take shape as working solutions. Students use institutional laboratories, workshops, and fabrication facilities to develop and refine their first proof of concept. Every build is informed by field insights, with communities remaining active contributors throughout the development process. Alongside technical development, intellectual property strategies are developed and filings are prepared.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
@@ -253,7 +254,7 @@ const phases = [
       {
         name: 'Expertise Development III',
         description:
-          "Apply domain expertise to the fellow's specific problem and solution, guided by practitioners with relevant field and technical experience.",
+          "Apply domain expertise to the student's specific problem and solution, guided by practitioners with relevant field and technical experience.",
       },
     ],
     gateLabel: 'Gate outputs',
@@ -269,7 +270,7 @@ const phases = [
     designation: 'Builder',
     subtitle: 'Minimum Viable Product',
     paragraphs: [
-      'The proof of concept evolves into a minimum viable product. Fellows develop, test, and refine their solution with real users in real-world conditions, using continuous feedback to improve its usability, effectiveness, and readiness for implementation. CALIBRATE is applied again to assess community readiness before every field intervention, ensuring the solution is tested with purpose and responsibility.',
+      'The proof of concept evolves into a minimum viable product. Students develop, test, and refine their solution with real users in real-world conditions, using continuous feedback to improve its usability, effectiveness, and readiness for implementation. CALIBRATE is applied again to assess community readiness before every field intervention, ensuring the solution is tested with purpose and responsibility.',
     ],
     coursesLabel: 'Courses in this phase',
     courses: [
@@ -308,7 +309,7 @@ const phases = [
     designation: 'Venture Founder',
     subtitle: 'Venture Registration',
     paragraphs: [
-      'The solution becomes a venture. Fellows develop the business model, prepare an investor-ready pitch, and present their work at Demo Day before investors, industry leaders, faculty, partners, and community representatives.',
+      'The solution becomes a venture. Students develop the business model, prepare an investor-ready pitch, and present their work at Demo Day before investors, industry leaders, faculty, partners, and community representatives.',
       'The venture is formally registered during the final semester as a company, LLP, or NGO, built around the RIACT project and the community it was created to serve. Registration marks the transition from a project to a venture, while the Social Impact Report verifies the change created for the community.',
     ],
     coursesLabel: 'Courses in this phase',
@@ -351,7 +352,7 @@ const ventureTypes = [
     definition:
       'A community-facing organisation that addresses a problem through coordinated action, services, or advocacy. Social impact is the primary metric. Earned revenue sustains the mission.',
     registeredAs: 'NGO · Section 8 Company · Self-Help Group · Cooperative',
-    examples: ['Community health program', 'Farmer cooperative', 'Livelihood collective'],
+    examples: ['Community health programme', 'Farmer cooperative', 'Livelihood collective'],
   },
   {
     name: 'Civic Venture',
@@ -365,15 +366,15 @@ const ventureTypes = [
 const gateColumns = [
   {
     title: 'What a gate assesses',
-    body: 'Whether the fellow produced the required work to the required standard. The question is always the same: is this real enough to build on?',
+    body: 'Whether the student produced the required work to the required standard. The question is always the same: is this real enough to build on?',
   },
   {
     title: 'What happens when a gate is passed',
-    body: 'The fellow earns their new designation and advances to the next phase. Written mentor feedback documents what was strong and what to carry forward.',
+    body: 'The student earns their new designation and advances to the next phase. Written mentor feedback documents what was strong and what to carry forward.',
   },
   {
     title: 'What happens when resubmission is required',
-    body: 'A structured seven-day revision window with written feedback on exactly what is missing. A resubmission reviewed by the same panel. If further work is required, a direct conversation with the Program Director. A fellow is never removed without that conversation.',
+    body: 'A structured seven-day revision window with written feedback on exactly what is missing. A resubmission reviewed by the same panel. If further work is required, a direct conversation with the Program Director. A student is never removed without that conversation.',
   },
 ];
 
@@ -386,7 +387,7 @@ const weeklyAnchors = [
   {
     name: 'Documentation Log',
     description:
-      'A brief structured weekly submission - what was accomplished, what was learned, what is blocked, what the next week requires. Filed on the program platform. Builds the documentation discipline that every researcher and founder needs before they need it.',
+      'A brief structured weekly submission - what was accomplished, what was learned, what is blocked, what the next week requires. Filed on the programme platform. Builds the documentation discipline that every researcher and founder needs before they need it.',
   },
   {
     name: 'Cohort Share',
@@ -399,7 +400,7 @@ const portfolioLayers = [
   {
     number: 1,
     name: 'Identity',
-    content: 'Domain specialisation, problem statement, venture type, one-page fellow profile.',
+    content: 'Domain specialisation, problem statement, venture type, one-page student profile.',
   },
   {
     number: 2,
@@ -424,7 +425,7 @@ const portfolioLayers = [
   {
     number: 6,
     name: 'Community Voice',
-    content: "Statements from field partners and community members who witnessed the fellow's work and can speak to its impact.",
+    content: "Statements from field partners and community members who witnessed the student's work and can speak to its impact.",
   },
   {
     number: 7,
@@ -433,8 +434,8 @@ const portfolioLayers = [
   },
   {
     number: 8,
-    name: 'The Fellow Statement',
-    content: 'A 500-word personal reflection written at graduation - what the fellow believed at entry, what the field changed, what comes next. Sealed at graduation and never edited.',
+    name: 'The Student Statement',
+    content: 'A 500-word personal reflection written at graduation - what the student believed at entry, what the field changed, what comes next. Sealed at graduation and never edited.',
   },
 ];
 
@@ -1090,12 +1091,6 @@ const CohortCardsGrid = React.memo(function CohortCardsGrid({ cohortTypes }) {
 ───────────────────────────────────────────── */
 const contactItems = [
   {
-    label: 'reactfellowship.kumaraguru.in',
-    href: 'https://reactfellowship.kumaraguru.in',
-    Icon: Globe,
-    action: 'link',
-  },
-  {
     label: 'info.riact@kct.ac.in',
     href: 'mailto:info.riact@kct.ac.in',
     Icon: Mail,
@@ -1346,7 +1341,7 @@ const FW_HOVER_SHADOWS = [
 ];
 
 /* Converged (stacked) positions for 3 cards.
-   Cards 0 & 2 are offset ≈ 1 col-width toward the centre card.
+   Cards 0 & 2 are offset ≈ 1 col-width toward RIACT card.
    107 % ≈ col-width + gap relative to the card itself.             */
 const FW_STACKED = [
   { x: '107%', scale: 0.90, opacity: 0.55, zIndex: 1 },
@@ -1355,7 +1350,7 @@ const FW_STACKED = [
 ];
 
 /* ─────────────────────────────────────────────
-   DOMAIN CARD — six impact domains, "Where Fellows Work"
+   DOMAIN CARD — six impact domains, "Where Students Work"
 ───────────────────────────────────────────── */
 function DomainCard({ d, i }) {
   return (
@@ -1528,6 +1523,7 @@ const GateColumnsGrid = React.memo(function GateColumnsGrid({ gateColumns }) {
    JOURNEY PAGE
 ───────────────────────────────────────────── */
 export function Journey() {
+  usePageMeta({ name: 'Diploma in Social Entrepreneurship journey', path: '/programmes/social-entrepreneurship-journey', description: 'The Diploma in Social Entrepreneurship journey at RIACT: one year of field immersion, problem validation, proof of concept, product and venture.' });
   const [activePhaseCard, setActivePhaseCard] = useState(null);
 
   const heroRef = useRef(null);
@@ -1690,7 +1686,7 @@ export function Journey() {
             style={{ willChange: 'transform, opacity, filter' }}
           >
             {[
-              'Five phases. Three proprietary frameworks. Domain expertise built course by course.',
+              'Five phases. Three frameworks. Domain expertise built course by course.',
               'A gate at the end of every phase, bringing real assessment, real standards, and real consequences.',
               'A year that produces a researcher, a builder, a founder, and a venture that continues after graduation.',
             ].map((line, i) => (
@@ -1715,10 +1711,10 @@ export function Journey() {
             style={{ willChange: 'transform, opacity, filter' }}
           >
             <CTAButton to="/apply" variant="primary">
-              Apply Now
+              Express interest
             </CTAButton>
             <CTAButton to="/programmes" variant="secondary">
-              See the Programs
+              See the Programmes
             </CTAButton>
           </motion.div>
         </div>
@@ -1746,9 +1742,9 @@ export function Journey() {
       ═══════════════════════════════════ */}
       <Section id="section-00b" className="bg-gray-50">
         <SectionHeading
-          eyebrow="Where Fellows Work"
+          eyebrow="Where Students Work"
           title="Six domains. Real communities. Real-world challenges."
-          subtitle="Every fellow chooses one domain at entry and works within it for the full duration of their program. The domain shapes everything, including the problem they work on, the field partner they are placed with, the mentor network they access, and the venture they build."
+          subtitle="Every student chooses one domain at entry and works within it for the full duration of their programme. The domain shapes everything, including the problem they work on, the field partner they are placed with, the mentor network they access, and the venture they build."
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1765,7 +1761,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="Three Frameworks"
           title={<>Three frameworks.<br />The methodology made operational.</>}
-          subtitle="The RIACT methodology is built on three proprietary frameworks that run through the program from the first day of field immersion to the final venture registration. Every fellow uses all three. They are what separates a RIACT-trained problem solver from everyone else."
+          subtitle="The RIACT methodology is built on three frameworks that run through the programme from the first day of field immersion to the final venture registration. Every student uses all three. They are what separates a RIACT-trained problem solver from everyone else."
         />
 
         <FrameworkCardsGrid frameworks={frameworks} />
@@ -1778,7 +1774,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="The Identity Arc"
           title="Five phases. Five identities. One arc."
-          subtitle="Across a year, fellows do more than complete tasks. They earn designations that mark a real shift in capability. Each phase has its own focus, its own courses, its own outputs, and its own gate. The arc moves from unlearning to founding."
+          subtitle="Across a year, students do more than complete tasks. They earn designations that mark a real shift in capability. Each phase has its own focus, its own courses, its own outputs, and its own gate. The arc moves from unlearning to founding."
         />
 
         {/* Phase cards arc — stacked → expanded scroll animation */}
@@ -1801,7 +1797,7 @@ export function Journey() {
         <SectionHeading
           eyebrow="Three Venture Types"
           title="Every venture is one of three types."
-          subtitle="The venture type emerges from the nature of the problem and the fellow's chosen approach to creating lasting change. All three are built with equal rigour. All three are expected to demonstrate, with measurable evidence, that the problem they address is genuinely better because the fellow worked on it."
+          subtitle="The venture type emerges from the nature of the problem and the student's chosen approach to creating lasting change. All three are built with equal rigour. All three are expected to demonstrate, with measurable evidence, that the problem they address is genuinely better because the student worked on it."
         />
 
         <VentureCardsGrid ventureTypes={ventureTypes} />
@@ -1814,7 +1810,7 @@ export function Journey() {
           >
             <p className="text-sm text-[#1a2c4e]/60 mb-2 font-medium">Credential line</p>
             <p className="text-[#1a2c4e] text-base md:text-lg leading-relaxed text-justify [text-align-last:center]">
-              A fellow's complete credential reads:{' '}
+              A student's complete credential reads:{' '}
               <strong>Domain · Build Classification · Venture Type.</strong>{' '}
               For example:{' '}
               <span className="text-[#E05C3A] font-semibold">Health and Wellbeing · Method · Social Venture.</span>{' '}
@@ -1833,7 +1829,7 @@ export function Journey() {
           eyebrowColor="#E05C3A"
           dark
           title="Gates are real. Advancement is earned."
-          subtitle="Every phase ends with a gate, a panel review of demonstrated work against a published standard, conducted by the fellow's assigned mentor and at least one external reviewer with no stake in being lenient."
+          subtitle="Every phase ends with a gate, a panel review of demonstrated work against a published standard, conducted by the student's assigned mentor and at least one external reviewer with no stake in being lenient."
         />
 
         <GateColumnsGrid gateColumns={gateColumns} />
@@ -1849,7 +1845,7 @@ export function Journey() {
             eyebrowColor="#E05C3A"
             dark
             title="Three anchors. Every week. Every phase."
-            subtitle="Phases change. Problems evolve. Three structures run through every week of the program without exception. They are the connective tissue of the program, maintaining momentum, accountability, and communication consistent across a year."
+            subtitle="Phases change. Problems evolve. Three structures run through every week of the programme without exception. They are the connective tissue of the programme, maintaining momentum, accountability, and communication consistent across a year."
           />
 
           <WeeklyRhythmCards anchors={weeklyAnchors} />
@@ -1862,8 +1858,8 @@ export function Journey() {
       <Section id="section-07" className="bg-white">
         <SectionHeading
           eyebrow="The RIACT Portfolio"
-          title={<>The portfolio grows with the fellow.<br className="hidden md:block" /> It does not stop at graduation.</>}
-          subtitle="Every fellow builds a RIACT Portfolio across the full program, a structured, verified, living record of what the fellow produced, what the field taught them, and what they went on to do. Presented as a bound physical document at graduation and as a verified digital record with a permanent URL."
+          title={<>The portfolio grows with the student.<br className="hidden md:block" /> It does not stop at graduation.</>}
+          subtitle="Every student builds a RIACT Portfolio across the full programme, a structured, verified, living record of what the student produced, what the field taught them, and what they went on to do. Presented as a bound physical document at graduation and as a verified digital record with a permanent URL."
         />
 
         <div className="space-y-px">
@@ -1902,7 +1898,7 @@ export function Journey() {
         <FadeUp>
           <div className="mt-10 rounded-2xl p-6 border border-[#1a2c4e]/10 bg-[#f8f6f3]">
             <p className="text-[#1a2c4e] text-base leading-relaxed font-medium">
-              When a fellow publishes a paper, wins a competition, or registers a venture after leaving the program, it is added to the record. The Portfolio grows with the person.
+              When a student publishes a paper, wins a competition, or registers a venture after leaving the programme, it is added to the record. The Portfolio grows with the person.
             </p>
           </div>
         </FadeUp>
@@ -1914,8 +1910,8 @@ export function Journey() {
       <Section id="section-08" className="bg-[#f8f6f3]">
         <SectionHeading
           eyebrow="The Cohort"
-          title="The cohort is the program's most powerful resource."
-          subtitle="Every cohort is assembled with deliberate diversity across disciplines, domains, and backgrounds, so that the fellow working on agricultural market access and the fellow working on primary health diagnostics are learning from each other across a year."
+          title="The cohort is the programme's most powerful resource."
+          subtitle="Every cohort is assembled with deliberate diversity across disciplines, domains, and backgrounds, so that the student working on agricultural market access and the student working on primary health diagnostics are learning from each other across a year."
         />
 
         <CohortCardsGrid cohortTypes={cohortTypes} />
@@ -1998,7 +1994,7 @@ export function Journey() {
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#E05C3A] text-white font-semibold text-sm shadow-xl transition-colors duration-200 hover:bg-[#c94d2e]"
                   style={{ boxShadow: '0 18px 40px rgba(224,92,58,0.30)' }}
                 >
-                  Apply Now <ArrowRight size={15} />
+                  Express interest <ArrowRight size={15} />
                 </Link>
               </motion.div>
               <motion.div
@@ -2011,7 +2007,7 @@ export function Journey() {
                   id="cta-programme-bottom"
                   className="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/20 text-white font-semibold text-sm transition-all duration-300 hover:bg-white/10"
                 >
-                  Explore Programs <ArrowRight size={15} />
+                  Explore Programmes <ArrowRight size={15} />
                 </Link>
               </motion.div>
             </motion.div>

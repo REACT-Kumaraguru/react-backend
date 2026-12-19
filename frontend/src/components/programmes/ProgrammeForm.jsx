@@ -175,7 +175,7 @@ export default function ProgrammeForm({ value, onChange, idPrefix = 'pf' }) {
       <div>
         <div className="flex flex-wrap items-end justify-between gap-2">
           <label className={`${label} flex-1`} htmlFor={`${idPrefix}-slug`}>
-            URL slug * <span className="font-normal normal-case text-slate-400">/fellowship/…</span>
+            URL slug * <span className="font-normal normal-case text-slate-400">/programmes/…</span>
           </label>
           <button
             type="button"
@@ -194,7 +194,7 @@ export default function ProgrammeForm({ value, onChange, idPrefix = 'pf' }) {
           required
         />
         <p className="mt-1 text-xs text-slate-500">
-          Public page: /fellowship/{form.slug?.trim() || 'your-slug'} — form: /fellowship/{form.slug?.trim() || 'your-slug'}
+          Public page: /programmes/{form.slug?.trim() || 'your-slug'} · form: /fellowship/{form.slug?.trim() || 'your-slug'}
           /forms
         </p>
       </div>

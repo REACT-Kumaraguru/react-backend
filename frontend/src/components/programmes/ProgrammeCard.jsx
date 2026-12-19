@@ -24,7 +24,7 @@ export default function ProgrammeCard({ programme, variant = 'default', onSelect
   const explicitLink = programme.buttonLink?.trim();
   const slugPath =
     !preview && programme.slug && String(programme.slug).trim()
-      ? `/fellowship/${encodeURIComponent(String(programme.slug).trim())}`
+      ? `/programmes/${encodeURIComponent(String(programme.slug).trim())}`
       : null;
   const hasCtaTarget = Boolean(
     explicitLink || (programme.slug && String(programme.slug).trim()),

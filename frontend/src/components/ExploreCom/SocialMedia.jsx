@@ -67,7 +67,7 @@ const SocialMedia = () => {
             {/* Instagram Embed */}
             <div className="w-full rounded-lg overflow-hidden border">
               <iframe
-                src="https://www.instagram.com/react.tribe/embed"
+                src="https://www.instagram.com/riact.tribe/embed"
                 className="w-full min-h-[500px]"
                 
                 allowFullScreen
@@ -77,7 +77,7 @@ const SocialMedia = () => {
 
             <div className="mt-3 text-center">
               <a
-                href="https://www.instagram.com/react.tribe/"
+                href="https://www.instagram.com/riact.tribe/"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-block text-xs font-medium text-pink-600 hover:underline"

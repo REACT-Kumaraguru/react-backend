@@ -62,6 +62,7 @@ import kavin from '../assets/people/kavin.jpeg'
 import abdulwahidh from '../assets/people/abdul-wahidh.jpeg'
 import mariathanisha from '../assets/people/maria-thanisha.jpeg'
 import mithra from '../assets/people/mithra R M.jpeg'
+import { usePageMeta } from '../lib/usePageMeta';
 
 const sectionsData = {
   governingCouncil: {
@@ -83,12 +84,12 @@ const sectionsData = {
     id: "coreTeam",
     label: "Core Team",
     title: "Core Team",
-    description: "The core execution team managing and coordinating the RIACT programs and operations.",
+    description: "The core execution team managing and coordinating RIACT programmes and operations.",
     members: [
-      { image: brathikan, name: "Brathikan V M", role: "Co-Founder, RIACT", link: "https://www.linkedin.com/in/brathikan/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BtqPgmwrVS3iLqtiVhkEgzQ%3D%3D" },
+      { image: brathikan, name: "Brathikan", role: "Founding Head, RIACT", link: "https://www.linkedin.com/in/brathikan/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BtqPgmwrVS3iLqtiVhkEgzQ%3D%3D" },
       { image: krisnan, name: "Krisnan K", role: "Associate Lead - Research & Innovation", link: "https://www.linkedin.com/in/krisnan/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BLZaKHmpSQcCqE1zKABZQyw%3D%3D" },
       { image: avanthikaa, name: "Avanthikaa K A", role: "Executive - Social Work, Coordinator - Asia region", link: "https://www.linkedin.com/in/avanthikaa-angusamy-b8a9aa190/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3Bht4kAvrBSeuvjx01O6GwOw%3D%3D" },
-      { image: Abishake, name: "Abishake P", role: "Program Executive", link: "https://www.linkedin.com/in/abishake-p-2012612a8/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BXRVubDXkRieih7gbbMjBdw%3D%3D" },
+      { image: Abishake, name: "Abishake P", role: "Programme Executive", link: "https://www.linkedin.com/in/abishake-p-2012612a8/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BXRVubDXkRieih7gbbMjBdw%3D%3D" },
       { image: narmatha, name: "Narmatha K", role: "Outreach Executive", link: "https://www.linkedin.com/in/dr-narmatha-k-01b516106?utm_source=share_via&utm_content=profile&utm_medium=member_ios" }
     ]
   },
@@ -96,7 +97,7 @@ const sectionsData = {
     id: "advisoryTeam",
     label: "Advisory Team",
     title: "Advisory Team & Mentors",
-    description: "Theme mentors and advisors from agriculture, inclusion, energy, sustainability, and more, guiding fellows through field immersion, problem analysis, and solution design.",
+    description: "Theme mentors and advisors from agriculture, inclusion, energy, sustainability, and more, guiding students through field immersion, problem analysis, and solution design.",
     members: [
       { image: sasikala, name: "Sasikala S", role: "Lead – Grants Operations", link: "https://www.linkedin.com/in/dr-s-sasikala-smieee-fie-aa644a76/" },
       { image: jana, name: "Janarthanan", role: "UK coordinator & Energy domain Advisor", link: "https://www.linkedin.com/in/connectwithjana/" },
@@ -149,6 +150,12 @@ const sectionsData = {
 };
 
 export const People = () => {
+  usePageMeta({
+    name: 'People',
+    path: '/people',
+    description:
+      'The people of RIACT at Kumaraguru Institutions, Coimbatore: the Governing Council, the core team, advisors and mentors, and the interns who work with them.',
+  });
   const [activeTab, setActiveTab] = useState("governingCouncil");
   const currentSection = sectionsData[activeTab];
 

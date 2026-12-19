@@ -1,0 +1,2453 @@
+{
+ "source": "RIACT Research Atlas, research versions, December 2026",
+ "themes": [
+  {
+   "key": "waste",
+   "name": "Waste",
+   "prefix": "W",
+   "blurb": "What the city throws away, who handles it, and what it does to health."
+  },
+  {
+   "key": "housing",
+   "name": "Housing",
+   "prefix": "H",
+   "blurb": "Heat, floods, rent and materials in the homes Coimbatore is building."
+  },
+  {
+   "key": "water and sanitation",
+   "name": "Water and sanitation",
+   "prefix": "WS",
+   "blurb": "Groundwater, the Noyyal, piped supply, sewage and toilets."
+  },
+  {
+   "key": "mobility",
+   "name": "Mobility",
+   "prefix": "M",
+   "blurb": "Roads, buses, footpaths, freight, electric vehicles and the air on the street."
+  },
+  {
+   "key": "energy",
+   "name": "Energy",
+   "prefix": "E",
+   "blurb": "Rooftop solar, factory power, reliable supply and clean cooking."
+  }
+ ],
+ "docs": [
+  {
+   "title": "A research agenda for waste and health in Coimbatore",
+   "short": "Waste and health",
+   "theme": "waste",
+   "num": 1,
+   "code": "W.WH",
+   "abstract": "Poorly managed municipal solid waste harms health through smoke, contaminated groundwater, occupational injury and residence near dumpsites, and the World Health Organization has called for more surveillance and research on these routes [3]. Evidence on residents’ health near large open dumps in hot, dense Indian cities remains thin; one systematic review found most landfill studies came from Europe or North America [4]. Coimbatore, Tamil Nadu, generates an estimated 750 to 910 tonnes of municipal waste a day [12, 13], much of it sent since 2003 to the Vellalore site [14], where large fires and leachate in open wells have been reported [15, 16]. Groundwater vulnerability and microplastic contamination near the site have been studied [17, 18], but a search of the literature found no published study comparing the health of nearby residents with that of residents further away. This paper sets out a research agenda of five research problems and 25 problem statements, organised by exposure route, with a final problem on prevention at source. Each statement is framed so that its answer can support a product, service or public programme. Two priority studies, a respiratory health survey graded by distance and a source apportionment of fine particles near the site, are described in detail. The agenda is a proposal; none of the studies is yet funded or under way.",
+   "stmts": [
+    {
+     "id": "W.WH.1.1",
+     "q": "What share of PM2.5 breathed near Vellalore comes from dump fires and street burning, relative to traffic and industry?"
+    },
+    {
+     "id": "W.WH.1.2",
+     "q": "Can a low-cost sensor network give residents early enough warning of fire smoke?"
+    },
+    {
+     "id": "W.WH.1.3",
+     "q": "Where and when does open burning occur across the city’s 100 wards?"
+    },
+    {
+     "id": "W.WH.1.4",
+     "q": "What levels of dioxins, furans and PAHs occur in ash and soil at repeat burning sites?"
+    },
+    {
+     "id": "W.WH.1.5",
+     "q": "Which fire detection method cuts fire-days at legacy dumps at the lowest cost?"
+    },
+    {
+     "id": "W.WH.2.1",
+     "q": "What cancer and non-cancer risks do households face from chemicals in borewell water near Vellalore (USEPA method), and what microplastic intake?"
+    },
+    {
+     "id": "W.WH.2.2",
+     "q": "Which leachate treatment, with ammonia and metal recovery, is affordable for a legacy dump?"
+    },
+    {
+     "id": "W.WH.2.3",
+     "q": "Does biomining reduce leachate load to groundwater, measured before, during and after?"
+    },
+    {
+     "id": "W.WH.2.4",
+     "q": "Do household filters sold locally remove contaminants found near dumps?"
+    },
+    {
+     "id": "W.WH.2.5",
+     "q": "Can a low-cost water test kit and service be sustained on household and panchayat fees?"
+    },
+    {
+     "id": "W.WH.3.1",
+     "q": "What does a cohort of waste pickers and sanitation workers show about their health over time?"
+    },
+    {
+     "id": "W.WH.3.2",
+     "q": "What protective equipment will workers wear in local heat, and does it reduce injury?"
+    },
+    {
+     "id": "W.WH.3.3",
+     "q": "How often do sharps in household waste injure collection workers?"
+    },
+    {
+     "id": "W.WH.3.4",
+     "q": "Does formal sorting employment improve health as well as income? (beyond 24 months)"
+    },
+    {
+     "id": "W.WH.3.5",
+     "q": "How much heat stress do workers carry in summer, and which shift changes reduce it?"
+    },
+    {
+     "id": "W.WH.4.1",
+     "q": "Do respiratory symptoms rise with proximity to the Vellalore site, and by how much?"
+    },
+    {
+     "id": "W.WH.4.2",
+     "q": "Do uncollected waste hotspots predict dengue clusters? (requires ward-level case data)"
+    },
+    {
+     "id": "W.WH.4.3",
+     "q": "What are children exposed to in schools near dumps and burning sites? (no school identified)"
+    },
+    {
+     "id": "W.WH.4.4",
+     "q": "What does residence near the dump cost households in medical spending and lost work?"
+    },
+    {
+     "id": "W.WH.4.5",
+     "q": "Can residents’ reports of fires and dumping shorten official response times?"
+    },
+    {
+     "id": "W.WH.5.1",
+     "q": "Which ward-level measures raise source separation most, and do gains persist?"
+    },
+    {
+     "id": "W.WH.5.2",
+     "q": "At what scale does ward composting or biogas break even?"
+    },
+    {
+     "id": "W.WH.5.3",
+     "q": "What price for recovered materials makes selling them more rewarding than burning?"
+    },
+    {
+     "id": "W.WH.5.4",
+     "q": "How can dry fractions from biomined waste be reused safely?"
+    },
+    {
+     "id": "W.WH.5.5",
+     "q": "How contaminated is compost made from city waste, and is it safe for farms?"
+    }
+   ],
+   "probs": [
+    "Burning waste and the air people breathe",
+    "Leachate and drinking water",
+    "Occupational health of waste workers",
+    "Residence near the dumpsite",
+    "Prevention at source"
+   ],
+   "nrefs": 26,
+   "studies": [
+    "Respiratory health and distance from the site (W.WH.4.1)",
+    "Source apportionment of PM2.5 near the site (W.WH.1.1)"
+   ]
+  },
+  {
+   "title": "A research agenda for waste collection and segregation in Coimbatore",
+   "short": "Waste collection and segregation",
+   "theme": "waste",
+   "num": 2,
+   "code": "W.CS",
+   "abstract": "Segregation at source decides whether city waste can be composted, recycled or must be dumped. India’s Solid Waste Management Rules, 2026 require households to separate waste into four streams [6,7], and national figures report door-to-door collection in 97% of urban wards [5]. Field experiments in Delhi, Palwal, Patna and on a campus show that household segregation can rise sharply, from 4% to 54% in one Delhi trial [19], mainly where a reliable segregated collection service exists and where households are trained and reminded [8,9,20]; messaging alone may change what households pay without changing what they do [10]. Coimbatore reports door-to-door collection of 96% [12], and an official said segregation rose from 30% to 65% during 2024 [21]. Yet the operator of the city’s compost plant reported receiving only 13.66% to 22.30% segregated organic waste in 2022 [14], and the city’s landfill received no segregated waste from bulk generators from November 2023 [23]. The gap between reported and delivered segregation has not been measured independently. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "W.CS.1.1",
+     "q": "What share of Coimbatore’s waste arrives segregated at each point in the chain, from household to processing site?"
+    },
+    {
+     "id": "W.CS.1.2",
+     "q": "Which low-cost method measures household segregation reliably at ward scale?"
+    },
+    {
+     "id": "W.CS.1.3",
+     "q": "Where along the chain is segregated waste mixed again, and why?"
+    },
+    {
+     "id": "W.CS.1.4",
+     "q": "How should four-stream compliance be counted so that portal figures match what arrives?"
+    },
+    {
+     "id": "W.CS.2.1",
+     "q": "Which mix of reliable collection, hands-on training and reminders raises four-stream segregation most, and does it last?"
+    },
+    {
+     "id": "W.CS.2.2",
+     "q": "Do fines, differential fees and training differ in effect and cost?"
+    },
+    {
+     "id": "W.CS.2.3",
+     "q": "Do incentives for collection workers raise segregation at the doorstep?"
+    },
+    {
+     "id": "W.CS.2.4",
+     "q": "Do effects differ between rented homes, apartments and other housing types?"
+    },
+    {
+     "id": "W.CS.3.1",
+     "q": "How often does collection miss a street, and what does each missed day do to segregation, dumping and burning?"
+    },
+    {
+     "id": "W.CS.3.2",
+     "q": "What does segregated collection cost per tonne in Coimbatore?"
+    },
+    {
+     "id": "W.CS.4.1",
+     "q": "What user charge will households pay, and would a lower fee for those who segregate change behaviour?"
+    },
+    {
+     "id": "W.CS.4.2",
+     "q": "How should bulk generators’ duties under the 2026 Rules be monitored?"
+    },
+    {
+     "id": "W.CS.5.1",
+     "q": "Where is waste not collected at all, including peri-urban panchayats, and what removes roadside dumping spots for good?"
+    },
+    {
+     "id": "W.CS.5.2",
+     "q": "How can sanitary and special care waste, now separate streams, be collected without exposing workers?"
+    }
+   ],
+   "probs": [
+    "Measuring segregation honestly",
+    "What makes households segregate",
+    "Reliable service",
+    "Paying for collection",
+    "Unserved places and new streams"
+   ],
+   "nrefs": 24,
+   "studies": [
+    "Independent audit along the chain",
+    "Campus segregation trial"
+   ]
+  },
+  {
+   "title": "A research agenda for wet waste treatment in Coimbatore",
+   "short": "Wet waste treatment",
+   "theme": "waste",
+   "num": 3,
+   "code": "W.WW",
+   "abstract": "Most of Coimbatore’s municipal waste is wet. A 2024 household study estimated about 68% is biodegradable [1], and the Corporation reported collecting about 430 tonnes of wet waste a day in April 2024 [14]. Dumped wet waste releases methane [4]. The city has tried several treatment routes. It built 34 micro composting centres but decided in 2022 not to build 33 more that had been planned [15]. In 2024 seven of them were reported still not working despite Tribunal orders, and the operator of the Vellalore compost plant reported receiving no segregated waste for two months [16]. A 1.5 tonne a day biomethanation pilot processes about 0.13% of city waste [10], and a 200 tonne a day bio-CNG plant has been proposed [20]. Earlier, compost made from poorly segregated waste was reported rejected by farmers because of glass and plastic [11]. Studies elsewhere in India found that much municipal compost fails national fertiliser standards for heavy metals [22,23], and that few biomethanation plants are economically efficient [5]. In 2026 the Tribunal asked for the city’s composting facilities to be assessed for capacity use, efficiency and compost quality [18]. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "W.WW.1.1",
+     "q": "How contaminated is the wet waste arriving at Coimbatore’s treatment sites, and with what?"
+    },
+    {
+     "id": "W.WW.1.2",
+     "q": "Can market and bulk generator food waste be handled as a separate, cleaner stream?"
+    },
+    {
+     "id": "W.WW.2.1",
+     "q": "How do composting, biomethanation and black soldier fly treatment compare on cost, uptime and emissions under Coimbatore conditions?"
+    },
+    {
+     "id": "W.WW.2.2",
+     "q": "Why do micro composting centres stop working, and which causes are most common?"
+    },
+    {
+     "id": "W.WW.2.3",
+     "q": "Can black soldier fly treatment run reliably at ward scale on mixed food waste?"
+    },
+    {
+     "id": "W.WW.2.4",
+     "q": "Does co-digestion of food waste with sewage sludge improve biogas yield and economics?"
+    },
+    {
+     "id": "W.WW.3.1",
+     "q": "Does compost from Coimbatore’s wet waste meet national fertiliser standards?"
+    },
+    {
+     "id": "W.WW.3.2",
+     "q": "What price will farmers pay for city compost, and in what form?"
+    },
+    {
+     "id": "W.WW.3.3",
+     "q": "At what scale does bio-CNG from city food waste find a viable buyer?"
+    },
+    {
+     "id": "W.WW.4.1",
+     "q": "Which staffing, training and contract models keep treatment units running?"
+    },
+    {
+     "id": "W.WW.4.2",
+     "q": "What health risks do treatment-site workers face, and what reduces them?"
+    },
+    {
+     "id": "W.WW.5.1",
+     "q": "How much methane is avoided per tonne of wet waste diverted from Vellalore?"
+    },
+    {
+     "id": "W.WW.5.2",
+     "q": "How much methane and nitrous oxide do poorly run composting sites emit?"
+    },
+    {
+     "id": "W.WW.5.3",
+     "q": "What keeps home and apartment composting going?"
+    }
+   ],
+   "probs": [
+    "Feedstock",
+    "Which treatment works",
+    "Products and markets",
+    "Operations and people",
+    "Climate and environment"
+   ],
+   "nrefs": 24,
+   "studies": [
+    "Compost quality study",
+    "Treatment comparison on campus"
+   ]
+  },
+  {
+   "title": "A research agenda for waste pickers and informal recycling in Coimbatore",
+   "short": "Waste pickers and informal recycling",
+   "theme": "waste",
+   "num": 4,
+   "code": "W.WP",
+   "abstract": "India’s recycling depends on informal workers. Estimates put the number of waste pickers at 1.5 to 4 million, handling 60% to 70% of urban recyclable waste [1]. Studies in Mumbai and Delhi found far more injuries, respiratory illness and musculoskeletal pain among waste pickers than among comparison groups [2,16,17], and a 2026 survey of 427 women waste pickers in Tamil Nadu linked health vulnerability to exposure, exclusion and lack of welfare [13]. National policy now recognises them: the NAMASTE scheme added a waste picker component from 2024–25 [4], and 1.52 lakh had been enumerated by February 2026 [5]. Pune’s cooperative and Bengaluru’s Hasiru Dala show routes to integration [8,9,18]. In Coimbatore, informal recovery is woven into the formal system: Corporation workers who collect door to door have been reported to sell the dry waste they gather [19], the city’s material recovery facilities were reported shut after a fire [20], and agencies handling bulk waste report receiving mixed waste [21]. No count, income study or health baseline of the city’s waste pickers was found. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. Every statement is an open problem seeking a lead, to be designed with waste pickers and their organisations.",
+   "stmts": [
+    {
+     "id": "W.WP.1.1",
+     "q": "How many people pick, sort and trade waste in Coimbatore, including Corporation workers who sell dry waste, and under what terms?"
+    },
+    {
+     "id": "W.WP.1.2",
+     "q": "What share of the city’s waste pickers hold identity cards, bank accounts and welfare entitlements?"
+    },
+    {
+     "id": "W.WP.1.3",
+     "q": "What share of the city’s recyclables pass through informal hands, and what are they worth?"
+    },
+    {
+     "id": "W.WP.2.1",
+     "q": "What do waste pickers earn per day, and how does it change with material prices?"
+    },
+    {
+     "id": "W.WP.2.2",
+     "q": "How have contracting and the closure of sorting facilities changed waste pickers’ access to waste and income?"
+    },
+    {
+     "id": "W.WP.2.3",
+     "q": "Would aggregation and direct sale to recyclers raise income?"
+    },
+    {
+     "id": "W.WP.3.1",
+     "q": "What is the health of Coimbatore’s waste pickers, measured as a baseline?"
+    },
+    {
+     "id": "W.WP.3.2",
+     "q": "Which protective equipment do waste pickers use in practice, and what stops them?"
+    },
+    {
+     "id": "W.WP.3.3",
+     "q": "What are women waste pickers’ specific health risks and barriers to care in Coimbatore?"
+    },
+    {
+     "id": "W.WP.4.1",
+     "q": "Which integration model suits Coimbatore’s mix of Corporation and contracted collection?"
+    },
+    {
+     "id": "W.WP.4.2",
+     "q": "Can waste picker groups run dry waste sorting centres viably in Coimbatore?"
+    },
+    {
+     "id": "W.WP.4.3",
+     "q": "How can producer responsibility payments reach waste pickers?"
+    },
+    {
+     "id": "W.WP.5.1",
+     "q": "How are prices set between waste pickers, scrap dealers and recyclers?"
+    },
+    {
+     "id": "W.WP.5.2",
+     "q": "Which materials are collected least, and why?"
+    }
+   ],
+   "probs": [
+    "Counting and recognition",
+    "Livelihoods",
+    "Health and safety",
+    "Integration models",
+    "The recycling value chain"
+   ],
+   "nrefs": 25,
+   "studies": [
+    "City enumeration and livelihood survey",
+    "Comparison of integration models"
+   ]
+  },
+  {
+   "title": "A research agenda for used lead-acid batteries and lead exposure in Coimbatore",
+   "short": "Used lead-acid batteries and lead exposure",
+   "theme": "waste",
+   "num": 5,
+   "code": "W.LB",
+   "abstract": "Lead harms children’s brains at levels once thought safe, and informal recycling of used lead-acid batteries is a leading source of exposure in low- and middle-income countries [1,2]. UNICEF and Pure Earth estimated that about 275 million Indian children have blood lead at or above 5 µg/dL [1,2], and a government review found 23 states with average levels above that mark [19,20]. In Tamil Nadu, the first statewide survey in 2025 found 38.6% of 727 children under six at or above 5 µg/dL [13]. Children living near a lead-related industry were more likely to have high levels, but very few lived near battery recycling, and Coimbatore was not among the seven districts surveyed [13]. Earlier studies in Chennai and Vellore also found high blood lead in young children [14–16]. Elsewhere in India, children near informal battery workshops had very high levels [3,4], and soil near battery recycling units often exceeds 5,000 ppm [5]. No blood lead or soil lead data for Coimbatore were found. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "W.LB.1.1",
+     "q": "Where are battery repair, breaking and smelting sites in and around Coimbatore, and how contaminated is the soil around them?"
+    },
+    {
+     "id": "W.LB.1.2",
+     "q": "Is lead present in household dust in homes near repair workshops?"
+    },
+    {
+     "id": "W.LB.1.3",
+     "q": "Can portable XRF screening reliably flag sites for laboratory testing?"
+    },
+    {
+     "id": "W.LB.2.1",
+     "q": "What are blood lead levels among young children in Coimbatore?"
+    },
+    {
+     "id": "W.LB.2.2",
+     "q": "Which sources explain high blood lead in Coimbatore children?"
+    },
+    {
+     "id": "W.LB.2.3",
+     "q": "Can point-of-care blood lead testing be added to existing child health check-ups?"
+    },
+    {
+     "id": "W.LB.2.4",
+     "q": "What follow-up care exists for children with high blood lead?"
+    },
+    {
+     "id": "W.LB.3.1",
+     "q": "What are blood lead levels among battery repair and recycling workers?"
+    },
+    {
+     "id": "W.LB.3.2",
+     "q": "Do workers carry lead home on clothes and skin, and what stops it?"
+    },
+    {
+     "id": "W.LB.4.1",
+     "q": "How do used batteries travel from users to recyclers in Coimbatore, and what share reaches registered recyclers?"
+    },
+    {
+     "id": "W.LB.4.2",
+     "q": "What price signals push batteries to informal breakers, and could a take-back scheme change that?"
+    },
+    {
+     "id": "W.LB.4.3",
+     "q": "How many inverter and solar batteries will reach end of life in the district, and when?"
+    },
+    {
+     "id": "W.LB.5.1",
+     "q": "How much lead is in paint and consumer products sold in Coimbatore?"
+    },
+    {
+     "id": "W.LB.5.2",
+     "q": "How can communities be told about lead risk without stigma?"
+    }
+   ],
+   "probs": [
+    "Mapping and measuring contamination",
+    "Children’s health",
+    "Workers",
+    "The battery flow",
+    "Other sources and communication"
+   ],
+   "nrefs": 20,
+   "studies": [
+    "Site mapping and soil survey",
+    "Children’s blood lead and source study"
+   ]
+  },
+  {
+   "title": "A research agenda for foundry and industrial waste in Coimbatore",
+   "short": "Foundry and industrial waste",
+   "theme": "waste",
+   "num": 6,
+   "code": "W.FI",
+   "abstract": "India has more than 5,000 foundry units with an installed capacity of about 7.5 million tonnes a year [1], and Coimbatore, known for pump-set castings, is one of its main clusters, with an estimated 410 to 600 units [2,3,11]. Foundries produce waste sand, slag and dust. India’s foundries generate an estimated three million tonnes of waste sand a year [4], and Coimbatore foundry owners have described sand disposal and the cost of reclamation plants as problems [5]. Peer-reviewed reviews show that waste foundry sand can replace part of the fine aggregate in concrete [9,12], but that its metal and binder content must be tested before reuse [13,14]. National laboratories have developed routes to use it in roads and bricks [4,6]. Silica dust is a known risk in foundries, and silicosis is under-reported in India [16,17]. No published estimate of how much waste sand and slag Coimbatore’s foundries generate, where it goes, or what workers are exposed to was found. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "W.FI.1.1",
+     "q": "How much waste sand, slag and dust do Coimbatore’s foundries generate, and where does it go?"
+    },
+    {
+     "id": "W.FI.1.2",
+     "q": "How does waste generation vary by foundry size, metal and moulding process?"
+    },
+    {
+     "id": "W.FI.1.3",
+     "q": "Where is foundry and other industrial waste dumped informally?"
+    },
+    {
+     "id": "W.FI.2.1",
+     "q": "Can Coimbatore waste foundry sand meet standards for paver blocks, bricks and road layers?"
+    },
+    {
+     "id": "W.FI.2.2",
+     "q": "What metals and binders does local waste sand contain, and does it leach?"
+    },
+    {
+     "id": "W.FI.2.3",
+     "q": "What price and volume would local builders and road agencies accept?"
+    },
+    {
+     "id": "W.FI.2.4",
+     "q": "Can slag replace natural aggregate in local concrete safely?"
+    },
+    {
+     "id": "W.FI.3.1",
+     "q": "Can additives or grading make slag-sand blends perform as well as silica sand?"
+    },
+    {
+     "id": "W.FI.3.2",
+     "q": "Which sand reclamation method suits small Coimbatore foundries?"
+    },
+    {
+     "id": "W.FI.4.1",
+     "q": "What silica dust exposure do Coimbatore foundry workers face?"
+    },
+    {
+     "id": "W.FI.4.2",
+     "q": "Which low-cost controls cut dust in small foundries?"
+    },
+    {
+     "id": "W.FI.4.3",
+     "q": "How could silicosis be detected early among foundry workers?"
+    },
+    {
+     "id": "W.FI.5.1",
+     "q": "Would a shared sand reclamation facility pay for itself in the cluster?"
+    },
+    {
+     "id": "W.FI.5.2",
+     "q": "How do energy and waste savings combine in small foundries?"
+    }
+   ],
+   "probs": [
+    "Quantities and flows",
+    "Reuse in construction",
+    "Reuse within foundries",
+    "Exposure",
+    "Shared facilities and economics"
+   ],
+   "nrefs": 20,
+   "studies": [
+    "Cluster waste inventory",
+    "Waste foundry sand in construction products"
+   ]
+  },
+  {
+   "title": "A research agenda for e-waste, solar panels and composites in Coimbatore",
+   "short": "E-waste, solar panels and composites",
+   "theme": "waste",
+   "num": 7,
+   "code": "W.EW",
+   "abstract": "Electronic waste is the fastest-growing household waste stream, and two newer streams are joining it: retired solar modules and composite wind turbine blades. India’s Central Pollution Control Board reported 17.51 lakh tonnes of e-waste generated in 2023–24 and 7.61 lakh tonnes recycled [2]. Tamil Nadu’s board reported 35,153 tonnes collected in 2022–23 [16]. Studies in Delhi, Kolkata, Mumbai and Chennai find heavy metals in soil at informal recycling sites well above reference sites [5–7]. Solar waste in India is projected to reach about 600 kilotonnes by 2030, with Tamil Nadu among five states expected to produce about two-thirds of it [11], and Tamil Nadu holds about a quarter of India’s wind capacity, including the country’s oldest turbines [19,20]. In Coimbatore, a Corporation e-waste bin set up in 2018 had collected only 120 kg by March 2020 [18], and one study describes the trouble local collection centres have moving e-waste to authorised recyclers [9]. No city-level flow, exposure or end-of-life inventory was found. This paper sets out five research problems and fifteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies that need no sampling of people or private land. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "W.EW.1.1",
+     "q": "How much e-waste, by product type, do Coimbatore households discard each year, and through which channel?"
+    },
+    {
+     "id": "W.EW.1.2",
+     "q": "What share of e-waste from colleges, hospitals and offices reaches registered recyclers?"
+    },
+    {
+     "id": "W.EW.1.3",
+     "q": "What role do repair and refurbishment shops play in extending device life and passing parts on?"
+    },
+    {
+     "id": "W.EW.2.1",
+     "q": "Which recovery steps, if any, take place in the district, and at what scale?"
+    },
+    {
+     "id": "W.EW.2.2",
+     "q": "Do soil and dust metal levels near dismantling differ from reference sites?"
+    },
+    {
+     "id": "W.EW.2.3",
+     "q": "Which low-cost handling changes cut exposure without cutting workers’ income?"
+    },
+    {
+     "id": "W.EW.3.1",
+     "q": "Why did the city’s e-waste bin collect so little, and which collection models would do better?"
+    },
+    {
+     "id": "W.EW.3.2",
+     "q": "What price or reward does a household need to choose a registered channel over a scrap buyer?"
+    },
+    {
+     "id": "W.EW.3.3",
+     "q": "Can informal collectors join registered chains without losing income?"
+    },
+    {
+     "id": "W.EW.4.1",
+     "q": "How many modules in Coimbatore district will reach end of life each year to 2040?"
+    },
+    {
+     "id": "W.EW.4.2",
+     "q": "What happens today to broken or replaced rooftop modules?"
+    },
+    {
+     "id": "W.EW.4.3",
+     "q": "Which retired modules could be tested and reused at lower output?"
+    },
+    {
+     "id": "W.EW.5.1",
+     "q": "How much waste will repowering Tamil Nadu’s oldest turbines produce, and when?"
+    },
+    {
+     "id": "W.EW.5.2",
+     "q": "How much composite offcut do factories in the region produce, and where does it go?"
+    },
+    {
+     "id": "W.EW.5.3",
+     "q": "Can ground composite waste replace part of the filler in concrete or boards?"
+    }
+   ],
+   "probs": [
+    "Where Coimbatore’s e-waste goes",
+    "Exposure along informal recovery",
+    "Collection that works",
+    "Solar module end of life",
+    "Wind blade and composite waste"
+   ],
+   "nrefs": 24,
+   "studies": [
+    "Campus e-waste flow study",
+    "Old wind fleet inventory"
+   ]
+  },
+  {
+   "title": "A research agenda for plastic waste in Coimbatore",
+   "short": "Plastic waste",
+   "theme": "waste",
+   "num": 8,
+   "code": "W.PL",
+   "abstract": "Plastic is the waste stream people see most and the one policy has worked on longest. Tamil Nadu banned fourteen throwaway plastic items from 1 January 2019 and has run the Meendum Manjappai cloth-bag campaign since 2021 [4,5,17]. A global inventory nonetheless places India first among plastic-emitting countries, mainly through uncollected waste and open burning [1]. The state board reports 96% collection and segregation of urban plastic waste [4], while a 2021 survey in Chennai found banned items in every retail shop visited and most takeaway meals [15]. In Coimbatore, a door-to-door study estimated household waste at about 0.31 kg per person per day [12], microplastics have been found in the Noyyal and five city lakes [8–10], and the National Green Tribunal has asked the Corporation to address plastic under producer responsibility [21]. No study was found that measures plastic by type in the city’s waste, traces it to recyclers, or tests what the ban changed. This paper sets out five research problems and fifteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies that use waste already in the system and published data. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "W.PL.1.1",
+     "q": "What is the composition of plastic in Coimbatore’s waste by polymer and product type, including multilayer packaging?"
+    },
+    {
+     "id": "W.PL.1.2",
+     "q": "How much plastic per person per day does the city generate, and how does it compare with state estimates?"
+    },
+    {
+     "id": "W.PL.1.3",
+     "q": "Which banned items still appear in waste, and in what quantity?"
+    },
+    {
+     "id": "W.PL.2.1",
+     "q": "What share of the city’s plastic is burned, dumped or left as litter?"
+    },
+    {
+     "id": "W.PL.2.2",
+     "q": "Which plastics do waste pickers and scrap shops refuse to buy, and why?"
+    },
+    {
+     "id": "W.PL.2.3",
+     "q": "How much plastic reaches drains and lakes, and when?"
+    },
+    {
+     "id": "W.PL.2.4",
+     "q": "Do microplastic types in the Noyyal and lakes match the plastics found in local waste and litter?"
+    },
+    {
+     "id": "W.PL.3.1",
+     "q": "How have carry-bag use and alternatives changed among vendors and shoppers since 2019?"
+    },
+    {
+     "id": "W.PL.3.2",
+     "q": "What costs do small vendors face in switching to alternatives?"
+    },
+    {
+     "id": "W.PL.3.3",
+     "q": "How much single-use plastic comes from takeaway and home delivery, and what reuse options could replace it?"
+    },
+    {
+     "id": "W.PL.4.1",
+     "q": "How much collected plastic reaches registered recyclers in the district, and in what condition?"
+    },
+    {
+     "id": "W.PL.4.2",
+     "q": "Which routes suit the city’s multilayer packaging, judged on emissions and cost?"
+    },
+    {
+     "id": "W.PL.4.3",
+     "q": "How much producer responsibility money reaches the city and informal workers who handle plastic?"
+    },
+    {
+     "id": "W.PL.5.1",
+     "q": "Do products sold as compostable break down in the city’s composting plants?"
+    },
+    {
+     "id": "W.PL.5.2",
+     "q": "Which reuse systems could work for local food and grocery trade?"
+    }
+   ],
+   "probs": [
+    "What plastic Coimbatore throws away",
+    "Where plastic leaks",
+    "What the ban changed",
+    "Recycling that keeps value",
+    "Alternatives"
+   ],
+   "nrefs": 22,
+   "studies": [
+    "Plastic composition audit",
+    "Microplastic source match"
+   ]
+  },
+  {
+   "title": "A research agenda for heat in homes in Coimbatore",
+   "short": "Heat in homes",
+   "theme": "housing",
+   "num": 1,
+   "code": "H.HT",
+   "abstract": "Coimbatore is often thought of as a mild city, but it is warming, and the warming is strongest at night in built-up areas. Satellite data show urban night-time surface temperature rising from 21.4 °C in 2001 to 23.7 °C in 2019, faster than in surrounding rural areas [10]. A state assessment found built-up land covering 81% of the city and tree cover only 2% [7], and several studies map the city’s heat islands [11–13]. Tamil Nadu declared heatwaves a state-specific disaster in 2024 and published a heat strategy [5,6]. Yet all of this is about outdoor or surface heat. Studies elsewhere in India show that what matters for health is heat indoors, which depends on roofs and walls: in Ahmedabad’s informal settlements, cool roof treatments lowered indoor temperatures by about 1–3 °C [1,4,14], and in rural Maharashtra tin-roof homes reached 40 °C indoors [2]. No measurement of indoor heat in Coimbatore homes was found. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies that use campus buildings and public data. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "H.HT.1.1",
+     "q": "How hot do Coimbatore homes of different roof and wall types get indoors, day and night, in the hot season?"
+    },
+    {
+     "id": "H.HT.1.2",
+     "q": "Does indoor heat stay high at night, and how does it track the city’s night-time heat island?"
+    },
+    {
+     "id": "H.HT.1.3",
+     "q": "Which households are most exposed to indoor heat?"
+    },
+    {
+     "id": "H.HT.2.1",
+     "q": "Do heat-related symptoms and sleep loss rise with indoor temperature in Coimbatore?"
+    },
+    {
+     "id": "H.HT.2.2",
+     "q": "How does indoor heat affect people who work at home?"
+    },
+    {
+     "id": "H.HT.3.1",
+     "q": "How much do reflective paint, insulation and modular roofs cool Coimbatore homes, and for how long?"
+    },
+    {
+     "id": "H.HT.3.2",
+     "q": "Do earth or fly ash walls keep homes cooler than brick and concrete?"
+    },
+    {
+     "id": "H.HT.3.3",
+     "q": "Does ventilation design help or hurt in Coimbatore’s climate?"
+    },
+    {
+     "id": "H.HT.4.1",
+     "q": "How much do trees and green space cool nearby homes?"
+    },
+    {
+     "id": "H.HT.4.2",
+     "q": "Would a citywide cool roof programme pay off in Coimbatore?"
+    },
+    {
+     "id": "H.HT.5.1",
+     "q": "Do new affordable housing projects in Coimbatore meet the residential envelope code?"
+    },
+    {
+     "id": "H.HT.5.2",
+     "q": "Does Coimbatore’s heat action planning cover indoor heat and the most exposed households?"
+    },
+    {
+     "id": "H.HT.5.3",
+     "q": "How will indoor heat change as the city grows to 2031 and beyond?"
+    }
+   ],
+   "probs": [
+    "How hot homes get",
+    "Health and work",
+    "What cools homes cheaply",
+    "Neighbourhood cooling",
+    "Rules and plans"
+   ],
+   "nrefs": 15,
+   "studies": [
+    "Indoor heat on campus",
+    "Code check of new housing"
+   ]
+  },
+  {
+   "title": "A research agenda for informal settlements and resettlement in Coimbatore",
+   "short": "Informal settlements and resettlement",
+   "theme": "housing",
+   "num": 2,
+   "code": "H.IS",
+   "abstract": "About one in eight residents of Coimbatore Corporation lived in a slum at the 2011 Census [1]. A 2016 presentation of the state slum board listed 317 slums with about 45,700 households in the Corporation, and classed roughly half as tenable for improvement where they stand [2]. Meanwhile the state has built thousands of tenements on the city’s edge: the board’s own list includes about 1,840 at Ukkadam, 1,296 and 144 in two phases at Malumichampatti, and 432 at the CMC colony [11], and a 2019 national committee presentation lists a further 9,600-tenement phase at the Ukkadam sewage farm site [12]. Tamil Nadu has completed over 6 lakh houses under the national urban housing mission [14]. Where families are moved, distance to work matters most. In one of Coimbatore’s largest resettlement colonies, residents travelled 8–12 km back to their old areas for work and some women domestic workers lost their jobs [3]; a peer-reviewed study of resettlement and upgrading in the city examined effects on social networks, livelihoods, commuting, maintenance and participation [9]. In Chennai, an advocacy study found 48% of surveyed resettled families lost work for over two years [5]. No study follows resettled Coimbatore households over time. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies using public records only. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "H.IS.1.1",
+     "q": "How many informal settlements and households does Coimbatore have now, and why do the published counts differ?"
+    },
+    {
+     "id": "H.IS.1.2",
+     "q": "What share of settlements have secure tenure, piped water, toilets and drainage?"
+    },
+    {
+     "id": "H.IS.1.3",
+     "q": "How many settlements lie on land at flood or other hazard risk?"
+    },
+    {
+     "id": "H.IS.2.1",
+     "q": "How do employment and income of resettled households change one, three and five years after moving?"
+    },
+    {
+     "id": "H.IS.2.2",
+     "q": "What travel time and cost do residents of edge-of-city tenements bear to reach work, school and hospitals?"
+    },
+    {
+     "id": "H.IS.2.3",
+     "q": "Which groups lose most from relocation?"
+    },
+    {
+     "id": "H.IS.2.4",
+     "q": "How many allotted units are sold, rented or vacant, and why?"
+    },
+    {
+     "id": "H.IS.3.1",
+     "q": "For settlements classed as tenable, what would in-situ upgrading cost compared with relocation?"
+    },
+    {
+     "id": "H.IS.3.2",
+     "q": "What incremental improvements do residents make themselves, and how could they be supported?"
+    },
+    {
+     "id": "H.IS.4.1",
+     "q": "What documents do households lack to apply for housing and welfare, and what would help?"
+    },
+    {
+     "id": "H.IS.4.2",
+     "q": "How are tenants in informal settlements treated in surveys and allotments compared with owners?"
+    },
+    {
+     "id": "H.IS.5.1",
+     "q": "How are lifts, tanks, sewers and common areas in multi-storey estates maintained, and by whom?"
+    },
+    {
+     "id": "H.IS.5.2",
+     "q": "What jobs, markets and services have grown inside the estates, and what is missing?"
+    },
+    {
+     "id": "H.IS.5.3",
+     "q": "Do women and girls feel safe in and around the estates, and what design changes help?"
+    }
+   ],
+   "probs": [
+    "What exists today",
+    "How resettled families fare",
+    "Which kind of improvement fits where",
+    "Tenure, rights and schemes",
+    "Tenement estates as neighbourhoods"
+   ],
+   "nrefs": 17,
+   "studies": [
+    "Reconciling the public record",
+    "Travel and access from tenement estates"
+   ]
+  },
+  {
+   "title": "A research agenda for low-carbon building materials in Coimbatore",
+   "short": "Low-carbon building materials",
+   "theme": "housing",
+   "num": 3,
+   "code": "H.BM",
+   "abstract": "Most Indian homes are built by small builders with bagged cement, burnt bricks and steel, and most of a new house’s embodied energy lies in these few materials [1,3,5]. Studies across India show that stabilised earth blocks, fly ash bricks and concrete blocks can cut embodied energy and carbon well below burnt clay bricks, often at no higher cost [1–4,9–12]. Around Coimbatore, material supply carries its own costs. Brick kilns in the Thadagam valley, near forest and elephant corridors, have been the subject of repeated court cases over illegal earth mining; 185 were declared illegal and closed in 2021 [13–16]. River sand has become scarce, and in 2023 the state made quality certification mandatory for manufactured sand [17,18]. New national rules in force from April 2026 require large projects to use processed construction and demolition waste [6], yet India recycles only about 1% of it [7], and the status of a debris plant Coimbatore announced in 2017 is unknown [8]. No published study was found on what Coimbatore’s builders use, where it comes from, or what local soils and by-products allow. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies that can run in campus laboratories. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "H.BM.1.1",
+     "q": "What materials, in what quantities, go into a typical new house and a typical affordable housing block in Coimbatore, and what is their embodied carbon?"
+    },
+    {
+     "id": "H.BM.1.2",
+     "q": "How much cement do small builders use compared with design needs?"
+    },
+    {
+     "id": "H.BM.1.3",
+     "q": "Where do Coimbatore’s bricks, sand and aggregate come from, and what does supply cost the land around the city?"
+    },
+    {
+     "id": "H.BM.2.1",
+     "q": "Which soils around Coimbatore suit compressed earth blocks, and with what stabiliser?"
+    },
+    {
+     "id": "H.BM.2.2",
+     "q": "How do stabilised earth walls perform in Coimbatore’s monsoon and summer heat?"
+    },
+    {
+     "id": "H.BM.2.3",
+     "q": "What does an earth-block house cost compared with a brick house once labour and finishing are counted?"
+    },
+    {
+     "id": "H.BM.3.1",
+     "q": "How much construction and demolition waste does Coimbatore produce, and what share reaches processing?"
+    },
+    {
+     "id": "H.BM.3.2",
+     "q": "Can recycled aggregate, foundry sand and fly ash from local sources meet standards for blocks and pavers?"
+    },
+    {
+     "id": "H.BM.3.3",
+     "q": "Do waste-derived materials leach metals under local conditions?"
+    },
+    {
+     "id": "H.BM.4.1",
+     "q": "Which standards and schedules of rates block alternative materials in public housing?"
+    },
+    {
+     "id": "H.BM.4.2",
+     "q": "Is manufactured sand sold in Coimbatore meeting the new quality rules?"
+    },
+    {
+     "id": "H.BM.5.1",
+     "q": "Can short hands-on courses for masons change the materials they use?"
+    },
+    {
+     "id": "H.BM.5.2",
+     "q": "Can small block-making enterprises using local soil or waste run profitably?"
+    },
+    {
+     "id": "H.BM.5.3",
+     "q": "Do households and lenders trust earth and recycled materials?"
+    }
+   ],
+   "probs": [
+    "What Coimbatore builds with",
+    "Local soils and earth construction",
+    "Products from waste",
+    "Standards and rules",
+    "Adoption"
+   ],
+   "nrefs": 18,
+   "studies": [
+    "Laboratory block trials",
+    "Material and carbon baseline"
+   ]
+  },
+  {
+   "title": "A research agenda for rental housing for workers in Coimbatore",
+   "short": "Rental housing for workers",
+   "theme": "housing",
+   "num": 4,
+   "code": "H.RW",
+   "abstract": "Coimbatore’s mills, garment units, foundries and building sites depend on workers from other districts and states, yet nobody knows reliably how many there are or where they sleep. Tamil Nadu’s labour department had registered about 1.08 lakh inter-state workers in Coimbatore district by one count [11], a small fraction of what unions and officials estimate [11,14]. Reports from the western textile belt describe crowded rooms, shared toilets and dormitories with bunk beds [13,14]. Tamil Nadu leads India in new public rental housing for workers: all units completed under the second model of the national Affordable Rental Housing Complexes scheme by early 2025 were in the state [2,3], and the state has opened an 18,720-bed dormitory for women workers near Chennai and a chain of Thozhi working women’s hostels [7,9]. Almost all of this is around Chennai. A national survey found that 39% of vacant public housing offered for the scheme’s first model stood empty for reasons the scheme does not address, and that rents above about ₹1,500 to ₹4,000 a month would shut out the workers it is meant for [4]. No published study measures where and how workers live in Coimbatore. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies that need no personal data. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "H.RW.1.1",
+     "q": "How many workers from other states and other Tamil Nadu districts live in Coimbatore, and in which sectors do they work?"
+    },
+    {
+     "id": "H.RW.1.2",
+     "q": "What kinds of housing do these workers use, and in what shares?"
+    },
+    {
+     "id": "H.RW.1.3",
+     "q": "How far do workers live from where new jobs are growing?"
+    },
+    {
+     "id": "H.RW.2.1",
+     "q": "What do workers pay for a room or bed, and what share of wages does it take?"
+    },
+    {
+     "id": "H.RW.2.2",
+     "q": "How crowded are worker rooms, and what water, toilets and ventilation do they have?"
+    },
+    {
+     "id": "H.RW.2.3",
+     "q": "How hot do sheds and dormitories get in summer?"
+    },
+    {
+     "id": "H.RW.2.4",
+     "q": "Do workers in employer housing lose their room when they lose or leave a job?"
+    },
+    {
+     "id": "H.RW.3.1",
+     "q": "What housing do women workers in Coimbatore use, and how does it affect their safety and movement?"
+    },
+    {
+     "id": "H.RW.3.2",
+     "q": "Would a Thozhi-type hostel or an industrial dormitory fill demand in Coimbatore, and at what rent?"
+    },
+    {
+     "id": "H.RW.4.1",
+     "q": "Could clusters of small and medium firms share rental housing, and on what terms?"
+    },
+    {
+     "id": "H.RW.4.2",
+     "q": "What would a rental complex cost per bed in Coimbatore, and at what rent would it break even?"
+    },
+    {
+     "id": "H.RW.4.3",
+     "q": "Are there vacant public housing units in and around Coimbatore that could become worker rentals, and what stops it?"
+    },
+    {
+     "id": "H.RW.5.1",
+     "q": "Does insecure housing affect workers’ access to health care, schooling and welfare schemes?"
+    },
+    {
+     "id": "H.RW.5.2",
+     "q": "How do workers find rooms, and what role do contractors and brokers play?"
+    }
+   ],
+   "probs": [
+    "How many workers, and where they live",
+    "Conditions and costs",
+    "Women workers",
+    "Rental models that fit a city of small firms",
+    "Housing and access to services"
+   ],
+   "nrefs": 21,
+   "studies": [
+    "What the public record shows",
+    "Rental housing feasibility"
+   ]
+  },
+  {
+   "title": "A research agenda for flood risk to homes in Coimbatore",
+   "short": "Flood risk to homes",
+   "theme": "housing",
+   "num": 5,
+   "code": "H.FR",
+   "abstract": "Coimbatore was built around a chain of tanks fed from the Noyyal through anicuts and channels. The system was designed partly to carry flood water away from the town [5,6]. Today homes in low-lying parts of the city flood after heavy rain. In one recent event the Noyyal surged to about 1,200 cusecs and residents were moved to a school [9]. The Corporation has prepared a ₹2,200 crore stormwater drain programme [12]. The evidence points to land use more than rainfall. Settlements in the Noyyal watershed rose from about 16% to 27% of its area between 1999 and 2017 [3], and built-up land now covers 81% of the city [4]. Long-term station records, by contrast, show no clear increase in rainy days at Coimbatore since 1907 [7], and no heavy-rain days in the most recent decade studied [8]. If that holds, the city’s flood risk is driven more by where water can no longer go than by more rain. Yet almost all evidence on flooded homes comes from news reports, and no peer-reviewed study of urban flooding in the city was found. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies using public data and open maps. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "H.FR.1.1",
+     "q": "Where have homes flooded in Coimbatore over the last ten years, and how often?"
+    },
+    {
+     "id": "H.FR.1.2",
+     "q": "How much of today’s flooding happens on former tank beds, channels and natural drainage paths?"
+    },
+    {
+     "id": "H.FR.1.3",
+     "q": "Is Coimbatore’s flooding driven more by land use and drainage than by heavier rain?"
+    },
+    {
+     "id": "H.FR.1.4",
+     "q": "How many homes, and which kinds, lie in areas where water collects?"
+    },
+    {
+     "id": "H.FR.2.1",
+     "q": "What does a flood cost a Coimbatore household?"
+    },
+    {
+     "id": "H.FR.2.2",
+     "q": "Who recovers slowest, and what slows them?"
+    },
+    {
+     "id": "H.FR.2.3",
+     "q": "Do floods mixed with sewage raise illness in affected neighbourhoods?"
+    },
+    {
+     "id": "H.FR.3.1",
+     "q": "Which low-cost household measures reduce damage in Coimbatore’s floods?"
+    },
+    {
+     "id": "H.FR.3.2",
+     "q": "How much storm water could restored tanks, channels and neighbourhood retention hold?"
+    },
+    {
+     "id": "H.FR.3.3",
+     "q": "Are building rules on plinth height, setbacks and rainwater harvesting followed in new housing in flood-prone areas?"
+    },
+    {
+     "id": "H.FR.4.1",
+     "q": "How, and how early, do residents of flood-prone areas get warnings?"
+    },
+    {
+     "id": "H.FR.4.2",
+     "q": "Can low-cost water-level sensors in channels and drains give useful local alerts?"
+    },
+    {
+     "id": "H.FR.5.1",
+     "q": "How can the new drain programme be checked against actual flooding after each monsoon?"
+    },
+    {
+     "id": "H.FR.5.2",
+     "q": "Where do solid waste and silt block drains and channels most often?"
+    }
+   ],
+   "probs": [
+    "Which homes flood, and why",
+    "Losses and recovery",
+    "Protecting homes and neighbourhoods",
+    "Warnings and response",
+    "Plans, drains and the future"
+   ],
+   "nrefs": 17,
+   "studies": [
+    "A ten-year flood event record",
+    "Lost water paths and an open-data flood model"
+   ]
+  },
+  {
+   "title": "A research agenda for groundwater in Coimbatore",
+   "short": "Groundwater",
+   "theme": "water and sanitation",
+   "num": 1,
+   "code": "WS.GW",
+   "abstract": "Tamil Nadu draws about three quarters of its extractable groundwater each year, and the 2024 national assessment classed 106 of the state’s assessment units as over-exploited [1,2]. Around Coimbatore the trend in water levels is disputed: official monitoring wells showed levels rising between 2005 and 2011, while farmers reported open wells running dry and borewells deepened from about 150 m to 245–305 m [9]. A 2014 situation analysis of the Noyyal basin called this mismatch an urgent research need, and found no sector-wise estimates of how much groundwater homes, industry and farms extract [9]. Quality is the other problem. In the industrial east of the district, 60% of samples after the 2019 monsoon exceeded the safe fluoride limit [3], and about 37% of sampled wells in Coimbatore and Tiruppur exceeded the nitrate limit, mainly from fertilisers and sewage [4]; statewide, 38% of samples in a national survey exceeded the Indian nitrate limit [12]. Settlements are spreading over recharge areas [5,18]. Community groundwater management has raised levels in 180 of 229 blocks elsewhere in India [7], but Tamil Nadu is not part of that programme. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies using public data and campus wells. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "WS.GW.1.1",
+     "q": "Are groundwater levels around Coimbatore falling or rising, and why do official data and farmers’ reports disagree?"
+    },
+    {
+     "id": "WS.GW.1.2",
+     "q": "How much groundwater do homes, industries and farms each extract?"
+    },
+    {
+     "id": "WS.GW.1.3",
+     "q": "How much do paving, lost tanks and pipe leakage change recharge across the city?"
+    },
+    {
+     "id": "WS.GW.1.4",
+     "q": "How large is Coimbatore’s private tanker market, and where does its water come from?"
+    },
+    {
+     "id": "WS.GW.2.1",
+     "q": "Where in the city and its fringe do fluoride, nitrate and salts exceed safe limits, and how does this change by season?"
+    },
+    {
+     "id": "WS.GW.2.2",
+     "q": "Which households drink untreated well water, and what treatment do they use?"
+    },
+    {
+     "id": "WS.GW.2.3",
+     "q": "Do sewage, septic tanks and dumpsites raise nitrate and bacteria in nearby wells?"
+    },
+    {
+     "id": "WS.GW.2.4",
+     "q": "How far does river and industrial pollution spread into aquifers?"
+    },
+    {
+     "id": "WS.GW.3.1",
+     "q": "How many rooftop rainwater harvesting structures in the city still work, and how much do they recharge?"
+    },
+    {
+     "id": "WS.GW.3.2",
+     "q": "Which sites and designs suit recharge in Coimbatore’s hard-rock aquifers?"
+    },
+    {
+     "id": "WS.GW.3.3",
+     "q": "Do restored tanks raise levels in nearby wells?"
+    },
+    {
+     "id": "WS.GW.4.1",
+     "q": "What do farmers spend coping with falling water, and which measures pay off?"
+    },
+    {
+     "id": "WS.GW.4.2",
+     "q": "How do apartments relying on borewells manage when wells fail?"
+    },
+    {
+     "id": "WS.GW.5.1",
+     "q": "Could community water budgets work in Coimbatore’s peri-urban villages?"
+    }
+   ],
+   "probs": [
+    "How much water, and where",
+    "Quality and health",
+    "Recharge that works",
+    "Use and demand",
+    "Governance"
+   ],
+   "nrefs": 18,
+   "studies": [
+    "Public data synthesis",
+    "Campus wells and recharge"
+   ]
+  },
+  {
+   "title": "A research agenda for the Noyyal river",
+   "short": "Noyyal river",
+   "theme": "water and sanitation",
+   "num": 2,
+   "code": "WS.NR",
+   "abstract": "The Noyyal rises in the Western Ghats west of Coimbatore and flows east through Coimbatore and Tiruppur to the Kaveri. Its pollution is one of India’s longest-running environmental cases. In January 2011 the Madras High Court ordered more than 700 dyeing and bleaching units in Tiruppur closed until they achieved zero liquid discharge [1,2]. The Orathupalayam dam downstream, built for irrigation, became a store of effluent, with dissolved solids of about 6,000 mg per litre reported in tests [3,9,10]. Recent studies along the river report heavy metals at levels giving a hazard index above the safe threshold for infants in 78% of pre-monsoon samples [4], and high dissolved solids, conductivity and organic load [5–8]. In Coimbatore the river feeds a chain of tanks that one source describes as having shrunk by half and become largely sewage tanks [13,14], while settlement area in the watershed nearly doubled between 1999 and 2017 [15]. Restoration money is now flowing, through irrigation works, a proposed riverfront and state plans [16–20], but no published study apportions today’s pollution between sewage, industry and waste in the Coimbatore stretch, and no public record tracks whether works improve the water. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies using published data and permitted sampling. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "WS.NR.1.1",
+     "q": "What share of the pollution load in the Coimbatore stretch now comes from sewage, industry, solid waste and farm runoff?"
+    },
+    {
+     "id": "WS.NR.1.2",
+     "q": "How many drains discharge into the river and tanks in the city, and what do they carry in dry and wet weather?"
+    },
+    {
+     "id": "WS.NR.1.3",
+     "q": "Can chemical or biological markers tell sewage from textile and other industrial sources in river samples?"
+    },
+    {
+     "id": "WS.NR.2.1",
+     "q": "How does polluted water move from the river and tanks into the aquifers beneath them?"
+    },
+    {
+     "id": "WS.NR.2.2",
+     "q": "What has accumulated in tank and dam sediments, and what risk would disturbing them pose?"
+    },
+    {
+     "id": "WS.NR.2.3",
+     "q": "Are crops irrigated with river or tank water taking up metals?"
+    },
+    {
+     "id": "WS.NR.2.4",
+     "q": "What fish and other life remain in different stretches, and what does that say about recovery?"
+    },
+    {
+     "id": "WS.NR.3.1",
+     "q": "How well do common effluent treatment and zero liquid discharge plants perform over time, and what happens to their salt and sludge?"
+    },
+    {
+     "id": "WS.NR.3.2",
+     "q": "Can constructed wetlands or other natural systems clean drain water before it reaches the river?"
+    },
+    {
+     "id": "WS.NR.4.1",
+     "q": "How has pollution affected farming and incomes along the river and downstream?"
+    },
+    {
+     "id": "WS.NR.4.2",
+     "q": "How do residents use the river and tanks today, and what are they exposed to?"
+    },
+    {
+     "id": "WS.NR.5.1",
+     "q": "Do the current restoration works improve water quality and ecology, and how would anyone know?"
+    },
+    {
+     "id": "WS.NR.5.2",
+     "q": "Can a public river quality dashboard be built from existing monitoring?"
+    }
+   ],
+   "probs": [
+    "What enters the river now",
+    "River, tanks and groundwater",
+    "Treatment",
+    "People and livelihoods",
+    "Restoration and governance"
+   ],
+   "nrefs": 22,
+   "studies": [
+    "Synthesis of published monitoring",
+    "Drain mapping in one stretch"
+   ]
+  },
+  {
+   "title": "A research agenda for piped water supply in Coimbatore",
+   "short": "Piped water supply",
+   "theme": "water and sanitation",
+   "num": 3,
+   "code": "WS.PW",
+   "abstract": "Coimbatore is one of the few Indian cities converting its piped water from intermittent to continuous supply. The Corporation states that the city needs about 250 million litres a day and supplies an average of 135 litres per person per day from four schemes [1]. Yet bulk supply is exposed: in January 2017 flow from the Siruvani dam stopped for the first time in 90 years [3], and in dry spells drawal from Siruvani has been cut by about half [11,12]. A 26-year contract signed in 2018 put the distribution network under a private operator [4,5]. By September 2025 the ₹646 crore project in 60 wards had 90,117 household connections on continuous supply and 23,420 still intermittent [6,7], after repeated delays [8,9]. The best evidence on what such a shift does for households comes from Hubli–Dharwad, Karnataka: continuous areas reported fewer typhoid cases and less dysentery-type illness among poorer households, but no overall change in child diarrhoea, and households saved time while paying higher bills [16–18]. Coping costs and storage often persist after conversion [19]. No independent study of Coimbatore’s conversion was found. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies using public records and campus taps. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "WS.PW.1.1",
+     "q": "How many hours a day, and at what pressure, do households in continuous, intermittent and unconnected areas receive water?"
+    },
+    {
+     "id": "WS.PW.1.2",
+     "q": "How does tap and stored water quality compare between continuous and intermittent areas?"
+    },
+    {
+     "id": "WS.PW.1.3",
+     "q": "Do households on continuous supply still store water and pay coping costs, and why?"
+    },
+    {
+     "id": "WS.PW.1.4",
+     "q": "How are areas added to the city after 2011 supplied, and how does their service compare?"
+    },
+    {
+     "id": "WS.PW.2.1",
+     "q": "What share of income do households of different means pay for water before and after continuous supply?"
+    },
+    {
+     "id": "WS.PW.2.2",
+     "q": "Would a lifeline volume at a low tariff protect poor households while keeping the system viable?"
+    },
+    {
+     "id": "WS.PW.2.3",
+     "q": "Do tenants and households sharing a connection pay more per litre?"
+    },
+    {
+     "id": "WS.PW.3.1",
+     "q": "How much water is lost between source and tap, and where?"
+    },
+    {
+     "id": "WS.PW.3.2",
+     "q": "Can low-cost pressure and flow sensors detect leaks early in district metered areas?"
+    },
+    {
+     "id": "WS.PW.4.1",
+     "q": "Is continuous supply in Coimbatore associated with fewer cases of typhoid and dysentery?"
+    },
+    {
+     "id": "WS.PW.4.2",
+     "q": "How much time do women and girls save when supply becomes continuous, and how is it used?"
+    },
+    {
+     "id": "WS.PW.5.1",
+     "q": "How secure is the city’s bulk supply in dry years and under release cuts at Siruvani?"
+    },
+    {
+     "id": "WS.PW.5.2",
+     "q": "How will demand grow to 2040, and could treated wastewater meet non-drinking demand?"
+    },
+    {
+     "id": "WS.PW.5.3",
+     "q": "What role should groundwater play alongside piped supply?"
+    }
+   ],
+   "probs": [
+    "What households receive",
+    "Costs and affordability",
+    "Losses and the network",
+    "Health and time",
+    "Sources and the future"
+   ],
+   "nrefs": 22,
+   "studies": [
+    "Public record of supply",
+    "Campus tap and storage quality"
+   ]
+  },
+  {
+   "title": "A research agenda for sewage and faecal sludge in Coimbatore",
+   "short": "Sewage and faecal sludge",
+   "theme": "water and sanitation",
+   "num": 4,
+   "code": "WS.SF",
+   "abstract": "Urban India generated about 72,368 million litres of sewage a day in 2021 against installed treatment capacity of 31,841 million litres [1]. In Coimbatore, a 2019 assessment found that about 28% of the population was connected to sewers and about two thirds of households relied on septic tanks and pits [2]. Treatment plants ran far below capacity: the 70 million litre plant at Ukkadam received 24 to 30 million litres a day and the 60 million litre plant at Ondipudur 3 to 7 [2]. A 2021 government figure put the share of the city’s wastewater treated effectively at 22.6% [3]. Since 2011 Ukkadam has also taken in about 160 truckloads of septage a day, with no dedicated decanting station or record of loads [4]. New sewerage and plants for added areas are being built, and in 2026 the Corporation proposed an ₹824 crore network for northern and eastern areas [5–8]. Behind the pipes are workers: Tamil Nadu reported the most deaths in India from sewer and septic tank cleaning between 2010 and 2020 [14]. Evidence on how septic tanks are built and emptied in the city is thin; a study in Periyanaicken-Palayam, a town on Coimbatore’s northern edge, found that only about 1.6% met design criteria [12]. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. It proposes two priority studies using public records and campus systems. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "WS.SF.1.1",
+     "q": "What is Coimbatore’s current excreta flow, including areas added since 2011?"
+    },
+    {
+     "id": "WS.SF.1.2",
+     "q": "How are septic tanks built in practice, and how many leak to soil, drains or groundwater?"
+    },
+    {
+     "id": "WS.SF.1.3",
+     "q": "Why do plants receive far less sewage than their design, and where does the rest go?"
+    },
+    {
+     "id": "WS.SF.2.1",
+     "q": "How well do the city’s plants meet discharge standards through the year?"
+    },
+    {
+     "id": "WS.SF.2.2",
+     "q": "What decanting and screening arrangements would make co-treatment safe?"
+    },
+    {
+     "id": "WS.SF.2.3",
+     "q": "Can low-cost tests detect industrial waste in septage loads before they reach a plant?"
+    },
+    {
+     "id": "WS.SF.3.1",
+     "q": "What are the working conditions, equipment and health of desludging and sewer workers in Coimbatore?"
+    },
+    {
+     "id": "WS.SF.3.2",
+     "q": "Do workers still enter tanks and sewers, and what equipment would end it?"
+    },
+    {
+     "id": "WS.SF.3.3",
+     "q": "What incomes and social protection do private desludging operators and workers have?"
+    },
+    {
+     "id": "WS.SF.4.1",
+     "q": "What do households pay for emptying, and how often do they empty?"
+    },
+    {
+     "id": "WS.SF.4.2",
+     "q": "Would scheduled emptying reduce leaks and costs compared with emptying on call?"
+    },
+    {
+     "id": "WS.SF.4.3",
+     "q": "How well do apartments and institutions run their own small treatment plants?"
+    },
+    {
+     "id": "WS.SF.5.1",
+     "q": "How much treated wastewater could replace fresh water for industry, parks and construction?"
+    },
+    {
+     "id": "WS.SF.5.2",
+     "q": "Can sludge and biosolids be turned safely into fuel or soil conditioner?"
+    }
+   ],
+   "probs": [
+    "Where faecal waste goes",
+    "Treatment",
+    "Sanitation workers",
+    "Services for households",
+    "Reuse and recovery"
+   ],
+   "nrefs": 19,
+   "studies": [
+    "Updated record of the sanitation chain",
+    "Campus systems audit"
+   ]
+  },
+  {
+   "title": "A research agenda for toilets and sanitation access in Coimbatore",
+   "short": "Toilets and sanitation access",
+   "theme": "water and sanitation",
+   "num": 5,
+   "code": "WS.TS",
+   "abstract": "The share of Coimbatore district’s population living in households with an improved toilet not shared with others rose from 58.1% in 2015–16 to 78.5% in 2019–21 [1]. That still leaves about one in five people sharing a toilet, using a community or public toilet, or going in the open. Detailed surveys in two town panchayats on Coimbatore’s northern edge found that 80 to 87% of households had their own toilet [4]. Among those without one, about half relied on community or public toilets, and 8 to 19% defecated in the open [4]. A condition audit of 25 community and public toilets in the same towns found about one seat in five unusable, clean seats in only a quarter, and waterlogging in 40% [5]. Among households in one of these towns that reported septic tanks, only about 1.6% of structures met the basic criteria when examined [6]. Women carry most of the cost of poor sanitation. In Tiruchirappalli, where women’s groups manage about 150 of some 400 community toilets [7], 96% of surveyed women reported holding in the urge to urinate or defecate, and those who felt less safe had over three times the odds of restricting food and water [10]. Comparable evidence for Coimbatore city was not found. This paper sets out five research problems and fifteen problem statements. Each statement comes with a short explanation: why it matters here, what is already known, how it could be studied, and who would use the answer. It proposes two priority studies that use public records and observation of public facilities only. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "WS.TS.1.1",
+     "q": "How many households in Coimbatore city and its fringe towns lack a private toilet, and who are they?"
+    },
+    {
+     "id": "WS.TS.1.2",
+     "q": "Why do households that have space still not build a toilet?"
+    },
+    {
+     "id": "WS.TS.1.3",
+     "q": "How many household toilets are unusable or unsafe because of water shortage or poor containment?"
+    },
+    {
+     "id": "WS.TS.2.1",
+     "q": "What condition are Coimbatore city’s community and public toilets in, and how many people use them?"
+    },
+    {
+     "id": "WS.TS.2.2",
+     "q": "Which management model keeps community toilets clean and open at a sustainable cost?"
+    },
+    {
+     "id": "WS.TS.2.3",
+     "q": "What user fee, if any, keeps facilities clean without excluding the poorest?"
+    },
+    {
+     "id": "WS.TS.2.4",
+     "q": "Where do people who work or travel in the city (drivers, vendors, market workers, outstation visitors) need public toilets, and are they there?"
+    },
+    {
+     "id": "WS.TS.3.1",
+     "q": "How common are toilet avoidance, suppression and safety fears among women in Coimbatore?"
+    },
+    {
+     "id": "WS.TS.3.2",
+     "q": "Which design and location features make community toilets feel safe to women?"
+    },
+    {
+     "id": "WS.TS.3.3",
+     "q": "What do women and girls need for menstruation at community and public toilets, and how is used material disposed of?"
+    },
+    {
+     "id": "WS.TS.4.1",
+     "q": "Do school toilets in Coimbatore work for adolescent girls?"
+    },
+    {
+     "id": "WS.TS.4.2",
+     "q": "Can people with disabilities and older people use community and public toilets independently?"
+    },
+    {
+     "id": "WS.TS.4.3",
+     "q": "What toilet access do workers at construction sites, in markets and in worker housing have?"
+    },
+    {
+     "id": "WS.TS.5.1",
+     "q": "Why do survey and administrative figures on sanitation differ for Coimbatore?"
+    },
+    {
+     "id": "WS.TS.5.2",
+     "q": "How many people rely on well-managed shared toilets, and should these count as adequate?"
+    }
+   ],
+   "probs": [
+    "Who still lacks a toilet they can use",
+    "Community and public toilets that people choose to use",
+    "Women’s safety, privacy and health",
+    "Schools, workplaces and people with disabilities",
+    "Measuring progress honestly"
+   ],
+   "nrefs": 19,
+   "studies": [
+    "Reconciling the record on toilet access",
+    "Observational audit of public toilets at public places"
+   ]
+  },
+  {
+   "title": "A research agenda for road safety in Coimbatore",
+   "short": "Road safety",
+   "theme": "mobility",
+   "num": 1,
+   "code": "M.RS",
+   "abstract": "Road crashes kill about 1.19 million people a year worldwide, and more than half are pedestrians, cyclists and motorcyclists [1]. Tamil Nadu has recorded the most road crashes of any Indian state for six years running, with 67,213 crashes and 18,347 deaths in 2023 [2,3], rising to 71,387 crashes and 18,505 deaths in 2025 [5]. Coimbatore district accounted for 5.69% of the state’s road deaths in 2023, the highest share of any district [4]. Within the city, published figures for 2024 differ: the Corporation reports 642 crashes and 176 deaths, with pedestrians in about 60% of cases [6], while police figures report 1,178 crashes and 297 deaths [7]. Police data obtained under the Right to Information Act showed pedestrians made up 37% of deaths in the first ten months of 2025 [10], and Coimbatore recorded the most deaths of two-wheeler riders without helmets of any district in the first half of 2025 [11]. The city has begun redesigning junctions and installed speed cameras on three arterial roads [6,13]. Studies of Indian cities show that speed control, traffic calming and motorcycle safety would save more lives than safer cars [16]. No published study measures what these local measures have achieved. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "M.RS.1.1",
+     "q": "Why do the city’s published crash figures differ, and what is the best estimate of deaths and injuries?"
+    },
+    {
+     "id": "M.RS.1.2",
+     "q": "How many crash injuries reach hospitals but not police records?"
+    },
+    {
+     "id": "M.RS.1.3",
+     "q": "Which junctions and road stretches account for most deaths?"
+    },
+    {
+     "id": "M.RS.2.1",
+     "q": "Why are pedestrians such a large share of deaths in Coimbatore, and where do crossings fail?"
+    },
+    {
+     "id": "M.RS.2.2",
+     "q": "Which crossing designs make drivers slow and yield on the city’s wide arterial roads?"
+    },
+    {
+     "id": "M.RS.2.3",
+     "q": "Have redesigned junctions reduced conflicts and injuries?"
+    },
+    {
+     "id": "M.RS.3.1",
+     "q": "What share of riders and pillion riders wear helmets properly on city roads?"
+    },
+    {
+     "id": "M.RS.3.2",
+     "q": "Why do so many riders crash alone?"
+    },
+    {
+     "id": "M.RS.3.3",
+     "q": "What reduces crashes among young riders?"
+    },
+    {
+     "id": "M.RS.4.1",
+     "q": "Have speed cameras lowered speeds and crashes on the three arterial roads?"
+    },
+    {
+     "id": "M.RS.4.2",
+     "q": "Which traffic calming measures suit roads that carry both through and local traffic?"
+    },
+    {
+     "id": "M.RS.5.1",
+     "q": "How long do crash victims take to reach trauma care, and what delays them?"
+    },
+    {
+     "id": "M.RS.5.2",
+     "q": "What do crashes cost families in Coimbatore?"
+    },
+    {
+     "id": "M.RS.5.3",
+     "q": "Do bystanders help, and what stops them?"
+    }
+   ],
+   "probs": [
+    "Knowing the toll",
+    "Pedestrians",
+    "Two-wheelers",
+    "Speed",
+    "After the crash"
+   ],
+   "nrefs": 19,
+   "studies": [
+    "City crash record review",
+    "Helmet and speed observation"
+   ]
+  },
+  {
+   "title": "A research agenda for city buses in Coimbatore",
+   "short": "City buses",
+   "theme": "mobility",
+   "num": 2,
+   "code": "M.PT",
+   "abstract": "Buses carry most public transport trips in Indian cities, but supply is far short of need: India has about 13 to 14 organised urban buses per lakh people against a national benchmark of 44, and more than 400 cities have no city bus service at all [1]. In Coimbatore, public transport carries about 43% of residents’ trips [5]. A 2015 feasibility study found the city’s buses infrequent, with long waits and poor shelters [4]. The central government returned the city’s metro proposal in November 2025, citing the 2011 population count, and recommended better buses instead [6,8]. Tamil Nadu made ordinary city buses free for women in 2021. Evidence on what this has done is mixed: one national study finds that women’s paid work rose about 5 percentage points in Tamil Nadu [14], while another finds no change in women’s employment in Tamil Nadu and Punjab [15]. Research in Bengaluru shows that irregular gaps between buses cost more riders than low frequency [19]. No published study measures bus reliability, crowding, coverage or the free travel scheme’s effects in Coimbatore. This paper sets out five research problems and fourteen problem statements, each explained: why it matters here, what is known, how it could be studied, and who would use the answer. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "M.PT.1.1",
+     "q": "How many buses per lakh people serve the Coimbatore urban area, and how far is that from the national benchmark?"
+    },
+    {
+     "id": "M.PT.1.2",
+     "q": "Which wards and peri-urban villages lack a bus within walking distance?"
+    },
+    {
+     "id": "M.PT.1.3",
+     "q": "How crowded are buses at peak hours, and on which routes?"
+    },
+    {
+     "id": "M.PT.2.1",
+     "q": "How regular are the gaps between buses on main routes?"
+    },
+    {
+     "id": "M.PT.2.2",
+     "q": "Do buses skip stops at peak hours, and who is left behind?"
+    },
+    {
+     "id": "M.PT.2.3",
+     "q": "Would real-time bus information raise ridership in Coimbatore?"
+    },
+    {
+     "id": "M.PT.3.1",
+     "q": "Has free travel changed women’s work, study and trips in Coimbatore?"
+    },
+    {
+     "id": "M.PT.3.2",
+     "q": "Has free travel affected the supply and quality of ordinary buses?"
+    },
+    {
+     "id": "M.PT.3.3",
+     "q": "What stops women who could use free buses from using them?"
+    },
+    {
+     "id": "M.PT.4.1",
+     "q": "Which corridors would gain most from bus priority or bus rapid transit?"
+    },
+    {
+     "id": "M.PT.4.2",
+     "q": "Where should electric buses run first, and what will charging require?"
+    },
+    {
+     "id": "M.PT.4.3",
+     "q": "Can private minibuses and share autos be joined to city buses for the first and last mile?"
+    },
+    {
+     "id": "M.PT.5.1",
+     "q": "Can people with disabilities and older people use Coimbatore’s buses and stops?"
+    },
+    {
+     "id": "M.PT.5.2",
+     "q": "Do bus stops have shelter, light and safe crossings?"
+    }
+   ],
+   "probs": [
+    "Supply and coverage",
+    "Reliability",
+    "Free travel for women",
+    "The bus network the city needs",
+    "Access for all"
+   ],
+   "nrefs": 22,
+   "studies": [
+    "Coverage and supply map",
+    "Stop observation on main routes"
+   ]
+  },
+  {
+   "title": "A research agenda for walking and cycling in Coimbatore",
+   "short": "Walking and cycling",
+   "theme": "mobility",
+   "num": 3,
+   "code": "M.WC",
+   "abstract": "Walking is the start and end of almost every trip, yet Indian streets are rarely built for it. In Coimbatore, 14% of residents walk as their main mode and 1% cycle, while 43% use public transport [1]; walking and public transport together make up about 57% of trips [2]. Pedestrians made up 37% of road deaths in the city in the first ten months of 2025 [6]. The Corporation adopted a plan for a 300 km walking and cycling network by 2035, valued at INR 9,895 million, with avoided crash costs as its largest benefit [1,2]. In January 2026, proposed foot overbridges, a 2.5 km safe streets pilot for students and about 31 km of continuous footpaths had not moved past planning, and a road safety committee member said no stretch of the city had continuous pedestrian infrastructure [5]. Footpaths are widely used for parking and trading, and a parking policy promised for two years had not been adopted by August 2025 [8,9]. Studies in Chennai link walkable neighbourhoods to more physical activity and show that poorer residents depend most on walking [12,13]. Studies in other Indian cities find most footpaths below acceptable standards [15,16]. No published study measures footpath quality, walking conditions or cycling demand in Coimbatore. This paper sets out five research problems and fourteen problem statements, each explained. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "M.WC.1.1",
+     "q": "How much of the city’s main road network has a usable, continuous footpath?"
+    },
+    {
+     "id": "M.WC.1.2",
+     "q": "Which walkability index fits Coimbatore streets and matches where people actually walk?"
+    },
+    {
+     "id": "M.WC.1.3",
+     "q": "How much footpath space is lost to parking, trading and ramps, and at what times?"
+    },
+    {
+     "id": "M.WC.2.1",
+     "q": "Where do pedestrians cross major roads, and which crossings are most dangerous?"
+    },
+    {
+     "id": "M.WC.2.2",
+     "q": "Do people use foot overbridges, or do at-grade crossings serve them better?"
+    },
+    {
+     "id": "M.WC.2.3",
+     "q": "Did the redesigned intersections reduce conflicts with pedestrians?"
+    },
+    {
+     "id": "M.WC.3.1",
+     "q": "How do children reach school, and what makes parents avoid walking or cycling?"
+    },
+    {
+     "id": "M.WC.3.2",
+     "q": "How good is walking access to the busiest bus stops?"
+    },
+    {
+     "id": "M.WC.4.1",
+     "q": "Who cycles in Coimbatore, for what trips, and what stops others?"
+    },
+    {
+     "id": "M.WC.4.2",
+     "q": "What happened to the 2018 bicycle sharing system, and what would make sharing last?"
+    },
+    {
+     "id": "M.WC.4.3",
+     "q": "Would cycle lanes on the planned network be used, and by whom?"
+    },
+    {
+     "id": "M.WC.5.1",
+     "q": "Do the network’s projected benefits hold when checked against local data?"
+    },
+    {
+     "id": "M.WC.5.2",
+     "q": "How can street vendors and pedestrians share space?"
+    },
+    {
+     "id": "M.WC.5.3",
+     "q": "Can older people and people with disabilities walk safely in the city centre?"
+    }
+   ],
+   "probs": [
+    "Measuring footpaths",
+    "Crossing safely",
+    "Walking to school and to the bus",
+    "Cycling",
+    "Benefits and fairness"
+   ],
+   "nrefs": 21,
+   "studies": [
+    "Footpath audit",
+    "Crossing observation"
+   ]
+  },
+  {
+   "title": "A research agenda for freight and logistics in Coimbatore",
+   "short": "Freight and logistics",
+   "theme": "mobility",
+   "num": 4,
+   "code": "M.FL",
+   "abstract": "Goods movement keeps an industrial city running, yet it is the least studied part of urban transport in India. A review of three decades of Indian research found freight impacts largely overlooked in urban transport discussions [1]. India’s logistics cost was estimated at 7.97% of GDP in 2023–24 [4], down from earlier estimates of about 14% [6], and the National Logistics Policy aims to bring costs to global benchmarks [5]. Daily commercial deliveries in Indian cities are expected to grow about 40% a year, and two-wheelers have become freight vehicles for e-commerce [7,8]. In Coimbatore, trucks park along the L&T bypass road, and the Corporation plans to move the Ukkadam truck terminal and parcel office to Vellalore [9], a plan opposed by the lorry operators’ association [10]. Goods vehicles caused 14.73% of road deaths in Tamil Nadu in 2023 [12]. Truck drivers in India carry high levels of illness [13], and of the 80,000 to one lakh gig workers estimated in the state, only 23,740 had registered with the welfare board [15]. No published study maps freight flows, loading, parking or delivery work in Coimbatore. This paper sets out five research problems and fourteen problem statements, each explained. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "M.FL.1.1",
+     "q": "How much freight do Coimbatore’s industries, markets and shops generate, and by what vehicles?"
+    },
+    {
+     "id": "M.FL.1.2",
+     "q": "Which corridors carry most goods vehicles, and at what hours?"
+    },
+    {
+     "id": "M.FL.1.3",
+     "q": "Is logistics sprawl happening around Coimbatore, and what does it add to truck travel?"
+    },
+    {
+     "id": "M.FL.2.1",
+     "q": "How many trucks park in the city each night, where, and for how long?"
+    },
+    {
+     "id": "M.FL.2.2",
+     "q": "What would a truck terminal need to serve operators and drivers well?"
+    },
+    {
+     "id": "M.FL.2.3",
+     "q": "Where do goods vehicles load and unload in the city centre, and what does that cost in delay?"
+    },
+    {
+     "id": "M.FL.3.1",
+     "q": "How fast are parcel and food deliveries growing in Coimbatore, and on what vehicles?"
+    },
+    {
+     "id": "M.FL.3.2",
+     "q": "Could autorickshaws or electric cargo vehicles carry more city deliveries?"
+    },
+    {
+     "id": "M.FL.3.3",
+     "q": "Would shared consolidation points reduce delivery trips in dense areas?"
+    },
+    {
+     "id": "M.FL.4.1",
+     "q": "What are the health, rest and income conditions of truck drivers serving Coimbatore?"
+    },
+    {
+     "id": "M.FL.4.2",
+     "q": "Why do so few gig delivery workers register with the welfare board?"
+    },
+    {
+     "id": "M.FL.4.3",
+     "q": "How often are delivery riders injured, and what causes it?"
+    },
+    {
+     "id": "M.FL.5.1",
+     "q": "Where do goods vehicles cause serious crashes in Coimbatore?"
+    },
+    {
+     "id": "M.FL.5.2",
+     "q": "How much of the city’s transport emissions come from freight vehicles?"
+    }
+   ],
+   "probs": [
+    "Freight flows",
+    "Terminals and parking",
+    "Last-mile delivery",
+    "Workers",
+    "Safety and emissions"
+   ],
+   "nrefs": 17,
+   "studies": [
+    "Goods vehicle counts",
+    "Loading observation"
+   ]
+  },
+  {
+   "title": "A research agenda for electric vehicles in Coimbatore",
+   "short": "Electric vehicles",
+   "theme": "mobility",
+   "num": 5,
+   "code": "M.EV",
+   "abstract": "In Tamil Nadu, electric two-wheelers lead the shift to electric vehicles [4]. Tamil Nadu’s 2023 policy named Coimbatore one of six pilot cities for electric mobility [1,3]. Electric vehicle registrations in the state rose from 90,305 in 2023 to 1,74,477 in 2025, and in Coimbatore electric two-wheeler registrations nearly doubled from 7,737 to 14,265 while electric car registrations rose from 906 to 3,575 [4]. Road tax on electric vehicles has been waived until December 2027 [5]. Charging has lagged: a 2023 assessment found one public charging station in the city with 25 proposed [6], and charging operators reported in 2025 that a tariff revision would raise their costs by 20% [7]. Analysts disagree on how generous the state’s incentives are [10,11]. Studies show that purchase price and charging time hold back electric two-wheeler buyers [12], and that the climate benefit depends on how electricity is generated [13,14]. Batteries now fall under producer responsibility rules with rising recovery targets [15,16]. No published study measures charging access, battery fate, or who is and is not switching in Coimbatore. This paper sets out five research problems and fourteen problem statements, each explained. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "M.EV.1.1",
+     "q": "Who buys electric two-wheelers in Coimbatore, and who does not, by income and use?"
+    },
+    {
+     "id": "M.EV.1.2",
+     "q": "Do gig and delivery workers gain from switching, after costs and downtime?"
+    },
+    {
+     "id": "M.EV.1.3",
+     "q": "What would make electric autorickshaws viable for Coimbatore drivers?"
+    },
+    {
+     "id": "M.EV.2.1",
+     "q": "Where are public chargers in Coimbatore, and which areas lack them?"
+    },
+    {
+     "id": "M.EV.2.2",
+     "q": "How do tariff changes affect charging prices and operator viability?"
+    },
+    {
+     "id": "M.EV.2.3",
+     "q": "Can residents of apartments and rented homes charge safely?"
+    },
+    {
+     "id": "M.EV.3.1",
+     "q": "How much do electric vehicles in Coimbatore cut emissions, given Tamil Nadu’s electricity mix?"
+    },
+    {
+     "id": "M.EV.3.2",
+     "q": "Would electric buses or electric two-wheelers cut more emissions per rupee?"
+    },
+    {
+     "id": "M.EV.3.3",
+     "q": "How do real driving conditions in Coimbatore change range and running cost?"
+    },
+    {
+     "id": "M.EV.4.1",
+     "q": "Where do used electric vehicle batteries go in Coimbatore?"
+    },
+    {
+     "id": "M.EV.4.2",
+     "q": "Can used batteries be reused safely for storage?"
+    },
+    {
+     "id": "M.EV.4.3",
+     "q": "How common are battery fires, and what causes them?"
+    },
+    {
+     "id": "M.EV.5.1",
+     "q": "How much of the 2023 policy’s pilot city plan has been delivered in Coimbatore?"
+    },
+    {
+     "id": "M.EV.5.2",
+     "q": "Which incentives most change purchase decisions here?"
+    }
+   ],
+   "probs": [
+    "Who is switching",
+    "Charging",
+    "Climate and health benefits",
+    "Batteries",
+    "Policy"
+   ],
+   "nrefs": 21,
+   "studies": [
+    "Charger map",
+    "Emissions analysis"
+   ]
+  },
+  {
+   "title": "A research agenda for transport and air quality in Coimbatore",
+   "short": "Transport and air quality",
+   "theme": "mobility",
+   "num": 6,
+   "code": "M.AQ",
+   "abstract": "Air pollution caused an estimated 1.67 million deaths in India in 2019, 17.8% of all deaths, and economic losses of about US$36.8 billion [4]. Strong westerly winds and the monsoons help keep Coimbatore’s annual pollution levels low [16]. Yet local studies have recorded fine particle levels between 27.85 and 165.75 µg/m³ in 2009–10, with vehicles and diesel generators as the main sources of particle-bound polycyclic aromatic hydrocarbons [1], and levels of PM10, PM2.5 and carbon monoxide above national standards at some sites in 2013–14, highest in industrial and then traffic areas [2]. A 2021 study placed four city locations in the moderate category [3]. The national standard for annual PM2.5 is 40 µg/m³ [9], eight times the WHO guideline of 5 µg/m³ [17]. Across India, only 90 of 130 programme cities have completed source apportionment studies, and monitoring data quality remains a concern [14,15]. No recent study apportions Coimbatore’s fine particles by source or measures what people breathe along busy roads. This paper sets out five research problems and fourteen problem statements, each explained. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "M.AQ.1.1",
+     "q": "What are annual PM2.5 levels across Coimbatore, and how far are they above the WHO guideline?"
+    },
+    {
+     "id": "M.AQ.1.2",
+     "q": "How well do the city’s stations represent where people live, walk and work?"
+    },
+    {
+     "id": "M.AQ.1.3",
+     "q": "Can calibrated low-cost sensors fill gaps between official stations?"
+    },
+    {
+     "id": "M.AQ.2.1",
+     "q": "What share of Coimbatore’s fine particles comes from vehicles, road dust, industry and burning?"
+    },
+    {
+     "id": "M.AQ.2.2",
+     "q": "How much do diesel generators and heavy vehicles add at street level?"
+    },
+    {
+     "id": "M.AQ.2.3",
+     "q": "How much road dust is resuspended on main roads, and what reduces it?"
+    },
+    {
+     "id": "M.AQ.3.1",
+     "q": "What do commuters breathe on two-wheelers, buses and on foot?"
+    },
+    {
+     "id": "M.AQ.3.2",
+     "q": "How polluted is the air near schools on main roads at drop-off times?"
+    },
+    {
+     "id": "M.AQ.3.3",
+     "q": "Are traffic police and street vendors exposed above safe levels?"
+    },
+    {
+     "id": "M.AQ.4.1",
+     "q": "What health burden does air pollution place on Coimbatore?"
+    },
+    {
+     "id": "M.AQ.4.2",
+     "q": "Do respiratory hospital visits rise on high-pollution days?"
+    },
+    {
+     "id": "M.AQ.5.1",
+     "q": "How much would electric buses and two-wheelers lower roadside pollution?"
+    },
+    {
+     "id": "M.AQ.5.2",
+     "q": "Which traffic and dust measures cut pollution most per rupee?"
+    },
+    {
+     "id": "M.AQ.5.3",
+     "q": "Do people check air quality information, and does it change what they do?"
+    }
+   ],
+   "probs": [
+    "Knowing the air",
+    "Sources",
+    "Exposure",
+    "Health",
+    "Action"
+   ],
+   "nrefs": 20,
+   "studies": [
+    "Station data analysis",
+    "Commuter exposure routes"
+   ]
+  },
+  {
+   "title": "A research agenda for rooftop solar in Coimbatore",
+   "short": "Rooftop solar",
+   "theme": "energy",
+   "num": 1,
+   "code": "E.RS",
+   "abstract": "Rooftop solar lets homes, shops and factories generate their own electricity, but uptake in India has long lagged targets. Tamil Nadu’s 2019 solar policy set aside 3,600 MW for rooftop and consumer systems, yet only 325 MW, 9% of that target, was recorded by March 2021 [10]. The national PM Surya Ghar scheme, launched in February 2024, has changed the picture for homes: by July 2026 Coimbatore led the state with 10,725 installations serving 15,889 households [2], and the state has been allotted 1.8 lakh homes with Coimbatore receiving the largest share [3]. The city commissioned Tamil Nadu’s first floating solar plant, 154 kW at Ukkadam Periyakulam, in November 2025 [3]. Barriers remain: network charges on rooftop generation have been contested by households and industries since 2021 [7–9], government buildings in Tamil Nadu carry only 13.64 MW of rooftop solar [5], and national surveys find households drop out because of information, procedural and financial hurdles [13]. No published study measures Coimbatore’s rooftop potential, how installed systems perform, or who is left out. This paper sets out five research problems and fourteen problem statements, each explained. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "E.RS.1.1",
+     "q": "How much rooftop solar could Coimbatore’s buildings host, and where?"
+    },
+    {
+     "id": "E.RS.1.2",
+     "q": "How much could government and institutional buildings host?"
+    },
+    {
+     "id": "E.RS.1.3",
+     "q": "What share of industrial roofs in Coimbatore’s clusters suit solar?"
+    },
+    {
+     "id": "E.RS.2.1",
+     "q": "Which households in Coimbatore have installed rooftop solar, and which have not?"
+    },
+    {
+     "id": "E.RS.2.2",
+     "q": "Can tenants and apartment residents benefit from rooftop solar?"
+    },
+    {
+     "id": "E.RS.2.3",
+     "q": "Why do applicants drop out between application and installation?"
+    },
+    {
+     "id": "E.RS.3.1",
+     "q": "How well do installed household systems perform after one to two years?"
+    },
+    {
+     "id": "E.RS.3.2",
+     "q": "How much generation is lost to dust and poor maintenance?"
+    },
+    {
+     "id": "E.RS.3.3",
+     "q": "How did the floating solar plant at Ukkadam perform in its first year?"
+    },
+    {
+     "id": "E.RS.4.1",
+     "q": "What is the payback for homes and small industries under current charges?"
+    },
+    {
+     "id": "E.RS.4.2",
+     "q": "How does rising rooftop solar affect the distribution company’s revenue in the Coimbatore region?"
+    },
+    {
+     "id": "E.RS.4.3",
+     "q": "Would batteries or time-of-day tariffs improve the value of rooftop solar?"
+    },
+    {
+     "id": "E.RS.5.1",
+     "q": "Are installations meeting quality and safety standards?"
+    },
+    {
+     "id": "E.RS.5.2",
+     "q": "Does Coimbatore have enough trained installers for its targets?"
+    }
+   ],
+   "probs": [
+    "Potential",
+    "Who installs and who is left out",
+    "Performance",
+    "Money and rules",
+    "Quality and skills"
+   ],
+   "nrefs": 19,
+   "studies": [
+    "Rooftop potential map",
+    "Institutional generation study"
+   ]
+  },
+  {
+   "title": "A research agenda for industrial energy in Coimbatore",
+   "short": "Industrial energy",
+   "theme": "energy",
+   "num": 2,
+   "code": "E.IN",
+   "abstract": "Small and medium enterprises make up more than 90% of India’s industrial units and use about a quarter of its industrial energy [7,15]. Coimbatore is known for pump-set castings, and in foundries the melting furnace can account for up to half of a unit’s energy use [6]. Since September 2022, Coimbatore’s small industries have protested higher fixed charges and new peak-hour charges [10–13]: fixed charges for units up to 50 kW rose from INR 35 to INR 75 per kW per month, and owners said they were paying as much as INR 15 a unit [11]. In 2025–26, peak-hour charges for small industries were INR 0.80 a unit with a smart meter and INR 2.00 without [9]. National programmes have audited hundreds of small units and mapped foundry energy use [3–5], yet a survey of 429 enterprises found most had limited knowledge of energy efficiency and lacked performance data on technologies [14]. Recent audits of textile dyeing units in Tiruppur and Kolkata found simple measures could cut fuel use by up to 20% [15]. No published study measures how energy costs, tariff design and efficiency choices interact in Coimbatore’s clusters. This paper sets out five research problems and fourteen problem statements, each explained. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "E.IN.1.1",
+     "q": "What share of production cost is energy for Coimbatore’s micro and small units, by sector?"
+    },
+    {
+     "id": "E.IN.1.2",
+     "q": "How did the 2022 tariff changes affect output, employment and closures?"
+    },
+    {
+     "id": "E.IN.1.3",
+     "q": "Would a different fixed-charge design be fairer for units in rented premises?"
+    },
+    {
+     "id": "E.IN.2.1",
+     "q": "Can small units shift load away from peak hours without losing output?"
+    },
+    {
+     "id": "E.IN.2.2",
+     "q": "What do smart meters change for small industries?"
+    },
+    {
+     "id": "E.IN.3.1",
+     "q": "How much energy could Coimbatore foundries save in melting?"
+    },
+    {
+     "id": "E.IN.3.2",
+     "q": "What efficiency gains are available in pump and motor manufacturing?"
+    },
+    {
+     "id": "E.IN.3.3",
+     "q": "Why have earlier efficiency programmes not spread more widely?"
+    },
+    {
+     "id": "E.IN.3.4",
+     "q": "Would shared energy managers or cluster audits work for micro units?"
+    },
+    {
+     "id": "E.IN.4.1",
+     "q": "What would rooftop solar and storage save small units under current charges?"
+    },
+    {
+     "id": "E.IN.4.2",
+     "q": "Can furnaces and boilers switch from coal or wood to electricity or gas affordably?"
+    },
+    {
+     "id": "E.IN.5.1",
+     "q": "How does heat from furnaces affect workers, and what reduces it?"
+    },
+    {
+     "id": "E.IN.5.2",
+     "q": "Which finance models help small units invest in efficiency?"
+    },
+    {
+     "id": "E.IN.5.3",
+     "q": "What data would let small units benchmark their energy use?"
+    }
+   ],
+   "probs": [
+    "Energy costs",
+    "Peak demand",
+    "Efficiency in clusters",
+    "Clean energy",
+    "Workers and finance"
+   ],
+   "nrefs": 18,
+   "studies": [
+    "Tariff impact analysis",
+    "Review of past programme reports"
+   ]
+  },
+  {
+   "title": "A research agenda for power reliability in Coimbatore",
+   "short": "Power reliability",
+   "theme": "energy",
+   "num": 3,
+   "code": "E.PR",
+   "abstract": "Reliable electricity underpins homes, hospitals and factories. National rules since 2020 require distribution companies to supply power 24 hours a day and set standards of performance and compensation [6]. In Tamil Nadu, demand keeps setting records: peak demand reached 21,326 MW on 30 April 2026 [11] and 21,724 MW on 14 July 2026, when warm nights and a weak monsoon kept cooling demand high [12]. The state utility has reduced technical and commercial losses, from 18.23% in 2016–17 to 10.23% in 2022–23 [7], but carries heavy debt [9,10]. Coimbatore’s small industries remember the long power cuts of 2008 [14], and in 2014 owners said unannounced cuts hit about 60% of micro and small unit production [15]. Over 90% of surveyed commercial and industrial consumers in Tamil Nadu used diesel generators [17]. Studies elsewhere in India show that outages reduce household electricity use and factory revenues [1,3]. Today, planned maintenance shutdowns of seven hours remain common in the city [16], yet no published study measures how often and how long Coimbatore’s consumers actually lose power, or what it costs them. This paper sets out five research problems and fourteen problem statements, each explained. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "E.PR.1.1",
+     "q": "How many hours of supply do Coimbatore households and firms actually receive, and how often is it cut?"
+    },
+    {
+     "id": "E.PR.1.2",
+     "q": "Are outages shared fairly across neighbourhoods and consumer types?"
+    },
+    {
+     "id": "E.PR.1.3",
+     "q": "Does the utility meet the standards and compensation rules set since 2020?"
+    },
+    {
+     "id": "E.PR.2.1",
+     "q": "What do outages cost small industries in lost output, damaged tools and diesel?"
+    },
+    {
+     "id": "E.PR.2.2",
+     "q": "How much do households spend on inverters and backup power?"
+    },
+    {
+     "id": "E.PR.2.3",
+     "q": "How do outages affect hospitals, water pumping and other essential services?"
+    },
+    {
+     "id": "E.PR.3.1",
+     "q": "Which distribution transformers in Coimbatore are overloaded in summer?"
+    },
+    {
+     "id": "E.PR.3.2",
+     "q": "How much does heat drive peak demand in the city?"
+    },
+    {
+     "id": "E.PR.3.3",
+     "q": "Can rooftop solar and batteries reduce local peak stress?"
+    },
+    {
+     "id": "E.PR.4.1",
+     "q": "How many diesel generators run in Coimbatore, and how much pollution do they add?"
+    },
+    {
+     "id": "E.PR.4.2",
+     "q": "Would cleaner backup options pay for small firms?"
+    },
+    {
+     "id": "E.PR.5.1",
+     "q": "Do consumers receive timely notice of planned and unplanned outages?"
+    },
+    {
+     "id": "E.PR.5.2",
+     "q": "How quickly is supply restored after storms?"
+    },
+    {
+     "id": "E.PR.5.3",
+     "q": "What would make the utility’s finances sustainable without hurting reliability?"
+    }
+   ],
+   "probs": [
+    "Measuring reliability",
+    "Costs of outages",
+    "Grid stress",
+    "Diesel backup",
+    "Communication and resilience"
+   ],
+   "nrefs": 20,
+   "studies": [
+    "Supply logger pilot",
+    "Public data review"
+   ]
+  },
+  {
+   "title": "A research agenda for clean cooking in Coimbatore",
+   "short": "Clean cooking",
+   "theme": "energy",
+   "num": 4,
+   "code": "E.CK",
+   "abstract": "In 2019–21, 95.5% of households in Coimbatore district used clean cooking fuel, up from 85.1% in 2015–16, against 92.9% for Tamil Nadu [1]. Access is no longer the main question. National studies show that many households keep using firewood after getting LPG [2,3], that refills lapse when money runs short and women do not control the purchase [4], and that the national scheme’s beneficiaries took about 4.47 cylinders a year in 2024–25 [8]. In 2026 the subsidy was limited to four refills a year [10], and a supply shock in March 2026 cut commercial cylinders to Coimbatore hotels, which shortened menus [16,17]. Electric cooking is more common in Tamil Nadu than in most states [13], but the household tariff’s 500-unit threshold can turn savings into higher bills [15]. Piped gas reached 39,239 Coimbatore homes against a target of about 0.912 million by December 2025 [19]. The national health survey of 2023–24 dropped its clean cooking indicator [22], so local data now matter more. This paper sets out five research problems and fourteen problem statements, each explained. Every statement is an open problem seeking a lead.",
+   "stmts": [
+    {
+     "id": "E.CK.1.1",
+     "q": "Which Coimbatore households still cook mainly with firewood, and why?"
+    },
+    {
+     "id": "E.CK.1.2",
+     "q": "How common is fuel stacking among households that already have LPG?"
+    },
+    {
+     "id": "E.CK.1.3",
+     "q": "How do migrant workers and informal settlement households cook?"
+    },
+    {
+     "id": "E.CK.2.1",
+     "q": "How has the cut to four subsidised refills changed refill timing among poor households?"
+    },
+    {
+     "id": "E.CK.2.2",
+     "q": "Who decides and pays for refills, and does it affect use?"
+    },
+    {
+     "id": "E.CK.2.3",
+     "q": "How do households cope with sudden LPG price rises?"
+    },
+    {
+     "id": "E.CK.3.1",
+     "q": "For which households would induction cooking lower or raise the total energy bill?"
+    },
+    {
+     "id": "E.CK.3.2",
+     "q": "How would wider electric cooking affect evening peak demand on local feeders?"
+    },
+    {
+     "id": "E.CK.3.3",
+     "q": "Can rooftop solar make electric cooking cheaper for homes near the slab threshold?"
+    },
+    {
+     "id": "E.CK.4.1",
+     "q": "How did Coimbatore restaurants adapt to the 2026 LPG shortage, and what would make them resilient?"
+    },
+    {
+     "id": "E.CK.4.2",
+     "q": "What fuels do school and institutional kitchens use, and what would a switch cost?"
+    },
+    {
+     "id": "E.CK.5.1",
+     "q": "Why do households with pipelines nearby take or decline piped gas?"
+    },
+    {
+     "id": "E.CK.5.2",
+     "q": "How can the city track clean cooking now that the national survey dropped its indicator?"
+    },
+    {
+     "id": "E.CK.5.3",
+     "q": "What are indoor particle levels in homes that mix fuels?"
+    }
+   ],
+   "probs": [
+    "Who still uses solid fuel",
+    "Affordability",
+    "Electric cooking",
+    "Commercial and institutional kitchens",
+    "Piped gas and data"
+   ],
+   "nrefs": 24,
+   "studies": [
+    "Public data compilation",
+    "Bill modelling study"
+   ]
+  }
+ ],
+ "ki": {
+  "note": "Mapped from public Kumaraguru pages and RIACT's own records, December 2026. Named people and teams are listed only after they agree; units are described by function.",
+  "themes": {
+   "waste": [
+    {
+     "unit": "Kumaraguru Microcosm, Resource Recovery Park",
+     "what": "An integrated solid waste management facility for the campus, covering collection, transport, segregation and disposal, with a goal of recycling or reusing all campus waste.",
+     "links": [
+      "W.CS",
+      "W.PL",
+      "W.EW"
+     ],
+     "src": "https://kct.ac.in/?p=9042"
+    },
+    {
+     "unit": "Campus biogas plant",
+     "what": "Treats about 750 kg of wet waste a day on the KCT campus.",
+     "links": [
+      "W.WW"
+     ],
+     "src": "https://kct.ac.in/?p=8540"
+    },
+    {
+     "unit": "RIACT project portfolio",
+     "what": "A biogas project sits in RIACT's current project portfolio alongside work on dissolvable hygiene products.",
+     "links": [
+      "W.WW",
+      "WS.TS"
+     ],
+     "src": "internal"
+    }
+   ],
+   "housing": [
+    {
+     "unit": "Kumaraguru Institutions main campus",
+     "what": "Rated Platinum by the CII Indian Green Building Council for its sustainability initiatives, a live reference for low-carbon and cooler buildings.",
+     "links": [
+      "H.BM",
+      "H.HT"
+     ],
+     "src": "https://kct.ac.in/?p=8540"
+    },
+    {
+     "unit": "KCT Department of Civil Engineering",
+     "what": "Works across structural engineering, environmental and water resources, construction management, geotechnology, transportation, geoinformatics and coastal engineering.",
+     "links": [
+      "H.BM",
+      "H.FR",
+      "WS.GW",
+      "M.RS"
+     ],
+     "src": "https://kct.ac.in/?p=214"
+    }
+   ],
+   "water and sanitation": [
+    {
+     "unit": "Campus sewage treatment",
+     "what": "A 1.0 MLD moving bed bioreactor plant, commissioned in 2018, treats wastewater from hostels and the college and reuses it for irrigation and gardening.",
+     "links": [
+      "WS.SF"
+     ],
+     "src": "https://microcosm.kct.ac.in/assets/Microcosm%20Website%20Downloads/Microcosm.pdf"
+    },
+    {
+     "unit": "Kumaraguru Microcosm, water security goal",
+     "what": "Aims for a water-resilient campus that harvests rainwater, recycles used water and cuts water use.",
+     "links": [
+      "WS.GW",
+      "WS.PW"
+     ],
+     "src": "https://kct.ac.in/?p=9042"
+    },
+    {
+     "unit": "RIACT project portfolio",
+     "what": "A dissolvable sanitary pad (shortlisted for the IEEE YESIST12 Grand Finale) and a dissolvable toilet tissue (in trial with Chennai Railways).",
+     "links": [
+      "WS.TS"
+     ],
+     "src": "internal"
+    }
+   ],
+   "mobility": [
+    {
+     "unit": "KC.IRI Innovation Centre for E-Mobility",
+     "what": "An electric vehicle product development centre with practical training and short courses through an EV experience centre on campus.",
+     "links": [
+      "M.EV"
+     ],
+     "src": "https://kciri.kct.ac.in/?p=708"
+    },
+    {
+     "unit": "Garage, student automotive centre",
+     "what": "Students design and build vehicles including ATVs, dirt bikes, go-karts and solar karts.",
+     "links": [
+      "M.EV"
+     ],
+     "src": "https://kumaraguru.edu.in/kct-admissions"
+    },
+    {
+     "unit": "RIACT project portfolio",
+     "what": "A robotic monitoring system developed for Indian Railways.",
+     "links": [
+      "M.FL"
+     ],
+     "src": "internal"
+    }
+   ],
+   "energy": [
+    {
+     "unit": "Campus solar",
+     "what": "250 kW of rooftop solar on campus, the first 50 kW running since October 2016.",
+     "links": [
+      "E.RS"
+     ],
+     "src": "https://kct.ac.in/?p=9042"
+    },
+    {
+     "unit": "KCT Department of Electrical and Electronics Engineering",
+     "what": "Received an MNRE and TEDA grant of INR 45 lakh for a campus energy project estimated to save about INR 35 lakh a year in electricity bills.",
+     "links": [
+      "E.RS",
+      "E.IN"
+     ],
+     "src": "https://kct.ac.in/?p=8540"
+    },
+    {
+     "unit": "KCT-EZON Centre for Research in Renewable Energy, KC.IRI",
+     "what": "Created with a Coimbatore solar company to develop renewable energy technologies; a vertical axis wind turbine is under research.",
+     "links": [
+      "E.RS",
+      "E.PR"
+     ],
+     "src": "https://kciri.kct.ac.in/?p=249"
+    },
+    {
+     "unit": "RIACT project portfolio",
+     "what": "A solar dryer awarded INR 10 lakh through IEEE EPICS.",
+     "links": [
+      "E.IN"
+     ],
+     "src": "internal"
+    }
+   ]
+  },
+  "cross": [
+   {
+    "unit": "KC.IRI, Kumaraguru Centre for Industrial Research and Innovation",
+    "what": "Links industry with KCT faculty for applied research and product development, working alongside the student forums iQube, Garage and Forge.",
+    "src": "https://naac.kct.ac.in/4/ssr/4_1_1/industry-sponsored-lab/4.1.1.additional%20information%20infrastructure.pdf"
+   },
+   {
+    "unit": "Kumaraguru College of Liberal Arts and Science",
+    "what": "Runs social immersion programmes and was selected by the Ministry of Education through IIT Delhi to run Unnat Bharat Abhiyan. Its MSW students do concurrent field work at about 20 organisations in and around Coimbatore.",
+    "src": "https://www.kclas.ac.in/?p=6221"
+   },
+   {
+    "unit": "Kumaraguru Institute of Agriculture, Erode",
+    "what": "A participating institution in Unnat Bharat Abhiyan under Tamil Nadu Agricultural University.",
+    "src": "https://unnatbharatabhiyan.gov.in/public/uploads/progress_report/174447367867fa8e4e2e75bKIA_-_UBA_Annual_Report_2024-2025.pdf"
+   },
+   {
+    "unit": "KCT Business School",
+    "what": "Runs a credit-bearing social immersion project in which students work with marginalised communities.",
+    "src": "https://aqar.kct.ac.in/3/2021-22/3_6_1/SIP.pdf"
+   },
+   {
+    "unit": "Kumaraguru Microcosm",
+    "what": "Leads campus sustainability, with a target to cut per-capita campus carbon footprint by 40% by 2030.",
+    "src": "https://kct.ac.in/?p=9042"
+   }
+  ],
+  "beyond": [
+   {
+    "unit": "Ahimsa Vanam and community planting",
+    "what": "A forest garden created for the 150th birth anniversary of Mahatma Gandhi; 73,000 plants sent for community planting and 20 bee hives kept on campus.",
+    "src": "https://microcosm.kct.ac.in/assets/Microcosm%20Website%20Downloads/Microcosm.pdf"
+   },
+   {
+    "unit": "Nature education outreach",
+    "what": "Nurture Nature camps for school students on water, waste, conservation and afforestation, and bird watching at Singanallur Lake.",
+    "src": "https://aqar.kct.ac.in/3/2021-22/3_6_1/Microcosm.pdf"
+   }
+  ]
+ }
+}

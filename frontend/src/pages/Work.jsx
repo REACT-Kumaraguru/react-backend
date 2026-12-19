@@ -2,8 +2,15 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { InterestInfo } from '../components/WorkCom/InterestInfo';
 import { ROLE_PROFILES } from '../components/WorkCom/roleProfiles';
+import { usePageMeta } from '../lib/usePageMeta';
 
 export const Work = () => {
+  usePageMeta({
+    name: 'Careers',
+    path: '/work',
+    description:
+      'Open roles at RIACT, Kumaraguru Institutions, Coimbatore, in engineering, research, operations and partnerships, each with its experience and qualification.',
+  });
   const location = useLocation();
   const interestSubmitted = location.state?.interestSubmitted === true;
 
@@ -56,7 +63,9 @@ export const Work = () => {
             </p>
             <div className="flex flex-wrap gap-2 mb-8">
               
-              <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
+              <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0 to 2 years’ experience</span>
+              
+              <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Open until filled</span>
               <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Master's Degree Required</span>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -64,7 +73,7 @@ export const Work = () => {
                 View Details
               </Link>
               <Link to="/work-social-form" className="inline-flex items-center justify-center bg-[#0f766e] hover:bg-[#115e59] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-                Apply Now
+                Apply for this role
               </Link>
             </div>
           </div>
@@ -102,7 +111,7 @@ export const Work = () => {
             Postgraduate Required
           </span>
           <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">
-            Exp. in Systems Design
+            Experience in systems design
           </span>
           <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">
             Remote / Hybrid Possible
@@ -152,7 +161,8 @@ export const Work = () => {
               and strategic grants. Bridging the gap between social research and external resources.
             </p>
             <div className="flex flex-wrap gap-2 mb-8">
-              <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
+              <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0 to 2 years’ experience</span>
+              <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Open until filled</span>
               <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Master's Degree Required</span>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -160,7 +170,7 @@ export const Work = () => {
                 View Details
               </Link>
               <Link to="/work-market-form" className="inline-flex items-center justify-center bg-[#be185d] hover:bg-[#9d174d] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-                Apply Now
+                Apply for this role
               </Link>
             </div>
           </div>
@@ -185,19 +195,20 @@ export const Work = () => {
             </div>
           </div>
           <p className="text-gray-600 mb-6 line-clamp-2 text-sm leading-relaxed">
-            Core technical leader for the RIACT. Responsible for rapid prototyping, 
+            Core technical leader for RIACT. Responsible for rapid prototyping, 
             operating advanced machinery, and guiding interdisciplinary teams from design to high-quality fabrication.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
-            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
-            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">bachelor's or Master's Degree Required</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0 to 2 years’ experience</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Open until filled</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Bachelor's or Master's degree required</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link to="/work-mech-info" className="inline-flex items-center justify-center border-2 border-[#2563eb] text-[#2563eb] hover:bg-blue-50 px-6 py-2 rounded-lg font-bold transition-all text-sm">
               View Details
             </Link>
             <Link to="/work-mech-form" className="inline-flex items-center justify-center bg-[#2563eb] hover:bg-[#1d4ed8] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -226,7 +237,8 @@ export const Work = () => {
             Support research, prototyping, and interdisciplinary product development at RIACT.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
-            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0 to 2 years’ experience</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Open until filled</span>
             <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Textile / Apparel Technology Degree Required</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
@@ -234,7 +246,7 @@ export const Work = () => {
               View Details
             </Link>
             <Link to="/work-textile-form" className="inline-flex items-center justify-center bg-[#059669] hover:bg-[#047857] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -263,7 +275,8 @@ export const Work = () => {
             biological solutions and mentor student researchers through hands-on research.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
-            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0 to 2 years’ experience</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Open until filled</span>
             <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Biotechnology / Life Sciences Degree Required</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
@@ -271,7 +284,7 @@ export const Work = () => {
               View Details
             </Link>
             <Link to="/work-biotech-form" className="inline-flex items-center justify-center bg-[#0d9488] hover:bg-[#0f766e] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -300,7 +313,8 @@ export const Work = () => {
             research, product development, and interdisciplinary innovation at RIACT.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
-            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 Years Exp.</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0 to 2 years’ experience</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Open until filled</span>
             <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Computer Science / IT / AI Degree Required</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
@@ -308,7 +322,7 @@ export const Work = () => {
               View Details
             </Link>
             <Link to="/work-cs-form" className="inline-flex items-center justify-center bg-[#7c3aed] hover:bg-[#6d28d9] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -337,15 +351,16 @@ export const Work = () => {
             Help students integrate sensors, PCBs, and control logic into real-world mechatronic prototypes.
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
-            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0-2 years Exp.</span>
-            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">bachelor's or Master's Degree Required</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">0 to 2 years’ experience</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Open until filled</span>
+            <span className="text-[11px] bg-gray-50 text-gray-500 border px-2 py-1 rounded font-medium">Bachelor's or Master's degree required</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <Link to="/work-elec-info" className="inline-flex items-center justify-center border-2 border-[#ea580c] text-[#ea580c] hover:bg-orange-50 px-6 py-2 rounded-lg font-bold transition-all text-sm">
               View Details
             </Link>
             <Link to="/work-elec-form" className="inline-flex items-center justify-center bg-[#ea580c] hover:bg-[#c2410c] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -383,7 +398,7 @@ export const Work = () => {
               View Details
             </Link>
             <Link to="/work-intern-form" className="inline-flex items-center justify-center bg-[#4f46e5] hover:bg-[#4338ca] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -459,7 +474,7 @@ export const Work = () => {
               View Details
             </Link>
             <Link to="/work-web-developer-form" className="inline-flex items-center justify-center bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -497,7 +512,7 @@ export const Work = () => {
               View Details
             </Link>
             <Link to="/work-event-form" className="inline-flex items-center justify-center bg-[#7c3aed] hover:bg-[#6d28d9] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm">
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -560,7 +575,7 @@ export const Work = () => {
               to="/work-research-intern-form"
               className="inline-flex items-center justify-center bg-[#2563eb] hover:bg-[#1d4ed8] text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm"
             >
-              Apply Now
+              Apply for this role
             </Link>
           </div>
         </div>
@@ -608,14 +623,14 @@ export const Work = () => {
                 className="inline-flex items-center justify-center text-white px-6 py-2 rounded-lg font-bold transition-all shadow-sm text-sm"
                 style={{ backgroundColor: role.accent }}
               >
-                Apply Now
+                Apply for this role
               </Link>
             </div>
           </div>
         </div>
       ))}
 
-      <InterestInfo />
+      <InterestInfo embedded />
 
 
       </div>

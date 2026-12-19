@@ -1,0 +1,58 @@
+name: riact-local
+
+# Full riact.in stack on this computer: http://localhost:8080
+#   docker compose -f docker-compose.local.yml up --build
+# Plain HTTP and its own empty database; nothing here touches the live site.
+# Admin login: ADMIN_EMAIL / ADMIN_PASSWORD below (local only).
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: riact-local-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: riact
+      POSTGRES_PASSWORD: riact-local
+      POSTGRES_DB: riact
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./backend/docker/02-migrate.sql:/docker-entrypoint-initdb.d/02-migrate.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U riact -d riact"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: riact-local-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://riact:riact-local@db:5432/riact
+      SESSION_SECRET: riact-local-dev-secret
+      SESSION_COOKIE_SECURE: "false"
+      CORS_ORIGIN: http://localhost:8080,http://127.0.0.1:8080
+      ADMIN_EMAIL: admin@localhost
+      ADMIN_PASSWORD: admin123
+      FELLOWSHIP_ADMIN_PIN: "1234"
+      PBL_ADMIN_PIN: "1234"
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/uploads
+
+  web:
+    build: ./frontend
+    container_name: riact-local-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  uploads:

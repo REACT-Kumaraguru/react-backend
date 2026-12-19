@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ProgrammeCard from '../components/programmes/ProgrammeCard';
 import { fetchProgrammeBySlug } from '../api/programmesApi';
-import { getFellowshipTrackBySlug } from '../data/fellowshipTracks';
+import { PUBLISHED_TRACKS, getFellowshipTrackBySlug } from '../data/fellowshipTracks';
+import { usePageMeta } from '../lib/usePageMeta';
 
 function normalizeSlugParam(slug) {
   return String(slug || '').trim();
@@ -14,6 +15,14 @@ export default function FellowshipTrackPage() {
   const staticTrack = getFellowshipTrackBySlug(slug);
   const [apiProgramme, setApiProgramme] = useState(undefined);
   const [apiError, setApiError] = useState('');
+
+  usePageMeta({
+    name: staticTrack ? staticTrack.title.replace(/^The /, '') : 'Programme',
+    path: `/programmes/${slug}`,
+    description: staticTrack
+      ? `${staticTrack.heroFor} A RIACT programme at Kumaraguru Institutions, Coimbatore.`.slice(0, 160)
+      : 'A RIACT programme at Kumaraguru Institutions, Coimbatore.',
+  });
 
   useEffect(() => {
     if (!slug || staticTrack) {
@@ -28,7 +37,7 @@ export default function FellowshipTrackPage() {
         if (!cancelled) setApiProgramme(data ?? null);
       } catch (e) {
         if (!cancelled) {
-          setApiError(e.message || 'Could not load program');
+          setApiError(e.message || 'Could not load programme');
           setApiProgramme(null);
         }
       }
@@ -63,12 +72,12 @@ export default function FellowshipTrackPage() {
       return (
         <main className="min-h-screen bg-[#F4F6F8] px-6 pb-16 pt-28 text-slate-900">
           <div className="mx-auto max-w-lg text-center">
-            <h1 className="font-serif text-2xl font-semibold">Program not found</h1>
+            <h1 className="font-serif text-2xl font-semibold">Programme not found</h1>
             <p className="mt-3 text-slate-600">
-              {apiError || 'There is no published program at this address.'}
+              {apiError || 'There is no published programme at this address.'}
             </p>
             <Link to="/programmes" className="mt-6 inline-block font-semibold text-[#FF6B5C] hover:underline">
-              ← Browse programs
+              ← Browse programmes
             </Link>
           </div>
         </main>
@@ -112,14 +121,14 @@ export default function FellowshipTrackPage() {
               to="/programmes"
               className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
             >
-              ← Back to all programs
+              ← Back to all programmes
             </Link>
           </div>
 
           <ProgrammeCard programme={apiProgramme} selected variant="detail" />
 
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
-            <p className="font-semibold text-slate-900">Apply to this program</p>
+            <p className="font-semibold text-slate-900">Apply to this programme</p>
             <p className="mt-2 text-sm text-slate-600">Applications are on the dedicated form page for this track.</p>
             <Link
               to={formsPath}
@@ -133,9 +142,9 @@ export default function FellowshipTrackPage() {
     );
   }
 
-  /* ——— Static fellowship template ——— */
+  /* ——— Static programme template ——— */
   const track = staticTrack;
-  const formPath = track.applyPath || `/fellowship/${encodeURIComponent(track.slug)}/forms`;
+  const siblings = PUBLISHED_TRACKS.filter((t) => t.slug !== track.slug);
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#F4F6F8] text-[#0F172A]">
@@ -153,7 +162,7 @@ export default function FellowshipTrackPage() {
           aria-hidden
         />
         <div className="relative mx-auto max-w-4xl px-6 pb-14 pt-28 sm:pt-32 md:pt-36">
-          <p className="text-[11px] tracking-[0.22em] text-white/60">Fellowship track</p>
+          <p className="text-[11px] uppercase tracking-[0.22em] text-white/60">RIACT programme</p>
           <h1 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-5xl md:text-6xl">{track.title}</h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{track.heroFor}</p>
         </div>
@@ -164,7 +173,6 @@ export default function FellowshipTrackPage() {
           <h2 id="what-you-build" className="font-serif text-2xl font-semibold text-slate-900 sm:text-3xl">
             What you build
           </h2>
-          <p className="mt-2 text-sm text-slate-500">The outputs for this track (team to finalise wording).</p>
           <ul className="mt-6 space-y-3">
             {track.outputs.map((line) => (
               <li key={line} className="flex gap-3 text-base leading-relaxed text-slate-700">
@@ -179,13 +187,11 @@ export default function FellowshipTrackPage() {
           </ul>
         </section>
 
+        {track.datesConfirmed && (
         <section aria-labelledby="the-journey">
           <h2 id="the-journey" className="font-serif text-2xl font-semibold text-slate-900 sm:text-3xl">
             The journey
           </h2>
-          <p className="mt-2 text-sm text-slate-500">
-            Milestone timeline. Dates are placeholders until the team updates them.
-          </p>
           <ol className="relative mt-8 space-y-0 border-l border-slate-200 pl-8">
             {track.milestones.map((m, i) => (
               <li key={`${m.title}-${i}`} className="relative pb-10 last:pb-0">
@@ -200,6 +206,7 @@ export default function FellowshipTrackPage() {
             ))}
           </ol>
         </section>
+        )}
 
         <section aria-labelledby="eligibility">
           <h2 id="eligibility" className="font-serif text-2xl font-semibold text-slate-900 sm:text-3xl">
@@ -219,23 +226,43 @@ export default function FellowshipTrackPage() {
           <h2 className="font-serif text-xl font-semibold text-slate-900 sm:text-2xl">Ready to take the next step?</h2>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
-              to={formPath}
+              to="/apply"
               className="inline-flex min-w-[10rem] items-center justify-center rounded-full bg-[#FF6B5C] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#ff5a49] sm:text-base"
             >
-              Apply Now
+              Express interest
             </Link>
             <Link
               to="/contact"
               className="inline-flex min-w-[10rem] items-center justify-center rounded-full border border-slate-300 bg-white px-8 py-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:text-base"
             >
-              Book a Call
+              Talk to us
             </Link>
           </div>
         </section>
 
+        {siblings.length > 0 && (
+          <section aria-labelledby="other-programmes">
+            <h2 id="other-programmes" className="font-serif text-xl font-semibold text-slate-900 sm:text-2xl">
+              Other programmes
+            </h2>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {siblings.map((t) => (
+                <li key={t.slug}>
+                  <Link
+                    to={`/programmes/${t.slug}`}
+                    className="block rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-slate-800 transition hover:border-slate-300 hover:bg-slate-50"
+                  >
+                    {t.title.replace(/^The /, '')}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <p className="text-center text-sm text-slate-500">
-          <Link to="/" className="font-medium text-slate-700 hover:text-[#FF6B5C]">
-            ← Back to home
+          <Link to="/programmes" className="font-medium text-slate-700 hover:text-[#FF6B5C]">
+            ← All programmes
           </Link>
         </p>
       </div>

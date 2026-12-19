@@ -57,7 +57,8 @@ const Footer = () => {
               <ul className="space-y-3 text-gray-400">
                 {[
                   { name: "About", path: "/about" },
-                  { name: "Program", path: "/programmes" },
+                  { name: "Research", path: "/research" },
+                  { name: "Programmes", path: "/programmes" },
                   { name: "Projects", path: "/projects" },
                   { name: "People", path: "/people" },
                   { name: "Careers", path: "/work" },
@@ -101,7 +102,7 @@ const Footer = () => {
 
 
         <div className="text-gray-500 text-xs text-center p-10 ">
-          © 2026 <span className="text-white font-medium  ">RIACT</span> Kumaraguru Institutions.
+          © 2026 <span className="text-white font-medium">RIACT</span>, Kumaraguru Institutions.{" "}
           <span className="ml-2">All rights reserved.</span>
         </div>
 

@@ -86,7 +86,7 @@ export const MissionVideo = () => {
             </h4>
             <p className="text-sm">
               Brathikan Vijayamohan Mankayarkarasi, Principal Architect at the
-              Centre for RIACT, Kumaraguru Institutions.
+              RIACT, Kumaraguru Institutions.
             </p>
             <p className="text-sm italic text-[#8fd1c3] mt-1">
               “RIACT turned my curiosity into a company.” – 2025 Fellow
