@@ -6,6 +6,7 @@ export const navLinks = [
   { href: "#how", label: "How It Works" },
   { href: "#team", label: "Team" },
   { href: "#contact", label: "Contact" },
+  { href: "#achievements", label: "Achievements" },
 ];
 
 export const cutawayAnnotations = [
@@ -93,14 +94,14 @@ export const steps = [
 
 export const gallery = [
   {
-    src: "/shrimpfeeder-assets/04-pond-golden.jpeg",
+    src: "/shrimpfeeder-assets/gallery-broadcast.jpg",
     alt: "The feeder broadcasting feed in a wide arc across a pond at sunset",
     k: "Broadcast",
     t: "A uniform feed arc across the whole pond, every cycle.",
     tall: true,
   },
   {
-    src: "/shrimpfeeder-assets/06-field-guide.jpeg",
+    src: "/shrimpfeeder-assets/gallery-operation.jpg",
     alt: "Farmers operating and monitoring the feeder from the pontoon",
     k: "Operation",
     t: "Run by the crew, controlled from a phone.",
@@ -122,14 +123,14 @@ export const solutions = [
     body: "High-density systems where exact dosing and clean water decide the harvest.",
   },
   {
-    src: "/shrimpfeeder-assets/04-pond-golden.jpeg",
+    src: "/shrimpfeeder-assets/gallery-broadcast.jpg",
     alt: "Open aquaculture pond with aerators",
     k: "Finfish",
     title: "Fish Aquaculture",
     body: "Wide, even broadcast suits surface-feeding finfish across large open ponds.",
   },
   {
-    src: "/shrimpfeeder-assets/06-field-guide.jpeg",
+    src: "/shrimpfeeder-assets/gallery-operation.jpg",
     alt: "Multiple feeders across a multi-pond farm",
     k: "At scale",
     title: "Large Multi-Pond Farms",
@@ -184,4 +185,30 @@ export const contact = {
   phone: "+91 90472 77167",
   phoneHref: "tel:+919047277167",
   location: "Kumaraguru College of Technology",
+};
+
+export const achievement = {
+  eyebrow: "Global Recognition · 2026",
+  bannerQuote:
+    "From Campus Innovation to Global Recognition – AquaByte Makes India Proud!",
+  badge: "Prototypes for Humanity 2026 · Dubai, UAE",
+  title: "AquaByte – Taking Indian Aquaculture Innovation to the Global Stage",
+  subtitle:
+    "Recognised Among the Top 100 Innovations Worldwide at Prototypes for Humanity 2026, Dubai, UAE.",
+  photo: "/shrimpfeeder-assets/prototypes-for-humanity-2026.jpg",
+  photoAlt:
+    "Team AquaByte by RIACT, Kumaraguru Institutions, Coimbatore, showcasing at Prototypes for Humanity 2026 in Dubai — Top 100 in the world",
+  paragraphs: [
+    "AquaByte, developed at RIACT, Kumaraguru Institutions, has been selected among the Top 100 innovations worldwide at Prototypes for Humanity 2026, Dubai, UAE.",
+    "Selected from over 3,000 applications representing 1,200+ universities across 120 countries, AquaByte earned international recognition for addressing a critical challenge in shrimp aquaculture through an innovative approach to precision feeding and smart pond monitoring.",
+    "This recognition places AquaByte among a global community of innovators working towards solutions for real-world challenges. Kumaraguru Institutions was also one of only two institutions from India represented in the global Top 100.",
+  ],
+  indiaHighlight:
+    "One of only 2 institutions from India represented in the global Top 100",
+  stats: [
+    { prefix: "Top ", to: 100, suffix: "", label: "Innovations Worldwide" },
+    { prefix: "", to: 3000, suffix: "+", label: "Applications Reviewed" },
+    { prefix: "", to: 1200, suffix: "+", label: "Universities Represented" },
+    { prefix: "", to: 120, suffix: "", label: "Countries Worldwide" },
+  ],
 };

@@ -13,21 +13,21 @@ export default function ProductCutaway() {
           lead="Every subsystem is built around one goal: deliver the exact ration, evenly, every cycle — without clogging, spoilage, or waste."
         />
 
-        <div className="mt-[clamp(48px,7vh,90px)] grid grid-cols-1 items-center gap-[clamp(34px,5vw,72px)] lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="mt-[clamp(48px,7vh,90px)] grid grid-cols-1 items-center gap-[clamp(28px,4vw,56px)] lg:grid-cols-[1.35fr_0.65fr]">
           <Reveal>
             <Tilt
               max={8}
-              className="relative overflow-hidden rounded-[var(--r)] border border-[var(--hair-light)] bg-gradient-to-br from-white to-paper-2 p-[18px] shadow-soft"
+              className="relative overflow-hidden rounded-[var(--r)] shadow-soft"
             >
-              <span className="mono absolute left-[26px] top-[26px] z-[2] rounded-[2px] border border-[var(--hair-light)] bg-[rgba(246,245,242,0.82)] px-[11px] py-[6px] text-[10px] uppercase tracking-[0.2em] text-on-light-mut backdrop-blur-[4px]">
+              <span className="mono absolute left-[16px] top-[16px] z-[2] rounded-[2px] border border-[var(--hair-light)] bg-[rgba(246,245,242,0.82)] px-[11px] py-[6px] text-[10px] uppercase tracking-[0.2em] text-on-light-mut backdrop-blur-[4px]">
                 Cutaway · Model 500
               </span>
               <img
-                src="/shrimpfeeder-assets/03-cutaway.jpeg"
+                src="/shrimpfeeder-assets/cutaway-feeder.jpg"
                 alt="Labelled cutaway render of the Model 500 feeder showing storage tank, motor, conveyor, rotary distributor and broadcaster nozzle"
                 loading="lazy"
                 decoding="async"
-                className="w-full rounded-[2px]"
+                className="block w-full"
               />
             </Tilt>
           </Reveal>

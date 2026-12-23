@@ -24,7 +24,7 @@ export default function Engineering() {
                 }}
               />
               <img
-                src="/shrimpfeeder-assets/05-exploded.jpeg"
+                src="/shrimpfeeder-assets/engineering-feeder.jpg"
                 alt="Dark exploded engineering render of the feeder showing its separated dual-motor system, conveyor, rotary distributor and controller"
                 loading="lazy"
                 decoding="async"

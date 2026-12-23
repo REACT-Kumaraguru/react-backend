@@ -37,7 +37,7 @@ export default function Hero() {
       {/* background image + overlays */}
       <div className="absolute inset-x-0 -inset-y-[8%] z-0">
         <motion.img
-          src="/shrimpfeeder-assets/04-pond-golden.jpeg"
+          src="/shrimpfeeder-assets/hero-feeder.jpg"
           alt="The Model 500 feeder broadcasting feed across a shrimp pond at golden hour"
           fetchPriority="high"
           style={reduce ? undefined : { y: imgY, scale: imgScale }}

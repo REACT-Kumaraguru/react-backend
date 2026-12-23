@@ -10,6 +10,7 @@ import FieldGallery from "./sections/FieldGallery.jsx";
 import Solutions from "./sections/Solutions.jsx";
 import Team from "./sections/Team.jsx";
 import Contact from "./sections/Contact.jsx";
+import Achievements from "./sections/Achievements.jsx";
 import Footer from "./sections/Footer.jsx";
 
 export default function ShrimpFeederApp() {
@@ -28,6 +29,7 @@ export default function ShrimpFeederApp() {
         <Solutions />
         <Team />
         <Contact />
+        <Achievements />
       </main>
       <Footer />
     </div>
